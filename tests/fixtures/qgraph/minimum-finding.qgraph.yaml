@@ -1,0 +1,10 @@
+schema: qstudio-graph/v0.2
+name: Minimum finding (Dürr–Høyer)
+description: Finds the index of the smallest of eight values with Grover searches below a moving threshold,
+  in about √N oracle calls.
+nodes:
+  dh:
+    type: durr_hoyer_minimum
+    params: {}
+layout:
+  dh: [0, 60]

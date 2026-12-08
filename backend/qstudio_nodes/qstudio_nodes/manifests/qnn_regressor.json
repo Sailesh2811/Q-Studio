@@ -1,0 +1,153 @@
+{
+  "id": "qnn_regressor",
+  "label": "QNN regressor",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "engine": "hybrid",
+  "category": "compute",
+  "description": "Variational regressor: the target, scaled to [−1, 1] over its training range, is read from <Z_readout> after the feature map and ansatz. Trains on a Dataset's training split.",
+  "inputs": [
+    {
+      "name": "data",
+      "kind": "Table"
+    },
+    {
+      "name": "feature_map",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    },
+    {
+      "name": "ansatz",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "weights",
+      "kind": "Params"
+    },
+    {
+      "name": "loss",
+      "kind": "Expectation"
+    },
+    {
+      "name": "model",
+      "kind": "Model"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits (one per feature)"
+      },
+      "readout": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "reps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 2
+      },
+      "optimizer": {
+        "enum": [
+          "cobyla",
+          "lbfgsb",
+          "spsa",
+          "adam"
+        ],
+        "default": "cobyla",
+        "description": "COBYLA and L-BFGS-B (SciPy), SPSA, or Adam. SPSA and Adam resume exactly from a checkpoint; COBYLA and L-BFGS-B restart from the best parameters so far."
+      },
+      "max_iters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 150,
+        "description": "Bound on optimizer iterations (the loop's stage bound)."
+      },
+      "tol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1e-06,
+        "description": "Convergence tolerance (step size for COBYLA, function and gradient for L-BFGS-B, gradient norm for Adam)."
+      },
+      "time_cap_s": {
+        "type": "number",
+        "minimum": 0.1,
+        "description": "Optional: stop the loop after this many seconds (the best parameters so far are kept)."
+      },
+      "battery_cap": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Optional: stop the loop once it has drained about this many batteries (estimated live from simulator time; the ledger records the exact drain)."
+      },
+      "gradient": {
+        "enum": [
+          "finite_difference",
+          "parameter_shift"
+        ],
+        "default": "finite_difference",
+        "description": "Gradient for L-BFGS-B and Adam. Parameter shift is exact only when each parameter enters one rx/ry/rz/p rotation with coefficient 1."
+      },
+      "learning_rate": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 0.1,
+        "description": "Adam's step size."
+      },
+      "batch_size": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0,
+        "description": "Rows per objective evaluation (0 = the whole training split). Mini-batches suit SPSA and Adam; the epoch count is reported."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:QNNRegressor"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/qnn_regressor",
+    "tags": [
+      "qml",
+      "hybrid",
+      "regression"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "K. Mitarai, M. Negoro, M. Kitagawa, K. Fujii, Quantum circuit learning, Phys. Rev. A 98, 032309 (2018)",
+        "doi": "10.1103/PhysRevA.98.032309",
+        "arxiv": "1803.00745",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "check": "qnn_regressor.fits_reference",
+    "tolerance": "on the hosted penguins sample (body mass from 3 measurements, 2 PCA components, seeded split): test R^2 at least the ridge baseline's minus 0.15, on aer_statevector",
+    "limits": "One readout qubit; the target is scaled to the training range, so predictions outside it saturate.",
+    "docs": "/components/qnn_regressor"
+  }
+}

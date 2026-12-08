@@ -1,0 +1,37 @@
+# Deployed instances (local-docker driver). Laptop-safe defaults.
+
+driver: local-docker          # local-docker (development only) | railway (production: config/instances.production.yaml) | kubernetes (stub) | none
+max_running_instances: 5      # containers running at once, all orgs (replicas count)
+max_replicas: 3               # per instance
+sleep_after_minutes: 10       # idle instances are stopped; the next request wakes them
+wake_timeout_s: 60            # how long a request waits for a waking instance
+sync_timeout_s: 30            # POST /v1/run longer than this becomes an async job (202)
+rate_limit_per_minute: 120    # per API key
+network: qstudio-instances    # Docker network the instances (and the API) share
+
+# Sizes: limits per replica, and what a running replica drains while awake
+# (sleeping instances drain nothing). Runs drain on top, as in the app.
+sizes:
+  small:
+    cpus: 0.5
+    memory_mb: 768
+    max_jobs: 2
+    batteries_per_hour: 0.5
+    # MENOS budgets inside the container (it would otherwise assume half the host's RAM).
+    simulation: {memory_budget_mb: 384, time_budget_s: 60}
+  medium:
+    cpus: 1.0
+    memory_mb: 1536
+    max_jobs: 4
+    batteries_per_hour: 1.0
+    # MENOS budgets inside the container (it would otherwise assume half the host's RAM).
+    simulation: {memory_budget_mb: 768, time_budget_s: 120}
+  large:
+    cpus: 2.0
+    memory_mb: 3072
+    max_jobs: 8
+    batteries_per_hour: 2.0
+    # MENOS budgets inside the container (it would otherwise assume half the host's RAM).
+    simulation: {memory_budget_mb: 1536, time_budget_s: 300}
+
+environments: [development, staging, production]

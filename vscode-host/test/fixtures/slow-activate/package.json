@@ -1,0 +1,9 @@
+{
+  "name": "slow-activate",
+  "publisher": "qtest",
+  "version": "1.0.0",
+  "main": "./extension.js",
+  "activationEvents": [
+    "*"
+  ]
+}

@@ -1,0 +1,236 @@
+{
+ "student": [
+  {
+   "step": "sign in + create project",
+   "ok": true,
+   "note": "",
+   "s": 1.77
+  },
+  {
+   "step": "open Grover template",
+   "ok": true,
+   "note": "",
+   "s": 0.05
+  },
+  {
+   "step": "run it",
+   "ok": true,
+   "note": "succeeded",
+   "s": 0.17
+  },
+  {
+   "step": "read results",
+   "ok": true,
+   "note": "True",
+   "s": 0.05
+  },
+  {
+   "step": "step through in Debug",
+   "ok": true,
+   "note": "After search (grover)",
+   "s": 0.26
+  },
+  {
+   "step": "change a parameter (marked 101 → 110)",
+   "ok": true,
+   "note": "right-click → Settings (click and double-click open nothing)",
+   "s": 0.19
+  },
+  {
+   "step": "re-run",
+   "ok": true,
+   "note": "succeeded",
+   "s": 0.17
+  },
+  {
+   "step": "new result shows 110",
+   "ok": true,
+   "note": "True",
+   "s": 0.05
+  },
+  {
+   "step": "TOTAL",
+   "ok": true,
+   "s": 2.7,
+   "note": ""
+  }
+ ],
+ "researcher": [
+  {
+   "step": "sign in + create project",
+   "ok": true,
+   "note": "",
+   "s": 1.76
+  },
+  {
+   "step": "open Bell-like template (Bernstein–Vazirani)",
+   "ok": true,
+   "note": "",
+   "s": 0.07
+  },
+  {
+   "step": "compare ideal vs noisy",
+   "ok": true,
+   "note": "default selection was 'Compare 0 backends'; compared aer_shots vs aer_noisy",
+   "s": 0.23
+  },
+  {
+   "step": "compare with the default 3+ backends on Free",
+   "ok": false,
+   "note": "RuntimeError: refused: already queued or running; the Free plan allows 2 at once. Wait for one to finish.",
+   "screenshot": "researcher-03.png",
+   "s": 3.18
+  },
+  {
+   "step": "run twice for history",
+   "ok": true,
+   "note": "succeeded",
+   "s": 0.35
+  },
+  {
+   "step": "diff two runs in History",
+   "ok": true,
+   "note": "Distributions (total-variation distance: 0 same, 1 disjoint)",
+   "s": 1.14
+  },
+  {
+   "step": "create share link",
+   "ok": true,
+   "note": "http://localhost:8080/?share=_ylSJEsmDXQ1759gIHCmB4xP",
+   "s": 0.14
+  },
+  {
+   "step": "TOTAL",
+   "ok": false,
+   "s": 6.9,
+   "note": ""
+  }
+ ],
+ "developer": [
+  {
+   "step": "sign in + create project",
+   "ok": true,
+   "note": "",
+   "s": 1.39
+  },
+  {
+   "step": "open VQC → Grover template",
+   "ok": true,
+   "note": "",
+   "s": 0.1
+  },
+  {
+   "step": "run it",
+   "ok": true,
+   "note": "succeeded",
+   "s": 0.24
+  },
+  {
+   "step": "export Qiskit script",
+   "ok": true,
+   "note": "vqc-grover-bridge_qiskit.py (then a modal 'Downloaded …' dialog must be closed)",
+   "s": 0.15
+  },
+  {
+   "step": "export notebook",
+   "ok": true,
+   "note": "vqc-grover-bridge.ipynb (then a modal 'Downloaded …' dialog must be closed)",
+   "s": 0.13
+  },
+  {
+   "step": "deploy as instance (until live)",
+   "ok": true,
+   "note": "live",
+   "s": 11.64
+  },
+  {
+   "step": "create key and call the API (Try it)",
+   "ok": true,
+   "note": "202 · 30645 ms · x-batteries-used: 0.000000 · x-cache: miss · x-job-id: job-ce8b8f80c91e4150",
+   "s": 32.15
+  },
+  {
+   "step": "delete the instance",
+   "ok": true,
+   "note": "deleted",
+   "s": 2.15
+  },
+  {
+   "step": "TOTAL",
+   "ok": true,
+   "s": 48.0,
+   "note": ""
+  }
+ ],
+ "enterprise": [
+  {
+   "step": "sign in + create project",
+   "ok": true,
+   "note": "",
+   "s": 1.82
+  },
+  {
+   "step": "set an org monthly budget",
+   "ok": true,
+   "note": "0.01 saved (0.001 cannot be entered: the field's step is 0.01 and the browser blocks the submit)",
+   "s": 0.29
+  },
+  {
+   "step": "run over budget is blocked with the exact drain",
+   "ok": true,
+   "note": "run 2 refused: This org's monthly budget of 0.01 batteries is used up.",
+   "s": 6.25
+  },
+  {
+   "step": "ledger answers who spent what",
+   "ok": true,
+   "note": "By backend | aer_shots",
+   "s": 0.2
+  },
+  {
+   "step": "TOTAL",
+   "ok": true,
+   "s": 8.6,
+   "note": ""
+  }
+ ],
+ "educator": [
+  {
+   "step": "sign in + create project",
+   "ok": true,
+   "note": "",
+   "s": 1.83
+  },
+  {
+   "step": "create a class workspace",
+   "ok": false,
+   "note": "RuntimeError: no way to create a team or class in the UI (user menu: SIGNED IN AS TEACHER@EXAMPLE.COM | Batteries and usage | Plans and perks | Free | Sign out)",
+   "screenshot": "educator-01.png",
+   "s": 0.14
+  },
+  {
+   "step": "gift batteries to a student",
+   "ok": true,
+   "note": "beyond your plan's 1 GB",
+   "s": 0.19
+  },
+  {
+   "step": "share a read-only link",
+   "ok": true,
+   "note": "http://localhost:8080/?share=W-a2hHiULUVpZMbGKnGHZlkv",
+   "s": 0.22
+  },
+  {
+   "step": "student opens the link and forks",
+   "ok": true,
+   "note": "forked",
+   "s": 2.7
+  },
+  {
+   "step": "TOTAL",
+   "ok": false,
+   "s": 5.1,
+   "note": ""
+  }
+ ]
+}

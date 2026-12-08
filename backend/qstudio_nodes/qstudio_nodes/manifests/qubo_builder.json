@@ -1,0 +1,103 @@
+{
+  "id": "qubo_builder",
+  "label": "QUBO builder",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "Fits the pairwise model of a placement objective from a sweep of the empty set, every single and every pair (J0, a_i, b_ij; PROBLEMS.md P4), adds the penalty A(sum x - k)^2 with A = 1 + sum|a| + sum|b|, checks all 2^n bitstrings that the penalised minimum has k sites, and gives the QUBO and its Ising form (x = (1 - Z)/2).",
+  "inputs": [
+    {
+      "name": "points",
+      "kind": "Values",
+      "label": "points"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "qubo",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 20,
+        "default": 12,
+        "description": "Candidate sites."
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 3,
+        "description": "Sites to switch on."
+      },
+      "metric": {
+        "type": "string",
+        "default": "J",
+        "description": "The metric of each sweep point to model (field_metrics' metrics[metric].value); J is P4's objective."
+      },
+      "axis": {
+        "type": "string",
+        "description": "Optional: the swept parameter holding the sites (e.g. case.active_sites); found automatically when there is one list-valued axis."
+      },
+      "penalty": {
+        "description": "Optional penalty coefficient A; 'auto' (default) uses A = 1 + sum|a_i| + sum|b_ij|.",
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          {
+            "const": "auto"
+          }
+        ]
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qubo:QuboBuilder"
+  },
+  "version": "0.1.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "points",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "qubo",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "resources": {
+      "cpu": 0.1,
+      "gpu": 0,
+      "memory_mb": 64
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#qubo-builder",
+    "tags": [
+      "classical",
+      "optimisation",
+      "physics"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+# Source: C. H. Marchi, R. Suero, L. K. Araki, "The lid-driven square cavity flow: numerical solution with a
+#   1024 x 1024 grid", J. Braz. Soc. Mech. Sci. Eng. 31(3):186-198 (2009), doi:10.1590/S1678-58782009000300004,
+#   Table 6 (numerical solution phi, "classical problem") and Table 7 (estimated discretization error U), pp. 194-195.
+# Retrieved 2026-10-30 from SciELO (open access, CC BY-NC 4.0):
+#   https://www.scielo.br/j/jbsmse/a/XLCc5LvzmPJTtLCmYYXbkKb/?format=pdf&lang=en
+#   (PDF sha256 0569c809b643d5c07a1f71e0ea4987159dd83792defb21e9587882598b5d1587; born-digital text layer
+#    extracted with pdftotext, columns Re = 100, 400, 1000 copied by script, checked against the rendered page images.)
+# This is NOT Ghia, Ghia & Shin (1982): it is an independent, more accurate benchmark of the same problem
+#   (finite volumes, 1024 x 1024 grid, multiple Richardson extrapolation), used because no traceable open copy of
+#   Ghia et al. could be found (SOURCES.md B1, B3).
+# Problem (paper, Fig. 1): unit square, lid y = 1 moving at u = 1 in +x, other walls at rest; u, v in units of the
+#   lid speed, x, y in units of the side; stream function psi from the integral of u from the bottom wall (psi_min < 0).
+# Quantities (paper, "Numerical Model"): u on x = 1/2 at y = k/16, v on y = 1/2 at x = k/16 (k = 1..15);
+#   psi_min and its (x, y); u_min on x = 1/2 and its y; v_min, v_max on y = 1/2 and their x.
+#   Coordinate-type values are the 1024 x 1024 solution without extrapolation; the others are extrapolated (Eq. 12).
+# U (Table 7) is the paper's estimated discretization error of each value (Eqs. 13-14); it is e_ref in the
+#   tolerance policy (PROBLEMS.md), as an absolute error.
+quantity,paper_variable,Re_100,Re_400,Re_1000,U_Re_100,U_Re_400,U_Re_1000
+psi_min,ψmin,-1.035212e-1,-1.1398887e-1,-1.18936708e-1,1.1e-6,3.1e-7,3.1e-8
+x_psi_min,x(ψmin),6.1621e-1,5.5371e-1,5.3125e-1,9.8e-4,9.8e-4,4.9e-4
+y_psi_min,y(ψmin),7.3730e-1,6.0547e-1,5.6543e-1,9.8e-4,4.9e-4,9.8e-4
+u_min,umin,-2.140417e-1,-3.287295e-1,-3.885721e-1,1.6e-6,1.1e-6,3.8e-6
+y_u_min,y(umin),4.5850e-1,2.7979e-1,1.7139e-1,4.9e-4,4.9e-4,4.9e-4
+v_min,vmin,-2.53804e-1,-4.54058e-1,-5.27056e-1,1.1e-5,2.1e-5,6.2e-5
+x_v_min,x(vmin),8.1006e-1,8.6182e-1,9.0967e-1,4.9e-4,4.9e-4,4.9e-4
+v_max,vmax,1.79572814e-1,3.0383231e-1,3.769471e-1,2.7e-8,2.5e-7,7.3e-6
+x_v_max,x(vmax),2.3682e-1,2.2510e-1,1.5771e-1,4.9e-4,4.9e-4,4.9e-4
+u_centreline@0.0625,u(0.5;0.0625),-4.1974991e-2,-9.259926e-2,-2.02330048e-1,4.5e-8,1.9e-7,5.4e-8
+u_centreline@0.125,u(0.5;0.125),-7.7125399e-2,-1.78748051e-1,-3.478451e-1,7.2e-8,5.6e-8,1.7e-6
+u_centreline@0.1875,u(0.5;0.1875),-1.09816214e-1,-2.6391720e-1,-3.844094e-1,8.6e-8,2.6e-7,2.1e-6
+u_centreline@0.25,u(0.5;0.25),-1.41930064e-1,-3.2122908e-1,-3.189461e-1,8.6e-8,5.0e-7,1.6e-6
+u_centreline@0.3125,u(0.5;0.3125),-1.72712391e-1,-3.2025109e-1,-2.456937e-1,7.3e-8,4.7e-7,1.4e-6
+u_centreline@0.375,u(0.5;0.375),-1.98470859e-1,-2.6630635e-1,-1.837321e-1,5.0e-8,2.8e-7,1.2e-6
+u_centreline@0.4375,u(0.5;0.4375),-2.12962392e-1,-1.9073056e-1,-1.2341046e-1,2.0e-8,1.2e-7,9.4e-7
+u_centreline@0.5,u(0.5;0.5),-2.091491418e-1,-1.15053628e-1,-6.205613e-2,8.6e-9,2.7e-8,6.4e-7
+u_centreline@0.5625,u(0.5;0.5625),-1.82080595e-1,-4.2568947e-2,5.6180e-4,2.8e-8,5.0e-8,3.6e-7
+u_centreline@0.625,u(0.5;0.625),-1.31256301e-1,3.024302e-2,6.5248742e-2,3.5e-8,1.2e-7,3.7e-8
+u_centreline@0.6875,u(0.5;0.6875),-6.0245594e-2,1.0545601e-1,1.3357257e-1,3.7e-8,2.2e-7,3.4e-7
+u_centreline@0.75,u(0.5;0.75),2.7874448e-2,1.8130685e-1,2.0791461e-1,4.6e-8,3.2e-7,7.8e-7
+u_centreline@0.8125,u(0.5;0.8125),1.40425325e-1,2.5220384e-1,2.884424e-1,7.1e-8,3.8e-7,1.4e-6
+u_centreline@0.875,u(0.5;0.875),3.1055709e-1,3.1682969e-1,3.625454e-1,1.1e-7,3.3e-7,2.3e-6
+u_centreline@0.9375,u(0.5;0.9375),5.97466694e-1,4.69580199e-1,4.229321e-1,9.5e-8,2.3e-8,3.6e-6
+v_centreline@0.0625,v(0.0625;0.5),9.4807616e-2,1.85132290e-1,2.807057e-1,7.2e-8,6.5e-8,2.9e-6
+v_centreline@0.125,v(0.125;0.5),1.4924300e-1,2.6225126e-1,3.650418e-1,1.0e-7,1.9e-7,3.0e-6
+v_centreline@0.1875,v(0.1875;0.5),1.74342933e-1,2.9747923e-1,3.678527e-1,9.7e-8,3.1e-7,1.9e-6
+v_centreline@0.25,v(0.25;0.5),1.79243328e-1,3.0096003e-1,3.0710428e-1,7.9e-8,3.5e-7,8.6e-7
+v_centreline@0.3125,v(0.3125;0.5),1.69132064e-1,2.6831096e-1,2.3126839e-1,5.5e-8,2.8e-7,4.0e-7
+v_centreline@0.375,v(0.375;0.5),1.45730201e-1,2.0657139e-1,1.6056422e-1,2.9e-8,1.5e-7,1.1e-7
+v_centreline@0.4375,v(0.4375;0.5),1.087758646e-1,1.30571694e-1,9.296931e-2,3.7e-9,4.5e-8,2.2e-7
+v_centreline@0.5,v(0.5;0.5),5.7536559e-2,5.2058082e-2,2.579946e-2,2.0e-8,2.7e-8,5.2e-7
+v_centreline@0.5625,v(0.5625;0.5),-7.748504e-3,-2.4714514e-2,-4.184068e-2,4.8e-8,7.3e-8,7.8e-7
+v_centreline@0.625,v(0.625;0.5),-8.4066715e-2,-1.00884164e-1,-1.107983e-1,5.3e-8,9.4e-8,1.0e-6
+v_centreline@0.6875,v(0.6875;0.5),-1.63010143e-1,-1.82109238e-1,-1.816797e-1,5.0e-8,8.0e-8,1.2e-6
+v_centreline@0.75,v(0.75;0.5),-2.27827313e-1,-2.80990219e-1,-2.533815e-1,5.2e-8,7.7e-8,1.5e-6
+v_centreline@0.8125,v(0.8125;0.5),-2.53768577e-1,-4.0004235e-1,-3.315667e-1,7.3e-8,3.7e-7,1.7e-6
+v_centreline@0.875,v(0.875;0.5),-2.18690812e-1,-4.4901185e-1,-4.677756e-1,8.7e-8,5.5e-7,1.9e-6
+v_centreline@0.9375,v(0.9375;0.5),-1.23318170e-1,-2.70354943e-1,-4.5615254e-1,5.8e-8,7.3e-8,5.9e-7

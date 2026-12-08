@@ -1,0 +1,31 @@
+{
+  "name": "config",
+  "publisher": "qtest",
+  "version": "1.0.0",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:cfg.read"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Cfg",
+      "properties": {
+        "qcfg.greeting": {
+          "type": "string",
+          "default": "hi"
+        },
+        "qcfg.count": {
+          "type": "number",
+          "default": 3
+        },
+        "qcfg.flag": {
+          "type": "boolean"
+        },
+        "qcfg.nested.value": {
+          "type": "string",
+          "default": "deep"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "kind": "qstudio.bench.sweep-point/v1",
+ "method": "cases.run_level on one placement, 3 runs, median; Batteries = wall seconds \u00d7 rates.simulator_second",
+ "machine": {
+  "cpu": "AMD Ryzen 7 170 with Radeon Graphics",
+  "logical_cpus": 16,
+  "mem_gib": 14.4,
+  "os": "Linux 7.0.0-38-generic",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "solver_version": "qstudio-physics/lbm-d2q9-d2q5/0.4.0",
+  "threads": "one process, NumPy's default BLAS threads (the stencil is element-wise, so single-threaded)",
+  "date": "2026-11-01T17:07:20+00:00"
+ },
+ "results": [
+  {
+   "template": "mp-heater-placement",
+   "case": {
+    "case": "heater_placement",
+    "n": 16,
+    "Ra": 10000,
+    "Pr": 0.71,
+    "steady_tolerance": 1e-08,
+    "active_sites": [
+     0,
+     5,
+     10
+    ]
+   },
+   "steps": [
+    39000,
+    39000,
+    39000
+   ],
+   "wall_seconds": [
+    18.3,
+    18.63,
+    18.95
+   ],
+   "median_wall_seconds": 18.63,
+   "battery_rate_per_second": 0.01,
+   "batteries": 0.1863,
+   "heap": "worker"
+  }
+ ]
+}

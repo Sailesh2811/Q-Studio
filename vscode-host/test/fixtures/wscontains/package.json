@@ -1,0 +1,9 @@
+{
+  "name": "wscontains",
+  "publisher": "qtest",
+  "version": "1.0.0",
+  "main": "./extension.js",
+  "activationEvents": [
+    "workspaceContains:**/marker.qtest"
+  ]
+}

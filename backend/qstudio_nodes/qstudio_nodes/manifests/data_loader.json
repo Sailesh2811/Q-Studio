@@ -1,0 +1,78 @@
+{
+  "id": "data_loader",
+  "label": "Data Loader",
+  "kind": "state_prep",
+  "node_type": "subroutine",
+  "unitary": false,
+  "category": "input",
+  "description": "Loads classical numbers into a register: angle (one qubit per value), amplitude (exact state preparation) or mps (approximate: layers of two-qubit gates; more layers, more depth, higher fidelity).",
+  "inputs": [
+    {
+      "name": "data",
+      "kind": "Values",
+      "optional": true,
+      "label": "data (numbers)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "description": "Register width",
+        "default": 3
+      },
+      "kind": {
+        "enum": [
+          "angle",
+          "amplitude",
+          "mps"
+        ],
+        "default": "mps",
+        "description": "angle: ry(value) per qubit · amplitude: exact amplitudes · mps: approximate amplitudes in layers"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "default": [1, 2, 3, 4, 4, 3, 2, 1],
+        "description": "The numbers to load (angle: radians, one per qubit; amplitude and mps: up to 2ⁿ values, normalised)"
+      },
+      "layers": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "mps only: layers of two-qubit gates (depth vs fidelity)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.loaders:DataLoader"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#data-loader",
+    "tags": [
+      "subroutine",
+      "input",
+      "data"
+    ]
+  }
+}

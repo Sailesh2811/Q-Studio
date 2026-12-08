@@ -1,0 +1,18 @@
+schema: qstudio-graph/v0.2
+name: Grover Search
+description: Grover's algorithm with a built-in phase oracle, measured on the simulator.
+nodes:
+  search:
+    type: grover
+    params:
+      marked: ['101']
+      n: 3
+  readout:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - search.out -> readout.in
+layout:
+  search: [0, 60]
+  readout: [290, 80]

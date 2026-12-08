@@ -1,0 +1,152 @@
+{
+  "id": "vqe",
+  "label": "VQE",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "engine": "hybrid",
+  "category": "compute",
+  "description": "Variational eigensolver: minimises the energy of a Pauli Hamiltonian (RealAmplitudes by default).",
+  "inputs": [
+    {
+      "name": "ansatz",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "energy",
+      "kind": "Expectation"
+    },
+    {
+      "name": "params",
+      "kind": "Params"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "hamiltonian"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 2,
+        "description": "Register width"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Terms [coefficient, Pauli label]; label character n-1-q acts on qubit q (Qiskit order).",
+        "default": [
+          [
+            1.0,
+            "ZZ"
+          ],
+          [
+            0.5,
+            "XI"
+          ],
+          [
+            0.5,
+            "IX"
+          ]
+        ]
+      },
+      "reps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 2
+      },
+      "optimizer": {
+        "enum": [
+          "cobyla",
+          "lbfgsb",
+          "spsa",
+          "adam"
+        ],
+        "default": "cobyla",
+        "description": "COBYLA and L-BFGS-B (SciPy), SPSA, or Adam. SPSA and Adam resume exactly from a checkpoint; COBYLA and L-BFGS-B restart from the best parameters so far."
+      },
+      "max_iters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 150,
+        "description": "Bound on optimizer iterations (the loop's stage bound)."
+      },
+      "tol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1e-06,
+        "description": "Convergence tolerance (step size for COBYLA, function and gradient for L-BFGS-B, gradient norm for Adam)."
+      },
+      "time_cap_s": {
+        "type": "number",
+        "minimum": 0.1,
+        "description": "Optional: stop the loop after this many seconds (the best parameters so far are kept)."
+      },
+      "battery_cap": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Optional: stop the loop once it has drained about this many batteries (estimated live from simulator time; the ledger records the exact drain)."
+      },
+      "gradient": {
+        "enum": [
+          "finite_difference",
+          "parameter_shift"
+        ],
+        "default": "finite_difference",
+        "description": "Gradient for L-BFGS-B and Adam. Parameter shift is exact only when each parameter enters one rx/ry/rz/p rotation with coefficient 1."
+      },
+      "learning_rate": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 0.1,
+        "description": "Adam's step size."
+      },
+      "initial_params": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 5000,
+        "description": "Warm start: the optimizer's starting parameters (e.g. a simulator run's optimum); must match the ansatz's parameter count. Unset: a seeded random start."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.hybrid:VQE"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#vqe",
+    "tags": [
+      "algorithm",
+      "compute",
+      "hybrid"
+    ]
+  }
+}

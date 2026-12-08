@@ -1,0 +1,11 @@
+# The kind cluster of CI's `kubernetes` job (tests/integration/test_kubernetes_drivers.py).
+# kind's default CNI (kindnet) enforces NetworkPolicy since kind v0.24 (kube-network-policies),
+# which the isolation tests need. The subnets are spelled out because the job routes the runner
+# to the pod network and the drivers are told these ranges (QSTUDIO_K8S_POD_CIDR / _SERVICE_CIDR).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  podSubnet: 10.244.0.0/16
+  serviceSubnet: 10.96.0.0/16
+nodes:
+  - role: control-plane

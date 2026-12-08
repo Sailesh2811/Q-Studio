@@ -1,0 +1,33 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Simon's algorithm",
+  "description": "Finds the hidden mask 110 of a two-to-one function from a few quantum queries and a GF(2) solve.",
+  "id": "simon-mask",
+  "version": "1.0.0",
+  "demonstrates": "Simon's algorithm: a hidden XOR-mask from a few queries and a GF(2) solve.",
+  "tags": ["oracle", "textbook", "phase-2.2"],
+  "qubits": 6,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Simon's algorithm",
+    "nodes": [
+      {
+        "id": "simon",
+        "type": "simon",
+        "params": {
+          "n": 3,
+          "mask": "110"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "simon": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

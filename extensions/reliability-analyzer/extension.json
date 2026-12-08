@@ -1,0 +1,27 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.reliability-analyzer",
+  "version": "1.0.0",
+  "engines": {"qaulium-studio": ">=0.9.0-beta.1 <1", "qaulium-sdk": ">=0.2 <1"},
+  "displayName": "Reliability Analyzer",
+  "description": "Noise models simulated exactly on MENOS, error budgets and resource estimates (labelled estimates, constants cited or yours), verification, and reliability across runs.",
+  "publisher": "Qaulium AI",
+  "categories": ["Analysis"],
+  "activationEvents": ["onCommand:qaulium.reliability-analyzer.open", "onView:qaulium.reliability-analyzer.main"],
+  "permissions": ["workflow.read", "compiler.compile", "engine.run", "runs.read"],
+  "python": {"path": "python"},
+  "contributes": {
+    "commands": [
+      {"id": "qaulium.reliability-analyzer.open", "title": "Open Reliability Analyzer", "category": "Reliability Analyzer", "run": {"kind": "openView", "view": "qaulium.reliability-analyzer.main"}},
+      {"id": "qaulium.reliability-analyzer.noise", "title": "Simulate with noise", "category": "Reliability Analyzer", "input": "workflow", "run": {"kind": "service", "function": "reliability.main:noise", "showIn": "view", "view": "qaulium.reliability-analyzer.main"}},
+      {"id": "qaulium.reliability-analyzer.budget", "title": "Error budget", "category": "Reliability Analyzer", "input": "workflow", "run": {"kind": "service", "function": "reliability.main:budget", "showIn": "view", "view": "qaulium.reliability-analyzer.main"}},
+      {"id": "qaulium.reliability-analyzer.resources", "title": "Resource estimate", "category": "Reliability Analyzer", "input": "workflow", "run": {"kind": "service", "function": "reliability.main:resources", "showIn": "view", "view": "qaulium.reliability-analyzer.main"}},
+      {"id": "qaulium.reliability-analyzer.verify", "title": "Verify", "category": "Reliability Analyzer", "input": "workflow", "run": {"kind": "service", "function": "reliability.main:verify", "showIn": "view", "view": "qaulium.reliability-analyzer.main"}},
+      {"id": "qaulium.reliability-analyzer.recommend", "title": "Recommendations", "category": "Reliability Analyzer", "input": "workflow", "run": {"kind": "service", "function": "reliability.main:recommend", "showIn": "view", "view": "qaulium.reliability-analyzer.main"}},
+      {"id": "qaulium.reliability-analyzer.report", "title": "Save a reliability report", "category": "Reliability Analyzer", "input": "workflow", "run": {"kind": "service", "function": "reliability.main:report", "showIn": "view", "view": "qaulium.reliability-analyzer.main"}},
+      {"id": "qaulium.reliability-analyzer.experiment", "title": "Reliability across runs", "category": "Reliability Analyzer", "run": {"kind": "service", "function": "reliability.main:experiment", "showIn": "view", "view": "qaulium.reliability-analyzer.main"}}
+    ],
+    "views": [{"id": "qaulium.reliability-analyzer.main", "title": "Reliability Analyzer", "entry": "ui/index.html"}],
+    "menus": {"view": [{"command": "qaulium.reliability-analyzer.open"}], "sendTo": [{"command": "qaulium.reliability-analyzer.budget"}]}
+  }
+}

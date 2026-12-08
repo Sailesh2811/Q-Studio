@@ -1,0 +1,11 @@
+# Opt-in local hooks (https://pre-commit.com, MIT): `pre-commit install` in your own clone.
+# Not installed automatically: git hooks are shared by every worktree of a clone.
+repos:
+  - repo: local
+    hooks:
+      - id: no-secrets
+        name: No secrets in staged changes (gitleaks; scripts/check_secrets.py)
+        entry: python3 scripts/check_secrets.py --staged
+        language: system
+        pass_filenames: false
+        always_run: true

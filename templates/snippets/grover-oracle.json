@@ -1,0 +1,58 @@
+{
+  "format": "qstudio-snippet/v1",
+  "id": "grover-oracle",
+  "title": "Grover search with an oracle from bitstrings",
+  "description": "An oracle marking the bitstrings it is given, Grover's iterations on 3 qubits, and a measurement.",
+  "tags": [
+    "algorithm",
+    "search"
+  ],
+  "nodes": [
+    {
+      "id": "oracle",
+      "type": "bitstrings_to_oracle",
+      "params": {
+        "n": 3
+      }
+    },
+    {
+      "id": "grover",
+      "type": "grover",
+      "params": {
+        "n": 3
+      }
+    },
+    {
+      "id": "measure",
+      "type": "measure",
+      "params": {
+        "n": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "oracle",
+      "sourcePort": "oracle",
+      "target": "grover",
+      "targetPort": "oracle"
+    },
+    {
+      "source": "grover",
+      "sourcePort": "out",
+      "target": "measure",
+      "targetPort": "in"
+    }
+  ],
+  "attach": {
+    "input": {
+      "node": "oracle",
+      "port": "bits"
+    },
+    "output": {
+      "node": "measure",
+      "port": "counts"
+    }
+  },
+  "version": "1.0.0"
+}

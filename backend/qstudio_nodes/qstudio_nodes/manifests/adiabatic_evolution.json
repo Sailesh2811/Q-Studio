@@ -1,0 +1,123 @@
+{
+  "id": "adiabatic_evolution",
+  "label": "Adiabatic evolution",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Simulated adiabatic optimisation of an Ising problem: from the ground state of -sum X towards the problem Hamiltonian, slowly, by product-formula slices; reports how often a ground state is reached.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "solution",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "h"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 3,
+        "description": "Spins"
+      },
+      "h": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "default": [
+          0.5,
+          -0.2,
+          0.1
+        ],
+        "description": "Local fields h_i"
+      },
+      "couplings": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "description": "[i, j, J] couplings: E = sum h_i s_i + sum J s_i s_j, s = 1 - 2x",
+        "default": [
+          [
+            0,
+            1,
+            1.0
+          ],
+          [
+            1,
+            2,
+            -0.7
+          ]
+        ]
+      },
+      "time": {
+        "type": "number",
+        "default": 5.0,
+        "description": "Total evolution time T"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 400,
+        "default": 20,
+        "description": "Time slices"
+      }
+    }
+  },
+  "registers": {
+    "spins": "n"
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:AdiabaticEvolution"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/adiabatic_evolution",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "optimisation",
+      "adiabatic"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "E. Farhi, J. Goldstone, S. Gutmann, M. Sipser, Quantum Computation by Adiabatic Evolution (2000, preprint)",
+        "arxiv": "quant-ph/0001106",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "E. Farhi et al., A Quantum Adiabatic Evolution Algorithm Applied to Random Instances of an NP-Complete Problem, Science 292, 472–475 (2001)",
+        "doi": "10.1126/science.1057726",
+        "arxiv": "quant-ph/0104129",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "scipy.linalg.expm on a fine time grid",
+    "check": "adiabatic.success_curve",
+    "tolerance": "the circuit's final state matches the exact time-ordered evolution (fine-grid expm) within fidelity 1 - 1e-3; its success probability matches the exact one within 0.01 for T = 0.5, 2, 5, 10, 20, rising with T to >= 0.95 at T = 20 (the success curve), and a shot run agrees within 4.5 standard errors",
+    "limits": "This simulates the adiabatic schedule with a gate circuit (digitised annealing); the time needed scales with 1/gap^2, and the gap can close exponentially fast for hard instances. Ground states are found by brute force to score the result (n <= 10).",
+    "docs": "/components/adiabatic_evolution"
+  }
+}

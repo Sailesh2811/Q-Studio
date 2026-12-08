@@ -1,0 +1,105 @@
+{
+  "id": "state_prep",
+  "label": "State Prep",
+  "kind": "state_prep",
+  "node_type": "subroutine",
+  "unitary": false,
+  "category": "input",
+  "description": "Classical→quantum boundary: allocates and prepares a register (zero, uniform, basis, amplitudes, or encodes upstream Counts/Bitstrings).",
+  "inputs": [
+    {
+      "name": "data",
+      "kind": "Values",
+      "optional": true,
+      "label": "data (Counts/Bitstrings)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Register width",
+        "default": 2
+      },
+      "mode": {
+        "enum": [
+          "zero",
+          "uniform",
+          "basis",
+          "amplitude",
+          "rotations"
+        ],
+        "default": "uniform"
+      },
+      "state": {
+        "type": "string",
+        "pattern": "^[01]+$"
+      },
+      "amplitudes": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "amplitudes_imag": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Imaginary parts of the amplitudes (rotations mode only)"
+      },
+      "pad_with": {
+        "type": "number",
+        "description": "amplitude mode: pad a vector shorter than 2^n with this value before normalising (as PennyLane's pad_with). Unset: the vector must have 2^n entries"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.core:StatePrep"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/state_prep",
+    "tags": [
+      "subroutine",
+      "input"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "M. Möttönen, J. J. Vartiainen, V. Bergholm, M. M. Salomaa, Transformation of quantum states using uniformly controlled rotations, Quantum Inf. Comput. 5, 467 (2005)",
+        "arxiv": "quant-ph/0407010",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "M. A. Nielsen, I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (10th anniversary ed.)",
+        "doi": "10.1017/CBO9780511976667",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "pennylane 0.45.1 qml.AmplitudeEmbedding (amplitude mode)",
+    "check": "state_prep.modes_exact",
+    "tolerance": "statevector exact (1e-9) for zero, uniform and basis modes; amplitude mode equal to PennyLane's AmplitudeEmbedding with normalize and pad_with (PennyLane wire w = qubit n - 1 - w) for random vectors, n = 1..4",
+    "limits": "Amplitudes are real (signs allowed); the circuit is exact but its size grows as 2^n. Amplitude data enters as numbers, not as a model's feature symbol.",
+    "docs": "/components/state_prep"
+  }
+}

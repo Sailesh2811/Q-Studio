@@ -1,0 +1,155 @@
+{
+  "id": "block_encoding",
+  "label": "Block encoding (LCU, FABLE)",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "A unitary whose top-left block is A / alpha: PREP, SELECT and PREP-dagger over Pauli terms (LCU), or FABLE for a real matrix.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "width",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "width",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "width"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "method",
+      "width"
+    ],
+    "properties": {
+      "method": {
+        "enum": [
+          "lcu",
+          "fable"
+        ],
+        "default": "lcu",
+        "description": "lcu: alpha = sum of abs(c_k); fable: alpha = 2^n max abs(a_ij)"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Terms [coefficient, Pauli label]; label character n-1-q acts on qubit q (Qiskit order).",
+        "default": [
+          [
+            0.5,
+            "ZI"
+          ],
+          [
+            -0.3,
+            "XX"
+          ],
+          [
+            0.2,
+            "IY"
+          ]
+        ]
+      },
+      "matrix": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "default": [
+          [
+            0.6,
+            0.2
+          ],
+          [
+            0.2,
+            -0.4
+          ]
+        ],
+        "description": "Real matrix for FABLE"
+      },
+      "compression": {
+        "type": "number",
+        "default": 0.0,
+        "description": "FABLE: drop rotation angles below this after the Walsh-Gray transform (0 = exact)",
+        "minimum": 0
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 20,
+        "description": "Total qubits: system plus ancillas (checked against the input)",
+        "default": 4
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:BlockEncoding"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/block_encoding",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "subroutine",
+      "block-encoding"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "A. M. Childs, N. Wiebe, Hamiltonian Simulation Using Linear Combinations of Unitary Operations, Quantum Inf. Comput. 12, 901–924 (2012)",
+        "arxiv": "1202.5822",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "D. Camps, R. Van Beeumen, FABLE: Fast Approximate Quantum Circuits for Block-Encodings, IEEE QCE 2022",
+        "doi": "10.1109/QCE53715.2022.00029",
+        "arxiv": "2205.00081",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. Möttönen, J. J. Vartiainen, V. Bergholm, M. M. Salomaa, Transformation of quantum states using uniformly controlled rotations, Quantum Inf. Comput. 5, 467 (2005)",
+        "arxiv": "quant-ph/0407010",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "dense numpy matrices",
+    "check": "block_encoding.top_left_block",
+    "tolerance": "max |block - A/alpha| <= 1e-9 for LCU (2 and 3 qubits, mixed signs, identity terms) and exact FABLE (1 and 2 qubits); SELECT equals the block-diagonal sum of the signed Paulis; with compression, the unitary moves by at most half the sum of the dropped angles (operator norm)",
+    "limits": "LCU needs ceil(log2 K) ancillas for K terms and a multi-controlled Pauli per term. FABLE here is for real matrices (complex entries need an extra RZ layer) and uses 4^n rotations and CNOTs before compression; alpha = 2^n max |a_ij| makes the success probability small for large n.",
+    "docs": "/components/block_encoding"
+  }
+}

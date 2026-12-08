@@ -1,0 +1,56 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "IQP embedding",
+  "description": "Encodes three features with the IQP embedding and measures the encoded state.",
+  "id": "iqp-embedding",
+  "version": "1.0.0",
+  "demonstrates": "The IQP feature map on fixed features, checked against PennyLane.",
+  "tags": ["encoding", "qml", "phase-2.2"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "IQP embedding",
+    "nodes": [
+      {
+        "id": "enc",
+        "type": "iqp_embedding",
+        "params": {
+          "n": 3,
+          "repeats": 1,
+          "features": [
+            0.3,
+            1.1,
+            -0.7
+          ]
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "enc.out->m.in",
+        "source": "enc",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "enc": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 290,
+      "y": 60
+    }
+  }
+}

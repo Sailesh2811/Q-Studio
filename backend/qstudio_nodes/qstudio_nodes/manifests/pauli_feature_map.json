@@ -1,0 +1,118 @@
+{
+  "id": "pauli_feature_map",
+  "label": "Pauli feature map",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "Feature map exp(-i alpha phi_S(x) P_S / 2) over one- and two-qubit Pauli words after a Hadamard layer; ['Z'] is the Z map, ['Z', 'ZZ'] the ZZ map.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits (one feature each)"
+      },
+      "reps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 2,
+        "description": "Repetitions"
+      },
+      "paulis": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[XYZ]{1,2}$"
+        },
+        "default": [
+          "Z",
+          "ZZ"
+        ],
+        "description": "Pauli words of one or two letters"
+      },
+      "entanglement": {
+        "enum": [
+          "full",
+          "linear",
+          "reverse_linear",
+          "circular"
+        ],
+        "default": "full",
+        "description": "Pairs for two-letter words"
+      },
+      "alpha": {
+        "type": "number",
+        "default": 2.0,
+        "description": "Scale of every rotation"
+      },
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 12,
+        "description": "Optional: bind the features to these values (to measure the encoded state alone). Unset: the symbol x stays free for a model's slot."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.encodings:PauliFeatureMap"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/pauli_feature_map",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "encoding"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "V. Havlíček, A. D. Córcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, J. M. Gambetta, Supervised learning with quantum-enhanced feature spaces, Nature 567, 209–212 (2019)",
+        "arxiv": "1804.11326",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "qiskit 2.5.2 pauli_feature_map / z_feature_map",
+    "check": "pauli_feature_map.matches_qiskit",
+    "tolerance": "unitary equal to Qiskit's pauli_feature_map (up to a global phase) to 1e-9 for words Z, X, Y, ZZ, XY, YZ, entanglement full and linear, n = 1..4",
+    "limits": "Words of one or two letters only (the pair map is (pi - x_i)(pi - x_j)). Up to 12 qubits.",
+    "docs": "/components/pauli_feature_map"
+  }
+}

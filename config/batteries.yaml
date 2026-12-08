@@ -1,0 +1,60 @@
+# What a battery buys. Every drain is computed from these numbers and written
+# to the ledger; the "What does a battery buy?" panel shows this file.
+# Amounts are in batteries (the ledger stores millionths of a battery).
+
+# Beta billing (Phase 1.12 decision 1). Every price in this file, in config/platform.yaml
+# (prices:) and in config/instances*.yaml (batteries_per_hour) is a BETA PLACEHOLDER, not a
+# price calibrated to real costs; the API and UI label them "beta". With charge: false nothing
+# is taken from a battery: each usage row is written with delta 0 and meta.would_charge = what
+# the price would have taken (batteries.py, Batteries._row). Plan limits apply either way.
+# Charging turned on by the owner on 2026-11-06: usage now takes batteries at these prices.
+# QSTUDIO_BATTERIES_CHARGE=on|off overrides charge (off restores metering only).
+# Launch (Phase 2.5, owner answer Q9, 2026-11-09): batteries are spent at these prices, and no money is
+# charged: there is no payment provider. The UI shows batteries only, never money amounts, and production
+# refuses billing.beta: false (settings.validate) until a payment provider exists.
+billing:
+  beta: true
+  charge: true
+
+rates:
+  # Simulator execution: per second of a stage's wall time on a worker
+  # (one worker slot; compile time included). Classical hand-off stages too.
+  simulator_second: 0.01
+  # GPU simulators: per GPU-second. No GPU backend is installed yet, so
+  # nothing is charged at this rate today.
+  gpu_second: 0.05
+  # Stored results beyond the plan's quota, charged at each billing day
+  # for what is stored then.
+  storage_gb_month: 0.5
+
+# Real QPU runs pass the vendor's price through, plus a platform fee.
+# IBM and AWS publish prices on their websites only (no pricing API), so
+# fill these in from the vendor's price page and record where and when.
+# While a price is unset, real-hardware runs are refused on metered orgs
+# rather than charged a made-up amount. Local fake devices are simulators
+# and are charged as simulator time.
+qpu:
+  usd_per_battery: 0.10      # one battery is worth $0.10 of vendor cost (chosen by the owner, 2026-11-02)
+  platform_fee: 0.20         # 20 % on top of the vendor price
+  vendors:
+    ibm_runtime:
+      price_per_second_usd: 1.60   # IBM bills QPU usage time: Pay-As-You-Go "starts at $96 USD / minute", billed per second
+      price_per_shot_usd: null
+      price_per_task_usd: null
+      source: "https://www.ibm.com/quantum/pricing, Pay-As-You-Go list price, read 2026-11-02"
+      # QPU seconds are known only after a job; before it, they are estimated with IBM's published quick
+      # formula, per_job + per_execution × executions (shots), "if you aren't using advanced error mitigation
+      # or a custom rep_delay" (quantum.cloud.ibm.com/docs/en/guides/estimate-job-run-time, read 2026-11-02).
+      # The estimate is labelled as one, and a real-QPU run on an estimate always needs a confirmation.
+      estimate_seconds:
+        per_job: 2.0
+        per_execution: 0.00035
+
+spend:
+  # QPU runs whose drain is at least this many batteries need an explicit
+  # confirmation showing the exact drain.
+  confirm_qpu_above: 1.0
+  # The battery shows as low below this fraction of the plan's monthly recharge.
+  low_fraction: 0.2
+  # Alerts when this share of the period's charge (or of a budget) is used.
+  alerts: [50, 80, 100]

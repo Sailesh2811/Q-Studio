@@ -1,0 +1,70 @@
+{
+  "id": "superdense_coding",
+  "label": "Superdense coding",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "protocol",
+  "description": "Sends two classical bits by transmitting one qubit of a shared Bell pair.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "decoded",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "message": {
+        "type": "string",
+        "enum": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "default": "10",
+        "description": "The two bits sent"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:SuperdenseCoding"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/superdense_coding",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "protocol"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "M. A. Nielsen, I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (10th anniversary ed.)",
+        "doi": "10.1017/CBO9780511976667",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "superdense.decodes_all_messages",
+    "tolerance": "every message decoded in every shot",
+    "limits": "Needs the Bell pair shared in advance.",
+    "docs": "/components/superdense_coding"
+  },
+  "registers": {
+    "q": 2
+  }
+}

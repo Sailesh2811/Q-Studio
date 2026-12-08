@@ -1,0 +1,96 @@
+{
+  "id": "integer_comparator",
+  "label": "Integer comparator",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "arithmetic",
+  "description": "Flips a target qubit when the n-bit register x is >= value (or < value), with no ancilla.",
+  "inputs": [
+    {
+      "name": "x",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    },
+    {
+      "name": "target",
+      "kind": "QReg",
+      "arity": 1,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "x_out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "x"
+    },
+    {
+      "name": "target_out",
+      "kind": "QReg",
+      "arity": 1,
+      "passthrough": "target"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "value"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 3,
+        "description": "Bits of x"
+      },
+      "value": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4096,
+        "default": 3,
+        "description": "The constant compared with"
+      },
+      "geq": {
+        "type": "boolean",
+        "default": true,
+        "description": "true: x >= value; false: x < value"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.circuits:IntegerComparator"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/integer_comparator",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "arithmetic"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "M. A. Nielsen, I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (10th anniversary ed.)",
+        "doi": "10.1017/CBO9780511976667",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "qiskit 2.5.2 IntegerComparatorGate",
+    "check": "integer_comparator.truth_table",
+    "tolerance": "exact truth table for every x, every value 0..2^n and both directions, n = 1..4, and equal on the data qubits to IntegerComparatorGate's action",
+    "limits": "Uses up to n + 1 multi-controlled X gates (no ancilla); multi-controlled gates grow in depth when compiled. Up to 12 bits.",
+    "docs": "/components/integer_comparator"
+  }
+}

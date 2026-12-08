@@ -1,0 +1,171 @@
+{
+  "id": "qsvt",
+  "label": "QSVT",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "Quantum singular value transformation: applies a real polynomial f of definite parity to the singular values of a block-encoded matrix, with phase angles computed by optimisation.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "width",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "width",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "width"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "width"
+    ],
+    "properties": {
+      "method": {
+        "enum": [
+          "fable",
+          "lcu"
+        ],
+        "default": "fable",
+        "description": "How A is block-encoded"
+      },
+      "matrix": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "default": [
+          [
+            0.6,
+            0.2
+          ],
+          [
+            0.2,
+            -0.4
+          ]
+        ],
+        "description": "Real matrix A (fable)"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Pauli terms of A (lcu)",
+        "default": [
+          [
+            0.5,
+            "Z"
+          ],
+          [
+            0.3,
+            "X"
+          ]
+        ]
+      },
+      "polynomial": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "default": [
+          0.0,
+          0.6,
+          0.0,
+          -0.2
+        ],
+        "description": "Chebyshev coefficients c_0..c_d of f (definite parity, abs(f) <= 1 on [-1, 1])"
+      },
+      "angles": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Phase angles phi_0..phi_d (optional; computed from the polynomial when absent)"
+      },
+      "angle_tolerance": {
+        "type": "number",
+        "default": 1e-08,
+        "description": "Largest accepted error of the computed angles' polynomial on [0, 1]"
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 20,
+        "description": "Total qubits: system plus ancillas (checked against the input)",
+        "default": 4
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:QSVT"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/qsvt",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "subroutine",
+      "qsvt"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "A. Gilyén, Y. Su, G. H. Low, N. Wiebe, Quantum singular value transformation and beyond, STOC 2019, pp. 193–204",
+        "doi": "10.1145/3313276.3316366",
+        "arxiv": "1806.01838",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "Y. Dong, X. Meng, K. B. Whaley, L. Lin, Efficient phase-factor evaluation in quantum signal processing, Phys. Rev. A 103, 042419 (2021)",
+        "doi": "10.1103/PhysRevA.103.042419",
+        "arxiv": "2002.11649",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "D. Camps, R. Van Beeumen, FABLE: Fast Approximate Quantum Circuits for Block-Encodings, IEEE QCE 2022",
+        "doi": "10.1109/QCE53715.2022.00029",
+        "arxiv": "2205.00081",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "numpy SVD of A / alpha",
+    "check": "qsvt.polynomial_of_singular_values",
+    "tolerance": "block equals W f(Sigma) V^dagger (odd f) or V f(Sigma) V^dagger (even f) from numpy's SVD within 1e-8, for Hermitian and non-Hermitian 2x2 and 4x4 matrices and polynomials of degree 1-7",
+    "limits": "Angles come from least squares on the QSP polynomial (Dong et al.), reliable here up to degree about 20; it is not the faster Prony or Remez-based method. One extra signal qubit takes the real part. The cost is d calls to the block encoding; the result is f(A / alpha), so alpha sets the useful range.",
+    "docs": "/components/qsvt"
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qauliumai.com/schemas/qstudio-ir-v0.2.json",
+  "title": "qstudio-ir/v0.2",
+  "description": "Intermediate representation emitted by the Build Factory. Deterministic: the same graph yields byte-identical canonical JSON (sorted keys, ',' ':' separators, ASCII). content_hash = sha256 of the canonical document without the content_hash key. Bitstrings use Qiskit order (rightmost character = qubit 0). v0.2 adds explicit edges with their formal kind (dataflow, compose, invoke, measure), invocation modifiers, compose qubit maps, and each node's node_type and is_unitary. Graphs in qstudio-graph/v0.1 are upgraded on input.",
+  "type": "object",
+  "required": [
+    "schema",
+    "graph_hash",
+    "nodes",
+    "edges",
+    "stages",
+    "bindings",
+    "terminals",
+    "content_hash"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "qstudio-ir/v0.2"
+    },
+    "graph_hash": {
+      "$ref": "#/$defs/hash",
+      "description": "Hash of the normalised input graph (UI-only fields stripped)."
+    },
+    "content_hash": {
+      "$ref": "#/$defs/hash"
+    },
+    "nodes": {
+      "description": "Every node after composite expansion, keyed by path (outer/inner/node).",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "description": "Every connection after composite expansion, with its formal kind.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "stages": {
+      "description": "Execution stages in dependency order. A quantum stage is one coherent segment (one circuit); classical edges between stages are execution boundaries.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stage"
+      }
+    },
+    "bindings": {
+      "description": "Classical hand-offs between stages (execution boundaries).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/endpoint"
+          },
+          "to": {
+            "$ref": "#/$defs/endpoint"
+          },
+          "kind": {
+            "$ref": "#/$defs/kind"
+          }
+        }
+      }
+    },
+    "terminals": {
+      "description": "Classical outputs nobody consumes, plus sink inputs: what the Results view shows.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "stage",
+          "node",
+          "port",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "port": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "kind": {
+      "enum": [
+        "QReg",
+        "Oracle",
+        "Unitary",
+        "Params",
+        "Bitstrings",
+        "Counts",
+        "Expectation",
+        "Values",
+        "Any"
+      ]
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "stage",
+        "node",
+        "port"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "pattern": "^s[0-9]+$"
+        },
+        "node": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        }
+      }
+    },
+    "operand": {
+      "description": "An operator slot filled by a subroutine node (coherent) or by an operator produced by an earlier hybrid stage (bound, classical hand-off), with the invoke edge's modifiers.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "sub"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sub": {
+              "type": "string"
+            },
+            "modifiers": {
+              "$ref": "#/$defs/modifiers"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "bound"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bound": {
+              "$ref": "#/$defs/port_ref"
+            },
+            "modifiers": {
+              "$ref": "#/$defs/modifiers"
+            }
+          }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "type",
+        "version",
+        "kind",
+        "node_type",
+        "is_unitary",
+        "engine",
+        "role",
+        "params",
+        "widths"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Node manifest id (algorithm reference)."
+        },
+        "version": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "quantum",
+            "hybrid",
+            "classical"
+          ]
+        },
+        "role": {
+          "enum": [
+            "wired",
+            "subroutine",
+            "hybrid",
+            "classical"
+          ],
+          "description": "wired: on qubit wires (may also be invoked as a gate); subroutine: only invoked; hybrid/classical: own stage."
+        },
+        "params": {
+          "type": "object",
+          "description": "Resolved parameters (defaults filled, widths inferred)."
+        },
+        "widths": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "operands": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/operand"
+          }
+        },
+        "node_type": {
+          "enum": [
+            "algorithm",
+            "subroutine",
+            "circuit_block",
+            "measurement",
+            "classical"
+          ]
+        },
+        "is_unitary": {
+          "type": "boolean",
+          "description": "A pure gate: may be invoked and modified."
+        }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "required": [
+        "id",
+        "engine",
+        "nodes",
+        "subroutines",
+        "depends_on",
+        "inputs",
+        "outputs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^s[0-9]+$"
+        },
+        "engine": {
+          "enum": [
+            "quantum",
+            "hybrid",
+            "classical"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Nodes placed in this stage, in topological order."
+        },
+        "subroutines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Subroutine nodes called (transitively) by this stage."
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "node",
+              "port",
+              "kind",
+              "from"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "node": {
+                "type": "string"
+              },
+              "port": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "from": {
+                "$ref": "#/$defs/endpoint"
+              },
+              "dynamic": {
+                "const": true,
+                "description": "In-circuit feed-forward from a node of the same stage (not an execution boundary)."
+              }
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "node",
+              "port",
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "node": {
+                "type": "string"
+              },
+              "port": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "num_qubits": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Quantum stages: qubits allocated for the coherent segment."
+        },
+        "layout": {
+          "type": "object",
+          "description": "Quantum stages: node path -> global qubit indices of the node's local layout (QReg inputs, fresh QReg outputs, own registers).",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "target_hints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "num_qubits": {
+              "type": "integer"
+            },
+            "measured": {
+              "type": "boolean"
+            },
+            "statevector_ok": {
+              "type": "boolean"
+            },
+            "dynamic": {
+              "type": "boolean",
+              "description": "Contains mid-circuit measurement feeding classically-controlled operations."
+            }
+          }
+        },
+        "bounds": {
+          "description": "Hybrid stages: a variational loop unrolled into one bounded stage.",
+          "type": "object",
+          "required": [
+            "max_iters",
+            "optimizer"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_iters": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "optimizer": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "modifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Invocation modifiers; identity values are omitted.",
+      "properties": {
+        "ctrl": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inv": {
+          "const": true
+        },
+        "power": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "port_ref": {
+      "type": "object",
+      "required": [
+        "node",
+        "port"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/port_ref"
+        },
+        "to": {
+          "$ref": "#/$defs/port_ref"
+        },
+        "kind": {
+          "enum": [
+            "dataflow",
+            "compose",
+            "invoke",
+            "measure"
+          ]
+        },
+        "modifiers": {
+          "$ref": "#/$defs/modifiers"
+        },
+        "qubit_map": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "description": "Compose edges: target qubit i takes source qubit qubit_map[i]; null = fresh ancilla."
+        }
+      }
+    }
+  }
+}

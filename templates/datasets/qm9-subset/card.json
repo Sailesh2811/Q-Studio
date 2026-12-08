@@ -1,0 +1,146 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "qm9-subset",
+  "title": "QM9 (2,000-molecule subset)",
+  "publisher": "Ramakrishnan, Dral, Rupp, von Lilienfeld (figshare)",
+  "task": "regression",
+  "domain": "chemistry",
+  "label": "gap",
+  "summary": "2,000 small organic molecules (up to 9 heavy atoms C, N, O, F) drawn uniformly from QM9, with 15 DFT B3LYP/6-31G(2df,p) properties (rotational constants, dipole, polarizability, HOMO, LUMO, gap, energies, heat capacity), GDB-9 SMILES and atom counts.",
+  "intended_use": "Molecular property regression (e.g. the HOMO-LUMO gap in hartree) on composition features; choosing small molecules for quantum-chemistry experiments.",
+  "limitations": "A uniform random subset (seed 2026; 2,000 of 133,885). Geometries, Mulliken charges, frequencies and InChI are not included (see the source). DFT values, not experiment. Units: A, B, C in GHz; mu in debye; alpha in bohr^3; homo, lumo, gap, zpve, U0, U, H, G in hartree; r2 in bohr^2; Cv in cal/(mol K).",
+  "biases": "GDB-9 enumerates stable, synthetically plausible small molecules only.",
+  "provenance": "dsgdb9nsd.xyz.tar.bz2 (figshare file 3195389, md5 ad1ebd51ee7f5b3a6e32e974e5d54012, matches figshare's computed_md5). Indices drawn with numpy default_rng(2026).choice(133885, 2000, replace=False) + 1; for each molecule the 15 properties of line 2 (Mathematica '*^' exponents read as 'e'), the GDB-9 SMILES (first of line na+4) and element counts. Written as Parquet (zstd).",
+  "source_url": "https://doi.org/10.6084/m9.figshare.c.978904.v5",
+  "authors": [
+    "Raghunathan Ramakrishnan",
+    "Pavlo O. Dral",
+    "Matthias Rupp",
+    "O. Anatole von Lilienfeld"
+  ],
+  "license_spdx": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_checked": {
+    "url": "https://api.figshare.com/v2/articles/1057646",
+    "date": "2026-11-04",
+    "statement": "figshare article 1057646 ('Data for 133885 GDB-9 molecules'): license {'name': 'CC0', 'url': 'https://creativecommons.org/publicdomain/zero/1.0/'}; the readme article 1057641 is CC0 too."
+  },
+  "citation_bibtex": "@article{ramakrishnan2014qm9,\n  author  = {Ramakrishnan, Raghunathan and Dral, Pavlo O. and Rupp, Matthias and von Lilienfeld, O. Anatole},\n  title   = {Quantum chemistry structures and properties of 134 kilo molecules},\n  journal = {Scientific Data},\n  volume  = {1},\n  pages   = {140022},\n  year    = {2014},\n  doi     = {10.1038/sdata.2014.22}\n}",
+  "files": [
+    {
+      "path": "data.parquet",
+      "role": "data",
+      "sha256": "011e5516f4fe52b4aea2b56d9b1f6007de2b52631281d4be1c6a64f9afb186d0",
+      "bytes": 234757
+    }
+  ],
+  "format": "parquet",
+  "sha256": "011e5516f4fe52b4aea2b56d9b1f6007de2b52631281d4be1c6a64f9afb186d0",
+  "schema": {
+    "rows": 2000,
+    "columns": [
+      {
+        "name": "gdb_id",
+        "type": "string"
+      },
+      {
+        "name": "smiles",
+        "type": "string"
+      },
+      {
+        "name": "n_atoms",
+        "type": "int64"
+      },
+      {
+        "name": "n_C",
+        "type": "int64"
+      },
+      {
+        "name": "n_H",
+        "type": "int64"
+      },
+      {
+        "name": "n_N",
+        "type": "int64"
+      },
+      {
+        "name": "n_O",
+        "type": "int64"
+      },
+      {
+        "name": "n_F",
+        "type": "int64"
+      },
+      {
+        "name": "A",
+        "type": "double"
+      },
+      {
+        "name": "B",
+        "type": "double"
+      },
+      {
+        "name": "C",
+        "type": "double"
+      },
+      {
+        "name": "mu",
+        "type": "double"
+      },
+      {
+        "name": "alpha",
+        "type": "double"
+      },
+      {
+        "name": "homo",
+        "type": "double"
+      },
+      {
+        "name": "lumo",
+        "type": "double"
+      },
+      {
+        "name": "gap",
+        "type": "double"
+      },
+      {
+        "name": "r2",
+        "type": "double"
+      },
+      {
+        "name": "zpve",
+        "type": "double"
+      },
+      {
+        "name": "U0",
+        "type": "double"
+      },
+      {
+        "name": "U",
+        "type": "double"
+      },
+      {
+        "name": "H",
+        "type": "double"
+      },
+      {
+        "name": "G",
+        "type": "double"
+      },
+      {
+        "name": "Cv",
+        "type": "double"
+      }
+    ]
+  },
+  "qubits": 20,
+  "source_files": [
+    {
+      "url": "https://ndownloader.figshare.com/files/3195389",
+      "sha256": "3a63848ac80691bdb8d41834b575afad345b9300d7a2db0c38adb7f6eaa8360c",
+      "bytes": 86144227
+    }
+  ]
+}

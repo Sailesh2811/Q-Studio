@@ -1,0 +1,41 @@
+{
+  "format": "qstudio-snippet/v1",
+  "id": "evaluate-against-baseline",
+  "title": "Evaluate a model against a classical baseline",
+  "description": "A classical baseline trained on the same split, and Evaluate comparing your model with it on held-out rows.",
+  "tags": [
+    "qml",
+    "evaluation"
+  ],
+  "nodes": [
+    {
+      "id": "baseline",
+      "type": "classical_baseline",
+      "params": {}
+    },
+    {
+      "id": "evaluate",
+      "type": "evaluate",
+      "params": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "baseline",
+      "sourcePort": "model",
+      "target": "evaluate",
+      "targetPort": "baseline"
+    }
+  ],
+  "attach": {
+    "input": {
+      "node": "evaluate",
+      "port": "model"
+    },
+    "output": {
+      "node": "evaluate",
+      "port": "metrics"
+    }
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,160 @@
+{
+  "id": "hhl",
+  "label": "HHL linear solver",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Solves A x = b for a small Hermitian A: phase estimation of exp(iAt), an eigenvalue-inverting rotation and uncomputation; the post-selected register holds x / ||x||.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "solution",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "matrix",
+      "b"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3,
+        "default": 1,
+        "description": "System qubits (A is 2^n x 2^n)"
+      },
+      "matrix": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "default": [
+          [
+            1.0,
+            -0.3333333333333333
+          ],
+          [
+            -0.3333333333333333,
+            1.0
+          ]
+        ],
+        "description": "Real parts of the Hermitian matrix A"
+      },
+      "matrix_imag": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "description": "Imaginary parts of A (optional)"
+      },
+      "b": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "default": [
+          1.0,
+          0.0
+        ],
+        "description": "Right-hand side b (normalised by the circuit)"
+      },
+      "t": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 8,
+        "default": 3,
+        "description": "Clock qubits (eigenvalue resolution 2 pi / (2^t time))"
+      },
+      "time": {
+        "type": "number",
+        "default": 1.1780972450961724,
+        "description": "Evolution time of exp(iAt); 0 chooses one from the sum of abs(c_k) over A's Pauli terms"
+      },
+      "c": {
+        "type": "number",
+        "default": 0.0,
+        "description": "The rotation constant C, at most the smallest abs(lambda); 0 uses the clock resolution"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 8,
+        "description": "Trotter steps for exp(iAt)"
+      },
+      "order": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          4
+        ],
+        "default": 2,
+        "description": "Product-formula order"
+      }
+    }
+  },
+  "registers": {
+    "system": "n",
+    "clock": "t",
+    "flag": 1
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:HHL"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/hhl",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "linear-systems"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "A. W. Harrow, A. Hassidim, S. Lloyd, Quantum Algorithm for Linear Systems of Equations, Phys. Rev. Lett. 103, 150502 (2009)",
+        "doi": "10.1103/PhysRevLett.103.150502",
+        "arxiv": "0811.3171",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "S. Aaronson, Read the fine print, Nature Physics 11, 291–293 (2015)",
+        "doi": "10.1038/nphys3272",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. Möttönen, J. J. Vartiainen, V. Bergholm, M. M. Salomaa, Transformation of quantum states using uniformly controlled rotations, Quantum Inf. Comput. 5, 467 (2005)",
+        "arxiv": "quant-ph/0407010",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "numpy.linalg.solve (exact); no installed library ships HHL",
+    "check": "hhl.solution_direction",
+    "tolerance": "fidelity |<x/||x|| | post-selected state>| >= 0.999 against numpy.linalg.solve for 2x2 (real and complex Hermitian) and 4x4 systems whose eigenvalues lie on the clock grid, and >= 0.99 for a 2x2 whose eigenvalues do not (t = 5); shot runs agree with |x_i|^2 within 4.5 standard errors",
+    "limits": "Educational size only (n <= 3). Aaronson's caveats apply in full: preparing |b> costs as much as reading b here (exact amplitude preparation); the output is a quantum state, and reading x needs a number of shots growing with the dimension; the cost grows with the condition number kappa (success probability falls as 1/kappa^2 without amplitude amplification); and exp(iAt) is a Trotter circuit whose cost grows with the norm and the precision. Eigenvalues off the clock grid spread over neighbouring clock values and lower the fidelity (0.9994 for the off-grid 2x2 in the check, t = 5), and a small C (the clock resolution) lowers the success probability (2 percent there). Phase estimation reads a signed eigenvalue, so |lambda| time must stay below pi.",
+    "docs": "/components/hhl"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "pegasos_qsvc",
+  "label": "Pegasos QSVC",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "A quantum-kernel SVM trained by kernelised Pegasos sub-gradient steps instead of a quadratic program.",
+  "inputs": [
+    {
+      "name": "data",
+      "kind": "Table"
+    },
+    {
+      "name": "feature_map",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "weights",
+      "kind": "Values"
+    },
+    {
+      "name": "kernel",
+      "kind": "Values"
+    },
+    {
+      "name": "model",
+      "kind": "Model"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits (one feature each)"
+      },
+      "C": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1000.0,
+        "description": "Regularisation: larger C fits the training rows harder"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000,
+        "default": 500,
+        "description": "Pegasos steps (one random row each)"
+      },
+      "shots": {
+        "type": "integer",
+        "minimum": 64,
+        "maximum": 100000,
+        "default": 2048
+      },
+      "max_train": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 400,
+        "default": 120
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml_ext:PegasosQSVC"
+  },
+  "version": "0.1.0",
+  "engine": "hybrid",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/pegasos_qsvc",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "qml",
+      "kernel"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "G. Gentinetta, A. Thomsen, D. Sutter, S. Woerner, The complexity of quantum support vector machines, Quantum 8, 1225 (2024)",
+        "doi": "10.22331/q-2024-01-11-1225",
+        "arxiv": "2203.00031",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "S. Shalev-Shwartz, Y. Singer, N. Srebro, A. Cotter, Pegasos: primal estimated sub-gradient solver for SVM, Mathematical Programming 127(1), 3–30 (2011)",
+        "doi": "10.1007/s10107-010-0420-4",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "check": "pegasos_qsvc.matches_svm",
+    "tolerance": "on the hosted breast-cancer sample (60 rows, 2 PCA components, angle-encoding kernel, seeded split): test accuracy within 0.10 of scikit-learn's SVC on the same quantum kernel and at least the classical RBF SVM's minus 0.10",
+    "limits": "Binary labels only; no bias term (as in the paper). The kernel needs one circuit per pair of training rows (max_train <= 400).",
+    "docs": "/components/pegasos_qsvc"
+  }
+}

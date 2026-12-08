@@ -1,0 +1,5076 @@
+{
+ "account_status": {
+  "columns": {
+   "changed": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "changed_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "purge_after": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "reason": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "account_status_purge": {
+    "columns": [
+     "status",
+     "purge_after"
+    ],
+    "unique": false
+   },
+   "auto:pk:user_id": {
+    "columns": [
+     "user_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "admin_contract_audit": {
+  "columns": {
+   "actor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "after_value": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "args": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "before_value": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "fn": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "request_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "target": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "admin_contract_audit_request": {
+    "columns": [
+     "fn",
+     "request_id"
+    ],
+    "unique": true
+   },
+   "admin_contract_audit_target": {
+    "columns": [
+     "target",
+     "ts"
+    ],
+    "unique": false
+   },
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "artifact_refs": {
+  "columns": {
+   "artifact_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ref_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "ref_type": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "relation": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "artifact_refs_ref": {
+    "columns": [
+     "org_id",
+     "ref_type",
+     "ref_id"
+    ],
+    "unique": false
+   },
+   "auto:pk:artifact_id,ref_type,ref_id": {
+    "columns": [
+     "artifact_id",
+     "ref_type",
+     "ref_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "artifacts": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "cached_from": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "complete": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "display_name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "format": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "ir_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "lineage": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "media_type": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "node": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "pinned": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "port": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "preview": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stage": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "starred": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "tags": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_tags": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "artifacts_org": {
+    "columns": [
+     "org_id",
+     "created"
+    ],
+    "unique": false
+   },
+   "artifacts_run": {
+    "columns": [
+     "run_id"
+    ],
+    "unique": false
+   },
+   "artifacts_sha": {
+    "columns": [
+     "org_id",
+     "sha256"
+    ],
+    "unique": false
+   },
+   "artifacts_workflow": {
+    "columns": [
+     "org_id",
+     "workflow_id",
+     "created"
+    ],
+    "unique": false
+   },
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "assistant_chats": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "title": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "assistant_chats_user": {
+    "columns": [
+     "org_id",
+     "user_id",
+     "updated"
+    ],
+    "unique": false
+   },
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "assistant_messages": {
+  "columns": {
+   "chat_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "content": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "extra": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "role": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "thinking": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "assistant_messages_chat": {
+    "columns": [
+     "chat_id",
+     "created"
+    ],
+    "unique": false
+   },
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "assistant_notes": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "text": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "assistant_notes_user": {
+    "columns": [
+     "org_id",
+     "user_id",
+     "created"
+    ],
+    "unique": false
+   },
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "battery_alerts": {
+  "columns": {
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "period": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "REAL"
+   },
+   "threshold": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "INTEGER"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,user_id,period,threshold": {
+    "columns": [
+     "org_id",
+     "user_id",
+     "period",
+     "threshold"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "battery_budgets": {
+  "columns": {
+   "monthly_cap": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,user_id": {
+    "columns": [
+     "org_id",
+     "user_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "battery_ledger": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "delta": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "meta": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stage": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "ledger_org": {
+    "columns": [
+     "org_id",
+     "ts"
+    ],
+    "unique": false
+   },
+   "ledger_run": {
+    "columns": [
+     "run_id"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "battery_periods": {
+  "columns": {
+   "done": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "start": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,start": {
+    "columns": [
+     "org_id",
+     "start"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "boosts": {
+  "columns": {
+   "amount": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "from_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "from_user": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "to_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "until": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "boosts_to": {
+    "columns": [
+     "to_org",
+     "until"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "check_results": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "report": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,key": {
+    "columns": [
+     "org_id",
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "dataset_versions": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "dataset_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "filename": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "format": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "metadata": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "scan": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "table_bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "table_sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "auto:u:dataset_id,sha256": {
+    "columns": [
+     "dataset_id",
+     "sha256"
+    ],
+    "unique": true
+   },
+   "auto:u:dataset_id,version": {
+    "columns": [
+     "dataset_id",
+     "version"
+    ],
+    "unique": true
+   },
+   "dataset_versions_sha": {
+    "columns": [
+     "org_id",
+     "sha256"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "datasets": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "description": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tags": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "auto:u:org_id,name": {
+    "columns": [
+     "org_id",
+     "name"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "deployments": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "from_deployment": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "graph": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "image": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ir": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ir_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "logs": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "deployments_instance": {
+    "columns": [
+     "instance_id",
+     "version"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "device_codes": {
+  "columns": {
+   "approved_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "client": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "delivered": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "device_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "last_poll": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "token": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_code": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:device_hash": {
+    "columns": [
+     "device_hash"
+    ],
+    "unique": true
+   },
+   "auto:u:user_code": {
+    "columns": [
+     "user_code"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "device_profiles": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "calibration_date": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "content_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "snapshot": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:backend,content_hash": {
+    "columns": [
+     "backend",
+     "content_hash"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "entitlement_grants": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "expires": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "granted_by": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "perk": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "revoked_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "entitlement_grants_org": {
+    "columns": [
+     "org_id",
+     "perk"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "env_variables": {
+  "columns": {
+   "ciphertext": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,environment,name": {
+    "columns": [
+     "org_id",
+     "environment",
+     "name"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "forks": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "share_token": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "gifts": {
+  "columns": {
+   "amount": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "from_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "from_user": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "note": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "seen": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "to_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "to_user": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "hardware_approvals": {
+  "columns": {
+   "consumed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "estimate": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "executed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "fingerprint": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "target": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "via": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "hardware_approvals_run": {
+    "columns": [
+     "run_id"
+    ],
+    "unique": false
+   },
+   "hardware_approvals_user": {
+    "columns": [
+     "org_id",
+     "user_id",
+     "fingerprint"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "hardware_jobs": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "charged": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "circuits": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "est_seconds": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "key": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "provider_job_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "seconds": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "shots": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "stage": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "submitted": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:key": {
+    "columns": [
+     "key"
+    ],
+    "unique": true
+   },
+   "hardware_jobs_day": {
+    "columns": [
+     "created",
+     "org_id",
+     "user_id"
+    ],
+    "unique": false
+   },
+   "hardware_jobs_run": {
+    "columns": [
+     "run_id"
+    ],
+    "unique": false
+   },
+   "hardware_jobs_status": {
+    "columns": [
+     "status"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "instance_jobs": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "instance_jobs_instance": {
+    "columns": [
+     "instance_id",
+     "created"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "instance_keys": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "last_used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "prefix": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "auto:u:hash": {
+    "columns": [
+     "hash"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "instance_requests": {
+  "columns": {
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "key_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "method": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "path": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "instance_requests_ts": {
+    "columns": [
+     "instance_id",
+     "ts"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "instance_usage": {
+  "columns": {
+   "cached": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "job_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "key_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "micro": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "queue_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "instance_usage_ts": {
+    "columns": [
+     "instance_id",
+     "ts"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "instances": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "conditions": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "current_deployment": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "last_request": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "replicas": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "size": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tunnel_url": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "uptime_charged_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "instances_org": {
+    "columns": [
+     "org_id",
+     "environment"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "invites": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "email": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "used_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "invites_email": {
+    "columns": [
+     "email"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "ledger_checkpoints": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "digest": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "row_count": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "total": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "upto": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "ledger_checkpoints_org": {
+    "columns": [
+     "org_id",
+     "upto"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "library": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "description": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "is_unitary": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "node": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "node_type": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "owner_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tags": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "visibility": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "auto:u:org_id,name,version": {
+    "columns": [
+     "org_id",
+     "name",
+     "version"
+    ],
+    "unique": true
+   },
+   "library_visibility": {
+    "columns": [
+     "visibility"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "listing_fetches": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "dataset_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "dataset_version": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "expected_sha256": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "listing_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "max_bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "url": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "listing_fetches_owner": {
+    "columns": [
+     "org_id",
+     "user_id",
+     "created"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "listing_reports": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "listing_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "notes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reporter": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reporter_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resolved": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "reviewer": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "listing_reports_status": {
+    "columns": [
+     "status",
+     "created"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "listing_versions": {
+  "columns": {
+   "card": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "card_md": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "changelog": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "dataset_version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "latest": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "listing_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spark": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stats": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "auto:u:listing_id,version": {
+    "columns": [
+     "listing_id",
+     "version"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "listings": {
+  "columns": {
+   "adds": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "biases": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "card": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "citation_bibtex": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "curated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "dataset_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "domain": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "downloads": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "features": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "fetch_subset": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "format": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "intended_use": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": "'hosted'",
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "label": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "latest_version": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "license_spdx": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "license_url": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "limitations": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "max_bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "n_columns": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "n_rows": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "provenance": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "publisher": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "qubits": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "search_text": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "seed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source_url": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "summary": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "task": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "title": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "uses": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "verified": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "verified_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "verified_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "visibility": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "listings_seed": {
+    "columns": [
+     "seed"
+    ],
+    "unique": false
+   },
+   "listings_visible": {
+    "columns": [
+     "status",
+     "visibility",
+     "org_id"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "memberships": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "role": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,user_id": {
+    "columns": [
+     "org_id",
+     "user_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "meta": {
+  "columns": {
+   "key": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:key": {
+    "columns": [
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "middleware_cache": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "stage": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,key": {
+    "columns": [
+     "org_id",
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "org_plans": {
+  "columns": {
+   "anchor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "assigned_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "plan": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id": {
+    "columns": [
+     "org_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "orgs": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "personal": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "personal_tokens": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "last_used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "prefix": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "scopes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "auto:u:hash": {
+    "columns": [
+     "hash"
+    ],
+    "unique": true
+   },
+   "personal_tokens_user": {
+    "columns": [
+     "user_id",
+     "created"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "plan_catalog": {
+  "columns": {
+   "is_default": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "key": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "perks": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "position": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "recharge": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "rollover_cap": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "storage_quota_gb": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "synced": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:key": {
+    "columns": [
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "plan_overrides": {
+  "columns": {
+   "approval": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "plan": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "recharge": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "request_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "rollover_cap": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "set_at": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "set_by": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "plan_overrides_plan": {
+    "columns": [
+     "plan",
+     "set_at"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "platform_audit": {
+  "columns": {
+   "action": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "actor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "after_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "before_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "detail": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "environment": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "request_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "result": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "platform_audit_org": {
+    "columns": [
+     "org_id",
+     "ts"
+    ],
+    "unique": false
+   },
+   "platform_audit_resource": {
+    "columns": [
+     "resource_id",
+     "ts"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "platform_migrations": {
+  "columns": {
+   "applied": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "namespace": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "step": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "auto:pk:namespace,step": {
+    "columns": [
+     "namespace",
+     "step"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "platform_settings": {
+  "columns": {
+   "key": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "updated_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:key": {
+    "columns": [
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "profiles": {
+  "columns": {
+   "cosmetics": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:user_id": {
+    "columns": [
+     "user_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "project_folders": {
+  "columns": {
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "position": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "project_secrets": {
+  "columns": {
+   "ciphertext": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "notebook": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:project_id,name": {
+    "columns": [
+     "project_id",
+     "name"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "project_workflows": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "deleted_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "favorite": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "folder": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revision": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "template_provenance": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "updated_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,id": {
+    "columns": [
+     "org_id",
+     "id"
+    ],
+    "unique": true
+   },
+   "project_workflows_project": {
+    "columns": [
+     "org_id",
+     "project_id",
+     "updated"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "projects": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "deleted_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "projects_org": {
+    "columns": [
+     "org_id",
+     "updated"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "provenance": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "manifest": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "manifest_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "signed": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "auto:pk:run_id": {
+    "columns": [
+     "run_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "purged_accounts": {
+  "columns": {
+   "auth_deleted": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "auth_deleted_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "auth_subject": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "purged": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:user_id": {
+    "columns": [
+     "user_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "result_cache": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,key": {
+    "columns": [
+     "org_id",
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "retention_policies": {
+  "columns": {
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "policy": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,workflow_id": {
+    "columns": [
+     "org_id",
+     "workflow_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "run_requests": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "request_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,user_id,key": {
+    "columns": [
+     "org_id",
+     "user_id",
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "runs": {
+  "columns": {
+   "backends": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "cache_key": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "cached_from": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "checkpoint": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "checks": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "compare_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "config": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "events": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "graph": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "graph_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "ir": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ir_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "middleware": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "middleware_post": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "rerun_of": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "result": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "result_bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "result_ref": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "started": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "versions": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "runs_compare": {
+    "columns": [
+     "compare_id"
+    ],
+    "unique": false
+   },
+   "runs_ir": {
+    "columns": [
+     "ir_hash"
+    ],
+    "unique": false
+   },
+   "runs_org": {
+    "columns": [
+     "org_id",
+     "created"
+    ],
+    "unique": false
+   },
+   "runs_project": {
+    "columns": [
+     "project_id",
+     "created"
+    ],
+    "unique": false
+   },
+   "runs_user": {
+    "columns": [
+     "user_id",
+     "created"
+    ],
+    "unique": false
+   },
+   "runs_workflow": {
+    "columns": [
+     "workflow_id",
+     "created"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "secrets": {
+  "columns": {
+   "ciphertext": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,name": {
+    "columns": [
+     "org_id",
+     "name"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "shares": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "owner_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "token": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:token": {
+    "columns": [
+     "token"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "snippets": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "description": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "fragment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tags": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "title": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "snippets_org": {
+    "columns": [
+     "org_id",
+     "updated"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "spec_versions": {
+  "columns": {
+   "actor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "approved_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "locked_changes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "auto:pk:spec_id,version": {
+    "columns": [
+     "spec_id",
+     "version"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "specs": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "current_version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "pack": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "specs_workflow": {
+    "columns": [
+     "org_id",
+     "workflow_id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "stage_cache": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,key": {
+    "columns": [
+     "org_id",
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "stale_marks": {
+  "columns": {
+   "cause": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "cleared": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "detail": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "entity": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "entity_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "node": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stage": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "stale_marks_entity": {
+    "columns": [
+     "org_id",
+     "entity",
+     "entity_id"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "sweep_points": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:org_id,key": {
+    "columns": [
+     "org_id",
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "uploads": {
+  "columns": {
+   "chunk": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "filename": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "parts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "size": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "user_settings": {
+  "columns": {
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:user_id,key": {
+    "columns": [
+     "user_id",
+     "key"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "users": {
+  "columns": {
+   "auth_checked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "email": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "mfa_enabled": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "subject": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tokens_valid_after": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "REAL"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "auto:u:subject": {
+    "columns": [
+     "subject"
+    ],
+    "unique": true
+   }
+  }
+ },
+ "verifications": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "node_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "node_type": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "passed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "result": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "verifications_node": {
+    "columns": [
+     "org_id",
+     "node_hash",
+     "created"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "workflows": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "updated_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "auto:pk:id": {
+    "columns": [
+     "id"
+    ],
+    "unique": true
+   },
+   "workflows_org": {
+    "columns": [
+     "org_id",
+     "updated"
+    ],
+    "unique": false
+   }
+  }
+ },
+ "ws_tickets": {
+  "columns": {
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "REAL"
+   },
+   "hash": {
+    "default": null,
+    "notnull": false,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "path": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "auto:pk:hash": {
+    "columns": [
+     "hash"
+    ],
+    "unique": true
+   }
+  }
+ }
+}

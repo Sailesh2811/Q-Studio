@@ -1,0 +1,59 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Physics · Differentially heated cavity",
+  "description": "Air fills a closed square box. The left wall is hot, the right wall is cold, and the top and bottom are insulated. Warm air rises along the hot wall and cold air sinks along the cold wall, so a circulation forms. We compute the steady flow and temperature for a chosen Rayleigh number, with the Prandtl number of air (0.71), and compare the average heat transfer (Nusselt number) and the peak velocities with the benchmark of de Vahl Davis (1983).",
+  "id": "mp-heated-cavity",
+  "version": "1.0.0",
+  "demonstrates": "Natural convection (flow and heat, two-way coupled) checked against de Vahl Davis's benchmark, with a three-grid uncertainty.",
+  "tags": ["physics", "heat transfer", "benchmark"],
+  "experimental": "at Ra = 1e4 on n = 16, 32, 64 all 7 values lie within U + e_ref of de Vahl Davis (1983), but the observed orders of u_max (0.88) and w_max (4.68) are outside the frozen band 1.5-2.5 (VERIFICATION.md, M3).",
+  "qubits": null,
+  "backends": [],
+  "savedAt": "2026-10-30T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Physics · Differentially heated cavity",
+    "nodes": [
+      {
+        "id": "metrics",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "heated_cavity",
+            "n": 64,
+            "Ra": 10000,
+            "Pr": 0.71,
+            "estimate": "gci-3grid"
+          }
+        }
+      },
+      {
+        "id": "compare",
+        "type": "benchmark_compare",
+        "params": {
+          "reference": "de_vahl_davis1983"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "metrics.metrics->compare.metrics",
+        "source": "metrics",
+        "sourcePort": "metrics",
+        "target": "compare",
+        "targetPort": "metrics",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "metrics": {
+      "x": 0,
+      "y": 60
+    },
+    "compare": {
+      "x": 320,
+      "y": 60
+    }
+  }
+}

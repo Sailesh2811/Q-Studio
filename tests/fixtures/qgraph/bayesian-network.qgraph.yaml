@@ -1,0 +1,10 @@
+schema: qstudio-graph/v0.2
+name: Bayesian network inference
+description: 'Rain, sprinkler and wet grass as a quantum circuit: sampling with the evidence ''the grass
+  is wet'' gives the posterior of each cause.'
+nodes:
+  bayes:
+    type: quantum_bayesian_inference
+    params: {}
+layout:
+  bayes: [0, 60]

@@ -1,0 +1,64 @@
+{
+  "id": "bitstrings_to_oracle",
+  "label": "Bitstrings → Oracle",
+  "kind": "bridge",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "Bridge: marks the given bitstrings (or the top-k of upstream Counts) with a phase oracle.",
+  "inputs": [
+    {
+      "name": "bits",
+      "kind": "Bitstrings",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "oracle",
+      "kind": "Oracle",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Register width",
+        "default": 3
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "marked": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[01]+$"
+        }
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.search:BitstringsToOracle"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#bitstrings-to-oracle",
+    "tags": [
+      "subroutine",
+      "operator"
+    ]
+  }
+}

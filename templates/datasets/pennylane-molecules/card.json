@@ -1,0 +1,28 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "pennylane-molecules",
+  "version": "source",
+  "title": "PennyLane quantum chemistry datasets (Molecules)",
+  "publisher": "PennyLane (Xanadu)",
+  "task": "hamiltonian",
+  "domain": "chemistry",
+  "summary": "Molecular Hamiltonians, Hartree-Fock states, VQE parameters and observables for small molecules (H2, LiH, BeH2, amino acids...) over bond lengths and basis sets.",
+  "intended_use": "Chemistry VQE workflows with qml.data.load. For H2 and LiH, Studio's own tests build the Hamiltonians locally with qml.qchem instead.",
+  "limitations": "Not hosted here (PLAN §10 Q11): CC BY-SA 4.0 is share-alike, so no copy enters this repository; import from PennyLane (qml.data) under its terms. The licence is stated only in the pages' machine-readable metadata.",
+  "provenance": "pennylane.ai/datasets (qchem collection), read from each page's JSON-LD.",
+  "source_url": "https://pennylane.ai/datasets/collection/qchem",
+  "authors": [
+    "Utkarsh Azad",
+    "Stepan Fomichev"
+  ],
+  "license_spdx": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license_checked": {
+    "url": "https://pennylane.ai/datasets/sitemap-0.xml",
+    "date": "2026-11-03",
+    "statement": "Each dataset page's schema.org JSON-LD: \"license\":\"http://creativecommons.org/licenses/by-sa/4.0/\" (publisher PennyLane). No visible licence text on the pages."
+  },
+  "size_note": "Many HDF5 files per molecule (bond lengths, bases).",
+  "citation_bibtex": "@misc{Utkarsh2023Chemistry,\n  author = {Azad, Utkarsh and Fomichev, Stepan},\n  title  = {PennyLane Quantum Chemistry Datasets},\n  year   = {2023},\n  url    = {https://pennylane.ai/datasets/collection/qchem}\n}"
+}

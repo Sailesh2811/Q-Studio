@@ -1,0 +1,92 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Iterative phase estimation",
+  "description": "Single-ancilla phase estimation of a phase gate with phase 5/16, read bit by bit with feed-forward.",
+  "id": "iterative-qpe",
+  "version": "1.0.0",
+  "demonstrates": "Phase estimation with one reused ancilla and feed-forward (a dynamic circuit).",
+  "tags": ["qpe", "dynamic", "phase-2.2"],
+  "qubits": 2,
+  "backends": ["aer_shots"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Iterative phase estimation",
+    "nodes": [
+      {
+        "id": "prep",
+        "type": "circuit_block",
+        "params": {
+          "num_qubits": 1,
+          "ops": [
+            {
+              "op": "x",
+              "q": [
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "u",
+        "type": "circuit_block",
+        "params": {
+          "num_qubits": 1,
+          "ops": [
+            {
+              "op": "p",
+              "q": [
+                0
+              ],
+              "p": [
+                1.9634954084936207
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "qpe",
+        "type": "qpe",
+        "params": {
+          "m": 1,
+          "t": 4,
+          "mode": "iterative"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "prep.out->qpe.target",
+        "source": "prep",
+        "sourcePort": "out",
+        "target": "qpe",
+        "targetPort": "target",
+        "kind": "compose"
+      },
+      {
+        "id": "u.unitary->qpe.unitary",
+        "source": "u",
+        "sourcePort": "unitary",
+        "target": "qpe",
+        "targetPort": "unitary",
+        "kind": "invoke"
+      }
+    ]
+  },
+  "layout": {
+    "prep": {
+      "x": 0,
+      "y": 40
+    },
+    "u": {
+      "x": 0,
+      "y": 220
+    },
+    "qpe": {
+      "x": 290,
+      "y": 60
+    }
+  }
+}

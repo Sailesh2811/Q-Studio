@@ -1,0 +1,66 @@
+{
+  "id": "mid_measure",
+  "label": "Mid-Circuit Measure",
+  "kind": "measure",
+  "node_type": "measurement",
+  "unitary": false,
+  "engine": "quantum",
+  "category": "output",
+  "dynamic": "source",
+  "version": "0.1.0",
+  "description": "Measures some qubits mid-circuit and keeps the register live. Its bits can drive a Conditional in the same circuit (feed-forward).",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "bits",
+      "kind": "Bitstrings"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 2
+      },
+      "qubits": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": "Local qubits to measure (default: all)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.dynamic:MidMeasure"
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#mid-measure",
+    "tags": [
+      "measurement",
+      "output",
+      "dynamic-circuit"
+    ]
+  }
+}

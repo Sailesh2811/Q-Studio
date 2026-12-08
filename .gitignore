@@ -1,0 +1,49 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.benchmarks/
+frontend/node_modules/
+frontend/dist/
+.mypy_cache/
+.ruff_cache/
+*.log
+.DS_Store
+
+# secrets and local credentials — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+qiskit-ibm.json
+.qiskit/
+.aws/
+bench/load/results/*.raw.json
+
+# Playwright output
+frontend/test-results/
+frontend/playwright-report/
+
+# Stray API key files (keys belong in .env)
+*.api
+*.swp
+
+# SBOMs (scripts/sbom.py)
+/dist/
+
+# Cloud-mode smoke test logs (tests/integration/test_cloud_smoke.py; uploaded by CI on failure)
+bench/results/cloud-smoke-logs.txt
+bench/multiphysics/m7_cache.jsonl
+.claude/
+
+# A local key file (KI-SEC-1): never tracked again.
+backend/qroq.api
+*.api
+
+# Desktop builds (scripts/build_studio.py, electron-builder)
+desktop/build/studio-*/
+desktop/node_modules/
+desktop/.cache/
+out/
+/extensions-bundled/

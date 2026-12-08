@@ -1,0 +1,283 @@
+# Operations alerts for Qaulium Studio (Phase 2.5 M7): the catalogue, as code.
+#
+# Read by backend/qstudio_api/qstudio_api/ops.py (QSTUDIO_ALERTS_CONFIG points elsewhere):
+#   * the scheduler's `ops-alerts` loop evaluates every `probe` and `metrics` alert every
+#     QSTUDIO_ALERT_EVAL_S seconds (default 60) and sends a signed webhook to QSTUDIO_ALERT_WEBHOOK_URL
+#     when an alert starts firing (its condition held for `for_s`) and when it resolves;
+#   * `qstudio alerts list` prints this file, `qstudio alerts check` evaluates it once from any shell
+#     that has the service's environment (Railway: `railway run qstudio alerts check`).
+#
+# Sources:
+#   probe    : computed in the scheduler from the database and the queue (no metrics store needed);
+#   metrics  : a MetricsQL query against QSTUDIO_METRICS_URL (VictoriaMetrics, fed by the OTLP collector).
+#              Without QSTUDIO_METRICS_URL these report `no_data` and never fire. Series names are the
+#              OpenTelemetry names as VictoriaMetrics stores them from OTLP (dots kept, hence {__name__="..."}).
+#              Until `qstudio alerts verify-metrics --metrics-url URL` (staging, after warm-up) has seen every
+#              series and label an alert reads, that alert's state is `unverified`, never `ok` (owner decision 4;
+#              /api/health counts them as data_safety.alerts_unverified). Any alert still unverified after the
+#              first staging run is a go/no-go item (docs/release/OWNER_ACTIONS.md).
+#   external : cannot be measured from inside (the thing that is down cannot report itself): the owner sets up
+#              an outside uptime/TLS check (docs/release/CLOUD_CONFIG_CHECKLIST.md §alerts). Listed here so every
+#              alert has one place, one id and one runbook.
+#
+# Severity: critical = act now (page the on-call person); warning = act today; info = next working day.
+# Every alert names a runbook under docs/operations/runbooks/ that names the alert id back
+# (tests/unit/test_ops_alerts.py checks both directions).
+version: 1
+alerts:
+  # -- availability --------------------------------------------------------------------------------------------
+  - id: api-down
+    severity: critical
+    summary: The public API does not answer /api/readyz.
+    source: external
+    check: "HTTPS GET https://<studio domain>/api/readyz every 60 s from an outside uptime service; alert on 2 consecutive failures (non-200 or no answer in 10 s)"
+    comparison: ">="
+    threshold: 2
+    for_s: 120
+    runbook: docs/operations/runbooks/api-down.md
+
+  - id: health-alerts-present
+    severity: critical
+    summary: GET /api/health lists an alert condition (backup stale, ledger drift, scheduler down).
+    source: external
+    check: "HTTPS GET https://<studio domain>/api/health every 5 min; alert when the body does not contain \"alerts\":[] (keyword check; the API answers compact JSON, no space), i.e. data_safety.alerts is not empty"
+    comparison: ">="
+    threshold: 1
+    for_s: 600
+    runbook: docs/operations/runbooks/scheduler-down.md
+
+  - id: tls-certificate-expiry
+    severity: warning
+    summary: The TLS certificate of the public domain expires within 14 days.
+    source: external
+    check: "the uptime service's certificate check on https://<studio domain> (Railway issues and renews the certificate; this catches a broken renewal or a DNS change)"
+    comparison: "<"
+    threshold: 14
+    for_s: 0
+    runbook: docs/operations/runbooks/tls-certificate.md
+
+  - id: api-error-spike
+    severity: critical
+    summary: More than 5% of API requests answer 5xx over 5 minutes.
+    source: metrics
+    expr: 'sum(rate({__name__="qstudio.http.duration_count", http_response_status_code=~"5.."}[5m])) / sum(rate({__name__="qstudio.http.duration_count"}[5m]))'
+    comparison: ">"
+    threshold: 0.05
+    for_s: 300
+    runbook: docs/operations/runbooks/error-spike.md
+
+  - id: api-read-latency
+    severity: warning
+    summary: API GET p95 above 300 ms (the owner's read target) for 15 minutes.
+    source: metrics
+    expr: 'histogram_quantile(0.95, sum by (le) (rate({__name__="qstudio.http.duration_bucket", http_request_method="GET"}[5m])))'
+    comparison: ">"
+    threshold: 300
+    for_s: 900
+    runbook: docs/operations/runbooks/api-latency.md
+
+  # -- queue and workers ---------------------------------------------------------------------------------------
+  - id: queue-backlog
+    severity: warning
+    summary: More than 50 runs wait in one queue.
+    source: probe
+    probe: queue_depth_max
+    comparison: ">"
+    threshold: 50
+    for_s: 600
+    runbook: docs/operations/runbooks/queue-backlog.md
+
+  - id: queue-oldest-job
+    severity: critical
+    summary: The oldest waiting job in a simulator queue (sim, loop, sweep) has waited more than 10 minutes.
+    source: probe
+    probe: queue_oldest_age_s
+    comparison: ">"
+    threshold: 600
+    for_s: 120
+    runbook: docs/operations/runbooks/queue-backlog.md
+
+  - id: queue-near-full
+    severity: warning
+    summary: The platform's run queue is at 80% of its cap (config/slo.yaml queue.cap); at 100% new runs answer 429 queue_full.
+    source: probe
+    probe: queue_fill_ratio
+    comparison: ">="
+    threshold: 0.8
+    for_s: 60
+    runbook: docs/operations/runbooks/queue-full.md
+
+  - id: workers-absent
+    severity: critical
+    summary: No live simulator worker (no worker taking the sim queue has a fresh heartbeat).
+    source: probe
+    probe: sim_workers_missing
+    comparison: ">="
+    threshold: 1
+    for_s: 120
+    runbook: docs/operations/runbooks/worker-stuck.md
+
+  - id: worker-lease-reaps
+    severity: warning
+    summary: The queue reaper took back more than 3 jobs from dead workers in 15 minutes.
+    source: metrics
+    expr: 'sum(increase({__name__="qstudio.queue.reaped"}[15m]))'
+    comparison: ">"
+    threshold: 3
+    for_s: 0
+    runbook: docs/operations/runbooks/worker-stuck.md
+
+  - id: dead-letters
+    severity: warning
+    summary: A job was dead-lettered (delivered QSTUDIO_QUEUE_MAX_ATTEMPTS times) in the last 24 hours.
+    source: probe
+    probe: dead_letters_24h
+    comparison: ">="
+    threshold: 1
+    for_s: 0
+    runbook: docs/operations/runbooks/worker-stuck.md
+
+  # -- scheduler -----------------------------------------------------------------------------------------------
+  - id: scheduler-loop-stalled
+    severity: critical
+    summary: A scheduler loop has not finished a pass for 2 x its interval + 60 s (the leader's /readyz names it).
+    source: probe
+    probe: scheduler_loops_stalled
+    comparison: ">="
+    threshold: 1
+    for_s: 0
+    runbook: docs/operations/runbooks/scheduler-down.md
+
+  # -- data safety ---------------------------------------------------------------------------------------------
+  - id: backup-stale
+    severity: critical
+    summary: The last successful backup is older than QSTUDIO_BACKUP_ALERT_HOURS (8 h; RPO 6 h).
+    source: probe
+    probe: backup_age_h
+    comparison: ">"
+    threshold: 8
+    for_s: 0
+    runbook: docs/operations/runbooks/backup-stale.md
+
+  - id: backup-failed
+    severity: warning
+    summary: The last backup attempt failed.
+    source: probe
+    probe: backup_last_failed
+    comparison: ">="
+    threshold: 1
+    for_s: 0
+    runbook: docs/operations/runbooks/backup-failed.md
+
+  - id: ledger-drift
+    severity: critical
+    summary: The Batteries ledger reconciliation found drift (tampered rows, a level mismatch, a missing recharge).
+    source: probe
+    probe: ledger_drift_findings
+    comparison: ">="
+    threshold: 1
+    for_s: 0
+    runbook: docs/operations/runbooks/ledger-drift.md
+
+  - id: ledger-check-stale
+    severity: warning
+    summary: No ledger reconciliation finished for two intervals (2 x QSTUDIO_LEDGER_CHECK_INTERVAL_HOURS).
+    source: probe
+    probe: ledger_check_stale
+    comparison: ">="
+    threshold: 1
+    for_s: 0
+    runbook: docs/operations/runbooks/ledger-drift.md
+
+  - id: database-size
+    severity: warning
+    summary: The platform database is larger than 8 GB (QSTUDIO_ALERT_THRESHOLDS=database-size=<GB> changes it).
+    source: probe
+    probe: database_gb
+    comparison: ">"
+    threshold: 8
+    for_s: 0
+    runbook: docs/operations/runbooks/disk-full.md
+
+  - id: volume-usage
+    severity: warning
+    summary: A Railway volume (metrics, logs, Postgres) or the bucket is above 80% of its size.
+    source: external
+    check: "Railway project usage alerts (dashboard → project → Settings → Usage) and the volume graphs; Railway buckets have no size alert: check `qstudio alerts check` database_gb and the bucket listing weekly"
+    comparison: ">"
+    threshold: 0.8
+    for_s: 0
+    runbook: docs/operations/runbooks/disk-full.md
+
+  # -- money ---------------------------------------------------------------------------------------------------
+  - id: qpu-spend-spike
+    severity: critical
+    summary: QPU seconds finished in the last hour exceed 25% of the platform's daily cap (config/hardware.yaml).
+    source: probe
+    probe: qpu_seconds_1h
+    comparison: ">"
+    threshold: 3600
+    for_s: 0
+    runbook: docs/operations/runbooks/spend-spike.md
+
+  - id: compute-spend-spike
+    severity: warning
+    summary: Batteries drained (charged or metered) in the last hour exceed 5,000,000 millionths (5 Batteries).
+    source: probe
+    probe: batteries_drained_1h
+    comparison: ">"
+    threshold: 5000000
+    for_s: 0
+    runbook: docs/operations/runbooks/spend-spike.md
+
+  # -- providers -----------------------------------------------------------------------------------------------
+  - id: provider-breaker-open
+    severity: warning
+    summary: A circuit breaker (model API, Supabase Auth) has been open for 2 minutes in some API replica.
+    source: metrics
+    expr: 'max({__name__="qstudio.breaker.state"})'
+    comparison: ">="
+    threshold: 2
+    for_s: 120
+    runbook: docs/operations/runbooks/provider-outage.md
+
+  - id: hardware-provider-errors
+    severity: warning
+    summary: More than 3 hardware provider jobs failed in the last hour (IBM Quantum).
+    source: probe
+    probe: hardware_jobs_failed_1h
+    comparison: ">"
+    threshold: 3
+    for_s: 0
+    runbook: docs/operations/runbooks/provider-outage.md
+
+  # -- security ------------------------------------------------------------------------------------------------
+  - id: auth-failure-spike
+    severity: warning
+    summary: More than 50 failed sign-ins or rejected credentials in 5 minutes (all API replicas).
+    source: metrics
+    expr: 'sum(increase({__name__="qstudio.auth.failures"}[5m]))'
+    comparison: ">"
+    threshold: 50
+    for_s: 0
+    runbook: docs/operations/runbooks/auth-anomaly.md
+
+  - id: rate-limit-spike
+    severity: info
+    summary: More than 200 requests answered 429 by the rate limits in 5 minutes.
+    source: metrics
+    expr: 'sum(increase({__name__="qstudio.ratelimit.hits"}[5m]))'
+    comparison: ">"
+    threshold: 200
+    for_s: 300
+    runbook: docs/operations/runbooks/auth-anomaly.md
+
+  - id: key-rotation-due
+    severity: warning
+    summary: A key or provider token listed in QSTUDIO_KEY_ROTATED_ON was last rotated more than 76 days ago (90-day policy, 14 days' notice).
+    source: probe
+    probe: key_rotation_age_days
+    comparison: ">"
+    threshold: 76
+    for_s: 0
+    runbook: docs/operations/runbooks/key-rotation.md

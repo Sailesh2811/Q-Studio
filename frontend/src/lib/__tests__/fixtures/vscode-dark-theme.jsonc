@@ -1,0 +1,35 @@
+{
+  // A colour theme file as VS Code extensions ship them: JSONC (comments, trailing commas).
+  "name": "Fixture Night",
+  "type": "dark",
+  "semanticHighlighting": true,
+  "colors": {
+    "editor.background": "#1E1E1E",
+    "editor.foreground": "#D4D4D4",
+    "sideBar.background": "#252526",
+    "panel.border": "#80808059", // translucent: cannot be used as a solid token
+    "editorGroup.border": "#444444",
+    "tab.activeBackground": "#1e1e1e",
+    "editorWidget.background": "#252526",
+    "descriptionForeground": "#ccccccb3",
+    "disabledForeground": "#8c8c8c",
+    "button.background": "#0e639c",
+    "button.foreground": "#fff",
+    "errorForeground": "#f48771",
+    "editorWarning.foreground": "#cca700",
+    "terminal.ansiGreen": "#23d18b",
+    "focusBorder": "not-a-colour",
+  },
+  "tokenColors": [
+    { "settings": { "foreground": "#D4D4D4" } },
+    { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#6A9955" } },
+    { "scope": "keyword.control", "settings": { "foreground": "#C586C0" } },
+    { "scope": "keyword", "settings": { "foreground": "#569CD6" } },
+    { "scope": ["string", "string.quoted"], "settings": { "foreground": "#CE9178" } },
+    { "scope": "constant.numeric", "settings": { "foreground": "#B5CEA8" } },
+    { "scope": "entity.name.function, support.function", "settings": { "foreground": "#DCDCAA" } },
+    { "scope": ["entity.name.type", "support.class"], "settings": { "foreground": "#4EC9B0" } },
+    { "scope": "variable", "settings": { "foreground": "#9CDCFE" } },
+    { "scope": "punctuation", "settings": { "foreground": "#D4D4D4", "fontStyle": "bold" } },
+  ],
+}

@@ -1,0 +1,95 @@
+{
+ "host": {
+  "cpu": "AMD Ryzen 7 170 with Radeon Graphics",
+  "cores": 16,
+  "memory_gib": 14.4,
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "python": "3.12.13"
+ },
+ "label": "phase 1.6 (M11) api=1 workers=2 redis-pool",
+ "scenario": "runs",
+ "started": "2026-10-23T11:37:24",
+ "levels": [
+  {
+   "concurrency": 10,
+   "client_processes": 8,
+   "scenario": "runs",
+   "seconds": 45.6,
+   "completed": 707,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 15.49,
+   "submit_ms": {
+    "p50": 15.2,
+    "p95": 21.1
+   },
+   "e2e_ms": {
+    "p50": 594.8,
+    "p95": 682.4
+   },
+   "queue_ms": {
+    "p50": 464.7,
+    "p95": 539.8
+   },
+   "exec_ms": {
+    "p50": 116.9,
+    "p95": 139.6
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 100,
+   "client_processes": 8,
+   "scenario": "runs",
+   "seconds": 51.2,
+   "completed": 818,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 15.98,
+   "submit_ms": {
+    "p50": 17.3,
+    "p95": 1185.9
+   },
+   "e2e_ms": {
+    "p50": 6095.8,
+    "p95": 6287.6
+   },
+   "queue_ms": {
+    "p50": 5959.9,
+    "p95": 6149.5
+   },
+   "exec_ms": {
+    "p50": 118.1,
+    "p95": 136.6
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 1000,
+   "client_processes": 8,
+   "scenario": "runs",
+   "seconds": 108.1,
+   "completed": 1636,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 15.14,
+   "submit_ms": {
+    "p50": 7207.4,
+    "p95": 12478.0
+   },
+   "e2e_ms": {
+    "p50": 55100.5,
+    "p95": 62833.0
+   },
+   "queue_ms": {
+    "p50": 45405.1,
+    "p95": 61962.5
+   },
+   "exec_ms": {
+    "p50": 121.9,
+    "p95": 152.4
+   },
+   "cache_hits": 0
+  }
+ ]
+}

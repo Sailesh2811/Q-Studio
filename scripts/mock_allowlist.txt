@@ -1,0 +1,31 @@
+# Exceptions to scripts/check_mocks.py. Format: `path  rule  # reason` (the reason is required).
+# Each entry is reviewed in docs/TRUTH_AUDIT.md; keep this list short.
+
+# E1: Braket is listed as unavailable with this reason; running on it raises BackendUnavailable.
+backend/qstudio_exec/qstudio_exec/braket.py  stub  # labelled-unavailable adapter, never reported as working (TRUTH_AUDIT E1)
+# Phase 2.5: Braket is Closed (never listed); these two name the stub only to say so.
+backend/qstudio_exec/qstudio_exec/base.py  stub  # CLOSED_BACKENDS: the reason Braket is not in this release (it is a stub)
+backend/qstudio_api/qstudio_api/closed.py  stub  # module docstring lists Braket among the closed features
+
+# E2: opt-in test harness: real transpilation + Runtime Sampler against Qiskit's local fake device.
+backend/qstudio_exec/qstudio_exec/ibm.py  fake-backend  # QSTUDIO_IBM_FAKE_BACKEND, opt-in and named in results (TRUTH_AUDIT E2)
+
+# aer_calibrated: noise model from IBM's calibration snapshot of a real device (shipped as a
+# "Fake*" class in qiskit-ibm-runtime); results name the device and the snapshot date.
+backend/qstudio_exec/qstudio_exec/aer.py  fake-backend  # real calibration snapshot, labelled with device + date (M3 compare)
+# QTD sdk:<name> targets (2026-11-23): the same snapshots as target descriptions, source.kind "sdk-snapshot",
+# with their calibration date and hash, and "does not run jobs" (docs/DECISIONS.md D12).
+backend/qstudio_api/qstudio_api/qtd.py  fake-backend  # SDK-shipped calibration snapshots, labelled sdk-snapshot with date and hash (D12)
+
+# Cloud mode (Phase 1.12): the settings module declares QSTUDIO_IBM_FAKE_BACKEND and refuses it in production.
+backend/qstudio_api/qstudio_api/settings.py  fake-backend  # names the dev-only switch to refuse it with QSTUDIO_ENV=production
+backend/qstudio_middleware/qstudio_middleware/profiles.py  fake-backend  # names the SDK's fake_provider backends: IBM's recorded calibration snapshots, labelled "snapshot shipped with the SDK, not live" (Phase 2.3, PLAN.md §15 C3)
+
+# Phase 2.5 M3: the hardware gate tells real QPUs from IBM's local fake devices (a fake is a simulator: never
+# gated, priced or approved as hardware), and the job poller reads both kinds of job status.
+backend/qstudio_api/qstudio_api/hardware.py  fake-backend  # is_hardware(): a local fake device is not billable hardware
+backend/qstudio_exec/qstudio_exec/hardware.py  fake-backend  # job-status words of real jobs and of local fake-device jobs
+
+# Extension system: the category mapper lists KEYWORDS (ai, llm, gpt, copilot...) to file an extension under the
+# 'AI Development Tools' category. It is a classifier regex, not an AI feature or a stub.
+backend/qstudio_ext/qstudio_ext/vsx/manifest.py  ai-feature  # keyword list that maps VS Code tags to the Studio category 'AI Development Tools'

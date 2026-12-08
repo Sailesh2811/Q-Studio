@@ -1,0 +1,118 @@
+{
+ "host": {
+  "cpu": "AMD Ryzen 7 170 with Radeon Graphics",
+  "cores": 16,
+  "memory_gib": 14.4,
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "python": "3.12.13"
+ },
+ "label": "api=4 workers=12 threads=1 async-ws",
+ "scenario": "runs",
+ "started": "2026-10-22T16:39:19",
+ "levels": [
+  {
+   "concurrency": 10,
+   "scenario": "runs",
+   "seconds": 45.1,
+   "completed": 2352,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 52.12,
+   "submit_ms": {
+    "p50": 20.1,
+    "p95": 29.9
+   },
+   "e2e_ms": {
+    "p50": 177.2,
+    "p95": 207.2
+   },
+   "queue_ms": {
+    "p50": 3.3,
+    "p95": 5.7
+   },
+   "exec_ms": {
+    "p50": 155.0,
+    "p95": 181.9
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 100,
+   "scenario": "runs",
+   "seconds": 46.2,
+   "completed": 2001,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 43.35,
+   "submit_ms": {
+    "p50": 732.0,
+    "p95": 2720.4
+   },
+   "e2e_ms": {
+    "p50": 1063.4,
+    "p95": 2983.2
+   },
+   "queue_ms": {
+    "p50": 8.7,
+    "p95": 369.5
+   },
+   "exec_ms": {
+    "p50": 212.7,
+    "p95": 268.3
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 500,
+   "scenario": "runs",
+   "seconds": 50.6,
+   "completed": 2289,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 45.28,
+   "submit_ms": {
+    "p50": 4056.5,
+    "p95": 16568.2
+   },
+   "e2e_ms": {
+    "p50": 4278.7,
+    "p95": 16801.2
+   },
+   "queue_ms": {
+    "p50": 5.6,
+    "p95": 115.1
+   },
+   "exec_ms": {
+    "p50": 207.8,
+    "p95": 254.5
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 1000,
+   "scenario": "runs",
+   "seconds": 59.1,
+   "completed": 2521,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 42.63,
+   "submit_ms": {
+    "p50": 9596.6,
+    "p95": 37194.9
+   },
+   "e2e_ms": {
+    "p50": 9911.6,
+    "p95": 37535.6
+   },
+   "queue_ms": {
+    "p50": 4.0,
+    "p95": 114.1
+   },
+   "exec_ms": {
+    "p50": 182.1,
+    "p95": 250.7
+   },
+   "cache_hits": 0
+  }
+ ]
+}

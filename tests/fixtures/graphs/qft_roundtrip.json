@@ -1,0 +1,15 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "Basis state through QFT then IQFT (coherent chain)",
+  "nodes": [
+    {"id": "prep", "type": "state_prep", "params": {"n": 4, "mode": "basis", "state": "1011"}},
+    {"id": "f", "type": "qft"},
+    {"id": "fi", "type": "iqft"},
+    {"id": "m", "type": "measure"}
+  ],
+  "edges": [
+    {"source": "prep", "sourcePort": "out", "target": "f", "targetPort": "in"},
+    {"source": "f", "sourcePort": "out", "target": "fi", "targetPort": "in"},
+    {"source": "fi", "sourcePort": "out", "target": "m", "targetPort": "in"}
+  ]
+}

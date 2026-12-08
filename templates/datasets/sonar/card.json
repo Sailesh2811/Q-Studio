@@ -1,0 +1,290 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "sonar",
+  "title": "Connectionist Bench (Sonar, Mines vs. Rocks)",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "physics",
+  "label": "object",
+  "summary": "208 sonar returns (energy in 60 frequency bands) bounced off a metal cylinder (mine) or a rock.",
+  "intended_use": "A small, high-dimensional binary task: compression and feature maps for quantum models.",
+  "limitations": "Very few rows for 60 features; easy to overfit.",
+  "biases": "Laboratory recordings of a few objects at varied angles.",
+  "provenance": "Gorman and Sejnowski, via the UCI Machine Learning Repository (dataset 151, sonar.all-data). R/M are written rock/mine.",
+  "source_url": "https://archive.ics.uci.edu/dataset/151/connectionist+bench+sonar+mines+vs+rocks",
+  "license_spdx": "CC-BY-4.0",
+  "citation_bibtex": "@misc{connectionist_bench_(sonar,_mines_vs._rocks)_151,\n  author       = {Sejnowski, Terry and Gorman, R.},\n  title        = {{Connectionist Bench (Sonar, Mines vs. Rocks)}},\n  year         = {1988},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C5T01Q}\n}",
+  "sha256": "1b626eb75912fa85418893ed7c544b874fe412078ae74c41baee9093bd22b9bf",
+  "authors": [
+    "Terry Sejnowski",
+    "R. Gorman"
+  ],
+  "doi": "10.24432/C5T01Q",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/151/connectionist+bench+sonar+mines+vs+rocks",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "1b626eb75912fa85418893ed7c544b874fe412078ae74c41baee9093bd22b9bf",
+      "bytes": 88877
+    }
+  ],
+  "schema": {
+    "rows": 208,
+    "columns": [
+      {
+        "name": "band_0",
+        "type": "double"
+      },
+      {
+        "name": "band_1",
+        "type": "double"
+      },
+      {
+        "name": "band_2",
+        "type": "double"
+      },
+      {
+        "name": "band_3",
+        "type": "double"
+      },
+      {
+        "name": "band_4",
+        "type": "double"
+      },
+      {
+        "name": "band_5",
+        "type": "double"
+      },
+      {
+        "name": "band_6",
+        "type": "double"
+      },
+      {
+        "name": "band_7",
+        "type": "double"
+      },
+      {
+        "name": "band_8",
+        "type": "double"
+      },
+      {
+        "name": "band_9",
+        "type": "double"
+      },
+      {
+        "name": "band_10",
+        "type": "double"
+      },
+      {
+        "name": "band_11",
+        "type": "double"
+      },
+      {
+        "name": "band_12",
+        "type": "double"
+      },
+      {
+        "name": "band_13",
+        "type": "double"
+      },
+      {
+        "name": "band_14",
+        "type": "double"
+      },
+      {
+        "name": "band_15",
+        "type": "double"
+      },
+      {
+        "name": "band_16",
+        "type": "double"
+      },
+      {
+        "name": "band_17",
+        "type": "double"
+      },
+      {
+        "name": "band_18",
+        "type": "double"
+      },
+      {
+        "name": "band_19",
+        "type": "double"
+      },
+      {
+        "name": "band_20",
+        "type": "double"
+      },
+      {
+        "name": "band_21",
+        "type": "double"
+      },
+      {
+        "name": "band_22",
+        "type": "double"
+      },
+      {
+        "name": "band_23",
+        "type": "double"
+      },
+      {
+        "name": "band_24",
+        "type": "double"
+      },
+      {
+        "name": "band_25",
+        "type": "double"
+      },
+      {
+        "name": "band_26",
+        "type": "double"
+      },
+      {
+        "name": "band_27",
+        "type": "double"
+      },
+      {
+        "name": "band_28",
+        "type": "double"
+      },
+      {
+        "name": "band_29",
+        "type": "double"
+      },
+      {
+        "name": "band_30",
+        "type": "double"
+      },
+      {
+        "name": "band_31",
+        "type": "double"
+      },
+      {
+        "name": "band_32",
+        "type": "double"
+      },
+      {
+        "name": "band_33",
+        "type": "double"
+      },
+      {
+        "name": "band_34",
+        "type": "double"
+      },
+      {
+        "name": "band_35",
+        "type": "double"
+      },
+      {
+        "name": "band_36",
+        "type": "double"
+      },
+      {
+        "name": "band_37",
+        "type": "double"
+      },
+      {
+        "name": "band_38",
+        "type": "double"
+      },
+      {
+        "name": "band_39",
+        "type": "double"
+      },
+      {
+        "name": "band_40",
+        "type": "double"
+      },
+      {
+        "name": "band_41",
+        "type": "double"
+      },
+      {
+        "name": "band_42",
+        "type": "double"
+      },
+      {
+        "name": "band_43",
+        "type": "double"
+      },
+      {
+        "name": "band_44",
+        "type": "double"
+      },
+      {
+        "name": "band_45",
+        "type": "double"
+      },
+      {
+        "name": "band_46",
+        "type": "double"
+      },
+      {
+        "name": "band_47",
+        "type": "double"
+      },
+      {
+        "name": "band_48",
+        "type": "double"
+      },
+      {
+        "name": "band_49",
+        "type": "double"
+      },
+      {
+        "name": "band_50",
+        "type": "double"
+      },
+      {
+        "name": "band_51",
+        "type": "double"
+      },
+      {
+        "name": "band_52",
+        "type": "double"
+      },
+      {
+        "name": "band_53",
+        "type": "double"
+      },
+      {
+        "name": "band_54",
+        "type": "double"
+      },
+      {
+        "name": "band_55",
+        "type": "double"
+      },
+      {
+        "name": "band_56",
+        "type": "double"
+      },
+      {
+        "name": "band_57",
+        "type": "double"
+      },
+      {
+        "name": "band_58",
+        "type": "double"
+      },
+      {
+        "name": "band_59",
+        "type": "double"
+      },
+      {
+        "name": "object",
+        "type": "string"
+      }
+    ]
+  },
+  "qubits": 60
+}

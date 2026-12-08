@@ -1,0 +1,42 @@
+schema: qstudio-graph/v0.2
+name: QML · learn a rule, then search
+description: 'A quantum classifier (VQC) learns a rule from examples: "qubits 0 and 1 are both 1". Its
+  decisions become Grover''s oracle, and Grover finds every state the trained model accepts; the decoder
+  reads them as integers (3 and 7).'
+nodes:
+  agent:
+    type: vqc
+    params:
+      dataset:
+        bits: [0, 1]
+        rule: all_ones
+      max_iters: 150
+      n: 3
+      reps: 2
+  decide:
+    type: classifier_to_oracle
+    params:
+      n: 3
+  search:
+    type: grover
+    params:
+      n: 3
+  m:
+    type: measure
+  decode:
+    type: bitstring_to_int
+edges:
+  dataflow:
+  - agent.weights -> decide.weights
+  - decide.num_solutions -> search.num_solutions
+  - m.counts -> decode.counts
+  invoke:
+  - decide.oracle -> search.oracle
+  measure:
+  - search.out -> m.in
+layout:
+  agent: [0, 40]
+  decide: [290, 40]
+  search: [580, 40]
+  m: [870, 60]
+  decode: [1130, 60]

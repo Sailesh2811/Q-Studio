@@ -1,0 +1,242 @@
+{
+ "backends": [
+  {
+   "kind": "simulator",
+   "name": "aer_calibrated",
+   "sdk": "qiskit"
+  },
+  {
+   "kind": "simulator",
+   "name": "aer_noisy",
+   "sdk": "qiskit"
+  },
+  {
+   "kind": "simulator",
+   "name": "aer_shots",
+   "sdk": "qiskit"
+  },
+  {
+   "kind": "simulator",
+   "name": "aer_statevector",
+   "sdk": "qiskit"
+  },
+  {
+   "kind": "qpu",
+   "name": "ibm_runtime",
+   "sdk": "qiskit"
+  },
+  {
+   "kind": "simulator",
+   "name": "menos",
+   "sdk": "qiskit"
+  },
+  {
+   "kind": "simulator",
+   "name": "pennylane_default",
+   "sdk": "pennylane"
+  },
+  {
+   "kind": "simulator",
+   "name": "pennylane_lightning",
+   "sdk": "pennylane"
+  }
+ ],
+ "batteries": {
+  "billing": {
+   "beta": true,
+   "charge": true
+  },
+  "qpu": {
+   "platform_fee": 0.2,
+   "usd_per_battery": 0.1,
+   "vendors": {
+    "ibm_runtime": {
+     "estimate_seconds": {
+      "per_execution": 0.00035,
+      "per_job": 2.0
+     },
+     "price_per_second_usd": 1.6,
+     "price_per_shot_usd": null,
+     "price_per_task_usd": null,
+     "source": "https://www.ibm.com/quantum/pricing, Pay-As-You-Go list price, read 2026-11-02"
+    }
+   }
+  },
+  "rates": {
+   "gpu_second": 0.05,
+   "simulator_second": 0.01,
+   "storage_gb_month": 0.5
+  },
+  "spend": {
+   "alerts": [
+    50,
+    80,
+    100
+   ],
+   "confirm_qpu_above": 1.0,
+   "low_fraction": 0.2
+  }
+ },
+ "instances": {
+  "driver": "local-docker",
+  "environments": [
+   "development",
+   "staging",
+   "production"
+  ],
+  "max_replicas": 3,
+  "max_running_instances": 5,
+  "network": "qstudio-instances",
+  "rate_limit_per_minute": 120,
+  "sizes": {
+   "large": {
+    "batteries_per_hour": 2.0,
+    "cpus": 2.0,
+    "max_jobs": 8,
+    "memory_mb": 3072,
+    "simulation": {
+     "memory_budget_mb": 1536,
+     "time_budget_s": 300
+    }
+   },
+   "medium": {
+    "batteries_per_hour": 1.0,
+    "cpus": 1.0,
+    "max_jobs": 4,
+    "memory_mb": 1536,
+    "simulation": {
+     "memory_budget_mb": 768,
+     "time_budget_s": 120
+    }
+   },
+   "small": {
+    "batteries_per_hour": 0.5,
+    "cpus": 0.5,
+    "max_jobs": 2,
+    "memory_mb": 768,
+    "simulation": {
+     "memory_budget_mb": 384,
+     "time_budget_s": 60
+    }
+   }
+  },
+  "sleep_after_minutes": 10,
+  "sync_timeout_s": 30,
+  "wake_timeout_s": 60
+ },
+ "plans": {
+  "boosts": {
+   "levels": [
+    {
+     "batteries": 10,
+     "level": 1,
+     "perks": {
+      "concurrent_runs": 2,
+      "history_days": 30
+     }
+    },
+    {
+     "batteries": 50,
+     "level": 2,
+     "perks": {
+      "concurrent_runs": 6,
+      "history_days": 90,
+      "priority_queue": true
+     }
+    },
+    {
+     "batteries": 200,
+     "level": 3,
+     "perks": {
+      "concurrent_runs": 15,
+      "history_days": 365,
+      "priority_queue": true
+     }
+    }
+   ],
+   "window_days": 30
+  },
+  "default_plan": "free",
+  "local_plan": "team",
+  "plans": {
+   "free": {
+    "color": "#8A8F98",
+    "name": "Free",
+    "perks": {
+     "concurrent_runs": 2,
+     "cosmetics": [],
+     "history_days": 14,
+     "max_upload_mb": 200,
+     "priority_queue": false,
+     "private_library": false,
+     "qpu": false,
+     "seats": 1,
+     "sim_frames_stored": 200,
+     "sim_grid_cells": 16384,
+     "sim_max_steps": 200000,
+     "sim_qubits": 20,
+     "storage_limit_gb": 2
+    },
+    "recharge": 10,
+    "rollover_cap": 10,
+    "storage_quota_gb": 1
+   },
+   "pro": {
+    "color": "#7B5CFA",
+    "name": "Pro",
+    "perks": {
+     "concurrent_runs": 6,
+     "cosmetics": [
+      "badge",
+      "ring",
+      "canvas_themes",
+      "node_colors",
+      "share_accent"
+     ],
+     "history_days": 180,
+     "max_upload_mb": 4096,
+     "priority_queue": false,
+     "private_library": true,
+     "qpu": true,
+     "seats": 1,
+     "sim_frames_stored": 1000,
+     "sim_grid_cells": 65536,
+     "sim_max_steps": 1000000,
+     "sim_qubits": 30,
+     "storage_limit_gb": 50
+    },
+    "recharge": 100,
+    "rollover_cap": 200,
+    "storage_quota_gb": 10
+   },
+   "team": {
+    "color": "#2BB5A0",
+    "name": "Team",
+    "perks": {
+     "concurrent_runs": 20,
+     "cosmetics": [
+      "badge",
+      "ring",
+      "canvas_themes",
+      "node_colors",
+      "share_accent"
+     ],
+     "history_days": 365,
+     "max_upload_mb": 20480,
+     "priority_queue": true,
+     "private_library": true,
+     "qpu": true,
+     "seats": 50,
+     "sim_frames_stored": 1000,
+     "sim_grid_cells": 262144,
+     "sim_max_steps": 5000000,
+     "sim_qubits": 63,
+     "storage_limit_gb": 500
+    },
+    "recharge": 500,
+    "rollover_cap": 1000,
+    "storage_quota_gb": 100
+   }
+  }
+ }
+}

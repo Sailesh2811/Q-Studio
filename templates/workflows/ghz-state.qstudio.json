@@ -1,0 +1,50 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "GHZ state",
+  "description": "Prepares a 4-qubit GHZ state: every shot reads 0000 or 1111.",
+  "id": "ghz-state",
+  "version": "1.0.0",
+  "demonstrates": "A GHZ state: all zeros or all ones, never in between.",
+  "tags": ["state", "benchmark", "phase-2.2"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "GHZ state",
+    "nodes": [
+      {
+        "id": "ghz",
+        "type": "ghz",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "ghz.out->m.in",
+        "source": "ghz",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "ghz": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 300,
+      "y": 60
+    }
+  }
+}

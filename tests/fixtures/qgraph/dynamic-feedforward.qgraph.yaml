@@ -1,0 +1,39 @@
+schema: qstudio-graph/v0.2
+name: Dynamic circuit · feed-forward
+description: A mid-circuit measurement drives a classically controlled X inside the same circuit.
+nodes:
+  prep:
+    type: state_prep
+    params:
+      mode: basis
+      n: 2
+      state: '01'
+  mid:
+    type: mid_measure
+    params:
+      n: 2
+      qubits: [0]
+  cond:
+    type: conditional
+    params:
+      n: 2
+      ops:
+      - op: x
+        q: [1]
+      value: 1
+  m:
+    type: measure
+    params: {}
+edges:
+  dataflow:
+  - mid.bits -> cond.bits
+  compose:
+  - mid.out -> cond.in
+  measure:
+  - prep.out -> mid.in
+  - cond.out -> m.in
+layout:
+  prep: [0, 40]
+  mid: [290, 40]
+  cond: [580, 40]
+  m: [870, 60]

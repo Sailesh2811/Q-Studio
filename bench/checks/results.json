@@ -1,0 +1,45 @@
+{
+  "repeats": 5,
+  "backend": "menos",
+  "median_ms": {
+    "grover-search": {
+      "none": {
+        "total": 0.2
+      },
+      "cold": {
+        "total": 11.5,
+        "checks": 10.6
+      },
+      "cached": {
+        "total": 3.0,
+        "checks": 1.7
+      }
+    },
+    "qml-vqc-iris": {
+      "none": {
+        "total": 0.9
+      },
+      "cold": {
+        "total": 5.8,
+        "checks": 2.8
+      },
+      "cached": {
+        "total": 4.7,
+        "checks": 2.8
+      }
+    },
+    "qaoa-maxcut": {
+      "none": {
+        "total": 0.5
+      },
+      "cold": {
+        "total": 3.7,
+        "checks": 2.4
+      },
+      "cached": {
+        "total": 3.7,
+        "checks": 1.7
+      }
+    }
+  }
+}

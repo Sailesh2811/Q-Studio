@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "label": "before 1.6 (in-stage loop), Aer statevector",
+   "commit": "8c05025",
+   "backend": "aer_statevector",
+   "case": "VQE H2 (2 qubits, 100 iterations)",
+   "ms": 183.9,
+   "iterations": 100,
+   "evaluations": 100,
+   "ms_per_iteration": 1.84,
+   "value": -1.8572750299647927
+  },
+  {
+   "label": "before 1.6 (in-stage loop), Aer statevector",
+   "commit": "8c05025",
+   "backend": "aer_statevector",
+   "case": "VQC (4 qubits, 16 samples, 60 iterations)",
+   "ms": 1057.6,
+   "iterations": 60,
+   "evaluations": 60,
+   "ms_per_iteration": 17.63,
+   "value": 0.22654735211715915
+  },
+  {
+   "label": "M2 (in-stage loop, one MENOS run per Pauli term), MENOS",
+   "commit": "60ca5f5",
+   "backend": "menos",
+   "case": "VQE H2 (2 qubits, 100 iterations)",
+   "ms": 162.1,
+   "iterations": 100,
+   "evaluations": 100,
+   "ms_per_iteration": 1.62,
+   "value": -1.8572750299647927
+  },
+  {
+   "label": "M2 (in-stage loop, one MENOS run per Pauli term), MENOS",
+   "commit": "60ca5f5",
+   "backend": "menos",
+   "case": "VQC (4 qubits, 16 samples, 60 iterations)",
+   "ms": 888.3,
+   "iterations": 60,
+   "evaluations": 60,
+   "ms_per_iteration": 14.8,
+   "value": 0.23276682973255247
+  },
+  {
+   "label": "M3 executor, MENOS",
+   "commit": "60ca5f5+uncommitted",
+   "backend": "menos",
+   "case": "VQE H2 (2 qubits, 100 iterations)",
+   "ms": 127.6,
+   "iterations": 100,
+   "evaluations": 100,
+   "ms_per_iteration": 1.28,
+   "value": -1.8572750299647922
+  },
+  {
+   "label": "M3 executor, MENOS",
+   "commit": "60ca5f5+uncommitted",
+   "backend": "menos",
+   "case": "VQC (4 qubits, 16 samples, 60 iterations)",
+   "ms": 898.3,
+   "iterations": 60,
+   "evaluations": 60,
+   "ms_per_iteration": 14.97,
+   "value": 0.23276682973255247
+  },
+  {
+   "label": "M3 executor, Aer statevector",
+   "commit": "60ca5f5+uncommitted",
+   "backend": "aer_statevector",
+   "case": "VQE H2 (2 qubits, 100 iterations)",
+   "ms": 187.0,
+   "iterations": 100,
+   "evaluations": 100,
+   "ms_per_iteration": 1.87,
+   "value": -1.8572750299647927
+  },
+  {
+   "label": "M3 executor, Aer statevector",
+   "commit": "60ca5f5+uncommitted",
+   "backend": "aer_statevector",
+   "case": "VQC (4 qubits, 16 samples, 60 iterations)",
+   "ms": 1081.9,
+   "iterations": 60,
+   "evaluations": 60,
+   "ms_per_iteration": 18.03,
+   "value": 0.22654735211715915
+  }
+ ],
+ "when": "2026-10-23T06:05:53+0530"
+}

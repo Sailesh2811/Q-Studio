@@ -1,0 +1,70 @@
+{
+  "id": "teleportation",
+  "label": "Teleportation",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "protocol",
+  "description": "Sends an arbitrary one-qubit state with a Bell pair, two measured bits and real feed-forward corrections; checks itself (P(0) after undoing the state is the fidelity).",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "fidelity",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "theta": {
+        "type": "number",
+        "default": 1.1,
+        "description": "Polar angle of the state sent"
+      },
+      "phi": {
+        "type": "number",
+        "default": 0.7,
+        "description": "Phase of the state sent"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:Teleportation"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/teleportation",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "protocol",
+      "dynamic"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "M. A. Nielsen, I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (10th anniversary ed.)",
+        "doi": "10.1017/CBO9780511976667",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "teleportation.fidelity_one",
+    "tolerance": "fidelity 1 in every shot (dynamic circuit on Aer)",
+    "limits": "Needs mid-circuit measurement and classical feed-forward (dynamic circuits); a backend without them cannot run it.",
+    "docs": "/components/teleportation"
+  },
+  "registers": {
+    "q": 3
+  }
+}

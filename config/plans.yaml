@@ -1,0 +1,90 @@
+# Plans and perks. Plans are assigned by a platform admin (no payments yet).
+# Every perk below is enforced by the API; cosmetic perks are what a user
+# may switch on in their profile.
+
+default_plan: free
+# The single local user when authentication is off (QSTUDIO_AUTH=off): your
+# own machine, so it starts with everything; change it on the Batteries page.
+local_plan: team
+# The simulation perks (sim_grid_cells, sim_max_steps, sim_frames_stored) narrow the server caps in
+# config/multiphysics.yaml (multiphysics); the limit in force is min(perk, cap). Chosen in Phase 2.0 from
+# the M9 measurements (docs/multiphysics/PLAN.md, "Plan perks as wired"): Free's 200,000 steps hold
+# every measured steady state of the flagship templates' grids (at most 141,400) and cost at most
+# ~234-560 CPU s at 128²; Team's frames stay at the server's 1,000 (the frames memory_mb was measured at).
+
+plans:
+  free:
+    name: Free
+    color: "#8A8F98"
+    recharge: 10            # batteries added each billing month
+    rollover_cap: 10        # unused charge carried into the next month, at most
+    storage_quota_gb: 1
+    perks:
+      sim_qubits: 20        # widest circuit on a simulator
+      concurrent_runs: 2    # queued + running at once, per org
+      private_library: false
+      qpu: false            # real-QPU backends
+      history_days: 14
+      max_upload_mb: 200     # largest single dataset upload
+      storage_limit_gb: 2    # hard cap on stored datasets and artifacts (above storage_quota_gb is metered)
+      seats: 1              # members per org
+      priority_queue: false
+      sim_grid_cells: 16384     # largest nx·ny of a simulation (128²); min(this, multiphysics.max_grid_cells)
+      sim_max_steps: 200000     # most solver steps per run; min(this, multiphysics.max_steps)
+      sim_frames_stored: 200   # most frames kept per run; min(this, multiphysics.frames.max)
+      cosmetics: []
+  pro:
+    name: Pro
+    color: "#7B5CFA"
+    recharge: 100
+    rollover_cap: 200
+    storage_quota_gb: 10
+    perks:
+      sim_qubits: 30
+      concurrent_runs: 6
+      private_library: true
+      qpu: true
+      history_days: 180
+      max_upload_mb: 4096    # largest single dataset upload
+      storage_limit_gb: 50   # hard cap on stored datasets and artifacts (above storage_quota_gb is metered)
+      seats: 1
+      priority_queue: false
+      sim_grid_cells: 65536     # largest nx·ny of a simulation (256²); min(this, multiphysics.max_grid_cells)
+      sim_max_steps: 1000000     # most solver steps per run; min(this, multiphysics.max_steps)
+      sim_frames_stored: 1000   # most frames kept per run; min(this, multiphysics.frames.max)
+      cosmetics: [badge, ring, canvas_themes, node_colors, share_accent]
+  team:
+    name: Team
+    color: "#2BB5A0"
+    recharge: 500
+    rollover_cap: 1000
+    storage_quota_gb: 100
+    perks:
+      sim_qubits: 63
+      concurrent_runs: 20
+      private_library: true
+      qpu: true
+      history_days: 365
+      max_upload_mb: 20480   # largest single dataset upload
+      storage_limit_gb: 500  # hard cap on stored datasets and artifacts (above storage_quota_gb is metered)
+      seats: 50
+      priority_queue: true
+      sim_grid_cells: 262144     # largest nx·ny of a simulation (512²); min(this, multiphysics.max_grid_cells)
+      sim_max_steps: 5000000     # most solver steps per run; min(this, multiphysics.max_steps)
+      sim_frames_stored: 1000   # most frames kept per run; min(this, multiphysics.frames.max)
+      cosmetics: [badge, ring, canvas_themes, node_colors, share_accent]
+
+# Boosting a team workspace: members move batteries into it. Batteries given
+# in the last window_days decide its level; levels add to the plan's perks.
+boosts:
+  window_days: 30
+  levels:
+    - level: 1
+      batteries: 10
+      perks: {concurrent_runs: 2, history_days: 30}
+    - level: 2
+      batteries: 50
+      perks: {concurrent_runs: 6, history_days: 90, priority_queue: true}
+    - level: 3
+      batteries: 200
+      perks: {concurrent_runs: 15, history_days: 365, priority_queue: true}

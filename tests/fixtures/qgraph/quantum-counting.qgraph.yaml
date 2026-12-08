@@ -1,0 +1,12 @@
+schema: qstudio-graph/v0.2
+name: Quantum counting
+description: Counts the marked items (1 of 4) by phase estimation of the Grover iterate.
+nodes:
+  count:
+    type: quantum_counting
+    params:
+      marked: ['10']
+      n: 2
+      t: 4
+layout:
+  count: [0, 60]

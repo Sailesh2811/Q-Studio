@@ -1,0 +1,280 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.editor-tools",
+  "version": "1.0.0",
+  "engines": {
+    "qaulium-studio": ">=0.9.0-beta.1 <1",
+    "qaulium-sdk": ">=0.2 <1"
+  },
+  "displayName": "Editor Tools",
+  "description": "Snippets for Python, OpenQASM 3 and Markdown cells, formatters that never change what a program means, and cheap, accurate linters for Python and OpenQASM.",
+  "publisher": "Qaulium AI",
+  "categories": [
+    "Snippets",
+    "Formatters",
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onFileType:python",
+    "onFileType:qasm",
+    "onFileType:markdown"
+  ],
+  "permissions": [],
+  "python": {
+    "path": "python"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "qaulium.editor-tools.format-python",
+        "title": "Format Python",
+        "category": "Editor Tools",
+        "run": {
+          "kind": "service",
+          "function": "editor_tools.main:format_python"
+        }
+      },
+      {
+        "id": "qaulium.editor-tools.format-qasm",
+        "title": "Format OpenQASM",
+        "category": "Editor Tools",
+        "run": {
+          "kind": "service",
+          "function": "editor_tools.main:format_qasm"
+        }
+      },
+      {
+        "id": "qaulium.editor-tools.format-markdown",
+        "title": "Format Markdown",
+        "category": "Editor Tools",
+        "run": {
+          "kind": "service",
+          "function": "editor_tools.main:format_markdown"
+        }
+      },
+      {
+        "id": "qaulium.editor-tools.lint-python",
+        "title": "Lint Python",
+        "category": "Editor Tools",
+        "run": {
+          "kind": "service",
+          "function": "editor_tools.main:lint_python_text"
+        }
+      },
+      {
+        "id": "qaulium.editor-tools.lint-qasm",
+        "title": "Lint OpenQASM",
+        "category": "Editor Tools",
+        "run": {
+          "kind": "service",
+          "function": "editor_tools.main:lint_qasm_text"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "id": "qaulium.editor-tools.py-qiskit-circuit",
+        "language": "python",
+        "prefix": "qk-circuit",
+        "title": "Qiskit circuit skeleton",
+        "description": "A QuantumCircuit with registers, gates and measurement",
+        "body": "from qiskit import QuantumCircuit\n\nn = ${1:2}\n${2:qc} = QuantumCircuit(n, n)\n${3:# gates here}\n${2}.measure(range(n), range(n))\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-bell-pair",
+        "language": "python",
+        "prefix": "qk-bell",
+        "title": "Bell pair (Qiskit)",
+        "description": "Two qubits, H then CX, measured",
+        "body": "from qiskit import QuantumCircuit\n\n${1:qc} = QuantumCircuit(2, 2)\n${1}.h(0)\n${1}.cx(0, 1)\n${1}.measure([0, 1], [0, 1])\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-grover-oracle",
+        "language": "python",
+        "prefix": "qk-grover-oracle",
+        "title": "Grover oracle skeleton",
+        "description": "Phase oracle that flips the sign of one marked basis state",
+        "body": "from qiskit import QuantumCircuit\n\n\ndef ${1:oracle}(n: int, marked: str = \"${2:101}\") -> QuantumCircuit:\n    \"\"\"Phase oracle: flips the sign of |marked> (Qiskit order, rightmost bit is qubit 0).\"\"\"\n    qc = QuantumCircuit(n, name=\"${1}\")\n    zeros = [i for i, bit in enumerate(reversed(marked)) if bit == \"0\"]\n    for i in zeros:\n        qc.x(i)\n    qc.h(n - 1)\n    qc.mcx(list(range(n - 1)), n - 1)\n    qc.h(n - 1)\n    for i in zeros:\n        qc.x(i)\n    return qc\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-grover-diffuser",
+        "language": "python",
+        "prefix": "qk-grover-diffuser",
+        "title": "Grover diffuser",
+        "description": "The inversion-about-the-mean step",
+        "body": "from qiskit import QuantumCircuit\n\n\ndef ${1:diffuser}(n: int) -> QuantumCircuit:\n    qc = QuantumCircuit(n, name=\"${1}\")\n    qc.h(range(n))\n    qc.x(range(n))\n    qc.h(n - 1)\n    qc.mcx(list(range(n - 1)), n - 1)\n    qc.h(n - 1)\n    qc.x(range(n))\n    qc.h(range(n))\n    return qc\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-pennylane-qnode",
+        "language": "python",
+        "prefix": "pl-qnode",
+        "title": "PennyLane QNode",
+        "description": "A device and a QNode returning an expectation value",
+        "body": "import pennylane as qml\n\ndev = qml.device(\"${1:default.qubit}\", wires=${2:2})\n\n\n@qml.qnode(dev)\ndef ${3:circuit}(${4:theta}):\n    qml.Hadamard(wires=0)\n    qml.RY(${4}, wires=1)\n    qml.CNOT(wires=[0, 1])\n    return qml.expval(qml.PauliZ(${5:0}))\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-param-sweep",
+        "language": "python",
+        "prefix": "qk-sweep",
+        "title": "Parameter sweep loop",
+        "description": "Evaluate a function over a range of angles",
+        "body": "import numpy as np\n\nresults = []\nfor ${1:theta} in np.linspace(${2:0}, ${3:2 * np.pi}, ${4:21}):\n    value = ${5:evaluate}(${1})\n    results.append((${1}, value))\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-menos-run",
+        "language": "python",
+        "prefix": "menos-run",
+        "title": "Run on MENOS",
+        "description": "Run a circuit on MENOS and read the counts and the plan",
+        "body": "from qaulium_sdk import engine\n\nresult = engine.run(${1:qc}, shots=${2:1024}, seed=${3:7})\ncounts = result[\"counts\"]\nprint(result[\"method\"], result[\"plan\"])\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-aer-run",
+        "language": "python",
+        "prefix": "aer-run",
+        "title": "Run on Aer",
+        "description": "Transpile and run a circuit on the Aer simulator",
+        "body": "from qiskit import transpile\nfrom qiskit_aer import AerSimulator\n\nbackend = AerSimulator()\njob = backend.run(transpile(${1:qc}, backend), shots=${2:1024})\ncounts = job.result().get_counts()\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-counts",
+        "language": "python",
+        "prefix": "qk-counts",
+        "title": "Measurement counts handling",
+        "description": "Normalise counts to probabilities and list the most likely outcomes",
+        "body": "total = sum(${1:counts}.values())\nprobabilities = {bits: n / total for bits, n in ${1}.items()}\nfor bits, p in sorted(probabilities.items(), key=lambda kv: kv[1], reverse=True)[:${2:5}]:\n    print(f\"{bits}  {p:.4f}\")\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.py-vqe-loop",
+        "language": "python",
+        "prefix": "qk-vqe",
+        "title": "VQE loop",
+        "description": "Minimise an energy function over circuit parameters",
+        "body": "import numpy as np\nfrom scipy.optimize import minimize\n\nhistory = []\n\n\ndef energy(params):\n    value = ${1:expectation}(params)\n    history.append(value)\n    return value\n\n\nx0 = np.random.default_rng(${2:0}).uniform(0, 2 * np.pi, size=${3:4})\nresult = minimize(energy, x0, method=\"${4:COBYLA}\", options={\"maxiter\": ${5:100}})\nprint(result.fun, result.x)\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.qasm-header",
+        "language": "qasm",
+        "prefix": "qasm-header",
+        "title": "OpenQASM 3 header and registers",
+        "description": "Version, include, qubit and bit registers",
+        "body": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n\nqubit[${1:2}] ${2:q};\nbit[${1}] ${3:c};\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.qasm-bell",
+        "language": "qasm",
+        "prefix": "qasm-bell",
+        "title": "OpenQASM 3 Bell pair",
+        "description": "A complete Bell pair program",
+        "body": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.qasm-qft",
+        "language": "qasm",
+        "prefix": "qasm-qft",
+        "title": "OpenQASM 3 QFT block",
+        "description": "Quantum Fourier transform as a gate over three qubits",
+        "body": "gate qft3 a, b, c {\n    h a;\n    ctrl @ p(pi / 2) b, a;\n    ctrl @ p(pi / 4) c, a;\n    h b;\n    ctrl @ p(pi / 2) c, b;\n    h c;\n    swap a, c;\n}\nqft3 ${1:q[0]}, ${2:q[1]}, ${3:q[2]};\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.qasm-gate-def",
+        "language": "qasm",
+        "prefix": "qasm-gate",
+        "title": "OpenQASM 3 gate definition",
+        "description": "Define a gate with angle parameters and qubit arguments",
+        "body": "gate ${1:mygate}(${2:theta}) ${3:a}, ${4:b} {\n    rz(${2}) ${3};\n    cx ${3}, ${4};\n}\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.qasm-for",
+        "language": "qasm",
+        "prefix": "qasm-for",
+        "title": "OpenQASM 3 for loop",
+        "description": "Loop over a range of qubit indexes",
+        "body": "for int ${1:i} in [0:${2:n} - 1] {\n    ${3:h} q[${1}];\n}\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.qasm-measure",
+        "language": "qasm",
+        "prefix": "qasm-measure",
+        "title": "OpenQASM 3 measure",
+        "description": "Measure a qubit register into a bit register",
+        "body": "${1:c} = measure ${2:q};\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.qasm-if",
+        "language": "qasm",
+        "prefix": "qasm-if",
+        "title": "OpenQASM 3 conditional",
+        "description": "Apply a gate when a classical bit is set",
+        "body": "if (${1:c[0]} == 1) {\n    ${2:x} q[1];\n}\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.md-title-summary",
+        "language": "markdown",
+        "prefix": "md-title",
+        "title": "Notebook title and summary",
+        "description": "Title, one-sentence summary and the key facts of an experiment",
+        "body": "# ${1:Title}\n\n${2:One sentence on what this notebook shows.}\n\n- **Circuit:** ${3:name}\n- **Backend:** ${4:MENOS}\n- **Shots:** ${5:1024}\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.md-results-table",
+        "language": "markdown",
+        "prefix": "md-results",
+        "title": "Results table",
+        "description": "A table of outcomes with their probabilities",
+        "body": "| ${1:Outcome} | ${2:Counts} | ${3:Probability} |\n| --- | ---: | ---: |\n| ${4:00} | ${5:0} | ${6:0.0} |\n| ${7:11} | ${8:0} | ${9:0.0} |\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.md-equation",
+        "language": "markdown",
+        "prefix": "md-equation",
+        "title": "Equation block",
+        "description": "A display equation",
+        "body": "$$\n\\hat{H} = ${1:-J} \\sum_i Z_i Z_{i+1} + ${2:h} \\sum_i X_i\n$$\n${}"
+      },
+      {
+        "id": "qaulium.editor-tools.md-observations",
+        "language": "markdown",
+        "prefix": "md-observations",
+        "title": "Observations and next steps",
+        "description": "What was seen, what it means, what to try next",
+        "body": "## ${1:Observations}\n\n${2:What the results show.}\n\n## Next steps\n\n1. ${3:First thing to try}\n2. ${4:Second thing to try}\n${}"
+      }
+    ],
+    "formatters": [
+      {
+        "id": "qaulium.editor-tools.fmt-python",
+        "title": "Python (whitespace only)",
+        "language": "python",
+        "command": "qaulium.editor-tools.format-python"
+      },
+      {
+        "id": "qaulium.editor-tools.fmt-qasm",
+        "title": "OpenQASM",
+        "language": "qasm",
+        "command": "qaulium.editor-tools.format-qasm"
+      },
+      {
+        "id": "qaulium.editor-tools.fmt-markdown",
+        "title": "Markdown",
+        "language": "markdown",
+        "command": "qaulium.editor-tools.format-markdown"
+      }
+    ],
+    "linters": [
+      {
+        "id": "qaulium.editor-tools.lint-python",
+        "title": "Python syntax and imports",
+        "language": "python",
+        "command": "qaulium.editor-tools.lint-python"
+      },
+      {
+        "id": "qaulium.editor-tools.lint-qasm",
+        "title": "OpenQASM registers and gates",
+        "language": "qasm",
+        "command": "qaulium.editor-tools.lint-qasm"
+      }
+    ]
+  }
+}

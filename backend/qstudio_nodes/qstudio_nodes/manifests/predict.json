@@ -1,0 +1,59 @@
+{
+  "id": "predict",
+  "label": "Predict",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "engine": "hybrid",
+  "category": "compute",
+  "description": "A trained model's predictions (labels with class probabilities, or values) for every row of a Table's split.",
+  "inputs": [
+    {
+      "name": "model",
+      "kind": "Model"
+    },
+    {
+      "name": "data",
+      "kind": "Table"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "predictions",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "split": {
+        "enum": [
+          "test",
+          "val",
+          "train"
+        ],
+        "default": "test"
+      },
+      "replay_model_steps": {
+        "type": "boolean",
+        "default": false,
+        "description": "Apply the model's own recorded preprocessing to raw rows (a deployed predictor's input) instead of using the Table's steps."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:Predict"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/qml#predict",
+    "tags": [
+      "qml",
+      "hybrid",
+      "inference"
+    ]
+  }
+}

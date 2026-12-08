@@ -1,0 +1,83 @@
+{
+  "id": "hilbert_schmidt_test",
+  "label": "Hilbert–Schmidt test",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "Estimates |Tr(V^dagger U)|^2 / d^2 of two n-qubit unitaries from P(0...0) of a 2n-qubit circuit.",
+  "inputs": [
+    {
+      "name": "u",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true
+    },
+    {
+      "name": "v",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "overlap",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 1,
+        "description": "Qubits of U and V"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.circuits:HilbertSchmidtTest"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/hilbert_schmidt_test",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "utility"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "S. Khatri, R. LaRose, A. Poremba, L. Cincio, A. T. Sornborger, P. J. Coles, Quantum-assisted quantum compiling, Quantum 3, 140 (2019)",
+        "arxiv": "1807.00800",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "pennylane 0.45.1 qml.HilbertSchmidt",
+    "check": "hilbert_schmidt_test.matches_analytic",
+    "tolerance": "within 4 standard errors of |Tr(V^dagger U)|^2 / d^2 (20000 shots) for random 1- and 2-qubit pairs, and exactly 1 for V = U",
+    "limits": "V is applied complex-conjugated, gate by gate (sx and other gates without a conjugate in Studio's set are refused). 2n qubits; up to n = 10.",
+    "docs": "/components/hilbert_schmidt_test"
+  },
+  "registers": {
+    "a": "n",
+    "b": "n"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "ghz",
+  "label": "GHZ state",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "state",
+  "description": "(|0...0> + |1...1>)/sqrt(2) from |0...0>: a Hadamard and a CNOT chain.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 30,
+        "default": 3,
+        "description": "Qubits"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:GHZ"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/ghz",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "state"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "M. A. Nielsen, I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (10th anniversary ed.)",
+        "doi": "10.1017/CBO9780511976667",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "ghz.exact_state",
+    "tolerance": "statevector equal to the GHZ state (1e-9)",
+    "limits": "Prepares the state from |0...0> only.",
+    "docs": "/components/ghz"
+  }
+}

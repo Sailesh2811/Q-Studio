@@ -1,0 +1,11 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "Grover with built-in oracle",
+  "nodes": [
+    {"id": "search", "type": "grover", "params": {"n": 3, "marked": ["101"]}, "position": {"x": 0, "y": 0}},
+    {"id": "readout", "type": "measure", "position": {"x": 300, "y": 0}}
+  ],
+  "edges": [
+    {"id": "e1", "source": "search", "sourcePort": "out", "target": "readout", "targetPort": "in"}
+  ]
+}

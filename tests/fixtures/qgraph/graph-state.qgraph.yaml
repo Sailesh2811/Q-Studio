@@ -1,0 +1,22 @@
+schema: qstudio-graph/v0.2
+name: Graph state
+description: Prepares the stabilizer state of a 4-cycle; in the Z basis every outcome is equally likely.
+nodes:
+  g:
+    type: graph_state
+    params:
+      edges:
+      - [0, 1]
+      - [1, 2]
+      - [2, 3]
+      - [3, 0]
+      n: 4
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - g.out -> m.in
+layout:
+  g: [0, 60]
+  m: [300, 60]

@@ -1,0 +1,106 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Dynamic circuit · feed-forward",
+  "description": "A mid-circuit measurement drives a classically controlled X inside the same circuit.",
+  "id": "dynamic-feedforward",
+  "version": "1.0.0",
+  "demonstrates": "A mid-circuit measurement steering a later gate (a dynamic circuit).",
+  "tags": ["dynamic", "mid-circuit", "feed-forward"],
+  "qubits": 2,
+  "backends": ["aer_shots"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Dynamic circuit · feed-forward",
+    "nodes": [
+      {
+        "id": "prep",
+        "type": "state_prep",
+        "params": {
+          "n": 2,
+          "mode": "basis",
+          "state": "01"
+        }
+      },
+      {
+        "id": "mid",
+        "type": "mid_measure",
+        "params": {
+          "n": 2,
+          "qubits": [0]
+        }
+      },
+      {
+        "id": "cond",
+        "type": "conditional",
+        "params": {
+          "n": 2,
+          "value": 1,
+          "ops": [
+            {
+              "op": "x",
+              "q": [1]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "prep.out->mid.in",
+        "source": "prep",
+        "sourcePort": "out",
+        "target": "mid",
+        "targetPort": "in",
+        "kind": "measure"
+      },
+      {
+        "id": "mid.out->cond.in",
+        "source": "mid",
+        "sourcePort": "out",
+        "target": "cond",
+        "targetPort": "in",
+        "kind": "compose"
+      },
+      {
+        "id": "mid.bits->cond.bits",
+        "source": "mid",
+        "sourcePort": "bits",
+        "target": "cond",
+        "targetPort": "bits",
+        "kind": "dataflow"
+      },
+      {
+        "id": "cond.out->m.in",
+        "source": "cond",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "prep": {
+      "x": 0,
+      "y": 40
+    },
+    "mid": {
+      "x": 290,
+      "y": 40
+    },
+    "cond": {
+      "x": 580,
+      "y": 40
+    },
+    "m": {
+      "x": 870,
+      "y": 60
+    }
+  }
+}

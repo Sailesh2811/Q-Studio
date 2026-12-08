@@ -1,0 +1,20 @@
+schema: qstudio-graph/v0.2
+name: Physics · Mixing and reaction in a channel
+description: Liquid flows through a straight 2D channel. Baffle blocks on the walls make the flow weave.
+  At the inlet, a reactant enters through the lower half of the channel and clean liquid through the upper
+  half. The reactant spreads by diffusion and is carried by the flow, and it is consumed by a first-order
+  reaction. We report how well mixed the outlet is, how much reactant was converted, and the pressure
+  drop across the channel.
+nodes:
+  metrics:
+    type: field_metrics
+    params:
+      case:
+        Da: 1
+        Re: 10
+        Sc: 10
+        case: channel_reaction
+        estimate: gci-3grid
+        n: 32
+layout:
+  metrics: [0, 60]

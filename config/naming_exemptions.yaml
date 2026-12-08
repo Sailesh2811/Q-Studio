@@ -1,0 +1,95 @@
+# Reviewed exceptions to scripts/check_naming.py (docs/release/NAMING.md §5).
+#
+# Each entry allows one exact string in one file. A finding is allowed only when it lies inside an occurrence of
+# that string on its line; anything else in the same file still fails. An entry that matches nothing fails the
+# check, so remove it when the text goes. Keep a reason on every entry.
+exemptions:
+  # -- the database role's 1.0.0 name, where the rename (admin contract 2.0.0) is implemented, tested or documented
+  - path: contracts/admin_contract_v1.sql
+    string: qualium_admin_contract
+    reason: The generated admin contract 1.0.0, kept unchanged as the historic record of what shipped.
+  - path: contracts/admin_contract_v2.sql
+    string: "rolname = 'qualium_admin_contract'"
+    reason: Contract 2.0.0's rename guard must test for the 1.0.0 role.
+  - path: contracts/admin_contract_v2.sql
+    string: ALTER ROLE qualium_admin_contract RENAME TO qaulium_admin_contract
+    reason: Contract 2.0.0's rename guard renames the 1.0.0 role.
+  - path: backend/qstudio_api/qstudio_api/admin_contract/pg.py
+    string: OLD_ROLE = "qualium_admin_contract"
+    reason: The 1.0.0 role name, used only by the frozen migration step 1 and the rename guard.
+  - path: tests/unit/test_admin_contract.py
+    string: qualium_admin_contract
+    reason: Tests assert the rename guard's exact SQL and that the old name is never created or granted.
+  - path: docs/architecture/ADMIN_CONTRACT.md
+    string: "`qualium_admin_contract`"
+    reason: Documents the 1.0.0 role name and its rename in contract 2.0.0.
+  - path: docs/architecture/ADMIN_CONTRACT.md
+    string: ALTER ROLE qualium_admin_contract RENAME TO qaulium_admin_contract
+    reason: Documents the rename guard's statement.
+  - path: docs/release/COMPATIBILITY.md
+    string: "`qualium_admin_contract`"
+    reason: Records the breaking change of admin contract 2.0.0 (the role rename).
+  - path: CHANGELOG.md
+    string: "`qualium_admin_contract`"
+    reason: Announces the breaking change of admin contract 2.0.0 (the role rename).
+  - path: docs/phase2_2/PLAN.md
+    string: qualium_admin_contract
+    reason: The approved Phase 2.2 plan as written (history); the role it planned was renamed in contract 2.0.0.
+
+  # -- the admin repository's directory on disk (not renamed, by decision)
+  - path: docs/architecture/ADMIN_CONTRACT.md
+    string: "`qualium-admin`"
+    reason: The admin repository's directory name on disk.
+  - path: scripts/check_admin_separation.py
+    string: "``qualium-admin``"
+    reason: The admin repository's directory name on disk.
+  - path: docs/phase2_2/PLAN.md
+    string: qualium-admin
+    reason: Paths of the admin repository's directory in the Phase 2.2 plan (history; the directory keeps its name).
+  - path: docs/release/FEATURE_DISPOSITION.md
+    string: ../qualium-admin
+    reason: The admin repository's directory on disk.
+  - path: docs/release/INCIDENT_EXPOSED_KEY.md
+    string: "`qualium-admin`"
+    reason: The working trees that were searched, by their directory names (incident record).
+  - path: docs/release/RISK_REGISTER.md
+    string: ../qualium-admin
+    reason: The admin repository's directory on disk.
+  - path: docs/release/WORKTREE_ISOLATION.md
+    string: "`qualium-admin/`"
+    reason: The admin repository's directory on disk.
+
+  # -- recorded model replies (evaluation evidence: editing them would falsify the record)
+  - path: docs/multiphysics/AGENT_EVALS.md
+    string: Quantum AI Studio
+    reason: Verbatim replies of the model recorded in Phase 2.0/2.1 evaluations, under the product's former name.
+
+  # -- the naming decision itself
+  - path: docs/release/NAMING.md
+    string: Qualium
+    reason: The history section quotes the audit's counts of the misspelling.
+  - path: docs/release/NAMING.md
+    string: Quantum AI Studio
+    reason: The history section quotes the audit's counts and the proposal that was not adopted.
+  - path: docs/release/NAMING.md
+    string: "`qualium.ai`"
+    reason: The history section names the domain that is not ours, so readers know what to look for.
+  - path: docs/release/NAMING.md
+    string: "`../qualium-admin`"
+    reason: The admin repository's directory on disk.
+  - path: docs/release/PUSH_PLAN.md
+    string: cd qualium-admin
+    reason: The admin repository's directory on disk (the owner renames it; NAMING.md).
+  - path: docs/release/RELEASE_BRANCH_PLAN.md
+    string: "`qualium-admin/`"
+    reason: The admin repository's directory on disk (the owner renames it; NAMING.md).
+  - path: docs/release/RELEASE_BRANCH_PLAN.md
+    string: "`qualium-admin-rh`"
+    reason: The admin repository's Phase 2.5 worktree directory on disk.
+  # -- names that are not the product's name or a domain
+  - path: CLAUDE.md
+    string: "`../qualium-admin`"
+    reason: The admin app's checkout folder on disk is named this way; the text names a folder, not the product.
+  - path: desktop/electron-builder.yml
+    string: "appId: ai.qaulium.studio"
+    reason: A reverse-DNS application id (Windows AppUserModelID, Linux desktop id); changing it would split installed apps from their updates.

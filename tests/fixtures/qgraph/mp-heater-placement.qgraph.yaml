@@ -1,0 +1,115 @@
+schema: qstudio-graph/v0.2
+name: Physics · Heater placement (QAOA vs exhaustive)
+description: 'Setup: a closed square box of air is cooled along its right wall. Twelve places along the
+  floor and the left wall could each hold a heater, and we may switch on exactly three. Goal: keep a target
+  region in the middle of the box as close as possible to a set temperature. Model: we simulate the response
+  to every single heater and every pair, and fit a pairwise model of the objective. We turn the model
+  into a QUBO and solve it with QAOA on MENOS. Honest comparison: we compare against the true best placement,
+  found by simulating all 220 possible choices. The best placement, the QAOA pick and the brute-force
+  pick are then simulated once more with their frames kept, so each can be watched in the Simulation window.
+  At this size, exhaustive search is cheaper and exact. This template shows a measured, coupled pipeline,
+  not a quantum advantage.'
+nodes:
+  model_sweep:
+    type: field_metrics
+    params:
+      case:
+        Pr: 0.71
+        Ra: 10000
+        case: heater_placement
+        n: 16
+        steady_tolerance: 1.0e-08
+      sweep:
+        keep: [case, metrics, converged]
+        params:
+          case.active_sites:
+            subsets:
+              of: 12
+              sizes: [0, 1, 2]
+  qubo:
+    type: qubo_builder
+    params:
+      k: 3
+      metric: J
+      n: 12
+  qaoa:
+    type: qaoa_qubo
+    params:
+      max_iters: 100
+      mixer: x
+      optimizer: cobyla
+      p: 2
+      shots: 4096
+  classical:
+    type: qubo_classical
+    params:
+      seed: 7
+  truth_sweep:
+    type: field_metrics
+    params:
+      case:
+        Pr: 0.71
+        Ra: 10000
+        case: heater_placement
+        n: 16
+        steady_tolerance: 1.0e-08
+      sweep:
+        keep: [case, metrics, converged]
+        params:
+          case.active_sites:
+            subsets:
+              of: 12
+              sizes: [3]
+  rank:
+    type: placement_rank
+    params:
+      metric: J
+  sim_best:
+    type: field_metrics
+    params:
+      case:
+        Pr: 0.71
+        Ra: 10000
+        case: heater_placement
+        n: 16
+        steady_tolerance: 1.0e-08
+  sim_qaoa:
+    type: field_metrics
+    params:
+      case:
+        Pr: 0.71
+        Ra: 10000
+        case: heater_placement
+        n: 16
+        steady_tolerance: 1.0e-08
+  sim_brute_force:
+    type: field_metrics
+    params:
+      case:
+        Pr: 0.71
+        Ra: 10000
+        case: heater_placement
+        n: 16
+        steady_tolerance: 1.0e-08
+edges:
+  dataflow:
+  - model_sweep.metrics -> qubo.points
+  - qubo.qubo -> qaoa.qubo
+  - qubo.qubo -> classical.qubo
+  - truth_sweep.metrics -> rank.truth
+  - qubo.qubo -> rank.qubo
+  - qaoa.result -> rank.quantum
+  - classical.solutions -> rank.classical
+  - rank.best -> sim_best.placement
+  - rank.qaoa_pick -> sim_qaoa.placement
+  - rank.brute_force_pick -> sim_brute_force.placement
+layout:
+  model_sweep: [0, 0]
+  qubo: [320, 0]
+  qaoa: [640, -80]
+  classical: [640, 80]
+  truth_sweep: [320, 220]
+  rank: [960, 60]
+  sim_best: [1280, -80]
+  sim_qaoa: [1280, 60]
+  sim_brute_force: [1280, 200]

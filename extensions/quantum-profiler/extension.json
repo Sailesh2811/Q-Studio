@@ -1,0 +1,107 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.quantum-profiler",
+  "version": "1.0.0",
+  "engines": {
+    "qaulium-studio": ">=0.9.0-beta.1 <1",
+    "qaulium-sdk": ">=0.2 <1"
+  },
+  "displayName": "Quantum Profiler",
+  "description": "Why a workload costs what it does: metrics, a timeline against the target's durations, bottlenecks with evidence, comparisons, and MENOS's account of its runs.",
+  "publisher": "Qaulium AI",
+  "categories": [
+    "Performance"
+  ],
+  "activationEvents": [
+    "onCommand:qaulium.quantum-profiler.open",
+    "onView:qaulium.quantum-profiler.main"
+  ],
+  "permissions": [
+    "workflow.read",
+    "compiler.compile",
+    "runs.read",
+    "engine.run"
+  ],
+  "python": {
+    "path": "python"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "qaulium.quantum-profiler.open",
+        "title": "Open Quantum Profiler",
+        "category": "Quantum Profiler",
+        "run": {
+          "kind": "openView",
+          "view": "qaulium.quantum-profiler.main"
+        }
+      },
+      {
+        "id": "qaulium.quantum-profiler.profile",
+        "title": "Profile the workflow",
+        "category": "Quantum Profiler",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "profiler.main:profile",
+          "showIn": "view",
+          "view": "qaulium.quantum-profiler.main"
+        }
+      },
+      {
+        "id": "qaulium.quantum-profiler.compare",
+        "title": "Compare two configurations",
+        "category": "Quantum Profiler",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "profiler.main:compare",
+          "showIn": "view",
+          "view": "qaulium.quantum-profiler.main"
+        }
+      },
+      {
+        "id": "qaulium.quantum-profiler.runtime",
+        "title": "MENOS runtime of a run",
+        "category": "Quantum Profiler",
+        "run": {
+          "kind": "service",
+          "function": "profiler.main:runtime",
+          "showIn": "view",
+          "view": "qaulium.quantum-profiler.main"
+        }
+      },
+      {
+        "id": "qaulium.quantum-profiler.measure",
+        "title": "Run on MENOS and measure",
+        "category": "Quantum Profiler",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "profiler.main:measure",
+          "showIn": "view",
+          "view": "qaulium.quantum-profiler.main"
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "qaulium.quantum-profiler.main",
+        "title": "Quantum Profiler",
+        "entry": "ui/index.html"
+      }
+    ],
+    "menus": {
+      "view": [
+        {
+          "command": "qaulium.quantum-profiler.open"
+        }
+      ],
+      "sendTo": [
+        {
+          "command": "qaulium.quantum-profiler.profile"
+        }
+      ]
+    }
+  }
+}

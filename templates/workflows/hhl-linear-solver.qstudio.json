@@ -1,0 +1,30 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "HHL linear solver",
+  "description": "Solves A x = b for a 2×2 Hermitian matrix with phase estimation and an eigenvalue rotation, and reads |x_i|² from the accepted shots.",
+  "id": "hhl-linear-solver",
+  "version": "1.0.0",
+  "demonstrates": "Solving a linear system with the HHL algorithm.",
+  "tags": ["linear-algebra", "qpe", "textbook"],
+  "qubits": 5,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "HHL linear solver",
+    "nodes": [
+      {
+        "id": "hhl",
+        "type": "hhl",
+        "params": {}
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "hhl": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

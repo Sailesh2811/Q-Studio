@@ -1,0 +1,108 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Bitstring → Grover Bridge",
+  "description": "Stage 1 measures a prepared state; its counts become Grover's oracle in stage 2 across an execution boundary.",
+  "id": "bitstring-bridge",
+  "version": "1.0.0",
+  "demonstrates": "Turning measured bitstrings into a phase oracle, so one stage's result drives a Grover search.",
+  "tags": ["grover", "oracle", "multi-stage"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Bitstring → Grover Bridge",
+    "nodes": [
+      {
+        "id": "prep",
+        "type": "state_prep",
+        "params": {
+          "n": 3,
+          "mode": "basis",
+          "state": "110"
+        }
+      },
+      {
+        "id": "m0",
+        "type": "measure",
+        "params": {}
+      },
+      {
+        "id": "bridge",
+        "type": "bitstrings_to_oracle",
+        "params": {
+          "n": 3,
+          "top_k": 1
+        }
+      },
+      {
+        "id": "search",
+        "type": "grover",
+        "params": {
+          "n": 3
+        }
+      },
+      {
+        "id": "m1",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "prep.out->m0.in",
+        "source": "prep",
+        "sourcePort": "out",
+        "target": "m0",
+        "targetPort": "in",
+        "kind": "measure"
+      },
+      {
+        "id": "m0.counts->bridge.bits",
+        "source": "m0",
+        "sourcePort": "counts",
+        "target": "bridge",
+        "targetPort": "bits",
+        "kind": "dataflow"
+      },
+      {
+        "id": "bridge.oracle->search.oracle",
+        "source": "bridge",
+        "sourcePort": "oracle",
+        "target": "search",
+        "targetPort": "oracle",
+        "kind": "invoke"
+      },
+      {
+        "id": "search.out->m1.in",
+        "source": "search",
+        "sourcePort": "out",
+        "target": "m1",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "prep": {
+      "x": 0,
+      "y": 40
+    },
+    "m0": {
+      "x": 290,
+      "y": 50
+    },
+    "bridge": {
+      "x": 580,
+      "y": 40
+    },
+    "search": {
+      "x": 870,
+      "y": 40
+    },
+    "m1": {
+      "x": 1160,
+      "y": 60
+    }
+  }
+}

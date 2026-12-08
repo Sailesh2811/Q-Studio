@@ -1,0 +1,20 @@
+schema: qstudio-graph/v0.2
+name: Amplitude embedding
+description: Loads (1, 2, 2), padded with 0 and normalised, into the amplitudes of two qubits.
+nodes:
+  prep:
+    type: state_prep
+    params:
+      amplitudes: [1, 2, 2]
+      mode: amplitude
+      n: 2
+      pad_with: 0
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - prep.out -> m.in
+layout:
+  prep: [0, 60]
+  m: [290, 60]

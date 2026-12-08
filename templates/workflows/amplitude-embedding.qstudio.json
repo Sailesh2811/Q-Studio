@@ -1,0 +1,57 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Amplitude embedding",
+  "description": "Loads (1, 2, 2), padded with 0 and normalised, into the amplitudes of two qubits.",
+  "id": "amplitude-embedding",
+  "version": "1.0.0",
+  "demonstrates": "Data loaded into amplitudes, padded and normalised.",
+  "tags": ["encoding", "state", "phase-2.2"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Amplitude embedding",
+    "nodes": [
+      {
+        "id": "prep",
+        "type": "state_prep",
+        "params": {
+          "n": 2,
+          "mode": "amplitude",
+          "amplitudes": [
+            1,
+            2,
+            2
+          ],
+          "pad_with": 0
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "prep.out->m.in",
+        "source": "prep",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "prep": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 290,
+      "y": 60
+    }
+  }
+}

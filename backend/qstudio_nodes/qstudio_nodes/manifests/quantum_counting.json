@@ -1,0 +1,94 @@
+{
+  "id": "quantum_counting",
+  "label": "Quantum counting",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Estimates how many of the N = 2^n states are marked, by phase estimation of the Grover iterate: M = N sin^2(pi y / 2^t).",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "count",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "t"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 6,
+        "default": 3,
+        "description": "Search register width"
+      },
+      "t": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 8,
+        "default": 5,
+        "description": "Counting (phase) qubits"
+      },
+      "marked": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[01]+$"
+        },
+        "default": [
+          "101",
+          "011"
+        ],
+        "description": "Marked basis states"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:QuantumCounting"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/quantum_counting",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "search"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "G. Brassard, P. Høyer, A. Tapp, Quantum Counting, ICALP 1998, LNCS 1443, 820–831",
+        "arxiv": "quant-ph/9805082",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. A. Nielsen, I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (10th anniversary ed.)",
+        "doi": "10.1017/CBO9780511976667",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "quantum_counting.matches_brute_force",
+    "tolerance": "the most frequent outcome rounds to the true count M for M = 1, 2, 3 of N = 8 (t = 6)",
+    "limits": "Precision grows with t; the circuit applies the Grover iterate 2^t - 1 times, so depth is exponential in t.",
+    "docs": "/components/quantum_counting"
+  },
+  "registers": {
+    "work": "n",
+    "counting": "t"
+  }
+}

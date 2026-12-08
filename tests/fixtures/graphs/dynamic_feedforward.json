@@ -1,0 +1,16 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "Mid-circuit measurement drives a classically controlled X",
+  "nodes": [
+    {"id": "prep", "type": "state_prep", "params": {"n": 2, "mode": "basis", "state": "01"}},
+    {"id": "mid", "type": "mid_measure", "params": {"n": 2, "qubits": [0]}},
+    {"id": "cond", "type": "conditional", "params": {"n": 2, "value": 1, "ops": [{"op": "x", "q": [1]}]}},
+    {"id": "m", "type": "measure"}
+  ],
+  "edges": [
+    {"source": "prep", "sourcePort": "out", "target": "mid", "targetPort": "in"},
+    {"source": "mid", "sourcePort": "out", "target": "cond", "targetPort": "in"},
+    {"source": "mid", "sourcePort": "bits", "target": "cond", "targetPort": "bits"},
+    {"source": "cond", "sourcePort": "out", "target": "m", "targetPort": "in"}
+  ]
+}

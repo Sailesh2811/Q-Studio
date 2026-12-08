@@ -1,0 +1,185 @@
+{
+ "kind": "qstudio.bench.memory/v1",
+ "method": "one fresh process per row: ru_maxrss after importing the solver (baseline) and after one run with frames recorded into an in-memory field store (frames_asked frames, one every steps/frames_asked; 100 is the default count, 1000 the most a scenario may ask for), with the sim worker's heap settings (tune_allocator)",
+ "machine": {
+  "cpu": "AMD Ryzen 7 170 with Radeon Graphics",
+  "logical_cpus": 16,
+  "mem_gib": 14.4,
+  "os": "Linux 7.0.0-38-generic",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "solver_version": "qstudio-physics/lbm-d2q9-d2q5/0.4.0",
+  "threads": "one process, NumPy's default BLAS threads (the stencil is element-wise, so single-threaded)",
+  "date": "2026-11-01T17:19:08+00:00"
+ },
+ "results": [
+  {
+   "node": "lbm_flow",
+   "grid": [
+    128,
+    128
+   ],
+   "cells": 16384,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 44.0,
+   "peak_rss_mib": 110.5,
+   "run_mib": 66.6,
+   "stored_frame_bytes": 1444765
+  },
+  {
+   "node": "lbm_flow",
+   "grid": [
+    256,
+    256
+   ],
+   "cells": 65536,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 42.4,
+   "peak_rss_mib": 159.2,
+   "run_mib": 116.7,
+   "stored_frame_bytes": 4112323
+  },
+  {
+   "node": "lbm_flow",
+   "grid": [
+    512,
+    512
+   ],
+   "cells": 262144,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 42.6,
+   "peak_rss_mib": 195.8,
+   "run_mib": 153.2,
+   "stored_frame_bytes": 7684710
+  },
+  {
+   "node": "lbm_thermal_flow",
+   "grid": [
+    128,
+    128
+   ],
+   "cells": 16384,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 42.3,
+   "peak_rss_mib": 126.1,
+   "run_mib": 83.8,
+   "stored_frame_bytes": 1820670
+  },
+  {
+   "node": "lbm_thermal_flow",
+   "grid": [
+    256,
+    256
+   ],
+   "cells": 65536,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 42.3,
+   "peak_rss_mib": 189.6,
+   "run_mib": 147.2,
+   "stored_frame_bytes": 5407483
+  },
+  {
+   "node": "lbm_thermal_flow",
+   "grid": [
+    512,
+    512
+   ],
+   "cells": 262144,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 42.7,
+   "peak_rss_mib": 284.8,
+   "run_mib": 242.0,
+   "stored_frame_bytes": 14188810
+  },
+  {
+   "node": "lbm_species",
+   "grid": [
+    128,
+    128
+   ],
+   "cells": 16384,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 42.7,
+   "peak_rss_mib": 118.6,
+   "run_mib": 76.0,
+   "stored_frame_bytes": 1841625
+  },
+  {
+   "node": "lbm_species",
+   "grid": [
+    256,
+    256
+   ],
+   "cells": 65536,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 42.7,
+   "peak_rss_mib": 185.7,
+   "run_mib": 143.0,
+   "stored_frame_bytes": 5699115
+  },
+  {
+   "node": "lbm_species",
+   "grid": [
+    512,
+    512
+   ],
+   "cells": 262144,
+   "steps": 400,
+   "frames_asked": 100,
+   "import_baseline_mib": 42.4,
+   "peak_rss_mib": 334.7,
+   "run_mib": 292.3,
+   "stored_frame_bytes": 15022820
+  },
+  {
+   "node": "lbm_flow",
+   "grid": [
+    512,
+    512
+   ],
+   "cells": 262144,
+   "steps": 2000,
+   "frames_asked": 1000,
+   "import_baseline_mib": 42.5,
+   "peak_rss_mib": 475.9,
+   "run_mib": 433.4,
+   "stored_frame_bytes": 130953106
+  },
+  {
+   "node": "lbm_thermal_flow",
+   "grid": [
+    512,
+    512
+   ],
+   "cells": 262144,
+   "steps": 2000,
+   "frames_asked": 1000,
+   "import_baseline_mib": 42.8,
+   "peak_rss_mib": 677.2,
+   "run_mib": 634.4,
+   "stored_frame_bytes": 154005153
+  },
+  {
+   "node": "lbm_species",
+   "grid": [
+    512,
+    512
+   ],
+   "cells": 262144,
+   "steps": 2000,
+   "frames_asked": 1000,
+   "import_baseline_mib": 42.4,
+   "peak_rss_mib": 804.6,
+   "run_mib": 762.1,
+   "stored_frame_bytes": 172850115
+  }
+ ]
+}

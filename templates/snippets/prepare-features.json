@@ -1,0 +1,54 @@
+{
+  "format": "qstudio-snippet/v1",
+  "id": "prepare-features",
+  "title": "Prepare features for qubits",
+  "description": "Standardize, reduce to 4 features with PCA, then scale them to rotation angles [0, π]. Each step is fitted on the training split only.",
+  "tags": [
+    "data",
+    "qml"
+  ],
+  "nodes": [
+    {
+      "id": "standardize",
+      "type": "standardize",
+      "params": {}
+    },
+    {
+      "id": "pca",
+      "type": "pca",
+      "params": {
+        "n_components": 4
+      }
+    },
+    {
+      "id": "angles",
+      "type": "minmax_angle",
+      "params": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "standardize",
+      "sourcePort": "data",
+      "target": "pca",
+      "targetPort": "data"
+    },
+    {
+      "source": "pca",
+      "sourcePort": "data",
+      "target": "angles",
+      "targetPort": "data"
+    }
+  ],
+  "attach": {
+    "input": {
+      "node": "standardize",
+      "port": "data"
+    },
+    "output": {
+      "node": "angles",
+      "port": "data"
+    }
+  },
+  "version": "1.0.0"
+}

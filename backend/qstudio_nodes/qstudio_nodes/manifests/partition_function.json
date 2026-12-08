@@ -1,0 +1,133 @@
+{
+  "id": "partition_function",
+  "label": "Partition function (Ising)",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Z = sum_x exp(-beta E(x)) of a classical Ising model, as 2^n e^(-beta E_lb) times the mean of exp(-beta (E - E_lb)) estimated by amplitude estimation.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "partition",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "h"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 3,
+        "description": "Spins"
+      },
+      "h": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "default": [
+          0.5,
+          -0.2,
+          0.1
+        ],
+        "description": "Local fields h_i"
+      },
+      "couplings": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "description": "[i, j, J] couplings: E = sum h_i s_i + sum J s_i s_j, s = 1 - 2x",
+        "default": [
+          [
+            0,
+            1,
+            1.0
+          ],
+          [
+            1,
+            2,
+            -0.7
+          ]
+        ]
+      },
+      "beta": {
+        "type": "number",
+        "default": 0.5,
+        "description": "Inverse temperature",
+        "minimum": 0
+      },
+      "t": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 10,
+        "default": 4,
+        "description": "Counting qubits"
+      }
+    }
+  },
+  "registers": {
+    "spins": "n",
+    "objective": 1,
+    "counting": "t"
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:PartitionFunction"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/partition_function",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "amplitude-estimation",
+      "statistical-physics"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "Abhijith J. et al., Quantum Algorithm Implementations for Beginners, ACM Trans. Quantum Comput. 3(4), article 18 (2022) (sections on quantum PCA and the quantum partition function)",
+        "doi": "10.1145/3517340",
+        "arxiv": "1804.03719",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "A. Montanaro, Quantum speedup of Monte Carlo methods, Proc. R. Soc. A 471, 20150301 (2015)",
+        "doi": "10.1098/rspa.2015.0301",
+        "arxiv": "1504.06987",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "G. Brassard, P. Høyer, M. Mosca, A. Tapp, Quantum amplitude amplification and estimation, Contemp. Math. 305, 53–74 (2002)",
+        "doi": "10.1090/conm/305/05215",
+        "arxiv": "quant-ph/0005055",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "exact enumeration",
+    "check": "partition_function.matches_exact",
+    "tolerance": "the exact Z (brute force over 2^n states) lies in the reported interval for 3- and 4-spin models at several beta",
+    "limits": "Classical Ising models only (diagonal H). E(x) is tabulated for all 2^n states to build the rotations, so this demonstrates the estimator, not a speed-up; the relative error grows when Z e^(beta E_lb) / 2^n is small (low temperature).",
+    "docs": "/components/partition_function"
+  }
+}

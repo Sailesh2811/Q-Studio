@@ -1,0 +1,17 @@
+schema: qstudio-graph/v0.2
+name: GHZ state
+description: 'Prepares a 4-qubit GHZ state: every shot reads 0000 or 1111.'
+nodes:
+  ghz:
+    type: ghz
+    params:
+      n: 4
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - ghz.out -> m.in
+layout:
+  ghz: [0, 60]
+  m: [300, 60]

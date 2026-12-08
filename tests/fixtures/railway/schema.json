@@ -1,0 +1,2761 @@
+{
+ "_meta": {
+  "fetched": "2026-10-29",
+  "how": "standard IntrospectionQuery, unauthenticated; trimmed by scripts/railway_schema_trim.py",
+  "source": "https://backboard.railway.com/graphql/v2",
+  "types_in_full_schema": 704,
+  "types_kept": 35
+ },
+ "data": {
+  "__schema": {
+   "directives": [
+    {
+     "args": [
+      {
+       "defaultValue": "\"No longer supported\"",
+       "description": "Explains why this element was deprecated, usually also including a suggestion for how to access supported similar data. Formatted using the Markdown syntax, as specified by [CommonMark](https://commonmark.org/).",
+       "name": "reason",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      }
+     ],
+     "description": "Marks an element of a GraphQL schema as no longer supported.",
+     "locations": [
+      "ARGUMENT_DEFINITION",
+      "ENUM_VALUE",
+      "FIELD_DEFINITION",
+      "INPUT_FIELD_DEFINITION"
+     ],
+     "name": "deprecated"
+    },
+    {
+     "args": [
+      {
+       "defaultValue": null,
+       "description": "Included when true.",
+       "name": "if",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "description": "Directs the executor to include this field or fragment only when the `if` argument is true.",
+     "locations": [
+      "FIELD",
+      "FRAGMENT_SPREAD",
+      "INLINE_FRAGMENT"
+     ],
+     "name": "include"
+    },
+    {
+     "args": [
+      {
+       "defaultValue": null,
+       "description": "Skipped when true.",
+       "name": "if",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "description": "Directs the executor to skip this field or fragment when the `if` argument is true.",
+     "locations": [
+      "FIELD",
+      "FRAGMENT_SPREAD",
+      "INLINE_FRAGMENT"
+     ],
+     "name": "skip"
+    },
+    {
+     "args": [
+      {
+       "defaultValue": null,
+       "description": "The URL that specifies the behavior of this scalar.",
+       "name": "url",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "description": "Exposes a URL that specifies the behavior of this scalar.",
+     "locations": [
+      "SCALAR"
+     ],
+     "name": "specifiedBy"
+    }
+   ],
+   "mutationType": {
+    "name": "Mutation"
+   },
+   "queryType": {
+    "name": "Query"
+   },
+   "subscriptionType": null,
+   "types": [
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "customDomains",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "LIST",
+         "name": null,
+         "ofType": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "OBJECT",
+           "name": "CustomDomain",
+           "ofType": null
+          }
+         }
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "serviceDomains",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "LIST",
+         "name": null,
+         "ofType": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "OBJECT",
+           "name": "ServiceDomain",
+           "ofType": null
+          }
+         }
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "AllDomains",
+     "possibleTypes": null
+    },
+    {
+     "description": "The `Boolean` scalar type represents `true` or `false`.",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "SCALAR",
+     "name": "Boolean",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": [
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "HEROKU"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "NIXPACKS"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "PAKETO"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "RAILPACK"
+      }
+     ],
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "ENUM",
+     "name": "Builder",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "domain",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "id",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "ID",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "CustomDomain",
+     "possibleTypes": null
+    },
+    {
+     "description": "A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "SCALAR",
+     "name": "DateTime",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "createdAt",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "DateTime",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "id",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "ID",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "serviceId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "status",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "DeploymentStatus",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "Deployment",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": [
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "BUILDING"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "CRASHED"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "DEPLOYING"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "FAILED"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "INITIALIZING"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "NEEDS_APPROVAL"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "QUEUED"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "REMOVED"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "REMOVING"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "SKIPPED"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "SLEEPING"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "SUCCESS"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "WAITING"
+      }
+     ],
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "ENUM",
+     "name": "DeploymentStatus",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "id",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "ID",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "name",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "projectId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "after",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "before",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "first",
+         "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "last",
+         "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "serviceInstances",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "EnvironmentServiceInstancesConnection",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "Environment",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "edges",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "LIST",
+         "name": null,
+         "ofType": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "OBJECT",
+           "name": "EnvironmentServiceInstancesConnectionEdge",
+           "ofType": null
+          }
+         }
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "pageInfo",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "PageInfo",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "EnvironmentServiceInstancesConnection",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "node",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "ServiceInstance",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "EnvironmentServiceInstancesConnectionEdge",
+     "possibleTypes": null
+    },
+    {
+     "description": "EnvironmentVariables is a custom scalar type that represents a map of environment variables.",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "SCALAR",
+     "name": "EnvironmentVariables",
+     "possibleTypes": null
+    },
+    {
+     "description": "The `Float` scalar type represents signed double-precision fractional values as specified by [IEEE 754](https://en.wikipedia.org/wiki/IEEE_floating_point).",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "SCALAR",
+     "name": "Float",
+     "possibleTypes": null
+    },
+    {
+     "description": "The `ID` scalar type represents a unique identifier, often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `\"4\"`) or integer (such as `4`) input value will be accepted as an ID.",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "SCALAR",
+     "name": "ID",
+     "possibleTypes": null
+    },
+    {
+     "description": "The `Int` scalar type represents non-fractional signed whole numeric values. Int can represent values between -(2^31) and 2^31 - 1.",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "SCALAR",
+     "name": "Int",
+     "possibleTypes": null
+    },
+    {
+     "description": "The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "SCALAR",
+     "name": "JSON",
+     "possibleTypes": null
+    },
+    {
+     "description": "The result of a logs query.",
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": "The contents of the log message",
+       "isDeprecated": false,
+       "name": "message",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": "The severity of the log message (eg. err)",
+       "isDeprecated": false,
+       "name": "severity",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": "The timestamp of the log message in format RFC3339 (nano)",
+       "isDeprecated": false,
+       "name": "timestamp",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "Log",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "id",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Deletes a custom domain.",
+       "isDeprecated": false,
+       "name": "customDomainDelete",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "id",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Stops a deployment.",
+       "isDeprecated": false,
+       "name": "deploymentStop",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "input",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "INPUT_OBJECT",
+           "name": "ServiceCreateInput",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Creates a new service.",
+       "isDeprecated": false,
+       "name": "serviceCreate",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "Service",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": "Environment ID. When set, the service is deleted only in that environment; the service itself is deleted once no instances remain in any environment. When omitted, the service is deleted in every environment that is not a fork of another environment.",
+         "name": "environmentId",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "id",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Deletes a service.",
+       "isDeprecated": false,
+       "name": "serviceDelete",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "id",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Deletes a service domain.",
+       "isDeprecated": false,
+       "name": "serviceDomainDelete",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "commitSha",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "environmentId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "serviceId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Deploy a service instance. Returns a deployment ID",
+       "isDeprecated": false,
+       "name": "serviceInstanceDeployV2",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "input",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "INPUT_OBJECT",
+           "name": "ServiceInstanceLimitsUpdateInput",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Update the resource limits for a service instance",
+       "isDeprecated": false,
+       "name": "serviceInstanceLimitsUpdate",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": "[Experimental] Environment ID. If the environment is a fork, the service will only be updated in it. Otherwise it will updated in all environments that are not forks of other environments",
+         "name": "environmentId",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "input",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "INPUT_OBJECT",
+           "name": "ServiceInstanceUpdateInput",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "serviceId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Update a service instance",
+       "isDeprecated": false,
+       "name": "serviceInstanceUpdate",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "input",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "INPUT_OBJECT",
+           "name": "VariableCollectionUpsertInput",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Upserts a collection of variables.",
+       "isDeprecated": false,
+       "name": "variableCollectionUpsert",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "Mutation",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "endCursor",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "hasNextPage",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "PageInfo",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "id",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "ID",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "name",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "after",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "before",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "first",
+         "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "last",
+         "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "services",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "ProjectServicesConnection",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "Project",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "edges",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "LIST",
+         "name": null,
+         "ofType": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "OBJECT",
+           "name": "ProjectServicesConnectionEdge",
+           "ofType": null
+          }
+         }
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "pageInfo",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "PageInfo",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "ProjectServicesConnection",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "node",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "Service",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "ProjectServicesConnectionEdge",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "environmentId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "projectId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "ProjectToken",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "deploymentId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "endDate",
+         "type": {
+          "kind": "SCALAR",
+          "name": "DateTime",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": "Filter logs by a string. Providing an empty value will match all logs.",
+         "name": "filter",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": "Limit the number of logs returned (defaults 100, max 5000)",
+         "name": "limit",
+         "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "startDate",
+         "type": {
+          "kind": "SCALAR",
+          "name": "DateTime",
+          "ofType": null
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Fetch logs for a build",
+       "isDeprecated": false,
+       "name": "buildLogs",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "LIST",
+         "name": null,
+         "ofType": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "OBJECT",
+           "name": "Log",
+           "ofType": null
+          }
+         }
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "id",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Find a single deployment",
+       "isDeprecated": false,
+       "name": "deployment",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "Deployment",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "deploymentId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "endDate",
+         "type": {
+          "kind": "SCALAR",
+          "name": "DateTime",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": "Filter logs by a string. Providing an empty value will match all logs.",
+         "name": "filter",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": "Limit the number of logs returned (defaults 100, max 5000)",
+         "name": "limit",
+         "type": {
+          "kind": "SCALAR",
+          "name": "Int",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "startDate",
+         "type": {
+          "kind": "SCALAR",
+          "name": "DateTime",
+          "ofType": null
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Fetch logs for a deployment",
+       "isDeprecated": false,
+       "name": "deploymentLogs",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "LIST",
+         "name": null,
+         "ofType": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "OBJECT",
+           "name": "Log",
+           "ofType": null
+          }
+         }
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "environmentId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "projectId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "serviceId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "All domains for a service instance",
+       "isDeprecated": false,
+       "name": "domains",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "AllDomains",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "id",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "projectId",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Find a single environment",
+       "isDeprecated": false,
+       "name": "environment",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "Environment",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "id",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Get a project by ID",
+       "isDeprecated": false,
+       "name": "project",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "Project",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": "Get a single project token by the value in the header",
+       "isDeprecated": false,
+       "name": "projectToken",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "ProjectToken",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "environmentId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "serviceId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "Get a service instance belonging to a service and environment",
+       "isDeprecated": false,
+       "name": "serviceInstance",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "OBJECT",
+         "name": "ServiceInstance",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "environmentId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "projectId",
+         "type": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "SCALAR",
+           "name": "String",
+           "ofType": null
+          }
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": "Provide a serviceId to get all variables for a specific service.",
+         "name": "serviceId",
+         "type": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        },
+        {
+         "defaultValue": null,
+         "description": null,
+         "name": "unrendered",
+         "type": {
+          "kind": "SCALAR",
+          "name": "Boolean",
+          "ofType": null
+         }
+        }
+       ],
+       "deprecationReason": null,
+       "description": "All variables by pluginId or serviceId. If neither are provided, all shared variables are returned.",
+       "isDeprecated": false,
+       "name": "variables",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "EnvironmentVariables",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "Query",
+     "possibleTypes": null
+    },
+    {
+     "description": "Private Docker registry credentials. Only available for Pro plan deployments.",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": [
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "password",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "username",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "interfaces": null,
+     "kind": "INPUT_OBJECT",
+     "name": "RegistryCredentialsInput",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": [
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "ALWAYS"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "NEVER"
+      },
+      {
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "ON_FAILURE"
+      }
+     ],
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "ENUM",
+     "name": "RestartPolicyType",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "id",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "ID",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "name",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "Service",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": null,
+     "inputFields": [
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "branch",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": "Environment ID. If the specified environment is a fork, the service will only be created in it. Otherwise it will created in all environments that are not forks of other environments",
+       "name": "environmentId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "icon",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "name",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "projectId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "registryCredentials",
+       "type": {
+        "kind": "INPUT_OBJECT",
+        "name": "RegistryCredentialsInput",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "source",
+       "type": {
+        "kind": "INPUT_OBJECT",
+        "name": "ServiceSourceInput",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": "Template ID. Required when templateServiceId is provided.",
+       "name": "templateId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": "Template service ID within the template's serializedConfig. Required when templateId is provided.",
+       "name": "templateServiceId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "variables",
+       "type": {
+        "kind": "SCALAR",
+        "name": "EnvironmentVariables",
+        "ofType": null
+       }
+      }
+     ],
+     "interfaces": null,
+     "kind": "INPUT_OBJECT",
+     "name": "ServiceCreateInput",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "domain",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "id",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "ID",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "ServiceDomain",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": "All currently active (deployed and running) deployments for this service instance",
+       "isDeprecated": false,
+       "name": "activeDeployments",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "LIST",
+         "name": null,
+         "ofType": {
+          "kind": "NON_NULL",
+          "name": null,
+          "ofType": {
+           "kind": "OBJECT",
+           "name": "Deployment",
+           "ofType": null
+          }
+         }
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "healthcheckPath",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "healthcheckTimeout",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "id",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "ID",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": "The most recent deployment for this service instance",
+       "isDeprecated": false,
+       "name": "latestDeployment",
+       "type": {
+        "kind": "OBJECT",
+        "name": "Deployment",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "numReplicas",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "region",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "restartPolicyMaxRetries",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Int",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "restartPolicyType",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RestartPolicyType",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "serviceId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "serviceName",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "source",
+       "type": {
+        "kind": "OBJECT",
+        "name": "ServiceSource",
+        "ofType": null
+       }
+      },
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "startCommand",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "ServiceInstance",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": null,
+     "inputFields": [
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "environmentId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": "Amount of memory in GB to allocate to the service instance",
+       "name": "memoryGB",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Float",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "serviceId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": "Number of vCPUs to allocate to the service instance",
+       "name": "vCPUs",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Float",
+        "ofType": null
+       }
+      }
+     ],
+     "interfaces": null,
+     "kind": "INPUT_OBJECT",
+     "name": "ServiceInstanceLimitsUpdateInput",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": null,
+     "inputFields": [
+      {
+       "defaultValue": null,
+       "description": "Instrument the service's processes with eBPF (OBI) while its tracing is on. Reaches running containers within about a minute, no redeploy needed.",
+       "name": "autoInstrumentationEnabled",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "buildCommand",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "builder",
+       "type": {
+        "kind": "ENUM",
+        "name": "Builder",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "cronSchedule",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "dockerfilePath",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "drainingSeconds",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "healthcheckPath",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "healthcheckTimeout",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "ipv6EgressEnabled",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "multiRegionConfig",
+       "type": {
+        "kind": "SCALAR",
+        "name": "JSON",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "nixpacksPlan",
+       "type": {
+        "kind": "SCALAR",
+        "name": "JSON",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "numReplicas",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "overlapSeconds",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "preDeployCommand",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "NON_NULL",
+         "name": null,
+         "ofType": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        }
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "preDeployTimeoutSeconds",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "railwayConfigFile",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "region",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "registryCredentials",
+       "type": {
+        "kind": "INPUT_OBJECT",
+        "name": "RegistryCredentialsInput",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "restartPolicyMaxRetries",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "restartPolicyType",
+       "type": {
+        "kind": "ENUM",
+        "name": "RestartPolicyType",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "rootDirectory",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "sleepApplication",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "source",
+       "type": {
+        "kind": "INPUT_OBJECT",
+        "name": "ServiceSourceInput",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "startCommand",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": "Trace requests to the service in this environment. Takes effect at the edge within seconds and in the app on the next deploy.",
+       "name": "tracingEnabled",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "watchPatterns",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "NON_NULL",
+         "name": null,
+         "ofType": {
+          "kind": "SCALAR",
+          "name": "String",
+          "ofType": null
+         }
+        }
+       }
+      }
+     ],
+     "interfaces": null,
+     "kind": "INPUT_OBJECT",
+     "name": "ServiceInstanceUpdateInput",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": [
+      {
+       "args": [],
+       "deprecationReason": null,
+       "description": null,
+       "isDeprecated": false,
+       "name": "image",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      }
+     ],
+     "inputFields": null,
+     "interfaces": [],
+     "kind": "OBJECT",
+     "name": "ServiceSource",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": null,
+     "inputFields": [
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "image",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "repo",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      }
+     ],
+     "interfaces": null,
+     "kind": "INPUT_OBJECT",
+     "name": "ServiceSourceInput",
+     "possibleTypes": null
+    },
+    {
+     "description": "The `String` scalar type represents textual data, represented as UTF-8 character sequences. The String type is most often used by GraphQL to represent free-form human-readable text.",
+     "enumValues": null,
+     "fields": null,
+     "inputFields": null,
+     "interfaces": null,
+     "kind": "SCALAR",
+     "name": "String",
+     "possibleTypes": null
+    },
+    {
+     "description": null,
+     "enumValues": null,
+     "fields": null,
+     "inputFields": [
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "environmentId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "projectId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "String",
+         "ofType": null
+        }
+       }
+      },
+      {
+       "defaultValue": "false",
+       "description": "When set to true, removes all existing variables before upserting the new collection.",
+       "name": "replace",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "serviceId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "String",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": "false",
+       "description": "Skip deploys for affected services",
+       "name": "skipDeploys",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "defaultValue": null,
+       "description": null,
+       "name": "variables",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "EnvironmentVariables",
+         "ofType": null
+        }
+       }
+      }
+     ],
+     "interfaces": null,
+     "kind": "INPUT_OBJECT",
+     "name": "VariableCollectionUpsertInput",
+     "possibleTypes": null
+    }
+   ]
+  }
+ }
+}

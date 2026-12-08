@@ -1,0 +1,17 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "Measured bitstrings bridge into Grover's oracle",
+  "nodes": [
+    {"id": "prep", "type": "state_prep", "params": {"n": 3, "mode": "basis", "state": "110"}},
+    {"id": "m0", "type": "measure"},
+    {"id": "bridge", "type": "bitstrings_to_oracle", "params": {"n": 3, "top_k": 1}},
+    {"id": "search", "type": "grover", "params": {"n": 3}},
+    {"id": "m1", "type": "measure"}
+  ],
+  "edges": [
+    {"source": "prep", "sourcePort": "out", "target": "m0", "targetPort": "in"},
+    {"source": "m0", "sourcePort": "counts", "target": "bridge", "targetPort": "bits"},
+    {"source": "bridge", "sourcePort": "oracle", "target": "search", "targetPort": "oracle"},
+    {"source": "search", "sourcePort": "out", "target": "m1", "targetPort": "in"}
+  ]
+}

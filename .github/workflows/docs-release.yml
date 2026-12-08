@@ -1,0 +1,42 @@
+name: Docs for a release
+
+# Each release tag gets its own build of the docs site, kept as an artifact of
+# this run (docs-<tag>). The site shows the product version from pyproject.toml
+# (PEP 440, shown in its release spelling: 0.9.0b1 -> 0.9.0-beta.1), so the tag must
+# match backend/qstudio_api/qstudio_api/version.py (scripts/release_version.py). There is no hosted version switcher: the docs a
+# running platform serves at /docs/ are built into its web image from the same
+# checkout.
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  docs:
+    name: Build the docs for ${{ github.ref_name }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: The tag matches the product version
+        run: |
+          python3 scripts/release_version.py --check
+          python3 scripts/release_version.py --tag "$GITHUB_REF_NAME"
+      - uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa # v10.3.1
+      - run: uv python install 3.12
+      - run: uv sync --locked
+      - name: Generated reference docs are current
+        run: uv run python scripts/gen_docs.py --check
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - run: npm ci
+        working-directory: docs
+      # Internal links and anchors are checked by the build (docs/.vitepress/linkcheck.mts).
+      - run: npx vitepress build
+        working-directory: docs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: docs-${{ github.ref_name }}
+          path: docs/.vitepress/dist

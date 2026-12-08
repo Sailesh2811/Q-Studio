@@ -1,0 +1,186 @@
+{
+  "id": "vqd",
+  "label": "VQD (excited states)",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "Variational quantum deflation: the k lowest energies of a Pauli Hamiltonian, each state penalised for overlapping the ones found before.",
+  "inputs": [
+    {
+      "name": "ansatz",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "energies",
+      "kind": "Values"
+    },
+    {
+      "name": "params",
+      "kind": "Params"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "hamiltonian"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Register width"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Terms [coefficient, Pauli label]; label character n-1-q acts on qubit q (Qiskit order).",
+        "default": [
+          [
+            1.0,
+            "ZZ"
+          ],
+          [
+            0.5,
+            "XI"
+          ],
+          [
+            0.5,
+            "IX"
+          ]
+        ]
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 2,
+        "description": "States to find (the ground state and k - 1 excited states)"
+      },
+      "betas": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "description": "Overlap penalties, one per earlier state; each must exceed the gap to the state sought. Default: 2 sum |c| + 1, above every gap"
+      },
+      "reps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 2,
+        "description": "Default ansatz (RealAmplitudes) layers"
+      },
+      "restarts": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 2,
+        "description": "Optimisations per state from different seeded starts; the lowest is kept"
+      },
+      "optimizer": {
+        "enum": [
+          "cobyla",
+          "lbfgsb",
+          "spsa",
+          "adam"
+        ],
+        "default": "cobyla",
+        "description": "COBYLA and L-BFGS-B (SciPy), SPSA, or Adam."
+      },
+      "max_iters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 150,
+        "description": "Bound on optimizer iterations (the loop's stage bound)."
+      },
+      "tol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1e-06,
+        "description": "Convergence tolerance."
+      },
+      "time_cap_s": {
+        "type": "number",
+        "minimum": 0.1,
+        "description": "Optional: stop the loop after this many seconds (the best parameters so far are kept)."
+      },
+      "gradient": {
+        "enum": [
+          "finite_difference",
+          "parameter_shift"
+        ],
+        "default": "finite_difference",
+        "description": "Gradient for L-BFGS-B and Adam."
+      },
+      "learning_rate": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 0.1,
+        "description": "Adam's step size."
+      },
+      "initial_params": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 5000,
+        "description": "Warm start for the ground state"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.variational_ext:VQD"
+  },
+  "version": "0.1.0",
+  "engine": "hybrid",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/vqd",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "compute"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "O. Higgott, D. Wang, S. Brierley, Variational Quantum Computation of Excited States, Quantum 3, 156 (2019)",
+        "doi": "10.22331/q-2019-07-01-156",
+        "arxiv": "1805.08138",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "vqd.matches_exact_spectrum",
+    "tolerance": "the k lowest VQD energies equal numpy.linalg.eigvalsh's to 1e-4 (aer_statevector) for a 2-qubit Hamiltonian (k = 3, degenerate pair included) and a 3-qubit transverse-field Ising chain (k = 2); overlaps between found states below 1e-3",
+    "limits": "Overlaps use the projector on |0...0> as 2^n Z-strings, so the cost grows as 2^n per state (n <= 12). A local optimiser can stop in a local minimum; restarts lower that risk but do not remove it.",
+    "docs": "/components/vqd"
+  }
+}

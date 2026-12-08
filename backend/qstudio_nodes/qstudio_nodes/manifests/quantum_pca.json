@@ -1,0 +1,146 @@
+{
+  "id": "quantum_pca",
+  "label": "Quantum PCA",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Principal components of a small data table: the covariance as the reduced state of the purified data, then phase estimation of exp(i rho tau); the clock reads each eigenvalue with probability equal to it.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "spectrum",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "m",
+      "data"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3,
+        "default": 1,
+        "description": "Feature qubits (2^n columns)"
+      },
+      "m": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 6,
+        "default": 3,
+        "description": "Sample qubits (up to 2^m rows)"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "default": [
+          [
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.5
+          ],
+          [
+            -1.0,
+            -0.5
+          ],
+          [
+            0.0,
+            -2.0
+          ],
+          [
+            -2.0,
+            0.0
+          ]
+        ],
+        "description": "Rows are samples, columns features"
+      },
+      "center": {
+        "type": "boolean",
+        "default": true,
+        "description": "Subtract the column means first"
+      },
+      "t": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 8,
+        "default": 4,
+        "description": "Clock qubits"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 6,
+        "description": "Trotter steps for exp(i rho tau)"
+      }
+    }
+  },
+  "registers": {
+    "features": "n",
+    "samples": "m",
+    "clock": "t"
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:QuantumPCA"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/quantum_pca",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "qml",
+      "pca"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "experimental_reason": "exp(i rho tau) is synthesised from the classical covariance's Pauli decomposition, not by density-matrix exponentiation over copies of rho (the step that defines quantum PCA); the eigenvalue read-out is checked, the density-matrix exponentiation is missing",
+    "citations": [
+      {
+        "text": "S. Lloyd, M. Mohseni, P. Rebentrost, Quantum principal component analysis, Nature Physics 10, 631–633 (2014)",
+        "doi": "10.1038/nphys3029",
+        "arxiv": "1307.0401",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "Abhijith J. et al., Quantum Algorithm Implementations for Beginners, ACM Trans. Quantum Comput. 3(4), article 18 (2022) (sections on quantum PCA and the quantum partition function)",
+        "doi": "10.1145/3517340",
+        "arxiv": "1804.03719",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. Möttönen, J. J. Vartiainen, V. Bergholm, M. M. Salomaa, Transformation of quantum states using uniformly controlled rotations, Quantum Inf. Comput. 5, 467 (2005)",
+        "arxiv": "quant-ph/0407010",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "numpy.linalg.eigvalsh of the covariance (classical PCA)",
+    "check": "qpca.matches_classical_pca",
+    "tolerance": "the most frequent clock value is within one grid step (1/(2^t - 1)) of the largest eigenvalue of the covariance (numpy.linalg.eigvalsh), and for every eigenvalue the two clock values around it carry at least 8/pi^2 of its explained-variance fraction (the phase-estimation bound)",
+    "limits": "exp(-i rho tau) is built from rho's Pauli decomposition, which needs rho classically; Lloyd–Mohseni–Rebentrost's density-matrix exponentiation over copies of rho is not implemented, so there is no speed-up. Data are loaded as exact amplitudes.",
+    "docs": "/components/quantum_pca"
+  }
+}

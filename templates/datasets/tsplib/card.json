@@ -1,0 +1,27 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "tsplib",
+  "version": "source",
+  "title": "TSPLIB",
+  "publisher": "Gerhard Reinelt (Heidelberg University)",
+  "task": "other",
+  "domain": "optimization",
+  "summary": "Classic instances of the travelling salesman problem and related routing problems, with known optima.",
+  "intended_use": "Routing benchmarks for QUBO formulations (small instances only on quantum hardware).",
+  "limitations": "Not hosted: the source states no licence or terms.",
+  "provenance": "comopt.ifi.uni-heidelberg.de/software/TSPLIB95/.",
+  "source_url": "http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/",
+  "authors": [
+    "Gerhard Reinelt"
+  ],
+  "license_spdx": "LicenseRef-None-Stated",
+  "license_url": "http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/",
+  "license_checked": {
+    "url": "http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/",
+    "date": "2026-11-03",
+    "statement": "No licence or terms stated."
+  },
+  "size_note": "Hundreds of small text instances.",
+  "citation_bibtex": "@article{reinelt1991tsplib,\n  author  = {Reinelt, Gerhard},\n  title   = {{TSPLIB}---A Traveling Salesman Problem Library},\n  journal = {ORSA Journal on Computing},\n  volume  = {3},\n  number  = {4},\n  pages   = {376--384},\n  year    = {1991},\n  doi     = {10.1287/ijoc.3.4.376}\n}"
+}

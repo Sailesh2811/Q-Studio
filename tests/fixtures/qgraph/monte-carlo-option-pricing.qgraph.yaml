@@ -1,0 +1,14 @@
+schema: qstudio-graph/v0.2
+name: Option pricing by amplitude estimation
+description: 'Prices a European call (strike 95) on a discretised price distribution: amplitude estimation
+  returns the expected payoff with a confidence interval.'
+nodes:
+  mc:
+    type: monte_carlo_estimation
+    params:
+      n: 3
+      probabilities: [0.0078125, 0.0546875, 0.1640625, 0.2734375, 0.2734375, 0.1640625, 0.0546875, 0.0078125]
+      t: 5
+      values: [0.0, 0.0, 0.0, 0.0, 5.0, 10.0, 15.0, 20.0]
+layout:
+  mc: [0, 60]

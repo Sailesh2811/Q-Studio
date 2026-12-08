@@ -1,0 +1,108 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "wine-quality",
+  "title": "Wine Quality (red and white Vinho Verde)",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "chemistry",
+  "label": "quality",
+  "summary": "Physicochemical tests (11 measurements) and a sensory quality score (0 to 10, median of at least three assessors) for 1,599 red and 4,898 white Portuguese Vinho Verde wines.",
+  "intended_use": "Ordinal classification or regression of quality from physicochemical features; class imbalance and feature selection before a small quantum model.",
+  "limitations": "Quality is a sensory score and heavily imbalanced (most wines are 5 to 7). No grape type, brand or price (withheld by the donors for privacy and logistics). Red and white are merged here with a 'color' column.",
+  "biases": "One Portuguese region and one wine style; assessors' taste.",
+  "provenance": "Cortez et al. (2009), via the UCI Machine Learning Repository (dataset 186): winequality-red.csv and winequality-white.csv (semicolon separated) concatenated, red first, with a 'color' column; header names in snake_case. No row altered.",
+  "source_url": "https://archive.ics.uci.edu/dataset/186/wine+quality",
+  "doi": "10.24432/C56S3T",
+  "authors": [
+    "Paulo Cortez",
+    "A. Cerdeira",
+    "F. Almeida",
+    "T. Matos",
+    "J. Reis"
+  ],
+  "license_spdx": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/186/wine+quality",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "citation_bibtex": "@misc{wine_quality_186,\n  author       = {Cortez, Paulo and Cerdeira, A. and Almeida, F. and Matos, T. and Reis, J.},\n  title        = {{Wine Quality}},\n  year         = {2009},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C56S3T}\n}",
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "124108241ce9eab9846dff270a35084efb2ecc92a9cf06375a4ae52f120de874",
+      "bytes": 384221
+    }
+  ],
+  "sha256": "124108241ce9eab9846dff270a35084efb2ecc92a9cf06375a4ae52f120de874",
+  "schema": {
+    "rows": 6497,
+    "columns": [
+      {
+        "name": "fixed_acidity",
+        "type": "double"
+      },
+      {
+        "name": "volatile_acidity",
+        "type": "double"
+      },
+      {
+        "name": "citric_acid",
+        "type": "double"
+      },
+      {
+        "name": "residual_sugar",
+        "type": "double"
+      },
+      {
+        "name": "chlorides",
+        "type": "double"
+      },
+      {
+        "name": "free_sulfur_dioxide",
+        "type": "double"
+      },
+      {
+        "name": "total_sulfur_dioxide",
+        "type": "double"
+      },
+      {
+        "name": "density",
+        "type": "double"
+      },
+      {
+        "name": "pH",
+        "type": "double"
+      },
+      {
+        "name": "sulphates",
+        "type": "double"
+      },
+      {
+        "name": "alcohol",
+        "type": "double"
+      },
+      {
+        "name": "color",
+        "type": "string"
+      },
+      {
+        "name": "quality",
+        "type": "int64"
+      }
+    ]
+  },
+  "qubits": 11,
+  "source_files": [
+    {
+      "url": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip",
+      "sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+      "bytes": 91353
+    }
+  ]
+}

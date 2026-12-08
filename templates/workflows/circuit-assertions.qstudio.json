@@ -1,0 +1,94 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Circuit with assertions",
+  "description": "A GHZ state checked as it is built: the run stops with a clear message if the state is not what the assertions say.",
+  "id": "circuit-assertions",
+  "version": "1.0.0",
+  "demonstrates": "Testing a circuit with probability and expectation assertions.",
+  "tags": ["testing", "state"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Circuit with assertions",
+    "nodes": [
+      {
+        "id": "ghz",
+        "type": "ghz",
+        "params": {
+          "n": 3
+        }
+      },
+      {
+        "id": "ap",
+        "type": "assert_probability",
+        "params": {
+          "n": 3,
+          "bitstring": "000",
+          "op": ">",
+          "p": 0.4
+        }
+      },
+      {
+        "id": "ae",
+        "type": "assert_expectation",
+        "params": {
+          "n": 3,
+          "pauli": "ZZI",
+          "low": 0.99,
+          "high": 1.01
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "ghz.out->ap.in",
+        "source": "ghz",
+        "sourcePort": "out",
+        "target": "ap",
+        "targetPort": "in",
+        "kind": "compose"
+      },
+      {
+        "id": "ap.out->ae.in",
+        "source": "ap",
+        "sourcePort": "out",
+        "target": "ae",
+        "targetPort": "in",
+        "kind": "compose"
+      },
+      {
+        "id": "ae.out->m.in",
+        "source": "ae",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "ghz": {
+      "x": 0,
+      "y": 60
+    },
+    "ap": {
+      "x": 300,
+      "y": 60
+    },
+    "ae": {
+      "x": 600,
+      "y": 60
+    },
+    "m": {
+      "x": 900,
+      "y": 60
+    }
+  }
+}

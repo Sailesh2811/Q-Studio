@@ -1,0 +1,45 @@
+{
+  "format": "qstudio-snippet/v1",
+  "id": "qft-measure",
+  "title": "QFT, then measure",
+  "description": "The quantum Fourier transform on 3 qubits, then a measurement of all of them.",
+  "tags": [
+    "algorithm",
+    "fourier"
+  ],
+  "nodes": [
+    {
+      "id": "qft",
+      "type": "qft",
+      "params": {
+        "n": 3
+      }
+    },
+    {
+      "id": "measure",
+      "type": "measure",
+      "params": {
+        "n": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "qft",
+      "sourcePort": "out",
+      "target": "measure",
+      "targetPort": "in"
+    }
+  ],
+  "attach": {
+    "input": {
+      "node": "qft",
+      "port": "in"
+    },
+    "output": {
+      "node": "measure",
+      "port": "counts"
+    }
+  },
+  "version": "1.0.0"
+}

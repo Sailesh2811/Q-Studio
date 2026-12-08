@@ -1,0 +1,33 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Quantum walk on a cycle",
+  "description": "Five steps of a Hadamard walk on 8 sites: the interference pattern differs from a classical random walk.",
+  "id": "quantum-walk",
+  "version": "1.0.0",
+  "demonstrates": "A discrete-time quantum walk on a cycle.",
+  "tags": ["walk", "phase-2.2"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Quantum walk on a cycle",
+    "nodes": [
+      {
+        "id": "walk",
+        "type": "quantum_walk_cycle",
+        "params": {
+          "m": 3,
+          "steps": 5
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "walk": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

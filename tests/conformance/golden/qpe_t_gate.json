@@ -1,0 +1,158 @@
+{
+  "bindings": [],
+  "content_hash": "sha256:0a3a989cded237b412bdafee45f82e231887f9d7da64d4e86e373782f6335f2d",
+  "edges": [
+    {
+      "from": {
+        "node": "prep",
+        "port": "out"
+      },
+      "kind": "compose",
+      "to": {
+        "node": "qpe",
+        "port": "target"
+      }
+    },
+    {
+      "from": {
+        "node": "t",
+        "port": "unitary"
+      },
+      "kind": "invoke",
+      "to": {
+        "node": "qpe",
+        "port": "unitary"
+      }
+    }
+  ],
+  "graph_hash": "sha256:5150f8e67b9708a62cefbc37e6326b01e1a7c8b97c5feddb385888aecdc9e2ef",
+  "nodes": {
+    "prep": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "state_prep",
+      "node_type": "subroutine",
+      "params": {
+        "mode": "basis",
+        "n": 1,
+        "state": "1"
+      },
+      "role": "wired",
+      "type": "state_prep",
+      "version": "0.1.0",
+      "widths": {
+        "out": 1
+      }
+    },
+    "qpe": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "operands": {
+        "unitary": {
+          "sub": "t"
+        }
+      },
+      "params": {
+        "m": 1,
+        "t": 3
+      },
+      "role": "wired",
+      "type": "qpe",
+      "version": "0.1.0",
+      "widths": {
+        "iqft": 3,
+        "out": 1,
+        "target": 1,
+        "unitary": 1
+      }
+    },
+    "t": {
+      "engine": "quantum",
+      "is_unitary": true,
+      "kind": "circuit_block",
+      "node_type": "circuit_block",
+      "params": {
+        "num_qubits": 1,
+        "ops": [
+          {
+            "op": "t",
+            "q": [
+              0
+            ]
+          }
+        ],
+        "source": "composer",
+        "symbols": {}
+      },
+      "role": "subroutine",
+      "type": "circuit_block",
+      "version": "0.2.0",
+      "widths": {
+        "in": 1,
+        "out": 1,
+        "unitary": 1
+      }
+    }
+  },
+  "schema": "qstudio-ir/v0.4",
+  "stages": [
+    {
+      "depends_on": [],
+      "engine": "quantum",
+      "id": "s0",
+      "inputs": [],
+      "layout": {
+        "prep": [
+          0
+        ],
+        "qpe": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "nodes": [
+        "prep",
+        "qpe"
+      ],
+      "num_qubits": 4,
+      "outputs": [
+        {
+          "kind": "Counts",
+          "node": "qpe",
+          "port": "counts"
+        },
+        {
+          "kind": "Values",
+          "node": "qpe",
+          "port": "phase"
+        }
+      ],
+      "subroutines": [
+        "t"
+      ],
+      "target_hints": {
+        "measured": true,
+        "num_qubits": 4,
+        "statevector_ok": true
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Counts",
+      "node": "qpe",
+      "port": "counts",
+      "stage": "s0"
+    },
+    {
+      "kind": "Values",
+      "node": "qpe",
+      "port": "phase",
+      "stage": "s0"
+    }
+  ]
+}

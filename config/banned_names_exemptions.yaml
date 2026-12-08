@@ -1,0 +1,16 @@
+# Files that may contain a banned name, each with its reason (reviewed; docs/middleware/PLAN.md §15 Q8).
+# Every exempt file under docs/ must also be excluded from the published docs site (srcExclude in
+# docs/.vitepress/config.mts): the check fails otherwise, so an exemption never reaches users.
+exemptions:
+  - path: "docs/research/**"
+    why: "The research dossiers: internal leads, not product text; excluded from the docs site."
+  - path: "docs/middleware/EVIDENCE_LEDGER.md"
+    why: "The evidence ledger names what it rejects or corrects; internal; excluded from the docs site."
+  - path: "docs/COMPETITIVE_SCORECARD.md"
+    why: "Internal comparison from public sources (Phase 1.6); excluded from the docs site."
+  - path: "docs/qml_reference/**"
+    why: "Clean-room provenance of the Phase 1.8 QML checklist (names the reference site); excluded from the docs site."
+  - path: "config/banned_names.yaml"
+    why: "The list itself."
+  - path: "tests/fixtures/banned_names/**"
+    why: "Fixtures that prove the check catches each name."

@@ -1,0 +1,121 @@
+{
+  "id": "circuit_block",
+  "label": "Circuit Block",
+  "kind": "circuit_block",
+  "node_type": "circuit_block",
+  "unitary": null,
+  "category": "circuit",
+  "description": "User-authored circuit from the micro composer or imported OpenQASM 3 / Qiskit / PennyLane code.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "num_qubits",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "num_qubits",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "num_qubits"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "num_qubits"
+    ],
+    "properties": {
+      "num_qubits": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Register width",
+        "default": 2
+      },
+      "ops": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "default": []
+      },
+      "symbols": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "default": {}
+      },
+      "bindings": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "source": {
+        "enum": [
+          "composer",
+          "qasm3",
+          "qiskit",
+          "pennylane"
+        ],
+        "default": "composer"
+      },
+      "cregs": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "promoted": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "description": "Set when the block is promoted to a reusable Subroutine (unitary blocks only).",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "docs": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.core:CircuitBlock"
+  },
+  "version": "0.2.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#circuit-block",
+    "tags": [
+      "circuit-block",
+      "circuit"
+    ]
+  }
+}

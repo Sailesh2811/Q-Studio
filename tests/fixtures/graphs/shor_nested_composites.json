@@ -1,0 +1,76 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "composite(composite(IQFT)) in Shor's slot",
+  "library": {
+    "inner": {
+      "nodes": [
+        {
+          "id": "inv",
+          "type": "iqft",
+          "params": {
+            "n": 8
+          }
+        }
+      ],
+      "edges": [],
+      "outputs": [
+        {
+          "name": "unitary",
+          "kind": "Unitary",
+          "arity": 8,
+          "from": [
+            "inv",
+            "unitary"
+          ]
+        }
+      ]
+    },
+    "outer": {
+      "nodes": [
+        {
+          "id": "core",
+          "type": "composite",
+          "params": {
+            "ref": "inner"
+          }
+        }
+      ],
+      "edges": [],
+      "outputs": [
+        {
+          "name": "unitary",
+          "kind": "Unitary",
+          "arity": 8,
+          "from": [
+            "core",
+            "unitary"
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "wrap",
+      "type": "composite",
+      "params": {
+        "ref": "outer"
+      }
+    },
+    {
+      "id": "shor",
+      "type": "shor",
+      "params": {
+        "a": 7
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "wrap",
+      "sourcePort": "unitary",
+      "target": "shor",
+      "targetPort": "iqft"
+    }
+  ]
+}

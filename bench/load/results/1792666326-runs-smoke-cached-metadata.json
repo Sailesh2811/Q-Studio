@@ -1,0 +1,40 @@
+{
+ "host": {
+  "cpu": "AMD Ryzen 7 170 with Radeon Graphics",
+  "cores": 16,
+  "memory_gib": 14.4,
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "python": "3.12.13"
+ },
+ "label": "smoke-cached-metadata",
+ "scenario": "runs",
+ "started": "2026-10-22T16:22:06",
+ "levels": [
+  {
+   "concurrency": 10,
+   "scenario": "runs",
+   "seconds": 15.5,
+   "completed": 277,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 17.9,
+   "submit_ms": {
+    "p50": 13.1,
+    "p95": 28.7
+   },
+   "e2e_ms": {
+    "p50": 506.1,
+    "p95": 569.8
+   },
+   "queue_ms": {
+    "p50": 394.8,
+    "p95": 453.4
+   },
+   "exec_ms": {
+    "p50": 100.1,
+    "p95": 106.9
+   },
+   "cache_hits": 0
+  }
+ ]
+}

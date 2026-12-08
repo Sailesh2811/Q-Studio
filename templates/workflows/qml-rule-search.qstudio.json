@@ -1,0 +1,120 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QML · learn a rule, then search",
+  "description": "A quantum classifier (VQC) learns a rule from examples: \"qubits 0 and 1 are both 1\". Its decisions become Grover's oracle, and Grover finds every state the trained model accepts; the decoder reads them as integers (3 and 7).",
+  "id": "qml-rule-search",
+  "version": "1.0.0",
+  "demonstrates": "Learning a rule with a VQC, then searching for the states that satisfy it.",
+  "tags": ["qml", "vqc", "grover"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-23T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QML · learn a rule, then search",
+    "nodes": [
+      {
+        "id": "agent",
+        "type": "vqc",
+        "params": {
+          "n": 3,
+          "dataset": {
+            "rule": "all_ones",
+            "bits": [
+              0,
+              1
+            ]
+          },
+          "reps": 2,
+          "max_iters": 150
+        }
+      },
+      {
+        "id": "decide",
+        "type": "classifier_to_oracle",
+        "params": {
+          "n": 3
+        }
+      },
+      {
+        "id": "search",
+        "type": "grover",
+        "params": {
+          "n": 3
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure"
+      },
+      {
+        "id": "decode",
+        "type": "bitstring_to_int"
+      }
+    ],
+    "edges": [
+      {
+        "id": "agent.weights->decide.weights",
+        "source": "agent",
+        "sourcePort": "weights",
+        "target": "decide",
+        "targetPort": "weights",
+        "kind": "dataflow"
+      },
+      {
+        "id": "decide.oracle->search.oracle",
+        "source": "decide",
+        "sourcePort": "oracle",
+        "target": "search",
+        "targetPort": "oracle",
+        "kind": "invoke"
+      },
+      {
+        "id": "decide.num_solutions->search.num_solutions",
+        "source": "decide",
+        "sourcePort": "num_solutions",
+        "target": "search",
+        "targetPort": "num_solutions",
+        "kind": "dataflow"
+      },
+      {
+        "id": "search.out->m.in",
+        "source": "search",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      },
+      {
+        "id": "m.counts->decode.counts",
+        "source": "m",
+        "sourcePort": "counts",
+        "target": "decode",
+        "targetPort": "counts",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "agent": {
+      "x": 0,
+      "y": 40
+    },
+    "decide": {
+      "x": 290,
+      "y": 40
+    },
+    "search": {
+      "x": 580,
+      "y": 40
+    },
+    "m": {
+      "x": 870,
+      "y": 60
+    },
+    "decode": {
+      "x": 1130,
+      "y": 60
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Quantum volume circuit",
+  "description": "A three-qubit quantum-volume model circuit (seed 1): heavy outputs dominate.",
+  "id": "quantum-volume",
+  "version": "1.0.0",
+  "demonstrates": "A quantum-volume model circuit and its heavy outputs.",
+  "tags": ["benchmark", "phase-2.2"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Quantum volume circuit",
+    "nodes": [
+      {
+        "id": "qv",
+        "type": "benchmark_circuit",
+        "params": {
+          "family": "quantum_volume",
+          "n": 3,
+          "seed": 1
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "qv.out->m.in",
+        "source": "qv",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "qv": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 290,
+      "y": 60
+    }
+  }
+}

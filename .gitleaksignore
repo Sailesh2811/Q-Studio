@@ -1,0 +1,22 @@
+# gitleaks allow-list (exact fingerprints only; never a whole file or rule). Each entry needs a reason.
+# Reviewed 2026-11-09, see docs/release/INCIDENT_EXPOSED_KEY.md.
+#
+# The revoked Groq key (KI-SEC-1). Real, compromised, kept in history by owner decision (no rewrite).
+c74b3126ba147605cfd1fcca6ce1d62e178d5db7:backend/qroq.api:generic-api-key:1
+#
+# Deliberate fakes in tests of redaction and secret scanning (not secrets).
+049e3de3f6c4d439ece3fcdf151fbc74aa8f5e8d:tests/unit/test_provenance.py:jwt:235
+049e3de3f6c4d439ece3fcdf151fbc74aa8f5e8d:tests/unit/test_provenance.py:private-key:236
+1474f1177bfc3157d186cd5edc1ec33b0d3e1ffc:tests/unit/test_provenance.py:jwt:235
+1474f1177bfc3157d186cd5edc1ec33b0d3e1ffc:tests/unit/test_provenance.py:private-key:236
+52f3f99dc489519619ab2e8876b5137724fc2acd:tests/unit/test_aiden_gateway.py:jwt:111
+52f3f99dc489519619ab2e8876b5137724fc2acd:tests/unit/test_aiden_gateway.py:generic-api-key:112
+31d2af89f96159df3a7474a5fd6f95242fe345e5:tests/unit/railwaykit.py:generic-api-key:32
+5acfa3eff106600031b8e1575408d475f4210fd4:tests/unit/test_monitor_api.py:generic-api-key:372
+5acfa3eff106600031b8e1575408d475f4210fd4:tests/unit/test_storage_sigv4.py:generic-api-key:73
+5acfa3eff106600031b8e1575408d475f4210fd4:tests/unit/test_monitor_core.py:generic-api-key:104
+5acfa3eff106600031b8e1575408d475f4210fd4:tests/unit/test_monitor_core.py:curl-auth-header:107
+5acfa3eff106600031b8e1575408d475f4210fd4:tests/unit/test_monitor_core.py:jwt:111
+#
+# Prose that a generic rule matches (the word list of services in the self-host guide).
+5acfa3eff106600031b8e1575408d475f4210fd4:docs/guide/self-host.md:generic-api-key:3

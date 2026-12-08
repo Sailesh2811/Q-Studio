@@ -1,0 +1,47 @@
+{
+  "id": "basis_encoder",
+  "label": "Basis encoder",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "engine": "quantum",
+  "category": "operator",
+  "description": "Feature map: binary features as a basis state (RX(\u03c0\u00b7x_i), X when x_i = 1). Uses symbol x.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits (one per feature)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:BasisEncoder"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/qml#basis-encoder",
+    "tags": [
+      "qml",
+      "subroutine",
+      "feature-map"
+    ]
+  }
+}

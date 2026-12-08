@@ -1,0 +1,95 @@
+{
+  "id": "bitstring_to_int",
+  "label": "Bitstrings \u2192 integers",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "Reference classical node: decodes measured bitstrings into the integers they stand for (most likely first), with their probabilities. It proves the classical contract end to end; nothing else classical is built in this phase.",
+  "inputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "values",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "signed": {
+        "type": "boolean",
+        "default": false,
+        "description": "Read bitstrings as two's-complement signed integers."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.classical:BitstringToInt"
+  },
+  "version": "0.1.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "counts",
+        "dtype": "counts",
+        "shape": null,
+        "unit": "shots",
+        "format": "json"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "values",
+        "dtype": "record",
+        "unit": null,
+        "format": "json",
+        "fields": {
+          "most_likely": {
+            "dtype": "int64",
+            "shape": [],
+            "unit": null
+          },
+          "integers": {
+            "dtype": "int64",
+            "shape": [
+              -1
+            ],
+            "unit": null,
+            "format": "npy"
+          },
+          "probabilities": {
+            "dtype": "float64",
+            "shape": [
+              -1
+            ],
+            "unit": "probability",
+            "format": "npy"
+          }
+        }
+      }
+    ],
+    "resources": {
+      "cpu": 0.1,
+      "gpu": 0,
+      "memory_mb": 64
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": true
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#bitstring-to-int",
+    "tags": [
+      "classical",
+      "reference"
+    ]
+  }
+}

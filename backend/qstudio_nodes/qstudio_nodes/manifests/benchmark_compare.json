@@ -1,0 +1,91 @@
+{
+  "id": "benchmark_compare",
+  "label": "Benchmark compare",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "Compares the metrics of field_metrics with a published reference table: the lid-driven cavity of Marchi, Suero and Araki (2009), the heated cavity of de Vahl Davis (1983), or in 3D the lid-driven cube of Ku, Hirsh and Taylor (1987) and the heated cube of Tric, Labrosse and Betrouni (2000). A quantity passes when |ours - reference| <= our grid-convergence uncertainty + the reference's stated uncertainty. Returns each row, the pass count and a verification status (verified, or experimental with the reasons).",
+  "inputs": [
+    {
+      "name": "metrics",
+      "kind": "Values",
+      "label": "metrics"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "comparison",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "reference": {
+        "type": "string",
+        "enum": [
+          "marchi2009",
+          "de_vahl_davis1983",
+          "ku1987",
+          "tric2000"
+        ],
+        "description": "The reference table: marchi2009 (lid-driven cavity, Re 100/400/1000), de_vahl_davis1983 (heated cavity, Ra 1e3-1e6), ku1987 (3D lid-driven cube, Re 100: main vortex centre, via Rahmati and Ashrafizaadeh 2009) or tric2000 (3D heated cube, Ra 1e3-1e6: hot-wall mean Nusselt number, via Wang, Sadat and Prax 2018)."
+      },
+      "order_band": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "Optional [low, high]: a quantity whose observed order lies outside is not in the asymptotic range, so the status stays experimental."
+      }
+    },
+    "required": [
+      "reference"
+    ]
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.physics:BenchmarkCompare"
+  },
+  "version": "0.2.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "metrics",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "comparison",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "resources": {
+      "cpu": 0.1,
+      "gpu": 0,
+      "memory_mb": 64
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#benchmark-compare",
+    "tags": [
+      "classical",
+      "physics",
+      "verification"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# Preserve LF line endings on dataset CSV files so cryptographic SHA-256 checksums match across OSes
+* text=auto
+templates/datasets/**/*.csv text eol=lf
+
+templates/datasets/** text eol=lf

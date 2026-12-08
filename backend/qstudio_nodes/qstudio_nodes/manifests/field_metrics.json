@@ -1,0 +1,128 @@
+{
+  "id": "field_metrics",
+  "label": "Field metrics",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "Metrics of a simulation. Fields path: connect a solver's field_ref to 'fields' and it reads the stored final fields (nothing is re-run) and returns per-field statistics over the fluid cells, plus values at probes and along lines. Case path: it runs a benchmark case (lid-driven cavity, differentially heated cavity, the baffled reacting channel, or the heater-placement cavity) to steady state and returns its metrics: centreline velocities and vortex extrema, Nusselt numbers and peak velocities, the outlet mixing index, conversion and pressure drop, or the heater objective J and hotspot. With estimate gci-3grid it runs the case at n, n/2 and n/4 and gives each metric a value with a grid-convergence uncertainty (GCI, observed order). In a workflow run the case path stores the frames and final fields of its run at n (the finest grid) and field_ref names them, so the Simulation window can play it; the coarser grids are not stored. A placement_rank pick on 'placement' sets a heater-placement case's active sites. With the sweep parameter it runs once per point (each point cached by content) and hands on a sweep record.",
+  "inputs": [
+    {
+      "name": "fields",
+      "kind": "Values",
+      "optional": true,
+      "label": "fields"
+    },
+    {
+      "name": "case",
+      "kind": "Values",
+      "optional": true,
+      "label": "case"
+    },
+    {
+      "name": "placement",
+      "kind": "Values",
+      "optional": true,
+      "label": "placement"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "metrics",
+      "kind": "Values"
+    },
+    {
+      "name": "field_ref",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "case": {
+        "type": "object",
+        "description": "The case, used when nothing is connected to the case input: {case: 'lid_driven_cavity' | 'heated_cavity' | 'channel_reaction' | 'heater_placement' | 'lid_driven_cavity_3d' | 'heated_cavity_3d', n, estimate: 'none' | 'gci-3grid', and Re | Ra, Pr | Re, Sc, Da | Ra, Pr, active_sites}. The 3D cases' three grids are n, 2n/3 and 4n/9. See the qstudio_physics.cases docstring."
+      },
+      "probes": {
+        "type": "array",
+        "description": "Fields path only: values at these nodes, [{name?, i, j}] (cell indices, at most 256)."
+      },
+      "lines": {
+        "type": "array",
+        "description": "Fields path only: a field along a row [{field, axis: 'x', j}] or a column [{field, axis: 'y', i}] (at most 16)."
+      },
+      "sweep": {
+        "type": "object",
+        "description": "Optional: run this node once per point and hand each output on as a sweep record (qstudio.sweep/v1). {params: {path: {list: [...]} | {subsets: {of, sizes}} | {grid: [...]} | {range: {...}}}, sample?: {n, seed}}, with paths into this node's parameters, e.g. case.active_sites. Each point is cached by content (node, parameters, inputs, versions), so repeated points are reused."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.physics:FieldMetrics"
+  },
+  "version": "0.1.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "fields",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "ref"
+      },
+      {
+        "name": "case",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "placement",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "metrics",
+        "dtype": "record",
+        "unit": null,
+        "format": "json",
+        "uncertainty": {
+          "kind": "discretization",
+          "method": "gci-3grid",
+          "unit": "same-as-value",
+          "observed_order": true
+        }
+      },
+      {
+        "name": "field_ref",
+        "dtype": "record",
+        "unit": null,
+        "format": "ref"
+      }
+    ],
+    "resources": {
+      "cpu": 1,
+      "gpu": 0,
+      "memory_mb": 1024
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#field-metrics",
+    "tags": [
+      "classical",
+      "physics",
+      "verification"
+    ]
+  }
+}

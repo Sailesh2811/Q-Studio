@@ -1,0 +1,149 @@
+{
+  "id": "vqc",
+  "label": "VQC Classifier",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "engine": "hybrid",
+  "category": "compute",
+  "description": "Variational quantum classifier. With a Table on data: trains on its training split (two classes, or one-vs-rest up to 8), angle-encoding x by default, and outputs a Model with validation accuracy. Without one: an inline dataset. Feature map uses symbol x, ansatz uses theta.",
+  "inputs": [
+    {
+      "name": "feature_map",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    },
+    {
+      "name": "ansatz",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    },
+    {
+      "name": "data",
+      "kind": "Table",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "weights",
+      "kind": "Params"
+    },
+    {
+      "name": "loss",
+      "kind": "Expectation"
+    },
+    {
+      "name": "model",
+      "kind": "Model"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 4,
+        "description": "Register width"
+      },
+      "readout": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "reps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 3
+      },
+      "dataset": {
+        "type": "object",
+        "default": {
+          "rule": "all_ones",
+          "bits": [
+            0,
+            1
+          ]
+        },
+        "description": "Used only when no Table is connected to data: {X, y} or {rule: all_ones|parity, bits: [...]} over all 2^n basis states"
+      },
+      "optimizer": {
+        "enum": [
+          "cobyla",
+          "lbfgsb",
+          "spsa",
+          "adam"
+        ],
+        "default": "cobyla",
+        "description": "COBYLA and L-BFGS-B (SciPy), SPSA, or Adam. SPSA and Adam resume exactly from a checkpoint; COBYLA and L-BFGS-B restart from the best parameters so far."
+      },
+      "max_iters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 150,
+        "description": "Bound on optimizer iterations (the loop's stage bound)."
+      },
+      "tol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1e-06,
+        "description": "Convergence tolerance (step size for COBYLA, function and gradient for L-BFGS-B, gradient norm for Adam)."
+      },
+      "time_cap_s": {
+        "type": "number",
+        "minimum": 0.1,
+        "description": "Optional: stop the loop after this many seconds (the best parameters so far are kept)."
+      },
+      "battery_cap": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Optional: stop the loop once it has drained about this many batteries (estimated live from simulator time; the ledger records the exact drain)."
+      },
+      "gradient": {
+        "enum": [
+          "finite_difference",
+          "parameter_shift"
+        ],
+        "default": "finite_difference",
+        "description": "Gradient for L-BFGS-B and Adam. Parameter shift is exact only when each parameter enters one rx/ry/rz/p rotation with coefficient 1."
+      },
+      "learning_rate": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 0.1,
+        "description": "Adam's step size."
+      },
+      "batch_size": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0,
+        "description": "Rows per objective evaluation (0 = the whole training split). Mini-batches suit SPSA and Adam; the epoch count is reported."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.hybrid:VQC"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#vqc",
+    "tags": [
+      "algorithm",
+      "compute",
+      "hybrid"
+    ]
+  }
+}

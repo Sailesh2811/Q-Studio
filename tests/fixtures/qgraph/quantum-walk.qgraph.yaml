@@ -1,0 +1,12 @@
+schema: qstudio-graph/v0.2
+name: Quantum walk on a cycle
+description: 'Five steps of a Hadamard walk on 8 sites: the interference pattern differs from a classical
+  random walk.'
+nodes:
+  walk:
+    type: quantum_walk_cycle
+    params:
+      m: 3
+      steps: 5
+layout:
+  walk: [0, 60]

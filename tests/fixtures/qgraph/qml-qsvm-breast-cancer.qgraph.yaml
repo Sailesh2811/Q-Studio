@@ -1,0 +1,72 @@
+schema: qstudio-graph/v0.2
+name: QML · Quantum-kernel SVM on breast cancer data
+description: 'Real data: Breast Cancer Wisconsin (scikit-learn''s copy), 100 sampled rows. Standardize,
+  then PCA to 2 features scaled to angles. A ZZ feature map defines the fidelity kernel, estimated on
+  the backend from compute-uncompute circuits; an SVM trains on it. An RBF SVM on the same split is the
+  classical baseline.'
+nodes:
+  d:
+    type: dataset
+    params:
+      label: diagnosis
+      sample: breast_cancer
+      split:
+        seed: 3
+        stratify: true
+        test: 0.2
+        train: 0.6
+        val: 0.2
+      subsample:
+        rows: 100
+        seed: 1
+  st:
+    type: standardize
+    params: {}
+  p:
+    type: pca
+    params:
+      n_components: 2
+  s:
+    type: minmax_angle
+    params: {}
+  fm:
+    type: zz_feature_map
+    params:
+      entanglement: full
+      n: 2
+      reps: 2
+  q:
+    type: qsvm
+    params:
+      C: 1.0
+      n: 2
+      shots: 1024
+  b:
+    type: classical_baseline
+    params:
+      model: svm_rbf
+  ev:
+    type: evaluate
+    params:
+      split: test
+edges:
+  dataflow:
+  - d.data -> st.data
+  - st.data -> p.data
+  - p.data -> s.data
+  - s.data -> q.data
+  - s.data -> b.data
+  - s.data -> ev.data
+  - q.model -> ev.model
+  - b.model -> ev.baseline
+  invoke:
+  - fm.unitary -> q.feature_map
+layout:
+  d: [0, 80]
+  st: [240, 80]
+  p: [480, 80]
+  s: [720, 80]
+  fm: [720, -120]
+  q: [980, 0]
+  b: [980, 220]
+  ev: [1260, 100]

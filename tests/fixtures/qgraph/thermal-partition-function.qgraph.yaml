@@ -1,0 +1,11 @@
+schema: qstudio-graph/v0.2
+name: Thermal partition function
+description: Estimates Z = Σ exp(−βE) of a three-spin Ising model by amplitude estimation, with a confidence
+  interval around the exact value.
+nodes:
+  pf:
+    type: partition_function
+    params:
+      t: 5
+layout:
+  pf: [0, 60]

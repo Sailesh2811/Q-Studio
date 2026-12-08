@@ -1,0 +1,24 @@
+/* The start-up screen: docs/SPLASH.md. Dark neutral panel, one accent (docs/DESIGN.md), no animation loop. */
+:root { --bg: #242424; --fg: #dedede; --muted: #b3b3b3; --faint: #9c9c9c; --accent: hsl(183.5 56% 52%); --error: hsl(358 75% 72%); --line: #333; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 13px/1.45 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; user-select: none; }
+body { border: 1px solid #3a3a3a; }
+main { position: absolute; inset: 0; display: flex; align-items: center; gap: 28px; padding: 0 40px 6px; }
+.emblem { width: 96px; height: 96px; border-radius: 20px; flex: none; }
+.emblem.small { width: 48px; height: 48px; border-radius: 10px; align-self: flex-start; margin-top: 40px; }
+h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.version { margin: 6px 0 0; color: var(--faint); font: 12px ui-monospace, "JetBrains Mono", monospace; }
+.status { margin: 22px 0 0; color: var(--muted); min-height: 1.45em; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); }
+.bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 240ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+.error-title { font-size: 20px; }
+.reason { margin: 10px 0 0; color: var(--error); max-height: 120px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.text { min-width: 0; flex: 1; }
+.log { margin: 8px 0 0; color: var(--faint); user-select: text; } code { font: 12px ui-monospace, monospace; color: var(--muted); }
+.actions { margin-top: 16px; display: flex; gap: 8px; }
+button { font: inherit; padding: 5px 12px; border-radius: 6px; border: 1px solid #484848; background: #333; color: var(--fg); }
+button:focus-visible { outline: 2px solid hsl(210 90% 60%); outline-offset: 1px; }
+#safe { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#failed { align-items: flex-start; }

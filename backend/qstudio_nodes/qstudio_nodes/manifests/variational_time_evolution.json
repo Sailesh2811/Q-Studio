@@ -1,0 +1,161 @@
+{
+  "id": "variational_time_evolution",
+  "label": "Variational time evolution",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "Imaginary or real time evolution of a parameterised state: McLachlan's principle (VarQITE, VarQRTE) with circuit-measured metric and forces, or p-VQD's step-by-step fidelity fit.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "trajectory",
+      "kind": "Values"
+    },
+    {
+      "name": "params",
+      "kind": "Params"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "hamiltonian"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 6,
+        "default": 2,
+        "description": "Qubits"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Terms [coefficient, Pauli label]; label character n-1-q acts on qubit q (Qiskit order).",
+        "default": [
+          [
+            1.0,
+            "ZZ"
+          ],
+          [
+            0.5,
+            "XI"
+          ],
+          [
+            0.5,
+            "IX"
+          ]
+        ]
+      },
+      "method": {
+        "enum": [
+          "varqite",
+          "varqrte",
+          "pvqd"
+        ],
+        "default": "varqite",
+        "description": "varqite: imaginary time (McLachlan); varqrte: real time (McLachlan); pvqd: real time (p-VQD)"
+      },
+      "time": {
+        "type": "number",
+        "default": 1.0,
+        "description": "Total (imaginary or real) time"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 400,
+        "default": 20,
+        "description": "Time steps"
+      },
+      "reps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 6,
+        "default": 1,
+        "description": "Layers of the RY-RZ-CX ansatz"
+      },
+      "initial_params": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Start parameters (default all zero, the all-zero state)"
+      },
+      "rcond": {
+        "type": "number",
+        "default": 1e-06,
+        "description": "Cut-off for the metric's pseudo-inverse"
+      },
+      "trotter_steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 2,
+        "description": "p-VQD: Trotter steps inside each time step"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:VariationalTimeEvolution"
+  },
+  "version": "0.1.0",
+  "engine": "hybrid",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/variational_time_evolution",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "variational",
+      "dynamics"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "S. McArdle, T. Jones, S. Endo, Y. Li, S. C. Benjamin, X. Yuan, Variational ansatz-based quantum simulation of imaginary time evolution, npj Quantum Inf. 5, 75 (2019)",
+        "doi": "10.1038/s41534-019-0187-2",
+        "arxiv": "1804.03023",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "X. Yuan, S. Endo, Q. Zhao, Y. Li, S. C. Benjamin, Theory of variational quantum simulation, Quantum 3, 191 (2019)",
+        "doi": "10.22331/q-2019-10-07-191",
+        "arxiv": "1812.08767",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "S. Barison, F. Vicentini, G. Carleo, An efficient quantum algorithm for the time evolution of parameterized circuits, Quantum 5, 512 (2021)",
+        "doi": "10.22331/q-2021-07-28-512",
+        "arxiv": "2101.04579",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "scipy.linalg.expm",
+    "check": "variational_evolution.matches_exact",
+    "tolerance": "on the 2-site transverse-field Ising chain from a generic parameter point, every step's state fidelity with the exact evolution (scipy expm; imaginary time normalised) is >= 0.99 over t = 1: VarQITE in 20 steps (worst 0.993), VarQRTE in 10 (0.9998) and p-VQD in 10 (0.9999997); VarQITE also from |00>",
+    "limits": "The ansatz decides what can be followed; a poor ansatz gives a smooth but wrong trajectory, and the fidelity check needs the exact answer. Where the metric is singular (all-zero parameters, where the RZ gates act trivially on |0>), real-time McLachlan follows the wrong path (fidelity 0.71 from |00> on the check's chain): start real-time runs from generic parameters, or use p-VQD. McLachlan needs O(p^2) circuits per step for the metric (p parameters); p-VQD needs an optimisation per step. Heun integration: error O(dt^2), but the step must stay small: VarQITE diverged at dt = 0.1 on the check's chain (fidelity 0.23) and holds 0.993 at dt = 0.05.",
+    "docs": "/components/variational_time_evolution"
+  }
+}

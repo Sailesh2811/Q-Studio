@@ -1,0 +1,10 @@
+schema: qstudio-graph/v0.2
+name: HHL linear solver
+description: Solves A x = b for a 2×2 Hermitian matrix with phase estimation and an eigenvalue rotation,
+  and reads |x_i|² from the accepted shots.
+nodes:
+  hhl:
+    type: hhl
+    params: {}
+layout:
+  hhl: [0, 60]

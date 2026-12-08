@@ -1,0 +1,25 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.compiler-observatory",
+  "version": "1.0.0",
+  "engines": {"qaulium-studio": ">=0.9.0-beta.1 <1", "qaulium-sdk": ">=0.2 <1"},
+  "displayName": "Compiler Observatory",
+  "description": "Every pass of Studio's compiler on your workflow: what it changed, how long it took, how configurations compare, and recommendations with evidence.",
+  "publisher": "Qaulium AI",
+  "categories": ["Compilers"],
+  "activationEvents": ["onCommand:qaulium.compiler-observatory.open", "onView:qaulium.compiler-observatory.main"],
+  "permissions": ["workflow.read", "compiler.compile"],
+  "python": {"path": "python"},
+  "contributes": {
+    "commands": [
+      {"id": "qaulium.compiler-observatory.open", "title": "Open Compiler Observatory", "category": "Compiler Observatory", "run": {"kind": "openView", "view": "qaulium.compiler-observatory.main"}},
+      {"id": "qaulium.compiler-observatory.pipeline", "title": "Inspect the compile pipeline", "category": "Compiler Observatory", "input": "workflow", "run": {"kind": "service", "function": "observatory.main:pipeline", "showIn": "view", "view": "qaulium.compiler-observatory.main"}},
+      {"id": "qaulium.compiler-observatory.performance", "title": "Measure compiler performance", "category": "Compiler Observatory", "input": "workflow", "run": {"kind": "service", "function": "observatory.main:performance", "showIn": "view", "view": "qaulium.compiler-observatory.main"}},
+      {"id": "qaulium.compiler-observatory.lab", "title": "Compare compile configurations", "category": "Compiler Observatory", "input": "workflow", "run": {"kind": "service", "function": "observatory.main:lab", "showIn": "view", "view": "qaulium.compiler-observatory.main"}},
+      {"id": "qaulium.compiler-observatory.recommend", "title": "Recommend compile changes", "category": "Compiler Observatory", "input": "workflow", "run": {"kind": "service", "function": "observatory.main:recommend", "showIn": "view", "view": "qaulium.compiler-observatory.main"}},
+      {"id": "qaulium.compiler-observatory.pass-harness", "title": "Test extra passes", "category": "Compiler Observatory", "input": "workflow", "run": {"kind": "service", "function": "observatory.main:pass_harness", "showIn": "view", "view": "qaulium.compiler-observatory.main"}}
+    ],
+    "views": [{"id": "qaulium.compiler-observatory.main", "title": "Compiler Observatory", "entry": "ui/index.html"}],
+    "menus": {"view": [{"command": "qaulium.compiler-observatory.open"}], "sendTo": [{"command": "qaulium.compiler-observatory.pipeline"}]}
+  }
+}

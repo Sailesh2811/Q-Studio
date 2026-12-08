@@ -1,0 +1,63 @@
+{
+  "id": "load_params",
+  "label": "Load parameters",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "engine": "classical",
+  "category": "input",
+  "description": "Trained parameters saved as an artifact (a training run's weights), pinned by their checksum when the graph is built: feed them to a circuit's Params input instead of training again.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "params",
+      "kind": "Params"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "artifact_id": {
+        "type": "string",
+        "default": "",
+        "description": "A parameters artifact (Artifacts \u2192 a run's trained parameters)."
+      },
+      "resolved": {
+        "type": "object",
+        "description": "Set by the server when the graph is built: the parameters and their checksum."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:LoadParams"
+  },
+  "version": "0.1.0",
+  "classical": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "params",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "resources": {
+      "cpu": 0.1,
+      "gpu": 0,
+      "memory_mb": 128
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/artifacts#use-an-artifact-in-a-workflow",
+    "tags": [
+      "artifacts",
+      "parameters"
+    ]
+  }
+}

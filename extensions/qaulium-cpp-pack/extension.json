@@ -1,0 +1,55 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.cpp-pack",
+  "version": "1.0.0",
+  "engines": {
+    "qaulium-studio": ">=0.9.0-beta.1 <1",
+    "qaulium-sdk": ">=0.2 <1"
+  },
+  "displayName": "Qaulium C/C++ Pack",
+  "description": "Qaulium's own C/C++ extension pack (not the Microsoft C/C++ Extension Pack): Qaulium C/C++ Tools, Qaulium Themes, Editor Tools and Git as one set, with commands that check the set and the compiler toolchain and print the exact steps for what is missing.",
+  "publisher": "Qaulium AI",
+  "license": "Proprietary",
+  "categories": ["Extension Packs", "Programming Languages"],
+  "activationEvents": ["onCommand:qaulium.cpp-pack.status"],
+  "permissions": [],
+  "dependencies": {
+    "extensions": {
+      "qaulium.cpp-tools": "^1.0.0",
+      "qaulium.themes": "^1.0.0",
+      "qaulium.editor-tools": "^1.0.0",
+      "qaulium.git": "^1.0.0"
+    }
+  },
+  "python": {
+    "path": "python"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "qaulium.cpp-pack.status",
+        "title": "C/C++ Pack: check components and toolchain",
+        "category": "C/C++ Pack",
+        "run": {"kind": "service", "function": "cpp_pack.main:status"}
+      },
+      {
+        "id": "qaulium.cpp-pack.components",
+        "title": "C/C++ Pack: list components",
+        "category": "C/C++ Pack",
+        "run": {"kind": "service", "function": "cpp_pack.main:components"}
+      },
+      {
+        "id": "qaulium.cpp-pack.toolchain",
+        "title": "C/C++ Pack: check compiler toolchain",
+        "category": "C/C++ Pack",
+        "run": {"kind": "service", "function": "cpp_pack.main:toolchain"}
+      },
+      {
+        "id": "qaulium.cpp-pack.install-plan",
+        "title": "C/C++ Pack: show the steps to complete the set",
+        "category": "C/C++ Pack",
+        "run": {"kind": "service", "function": "cpp_pack.main:install_plan"}
+      }
+    ]
+  }
+}

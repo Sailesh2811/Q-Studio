@@ -1,0 +1,219 @@
+{
+ "when": "2026-10-23T01:47:37+0530",
+ "machine": {
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "cpus": 16,
+  "cpu": "see docs/BENCHMARKS.md"
+ },
+ "repeat": 5,
+ "threads": {
+  "menos": "QSTUDIO_MENOS_THREADS or all cores",
+  "aer": "default"
+ },
+ "rows": [
+  {
+   "case": "custom_oracle_grover",
+   "menos": {
+    "ms": 13.3,
+    "engines": [
+     "dense"
+    ]
+   },
+   "aer_shots": {
+    "ms": 67.0,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "dynamic_feedforward",
+   "menos": {
+    "ms": 136.7,
+    "engines": [
+     "automatic"
+    ]
+   },
+   "aer_shots": {
+    "ms": 187.0,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "grover_builtin",
+   "menos": {
+    "ms": 9.8,
+    "engines": [
+     "mps"
+    ]
+   },
+   "aer_shots": {
+    "ms": 63.4,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "nested_composites",
+   "menos": {
+    "ms": 8.9,
+    "engines": [
+     "mps"
+    ]
+   },
+   "aer_shots": {
+    "ms": 63.7,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "qaoa_maxcut",
+   "menos": {
+    "ms": 402.6,
+    "engines": []
+   },
+   "aer_shots": {
+    "ms": 490.1,
+    "engines": []
+   }
+  },
+  {
+   "case": "qft_roundtrip",
+   "menos": {
+    "ms": 9.0,
+    "engines": [
+     "dense"
+    ]
+   },
+   "aer_shots": {
+    "ms": 62.3,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "qpe_t_gate",
+   "menos": {
+    "ms": 10.6,
+    "engines": [
+     "dense"
+    ]
+   },
+   "aer_shots": {
+    "ms": 64.0,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "shor_iqft_composite",
+   "menos": {
+    "ms": 209.5,
+    "engines": [
+     "dense"
+    ]
+   },
+   "aer_shots": {
+    "ms": 171.0,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "shor_nested_composites",
+   "menos": {
+    "ms": 207.3,
+    "engines": [
+     "dense"
+    ]
+   },
+   "aer_shots": {
+    "ms": 171.0,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "two_stage_bridge",
+   "menos": {
+    "ms": 16.8,
+    "engines": [
+     "dense",
+     "mps"
+    ]
+   },
+   "aer_shots": {
+    "ms": 133.0,
+    "engines": [
+     "automatic",
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "vqc_grover",
+   "menos": {
+    "ms": 2435.9,
+    "engines": [
+     "dense"
+    ]
+   },
+   "aer_shots": {
+    "ms": 5999.2,
+    "engines": [
+     "automatic"
+    ]
+   }
+  },
+  {
+   "case": "vqe_demo",
+   "menos": {
+    "ms": 303.3,
+    "engines": []
+   },
+   "aer_shots": {
+    "ms": 369.7,
+    "engines": []
+   }
+  },
+  {
+   "case": "GHZ-50 (1024 shots)",
+   "menos": {
+    "ms": 3.0,
+    "engines": [
+     "mps"
+    ]
+   },
+   "aer_shots": {
+    "ms": 78.0,
+    "engines": [
+     "matrix_product_state"
+    ]
+   }
+  },
+  {
+   "case": "brickwork-60, depth 9 (1024 shots)",
+   "menos": {
+    "ms": 28.6,
+    "engines": [
+     "mps"
+    ]
+   },
+   "aer_shots": {
+    "ms": 103.2,
+    "engines": [
+     "matrix_product_state"
+    ]
+   }
+  }
+ ]
+}

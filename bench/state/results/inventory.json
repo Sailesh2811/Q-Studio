@@ -1,0 +1,965 @@
+[
+ {
+  "group": "platform",
+  "method": "GET",
+  "path": "/health",
+  "status": 200,
+  "ok": true,
+  "ms": 2.6,
+  "note": "{'ok': True, 'build_factory': 'python', 'auth': 'dev', 'store': 'postgres', 'jobs': 'redis', 'objects': 's3'}"
+ },
+ {
+  "group": "platform",
+  "method": "GET",
+  "path": "/auth/config",
+  "status": 200,
+  "ok": true,
+  "ms": 2.0,
+  "note": "{'mode': 'dev'}"
+ },
+ {
+  "group": "catalogue",
+  "method": "GET",
+  "path": "/nodes",
+  "status": 200,
+  "ok": true,
+  "ms": 3.7,
+  "note": "21 nodes"
+ },
+ {
+  "group": "catalogue",
+  "method": "GET",
+  "path": "/ports/compat",
+  "status": 200,
+  "ok": true,
+  "ms": 3.7,
+  "note": "5 keys"
+ },
+ {
+  "group": "catalogue",
+  "method": "GET",
+  "path": "/backends",
+  "status": 200,
+  "ok": true,
+  "ms": 1100.0,
+  "note": "aer_calibrated, aer_noisy, aer_shots, aer_statevector, braket(unavailable), ibm_runtime(unavailable), menos, pennylane_default, pennylane_lightning"
+ },
+ {
+  "group": "platform",
+  "method": "GET",
+  "path": "/sandbox",
+  "status": 200,
+  "ok": true,
+  "ms": 37.8,
+  "note": "{'available': True, 'image': 'qstudio-sandbox:latest'}"
+ },
+ {
+  "group": "graphs",
+  "method": "POST",
+  "path": "/graphs/validate",
+  "status": 200,
+  "ok": true,
+  "ms": 8.0,
+  "note": "True"
+ },
+ {
+  "group": "graphs",
+  "method": "POST",
+  "path": "/graphs/build",
+  "status": 200,
+  "ok": true,
+  "ms": 4.3,
+  "note": "qstudio-ir/v0.2"
+ },
+ {
+  "group": "graphs",
+  "method": "POST",
+  "path": "/graphs/compile",
+  "status": 200,
+  "ok": true,
+  "ms": 421.9,
+  "note": "['ir_hash', 'backend', 'stages', 'warnings']"
+ },
+ {
+  "group": "graphs",
+  "method": "POST",
+  "path": "/graphs/estimate",
+  "status": 200,
+  "ok": true,
+  "ms": 5.7,
+  "note": "['ir_hash', 'stages', 'nodes', 'warnings']"
+ },
+ {
+  "group": "graphs",
+  "method": "POST",
+  "path": "/graphs/node-code",
+  "status": 200,
+  "ok": true,
+  "ms": 4.7,
+  "note": "['node', 'isolated', 'sections', 'errors']"
+ },
+ {
+  "group": "graphs",
+  "method": "POST",
+  "path": "/graphs/preview",
+  "status": 200,
+  "ok": true,
+  "ms": 27.9,
+  "note": "['ir_hash', 'ok', 'routes', 'stages']"
+ },
+ {
+  "group": "graphs",
+  "method": "POST",
+  "path": "/graphs/debug",
+  "status": 200,
+  "ok": true,
+  "ms": 210.7,
+  "note": "['ir_hash', 'stage', 'stages', 'qubits']"
+ },
+ {
+  "group": "export",
+  "method": "POST",
+  "path": "/graphs/export",
+  "status": 200,
+  "ok": true,
+  "ms": 6.3,
+  "note": "['ir_hash', 'run_id', 'files']"
+ },
+ {
+  "group": "export",
+  "method": "POST",
+  "path": "/graphs/export",
+  "status": 200,
+  "ok": true,
+  "ms": 14.7,
+  "note": "['ir_hash', 'run_id', 'files']"
+ },
+ {
+  "group": "export",
+  "method": "POST",
+  "path": "/graphs/export",
+  "status": 200,
+  "ok": true,
+  "ms": 5.9,
+  "note": "['ir_hash', 'run_id', 'files']"
+ },
+ {
+  "group": "export",
+  "method": "POST",
+  "path": "/graphs/export",
+  "status": 200,
+  "ok": true,
+  "ms": 4.7,
+  "note": "['ir_hash', 'run_id', 'files']"
+ },
+ {
+  "group": "import",
+  "method": "POST",
+  "path": "/qasm/parse",
+  "status": 200,
+  "ok": true,
+  "ms": 17.5,
+  "note": "['num_qubits', 'ops', 'symbols']"
+ },
+ {
+  "group": "import",
+  "method": "POST",
+  "path": "/circuits/import",
+  "status": 200,
+  "ok": true,
+  "ms": 5.7,
+  "note": "['num_qubits', 'ops', 'symbols']"
+ },
+ {
+  "group": "import",
+  "method": "POST",
+  "path": "/circuits/import",
+  "status": 200,
+  "ok": true,
+  "ms": 898.7,
+  "note": "['num_qubits', 'ops', 'symbols']"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 23.4,
+  "note": "01a16565-d988-7af5-bd85-87f6ef481f4c"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 741.4,
+  "note": "queued running run_start stage_start phase compiled stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 8.0,
+  "note": "01a16565-dc7e-72dd-8dd2-df4ece6585b7"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 5.8,
+  "note": "cache_hit status"
+ },
+ {
+  "group": "runs",
+  "method": "-",
+  "path": "result cache",
+  "status": true,
+  "ok": true,
+  "ms": 0,
+  "note": "second identical seeded run served from cache"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 13.1,
+  "note": "01a16565-dc96-7246-90ae-07f183186fbb"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 1041.8,
+  "note": "queued running run_start stage_start phase log stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 15.5,
+  "note": "01a16565-e0bd-7f86-b3db-a26c211aef89"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [custom_oracle_grover]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 29.3,
+  "note": "queued running run_start stage_start phase compiled stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 13.7,
+  "note": "01a16565-e0ef-7279-b9cb-7119a864463b"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [dynamic_feedforward]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 176.6,
+  "note": "queued running run_start boundary stage_start phase compiled engine_fallback stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 11.5,
+  "note": "01a16565-e1b0-75b0-a643-cdf343fb1e39"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [nested_composites]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 19.9,
+  "note": "queued running run_start stage_start phase compiled stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 12.1,
+  "note": "01a16565-e1d6-7d16-9048-c059533405e6"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [qaoa_maxcut]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 751.0,
+  "note": "queued running run_start stage_start phase log stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 10.3,
+  "note": "01a16565-e4d6-7baf-9de5-8899f37b53d5"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [qft_roundtrip]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 20.2,
+  "note": "queued running run_start stage_start phase compiled stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 10.3,
+  "note": "01a16565-e4fa-7ca1-8468-f77a8ffbabe6"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [qpe_t_gate]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 22.7,
+  "note": "queued running run_start stage_start phase compiled stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 10.7,
+  "note": "01a16565-e520-7045-ba34-06c0ff78d0d2"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [shor_iqft_composite]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 290.4,
+  "note": "queued running run_start stage_start phase compiled stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 9.8,
+  "note": "01a16565-e653-7a9e-8a7d-f5d761f542d6"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [shor_nested_composites]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 245.4,
+  "note": "queued running run_start stage_start phase compiled stage_end drain run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 12.2,
+  "note": "01a16565-e75a-759b-898b-0a3624ba0255"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [two_stage_bridge]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 34.7,
+  "note": "queued running run_start warning stage_start phase compiled stage_end drain boundary run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 13.8,
+  "note": "01a16565-e791-720e-9045-609890001062"
+ },
+ {
+  "group": "runs",
+  "method": "WS",
+  "path": "/runs/{id}/log  [vqc_grover]",
+  "status": "succeeded",
+  "ok": true,
+  "ms": 2804.5,
+  "note": "queued running run_start warning stage_start phase log stage_end drain boundary compiled run_end status"
+ },
+ {
+  "group": "runs",
+  "method": "GET",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 5.6,
+  "note": "(note failed: 'list' object has no attribute 'get')"
+ },
+ {
+  "group": "runs",
+  "method": "GET",
+  "path": "/runs/01a16565-d988-7af5-bd85-87f6ef481f4c",
+  "status": 200,
+  "ok": true,
+  "ms": 4.3,
+  "note": "succeeded"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs/01a16565-d988-7af5-bd85-87f6ef481f4c/rerun",
+  "status": 200,
+  "ok": true,
+  "ms": 10.0,
+  "note": "01a16565-f2a1-7765-8455-95936bdcc07b"
+ },
+ {
+  "group": "runs",
+  "method": "GET",
+  "path": "/runs/01a16565-d988-7af5-bd85-87f6ef481f4c/diff/01a16565-dc96-7246-90ae-07f183186fbb",
+  "status": 200,
+  "ok": true,
+  "ms": 7.0,
+  "note": "['a', 'b', 'same_ir', 'graph']"
+ },
+ {
+  "group": "tenancy",
+  "method": "GET",
+  "path": "/runs/01a16565-d988-7af5-bd85-87f6ef481f4c",
+  "status": 404,
+  "ok": true,
+  "ms": 3.8,
+  "note": "other tenant refused"
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs",
+  "status": 200,
+  "ok": true,
+  "ms": 9.4,
+  "note": ""
+ },
+ {
+  "group": "runs",
+  "method": "POST",
+  "path": "/runs/01a16565-f307-74ea-a910-9384eb0d62f3/cancel",
+  "status": 200,
+  "ok": true,
+  "ms": 6.6,
+  "note": "running"
+ },
+ {
+  "group": "compare",
+  "method": "POST",
+  "path": "/compare",
+  "status": 429,
+  "ok": false,
+  "ms": 8.2,
+  "note": "{'code': 'concurrency', 'message': '1 run(s) already queued or running and this needs 2 more; the Free plan allows 2 at once. Wait for one to finish.', 'limit': 2, 'unlocked_by': 'pro'}"
+ },
+ {
+  "group": "accounts",
+  "method": "GET",
+  "path": "/me",
+  "status": 200,
+  "ok": true,
+  "ms": 5.6,
+  "note": "o-01a164f0-9e2d-7f71-9913-cc55189d2a93"
+ },
+ {
+  "group": "accounts",
+  "method": "PUT",
+  "path": "/me/profile",
+  "status": 402,
+  "ok": false,
+  "ms": 5.0,
+  "note": "{'code': 'plan_limit', 'message': 'Canvas themes is a perk of a paid plan. Pro unlocks it.', 'perk': 'cosmetics', 'needed': 'canvas_themes', 'plan': 'free', 'unlocked_by': 'pro'}"
+ },
+ {
+  "group": "accounts",
+  "method": "POST",
+  "path": "/orgs",
+  "status": 200,
+  "ok": true,
+  "ms": 5.4,
+  "note": "o-01a16565-f327-7ae3-b195-256c5da07523"
+ },
+ {
+  "group": "accounts",
+  "method": "POST",
+  "path": "/orgs/o-01a16565-f327-7ae3-b195-256c5da07523/members",
+  "status": 402,
+  "ok": false,
+  "ms": 6.5,
+  "note": "{'code': 'plan_limit', 'message': \"This org's plan (Free) has 1 seat(s), all taken. Team unlocks it.\", 'perk': 'seats', 'needed': 2, 'plan': 'free', 'unlocked_by': 'team'}"
+ },
+ {
+  "group": "accounts",
+  "method": "GET",
+  "path": "/orgs/o-01a16565-f327-7ae3-b195-256c5da07523/members",
+  "status": 200,
+  "ok": true,
+  "ms": 3.9,
+  "note": "1"
+ },
+ {
+  "group": "library",
+  "method": "POST",
+  "path": "/library",
+  "status": 402,
+  "ok": false,
+  "ms": 4.1,
+  "note": "{'code': 'plan_limit', 'message': 'Private library items are not in the Free plan; save it with org or public visibility. Pro unlocks it.', 'perk': 'private_library', 'needed': True, 'plan': 'free', '"
+ },
+ {
+  "group": "library",
+  "method": "GET",
+  "path": "/library",
+  "status": 200,
+  "ok": true,
+  "ms": 4.3,
+  "note": "0"
+ },
+ {
+  "group": "shares",
+  "method": "POST",
+  "path": "/shares",
+  "status": 200,
+  "ok": true,
+  "ms": 4.8,
+  "note": "4a6ZsR0UycS50BcJG3_k9qDB"
+ },
+ {
+  "group": "shares",
+  "method": "GET",
+  "path": "/shares",
+  "status": 200,
+  "ok": true,
+  "ms": 4.4,
+  "note": "1"
+ },
+ {
+  "group": "shares",
+  "method": "GET",
+  "path": "/shares/4a6ZsR0UycS50BcJG3_k9qDB",
+  "status": 200,
+  "ok": true,
+  "ms": 5.7,
+  "note": "['token', 'name', 'doc']"
+ },
+ {
+  "group": "shares",
+  "method": "POST",
+  "path": "/shares/4a6ZsR0UycS50BcJG3_k9qDB/fork",
+  "status": 200,
+  "ok": true,
+  "ms": 4.8,
+  "note": "['fork_id', 'doc', 'forked_from']"
+ },
+ {
+  "group": "shares",
+  "method": "DELETE",
+  "path": "/shares/4a6ZsR0UycS50BcJG3_k9qDB",
+  "status": 200,
+  "ok": true,
+  "ms": 3.9,
+  "note": "{'revoked': '4a6ZsR0UycS50BcJG3_k9qDB'}"
+ },
+ {
+  "group": "secrets",
+  "method": "PUT",
+  "path": "/secrets/INV_TOKEN",
+  "status": 200,
+  "ok": true,
+  "ms": 4.9,
+  "note": "{'name': 'INV_TOKEN', 'updated': 1792702542.680439}"
+ },
+ {
+  "group": "secrets",
+  "method": "GET",
+  "path": "/secrets",
+  "status": 200,
+  "ok": true,
+  "ms": 3.5,
+  "note": "[{'name': 'INV_TOKEN', 'created': 1792702542.680439, 'updated': 1792702542.680439}]"
+ },
+ {
+  "group": "secrets",
+  "method": "-",
+  "path": "never shown after saving",
+  "status": true,
+  "ok": true,
+  "ms": 0,
+  "note": "value absent from GET /secrets"
+ },
+ {
+  "group": "tenancy",
+  "method": "GET",
+  "path": "/secrets",
+  "status": 200,
+  "ok": true,
+  "ms": 3.4,
+  "note": "True"
+ },
+ {
+  "group": "secrets",
+  "method": "DELETE",
+  "path": "/secrets/INV_TOKEN",
+  "status": 200,
+  "ok": true,
+  "ms": 3.7,
+  "note": "{'deleted': 'INV_TOKEN'}"
+ },
+ {
+  "group": "batteries",
+  "method": "GET",
+  "path": "/batteries",
+  "status": 200,
+  "ok": true,
+  "ms": 7.8,
+  "note": "{'enabled': True, 'plan': {'key': 'free', 'name': 'Free', 'color': '#8A8F98', 'recharge': 10, 'rollover_cap': 10, 'storage_quota_gb': 1}}"
+ },
+ {
+  "group": "batteries",
+  "method": "GET",
+  "path": "/batteries/config",
+  "status": 200,
+  "ok": true,
+  "ms": 3.3,
+  "note": "['batteries', 'plans', 'enabled']"
+ },
+ {
+  "group": "batteries",
+  "method": "GET",
+  "path": "/batteries/ledger",
+  "status": 200,
+  "ok": true,
+  "ms": 4.5,
+  "note": "(note failed: 'list' object has no attribute 'get')"
+ },
+ {
+  "group": "batteries",
+  "method": "GET",
+  "path": "/batteries/usage",
+  "status": 200,
+  "ok": true,
+  "ms": 7.8,
+  "note": "['days', 'daily', 'by_backend', 'by_engine']"
+ },
+ {
+  "group": "batteries",
+  "method": "PUT",
+  "path": "/batteries/budgets",
+  "status": 200,
+  "ok": true,
+  "ms": 5.9,
+  "note": "{'org': 50.0}"
+ },
+ {
+  "group": "batteries",
+  "method": "POST",
+  "path": "/batteries/gifts",
+  "status": 200,
+  "ok": true,
+  "ms": 7.2,
+  "note": "{'id': 'g-01a16565-f387-7b4e-92da-d479ec9cd53e', 'batteries': 1.0, 'to_org': 'o-01a164f0-9e3f-7288-be23-f202ef42eed9'}"
+ },
+ {
+  "group": "batteries",
+  "method": "POST",
+  "path": "/batteries/boosts",
+  "status": 404,
+  "ok": false,
+  "ms": 3.7,
+  "note": "{'code': 'unknown', 'message': 'You can boost a workspace you belong to.'}"
+ },
+ {
+  "group": "admin",
+  "method": "GET",
+  "path": "/admin/orgs",
+  "status": 403,
+  "ok": true,
+  "ms": 3.4,
+  "note": "{'detail': 'platform admins only (QSTUDIO_ADMINS)'}"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances/config",
+  "status": 200,
+  "ok": true,
+  "ms": 3.4,
+  "note": "['sizes', 'environments', 'max_replicas', 'sleep_after_minutes', 'sync_timeout_s']"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/capacity",
+  "status": 200,
+  "ok": true,
+  "ms": 24.9,
+  "note": "{'driver': 'local-docker', 'available': True, 'reason': None, 'limit': 5, 'cpus': 16, 'memory_bytes': 15505006592, 'containers_running': 7, 'instances_running':"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/templates",
+  "status": 200,
+  "ok": true,
+  "ms": 4.5,
+  "note": "12"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances",
+  "status": 200,
+  "ok": true,
+  "ms": 4.1,
+  "note": "0"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/environments/development/variables",
+  "status": 200,
+  "ok": true,
+  "ms": 3.8,
+  "note": "[]"
+ },
+ {
+  "group": "instances",
+  "method": "POST",
+  "path": "/v1/instances",
+  "status": 200,
+  "ok": true,
+  "ms": 23.2,
+  "note": "inventory-6a4f"
+ },
+ {
+  "group": "instances",
+  "method": "-",
+  "path": "deploy -> live",
+  "status": "live",
+  "ok": true,
+  "ms": 10616,
+  "note": "http://inventory-6a4f.localhost:8080"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances/inventory-6a4f",
+  "status": 200,
+  "ok": true,
+  "ms": 3.9,
+  "note": "['id', 'org_id', 'user_id', 'name']"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances/inventory-6a4f/deployments",
+  "status": 200,
+  "ok": true,
+  "ms": 3.9,
+  "note": "1"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances/inventory-6a4f/logs",
+  "status": 200,
+  "ok": true,
+  "ms": 9.4,
+  "note": "['lines']"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances/inventory-6a4f/metrics",
+  "status": 200,
+  "ok": true,
+  "ms": 1017.5,
+  "note": "['minutes', 'bucket_s', 'since', 'series']"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances/inventory-6a4f/schema",
+  "status": 200,
+  "ok": true,
+  "ms": 5.7,
+  "note": "['inputs', 'outputs', 'backend']"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances/inventory-6a4f/keys",
+  "status": 200,
+  "ok": true,
+  "ms": 5.1,
+  "note": "0"
+ },
+ {
+  "group": "instances",
+  "method": "GET",
+  "path": "/v1/instances/inventory-6a4f/diff",
+  "status": 422,
+  "ok": false,
+  "ms": 3.6,
+  "note": "[{'type': 'missing', 'loc': ['query', 'a'], 'msg': 'Field required', 'input': None}, {'type': 'missing', 'loc': ['query', 'b'], 'msg': 'Field required', 'input': None}]"
+ },
+ {
+  "group": "tenancy",
+  "method": "GET",
+  "path": "/v1/instances/inventory-6a4f",
+  "status": 404,
+  "ok": true,
+  "ms": 4.2,
+  "note": "other tenant refused"
+ },
+ {
+  "group": "instances",
+  "method": "POST",
+  "path": "/v1/instances/inventory-6a4f/keys",
+  "status": 200,
+  "ok": true,
+  "ms": 8.2,
+  "note": "key issued"
+ },
+ {
+  "group": "instance runtime",
+  "method": "POST",
+  "path": "http://inventory-6a4f.localhost:8080 /v1/run",
+  "status": 200,
+  "ok": true,
+  "ms": 2128.0,
+  "note": "x-batteries-used 0.018140"
+ },
+ {
+  "group": "instance runtime",
+  "method": "POST",
+  "path": "http://inventory-6a4f.localhost:8080 /v1/run (no key)",
+  "status": 401,
+  "ok": true,
+  "ms": 0,
+  "note": "must be 401"
+ },
+ {
+  "group": "instance runtime",
+  "method": "POST",
+  "path": "http://localhost:8080/i/inventory-6a4f/ /v1/run",
+  "status": 200,
+  "ok": true,
+  "ms": 99.7,
+  "note": "x-batteries-used 0.000000"
+ },
+ {
+  "group": "instance runtime",
+  "method": "POST",
+  "path": "http://localhost:8080/i/inventory-6a4f/ /v1/run (no key)",
+  "status": 401,
+  "ok": true,
+  "ms": 0,
+  "note": "must be 401"
+ },
+ {
+  "group": "instances",
+  "method": "POST",
+  "path": "/v1/instances/inventory-6a4f/tunnel",
+  "status": 423,
+  "ok": false,
+  "ms": 3.8,
+  "note": "{'message': 'Public URLs are locked until a human security review is signed off in docs/SECURITY_SIGNOFF.md (a named reviewer and a date).'}"
+ },
+ {
+  "group": "instances",
+  "method": "POST",
+  "path": "/v1/instances/inventory-6a4f/sleep",
+  "status": 200,
+  "ok": true,
+  "ms": 824.9,
+  "note": "sleeping"
+ },
+ {
+  "group": "instances",
+  "method": "POST",
+  "path": "/v1/instances/inventory-6a4f/wake",
+  "status": 200,
+  "ok": true,
+  "ms": 1704.8,
+  "note": "live"
+ },
+ {
+  "group": "instances",
+  "method": "PATCH",
+  "path": "/v1/instances/inventory-6a4f",
+  "status": 200,
+  "ok": true,
+  "ms": 12.6,
+  "note": "1"
+ },
+ {
+  "group": "variables",
+  "method": "PUT",
+  "path": "/v1/environments/development/variables/INV_VAR",
+  "status": 200,
+  "ok": true,
+  "ms": 4.3,
+  "note": "{'environment': 'development', 'name': 'INV_VAR', 'updated': 1792702559.2694936, 'note': \"Redeploy this environment's instances to apply it.\"}"
+ },
+ {
+  "group": "variables",
+  "method": "DELETE",
+  "path": "/v1/environments/development/variables/INV_VAR",
+  "status": 200,
+  "ok": true,
+  "ms": 3.5,
+  "note": "{'deleted': 'INV_VAR'}"
+ },
+ {
+  "group": "instances",
+  "method": "DELETE",
+  "path": "/v1/instances/inventory-6a4f",
+  "status": 200,
+  "ok": true,
+  "ms": 192.9,
+  "note": "{'deleted': 'inventory-6a4f'}"
+ }
+]

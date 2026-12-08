@@ -1,0 +1,94 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Amplitude amplification",
+  "description": "Two Grover iterates on a non-uniform two-qubit preparation raise P(q1 = 1) from 0.12 to sin^2(5 theta).",
+  "id": "amplitude-amplification",
+  "version": "1.0.0",
+  "demonstrates": "Amplitude amplification of an arbitrary state preparation.",
+  "tags": ["search", "amplification", "phase-2.2"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Amplitude amplification",
+    "nodes": [
+      {
+        "id": "A",
+        "type": "circuit_block",
+        "params": {
+          "num_qubits": 2,
+          "ops": [
+            {
+              "op": "ry",
+              "q": [
+                0
+              ],
+              "p": [
+                1.0
+              ]
+            },
+            {
+              "op": "cry",
+              "q": [
+                0,
+                1
+              ],
+              "p": [
+                1.6
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "aa",
+        "type": "amplitude_amplification",
+        "params": {
+          "n": 2,
+          "iterations": 2,
+          "objective_qubits": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "A.unitary->aa.state_prep",
+        "source": "A",
+        "sourcePort": "unitary",
+        "target": "aa",
+        "targetPort": "state_prep",
+        "kind": "invoke"
+      },
+      {
+        "id": "aa.out->m.in",
+        "source": "aa",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "A": {
+      "x": 0,
+      "y": 220
+    },
+    "aa": {
+      "x": 290,
+      "y": 60
+    },
+    "m": {
+      "x": 580,
+      "y": 60
+    }
+  }
+}

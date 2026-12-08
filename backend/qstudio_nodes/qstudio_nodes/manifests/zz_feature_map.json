@@ -1,0 +1,66 @@
+{
+  "id": "zz_feature_map",
+  "label": "ZZ feature map",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "engine": "quantum",
+  "category": "operator",
+  "description": "Feature map: H, P(\u03b1\u00b7x_i) and, per entangled pair, CX\u00b7P(\u03b1\u00b7(\u03c0\u2212x_i)(\u03c0\u2212x_j))\u00b7CX, repeated reps times (the second-order Pauli-Z map). Uses symbols x and xx (the pairwise terms, bound by the model).",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits (one per feature)"
+      },
+      "reps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 2
+      },
+      "entanglement": {
+        "enum": [
+          "full",
+          "linear",
+          "reverse_linear",
+          "circular"
+        ],
+        "default": "full"
+      },
+      "alpha": {
+        "type": "number",
+        "default": 2.0
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:ZZFeatureMap"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/qml#zz-feature-map",
+    "tags": [
+      "qml",
+      "subroutine",
+      "feature-map"
+    ]
+  }
+}

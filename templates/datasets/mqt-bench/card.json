@@ -1,0 +1,29 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "mqt-bench",
+  "version": "source",
+  "title": "MQT Bench circuits",
+  "publisher": "Chair for Design Automation, TUM",
+  "task": "circuit-benchmark",
+  "domain": "algorithms",
+  "summary": "Benchmark quantum circuits (algorithms at several abstraction levels, for several devices) from the Munich Quantum Toolkit.",
+  "intended_use": "Compiler and simulator benchmarks. The MIT-licensed mqt-bench tool can generate the circuits locally instead of downloading them.",
+  "limitations": "Not hosted here: no licence is stated for the pre-built circuits, and the website's legal notice reserves copyright. The tool is MIT.",
+  "provenance": "cda.cit.tum.de/mqtbench, the documentation, the GitHub README and the legal notice; the tool's LICENSE on GitHub.",
+  "source_url": "https://www.cda.cit.tum.de/mqtbench/",
+  "authors": [
+    "Nils Quetschlich",
+    "Lukas Burgholzer",
+    "Robert Wille"
+  ],
+  "license_spdx": "LicenseRef-None-Stated",
+  "license_url": "https://www.cda.cit.tum.de/mqtbench/legal",
+  "license_checked": {
+    "url": "https://www.cda.cit.tum.de/mqtbench/legal",
+    "date": "2026-11-03",
+    "statement": "No licence for the circuit data; site content 'may be subject to copyright' and reuse needs consent. Tool: MIT (github.com/cda-tum/mqt-bench/blob/main/LICENSE). Paper (Quantum 7, 1062): CC BY 4.0."
+  },
+  "size_note": "Thousands of circuits; generate locally with the MIT tool.",
+  "citation_bibtex": "@article{quetschlich2023mqtbench,\n  author  = {Quetschlich, Nils and Burgholzer, Lukas and Wille, Robert},\n  title   = {{MQT Bench}: Benchmarking Software and Design Automation Tools for Quantum Computing},\n  journal = {Quantum},\n  volume  = {7},\n  pages   = {1062},\n  year    = {2023},\n  doi     = {10.22331/q-2023-07-20-1062}\n}"
+}

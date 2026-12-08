@@ -1,0 +1,78 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "palmer-penguins",
+  "title": "Palmer Penguins",
+  "publisher": "palmerpenguins (Horst, Hill and Gorman)",
+  "task": "classification",
+  "domain": "biology",
+  "label": "species",
+  "summary": "Size measurements, sex and island of 344 penguins of three species near Palmer Station, Antarctica (2007 to 2009).",
+  "intended_use": "Classification (species) or regression (body mass) with real missing values to handle.",
+  "limitations": "Some rows have missing measurements or sex (left empty here); three species only.",
+  "biases": "Three islands and three breeding seasons; sampling followed the long-term ecological research programme, not a random sample.",
+  "provenance": "Collected by Dr. Kristen Gorman with the Palmer Station LTER; packaged as palmerpenguins (penguins.csv, CC0 1.0). 'NA' is written as an empty value.",
+  "source_url": "https://allisonhorst.github.io/palmerpenguins/",
+  "license_spdx": "CC0-1.0",
+  "citation_bibtex": "@manual{palmerpenguins,\n  author = {Horst, Allison Marie and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title  = {palmerpenguins: Palmer Archipelago (Antarctica) penguin data},\n  year   = {2020},\n  note   = {R package version 0.1.0},\n  doi    = {10.5281/zenodo.3960218}\n}",
+  "sha256": "1867a776a83379df4219f227bb1effb967da12adb13732127c8c8d120434c29b",
+  "authors": [
+    "Allison Marie Horst",
+    "Alison Presmanes Hill",
+    "Kristen B. Gorman"
+  ],
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_checked": {
+    "url": "https://github.com/allisonhorst/palmerpenguins/blob/main/LICENSE.md",
+    "date": "2026-11-04",
+    "statement": "LICENSE.md: 'CC0 1.0 Universal'. README: 'CC-0 license in accordance with the Palmer Station LTER Data Policy'."
+  },
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "1867a776a83379df4219f227bb1effb967da12adb13732127c8c8d120434c29b",
+      "bytes": 15203
+    }
+  ],
+  "schema": {
+    "rows": 344,
+    "columns": [
+      {
+        "name": "species",
+        "type": "string"
+      },
+      {
+        "name": "island",
+        "type": "string"
+      },
+      {
+        "name": "bill_length_mm",
+        "type": "double"
+      },
+      {
+        "name": "bill_depth_mm",
+        "type": "double"
+      },
+      {
+        "name": "flipper_length_mm",
+        "type": "int64"
+      },
+      {
+        "name": "body_mass_g",
+        "type": "int64"
+      },
+      {
+        "name": "sex",
+        "type": "string"
+      },
+      {
+        "name": "year",
+        "type": "int64"
+      }
+    ]
+  },
+  "qubits": 5
+}

@@ -1,0 +1,104 @@
+{
+  "id": "iqp_embedding",
+  "label": "IQP embedding",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "Feature map H, RZ(x_i), then RZZ(x_i x_j) on pairs, repeated: Havlíček et al.'s IQP-style encoding.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 3,
+        "description": "Qubits (one feature each)"
+      },
+      "repeats": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 1,
+        "description": "Repetitions of the layer"
+      },
+      "pattern": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Pairs to entangle (default: every pair)"
+      },
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 12,
+        "description": "Optional: bind the features to these values (to measure the encoded state alone). Unset: the symbol x stays free for a model's slot."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.encodings:IQPEmbedding"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/iqp_embedding",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "encoding"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "V. Havlíček, A. D. Córcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, J. M. Gambetta, Supervised learning with quantum-enhanced feature spaces, Nature 567, 209–212 (2019)",
+        "arxiv": "1804.11326",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "pennylane 0.45.1 qml.IQPEmbedding",
+    "check": "iqp_embedding.matches_pennylane",
+    "tolerance": "statevector equal to PennyLane's IQPEmbedding (up to a global phase, wire w = qubit w) to 1e-9, n = 1..4, repeats 1..2, default and custom patterns, random features",
+    "limits": "Pairwise products x_i x_j enter as the symbol xp, which every Studio model binds. Up to 12 qubits (the kernel and model nodes' limit).",
+    "docs": "/components/iqp_embedding"
+  }
+}

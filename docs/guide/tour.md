@@ -1,0 +1,76 @@
+# Tour of the interface
+
+> **Status: Shipped.** Screenshots may show an earlier layout of the same screens.
+
+## Welcome and projects
+
+![Welcome screen](/img/welcome.png)
+
+- **Create a Project** asks for a name, then opens the workspace. A new project starts with the runnable examples.
+- **Templates** lists the examples (each labelled *Example*). Picking one opens it in your most recent project, or in a new "My project" if you have none.
+- **Documentation** opens this site.
+- **Recent** lists the projects kept in this browser, with their real last-edit time. Projects and their workflows live in this browser's storage: see [Save, open and autosave](/guide/canvas#save-open).
+
+## The workspace
+
+![The workspace](/img/workspace.png)
+
+| area | what it is |
+|---|---|
+| **Top bar** | the project menu (rename, close), the **File** menu (new, open, save, duplicate, rename, delete, restore examples), the autosave state, and **Run** (opens the Run view of the open workflow). |
+| **Left rail** | four panels: **Project**, **Components** (the node palette with search), **Files** (each workflow as the `.qstudio.json` that Save writes, read-only; not the Code view's **Files** panel for uploads) and **Datasets**; and buttons that open the **Marketplace** and **Artifacts** pages. |
+| **Project panel** | **Workflows** and their folders, **Synced files**, **Components** (drag onto the canvas, click for details) and **Recent runs** (kept on the platform). |
+| **Tab strip** | each open workflow is a tab; `+` creates a new workflow. |
+| **View switch** | **Flow \| Code** (switch between the visual canvas and the interactive Jupyter/Colab notebook), **Run**, and **Results** for the active workflow. |
+| **Canvas / Notebook** | where you build and run. In Flow: pan/zoom the node graph. In Code: edit and execute cells sequentially. |
+| **Bottom-left toolbar** | zoom out/in, fit to view, and the **Compact / Circuit** node style switch. |
+| **Status line** | `5 nodes · 4 edges` for the open graph (or the composite you are inside). |
+
+Every block in the Studio is a backend node: everything you can drag can be built, compiled and run.
+
+## Flow vs Code: Visual Canvas & Interactive Notebook
+
+At the top of the canvas, the **Flow | Code** toggle switches between two synchronized representations of the exact same workflow:
+
+- **Flow (Visual Canvas)**: Wire algorithms together with drag-and-drop ease, inspect port compatibilities, and manage multi-stage data pipelines.
+- **Code (Interactive Notebook)**: A Google Colab / Jupyter-style reactive notebook where every node is an executable code cell:
+  - **Gutter Run Button & `[n]` Execution Count**: Run any cell with `Ctrl/⌘+Enter` or run through dependencies with `Shift+Enter`.
+  - **Connections Bar**: Read-only port summary showing inputs and outputs without cluttering code.
+  - **Live Cell Outputs**: Interactive histograms with shot replay, 3D Bloch spheres, statevector tables, and loss curves render directly below the code cell.
+  - **Interact Sliders**: Live "what-if" parameter exploration with real-time simulator re-evaluation.
+  - **Text Cells**: Add Markdown documentation, math formulas, and architecture notes throughout the notebook.
+
+## Components: the block library
+
+![Component library and canvas](/img/palette-and-canvas.png)
+
+Open **Components** in the Project panel (or the Components rail panel, which adds search). Each row is a block with its own glyph. **Drag a row onto the canvas** to add it. The full catalogue with every port and parameter is in the [node reference](/reference/nodes).
+
+## The node
+
+A block shows its name, a one-line summary of its parameters, **input pins on the left**, **output pins on the right** and, for algorithms that take a circuit, **slots along the bottom** (shown with a ◇).
+
+- Pin colour = port family (cyan qubits, violet operators, amber parameters, blue counts/bitstrings, magenta results).
+- Hover a pin to see its exact type and width, e.g. `in · QReg[3]`.
+- Two looks, same wiring — switch with **Compact / Circuit** (bottom-left). Circuit style draws wires through a gate box.
+
+![Circuit node style](/img/circuit-style.png)
+
+## Right-click menu
+
+![Context menu](/img/context-menu.png)
+
+| item | does |
+|---|---|
+| **Code** | opens this block's circuit beside the canvas ([details](/guide/canvas#code-beside-the-flow)) |
+| **Settings** | edits its parameters |
+| **Edit circuit** | (Circuit Blocks) opens the [composer](/guide/composer) |
+| **Open** / **Ungroup** | (composites) enter or dissolve it |
+| **Group as composite** | wraps the selected blocks into one |
+| **Delete** | removes the block and its connections |
+
+## Run and Results
+
+![Run view](/img/run-grover.png)
+
+The **Run** view has the backend picker, the backend's condition set, and the live stage list — including the dashed **boundary** lines where a classical result crosses from one stage to the next. **Results** shows what came out. See [Run and read results](/guide/running).

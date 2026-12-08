@@ -1,0 +1,188 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "ionosphere",
+  "title": "Ionosphere",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "physics",
+  "label": "radar_return",
+  "summary": "351 radar returns from the ionosphere (34 continuous features from 17 pulse numbers), labelled good (showing structure) or bad.",
+  "intended_use": "Binary classification with moderately many features; a kernel-method benchmark.",
+  "limitations": "Small; one feature is constant in the source; features are pairs of complex-signal parts.",
+  "biases": "One radar system (Goose Bay, Labrador).",
+  "provenance": "Sigillito et al. (Johns Hopkins APL), via the UCI Machine Learning Repository (dataset 52). g/b are written good/bad.",
+  "source_url": "https://archive.ics.uci.edu/dataset/52/ionosphere",
+  "license_spdx": "CC-BY-4.0",
+  "citation_bibtex": "@misc{ionosphere_52,\n  author       = {Sigillito, V., Wing, S., Hutton, L., and Baker, K.},\n  title        = {{Ionosphere}},\n  year         = {1989},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C5W01B}\n}",
+  "sha256": "8cab5a3fca774f3394646324d91c478c56def04ef8dbe5fd228859a34cb1aa7c",
+  "authors": [
+    "V. Sigillito",
+    "S. Wing",
+    "L. Hutton",
+    "K. Baker"
+  ],
+  "doi": "10.24432/C5W01B",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/52/ionosphere",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "8cab5a3fca774f3394646324d91c478c56def04ef8dbe5fd228859a34cb1aa7c",
+      "bytes": 77703
+    }
+  ],
+  "schema": {
+    "rows": 351,
+    "columns": [
+      {
+        "name": "pulse_0",
+        "type": "int64"
+      },
+      {
+        "name": "pulse_1",
+        "type": "int64"
+      },
+      {
+        "name": "pulse_2",
+        "type": "double"
+      },
+      {
+        "name": "pulse_3",
+        "type": "double"
+      },
+      {
+        "name": "pulse_4",
+        "type": "double"
+      },
+      {
+        "name": "pulse_5",
+        "type": "double"
+      },
+      {
+        "name": "pulse_6",
+        "type": "double"
+      },
+      {
+        "name": "pulse_7",
+        "type": "double"
+      },
+      {
+        "name": "pulse_8",
+        "type": "double"
+      },
+      {
+        "name": "pulse_9",
+        "type": "double"
+      },
+      {
+        "name": "pulse_10",
+        "type": "double"
+      },
+      {
+        "name": "pulse_11",
+        "type": "double"
+      },
+      {
+        "name": "pulse_12",
+        "type": "double"
+      },
+      {
+        "name": "pulse_13",
+        "type": "double"
+      },
+      {
+        "name": "pulse_14",
+        "type": "double"
+      },
+      {
+        "name": "pulse_15",
+        "type": "double"
+      },
+      {
+        "name": "pulse_16",
+        "type": "double"
+      },
+      {
+        "name": "pulse_17",
+        "type": "double"
+      },
+      {
+        "name": "pulse_18",
+        "type": "double"
+      },
+      {
+        "name": "pulse_19",
+        "type": "double"
+      },
+      {
+        "name": "pulse_20",
+        "type": "double"
+      },
+      {
+        "name": "pulse_21",
+        "type": "double"
+      },
+      {
+        "name": "pulse_22",
+        "type": "double"
+      },
+      {
+        "name": "pulse_23",
+        "type": "double"
+      },
+      {
+        "name": "pulse_24",
+        "type": "double"
+      },
+      {
+        "name": "pulse_25",
+        "type": "double"
+      },
+      {
+        "name": "pulse_26",
+        "type": "double"
+      },
+      {
+        "name": "pulse_27",
+        "type": "double"
+      },
+      {
+        "name": "pulse_28",
+        "type": "double"
+      },
+      {
+        "name": "pulse_29",
+        "type": "double"
+      },
+      {
+        "name": "pulse_30",
+        "type": "double"
+      },
+      {
+        "name": "pulse_31",
+        "type": "double"
+      },
+      {
+        "name": "pulse_32",
+        "type": "double"
+      },
+      {
+        "name": "pulse_33",
+        "type": "double"
+      },
+      {
+        "name": "radar_return",
+        "type": "string"
+      }
+    ]
+  },
+  "qubits": 34
+}

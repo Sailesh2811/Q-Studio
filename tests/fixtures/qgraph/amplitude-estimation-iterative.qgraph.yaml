@@ -1,0 +1,15 @@
+schema: qstudio-graph/v0.2
+name: Iterative amplitude estimation
+description: Estimates P(1) = 0.3 of a one-qubit preparation without phase estimation, with a 95% confidence
+  interval.
+nodes:
+  ae:
+    type: amplitude_estimation_qpe_free
+    params:
+      alpha: 0.05
+      epsilon: 0.01
+      method: iterative
+      probability: 0.3
+      shots: 200
+layout:
+  ae: [0, 60]

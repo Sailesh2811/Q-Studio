@@ -1,0 +1,422 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Qaulium Studio token layer.
+ *
+ * Values are measured from targets/Pasted image.png (modal colour per region,
+ * which removes the JPEG noise). The defining property of this system is that
+ * structure is communicated by TONAL STEPS, not borders — the target has almost
+ * no visible 1px lines. Reach for a --panel step before reaching for a border.
+ */
+@layer base {
+  :root {
+    --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+    --font-chivo: "Chivo Variable", "Chivo", system-ui, sans-serif;
+
+    /* Surfaces --------------------------------------------------------- */
+    --background: 0 0% 14%; /* #242424 window, top bar, editor, rail, status */
+    --panel: 0 0% 20%; /* #333333 sidebar, pills, dropdowns */
+    --panel-raised: 0 0% 24%; /* #3D3D3D hover */
+    --tab-active: 0 0% 28%; /* #484848 active tab pill */
+    --divider: 0 0% 20%; /* #333333 the few genuine hairlines */
+    --window-rim: 0 0% 23%; /* #3A3A3A the window's 1px edge */
+
+    /* Text ------------------------------------------------------------- */
+    --foreground: 0 0% 87%; /* #DEDEDE */
+    /* Small text clears WCAG AA (4.5:1) on every surface it sits on (axe, in
+       e2e-prod/a11y.spec.ts): muted even on --panel-raised (5.1:1), faint on
+       --background and --panel (5.6 and 4.6:1). */
+    --muted-foreground: 0 0% 70%; /* #B3B3B3 tree, menus, placeholders */
+    --faint-foreground: 0 0% 61%; /* #9C9C9C hints, times, inactive icons */
+
+    /* The rail's active item is a white square — the strongest mark in the
+       interface, and the only inverted surface in the workspace. */
+    --rail-active: 0 0% 99%;
+    --rail-active-foreground: 0 0% 14%;
+
+    --ring: 210 90% 60%;
+    --accent: 183.5 56% 52%; /* #3FC1C9-family teal, the qubit-port colour: selected, focused, in progress */
+    --accent-foreground: 0 0% 7%;
+    --accent-run: 122 60% 48%; /* the green run triangle */
+    --accent-run-foreground: 0 0% 7%; /* text on the bright green Run (9:1) */
+    --danger: 358 75% 59%; /* #E5484D, the canvas's error red */
+    /* Small error text (Phase 2.0 M9): #E5484D is 3.2:1 on --panel, under WCAG AA; this is 4.9:1 there. */
+    --danger-text: 358 75% 72%; /* #ED8286 */
+
+    /* Translucent highlights and hairlines: white on dark (ring-ink/10). */
+    --ink: 255 255 255;
+    /* What the window sits on. */
+    --window-ground: 228 12% 5%;
+    /* States (always with an icon or a label). */
+    --status-ok: 122 50% 52%;
+    --status-warn: 38 90% 60%;
+    --status-error: 358 75% 62%;
+
+    /* Syntax, tuned for the dark ground. */
+    --code-keyword: 207 142 109;
+    --code-string: 106 171 115;
+    --code-number: 42 172 184;
+    --code-fn: 86 168 245;
+    --code-type: 181 182 227;
+    --code-comment: 145 150 157; /* #91969D: 4.6:1 on the code cell (was 3.6:1, axe) */
+    --code-ident: 188 190 196;
+    --code-punct: 169 183 198;
+
+    /* Q-Orbs (@qstudio/q-orbs): monochrome dots, one accent dot per state. */
+    --orb-ink: #dcdcdc;
+    --orb-accent: #3fc1c9;
+
+    --radius: 0.5rem;
+
+    --shadow-overlay: 0 24px 56px -12px rgb(0 0 0 / 0.7), 0 8px 24px -8px
+      rgb(0 0 0 / 0.5);
+
+    /* Shell metrics, measured from the target. */
+    --topbar-height: 40px;
+    --rail-width: 40px;
+    --tabstrip-height: 32px;
+    --statusbar-height: 30px;
+    --tree-row-height: 20px;
+    --code-line-height: 19px;
+
+    color-scheme: dark;
+  }
+
+  /*
+   * The light theme: the same tokens, stepped for a light ground. Chosen with
+   * Settings → Theme (System follows the OS). lib/theme.ts sets data-theme.
+   */
+  :root[data-theme="light"] {
+    --background: 0 0% 98%;
+    --panel: 0 0% 94%;
+    --panel-raised: 0 0% 90%;
+    --tab-active: 0 0% 86%;
+    --divider: 0 0% 86%;
+    --window-rim: 0 0% 80%;
+
+    --foreground: 0 0% 11%;
+    --muted-foreground: 0 0% 35%; /* 6.8:1 on --panel */
+    --faint-foreground: 0 0% 39%; /* 4.8:1 on --panel-raised */
+
+    --rail-active: 0 0% 12%;
+    --rail-active-foreground: 0 0% 98%;
+
+    --ring: 212 85% 45%;
+    --accent: 183.5 70% 30%;
+    --accent-foreground: 0 0% 100%;
+    --accent-run: 122 55% 33%;
+    --accent-run-foreground: 0 0% 100%;
+    --danger: 358 70% 45%;
+    --danger-text: 358 70% 42%; /* 5.7:1 on --panel */
+
+    --ink: 0 0 0;
+    --window-ground: 220 10% 86%;
+    --status-ok: 122 55% 30%;
+    --status-warn: 32 90% 33%;
+    --status-error: 358 70% 42%;
+
+    --code-keyword: 166 64 22;
+    --code-string: 40 120 50;
+    --code-number: 14 112 122;
+    --code-fn: 26 92 180;
+    --code-type: 90 80 170;
+    --code-comment: 110 114 120;
+    --code-ident: 40 42 48;
+    --code-punct: 70 80 92;
+
+    --orb-ink: #2b2b2b;
+    --orb-accent: #17858b;
+
+    --shadow-overlay: 0 24px 56px -12px rgb(0 0 0 / 0.18), 0 8px 24px -8px
+      rgb(0 0 0 / 0.12);
+
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    /* A base size, so text without its own size class never falls back to the
+       browser's 16px default. */
+    @apply text-body text-foreground antialiased;
+    background: hsl(var(--window-ground));
+    font-family: var(--font-sans);
+    margin: 0;
+    overflow: hidden;
+  }
+
+  /* Keyboard focus is always visible (WCAG 2.4.7). Components draw their own ring with
+     focus-visible:outline-none + ring (utilities win over this base rule); anything that does not
+     gets this outline instead of nothing. The code editor marks focus its own way. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 1px;
+  }
+  .cm-content:focus-visible {
+    outline: none;
+  }
+
+  /* A node the live build check reports an error on. */
+  .react-flow__node.qs-node-error > div {
+    box-shadow: 0 0 0 1.5px #e5484d, 0 0 0 5px rgba(229, 72, 77, 0.18) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Cosmetic perks (lib/cosmetics.ts sets the attributes). */
+html[data-canvas-theme="aurora"] .qaulium-flow {
+  background: radial-gradient(
+      90% 70% at 15% 0%,
+      rgba(63, 193, 201, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      80% 70% at 95% 100%,
+      rgba(123, 92, 250, 0.13),
+      transparent 60%
+    ), #1d1f24;
+}
+/* Plan cosmetics recolour the orbs' accent dot along with the canvas. */
+html[data-canvas-theme="aurora"] {
+  --orb-accent: #8bd17c;
+}
+html[data-canvas-theme="paper"] {
+  --orb-accent: #e0a33b;
+}
+html[data-canvas-theme="graphite"] .qaulium-flow {
+  background: #1a1c20;
+}
+html[data-canvas-theme="paper"] .qaulium-flow {
+  background: linear-gradient(180deg, #2b2722, #26231f);
+}
+/* React Flow's credit link: the library default is a 50%-white box with #999 text, which on the dark
+   canvas read as a stray grey block. Kept, in Studio's quiet text colour on no background. */
+/* Canvas nodes and edges take keyboard focus (React Flow); show it. Outside @layer (React Flow's own
+   stylesheet removes the outline) and more specific than its `.react-flow__node.selectable:focus-visible`. */
+.react-flow .react-flow__node:focus-visible,
+.react-flow .react-flow__node.selectable:focus-visible,
+.react-flow .react-flow__edge:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.qaulium-flow .react-flow__attribution {
+  background: transparent;
+  padding: 2px 6px;
+}
+.qaulium-flow .react-flow__attribution a {
+  color: hsl(var(--faint-foreground) / 0.7);
+}
+html[data-node-tint] .qs-node-card {
+  background: color-mix(in srgb, var(--qs-node-tint) 18%, hsl(var(--panel)));
+}
+
+/* The Flow | Code switch floats at the top centre of the canvas: the
+   canvas's own top-centre notices sit just below it. */
+.qs-view-switch-on .react-flow__panel.top.center {
+  margin-top: 3.25rem !important;
+}
+
+/* Text cells in the Code view: Markdown, in the app's type scale. */
+.qs-markdown > * + * {
+  margin-top: 0.5rem;
+}
+.qs-markdown h1 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.qs-markdown h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.qs-markdown h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.qs-markdown a {
+  color: hsl(var(--ring));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.qs-markdown code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: hsl(var(--panel));
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.qs-markdown pre {
+  background: hsl(var(--panel));
+  border-radius: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+}
+.qs-markdown pre code {
+  background: none;
+  padding: 0;
+}
+.qs-markdown ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.qs-markdown ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.qs-markdown blockquote {
+  border-left: 2px solid hsl(var(--divider));
+  padding-left: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Sliders in the Code view (interact controls, shot replay). */
+.qs-range {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: hsl(var(--tab-active));
+  cursor: pointer;
+}
+.qs-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: hsl(var(--foreground));
+  border: 2px solid hsl(var(--background));
+}
+.qs-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: hsl(var(--foreground));
+  border: 2px solid hsl(var(--background));
+}
+.qs-range:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+/* Notebook surfaces: the page, a cell, its code and its output. */
+:root {
+  --nb-cell: 0 0% 17.5%;
+  /* The qubits port accent (#3FC1C9) as a token, for tints in the notebook. */
+  --port-qubits: 183.5 56% 52%;
+  --port-operator: 239 46% 80%;
+  --edge-dataflow: 0 0% 54%;
+  --nb-code: 222 22% 12%;
+  --nb-output: 0 0% 15.5%;
+}
+:root[data-theme="light"] {
+  --nb-cell: 0 0% 100%;
+  --port-qubits: 183.5 70% 30%;
+  --port-operator: 239 45% 48%;
+  --edge-dataflow: 0 0% 38%;
+  --nb-code: 220 25% 96%;
+  --nb-output: 0 0% 97%;
+}
+
+/* Simulation window (Phase 2.0 M5): the 1-bit renderer's two colours, as
+   hex for the canvas (packages/q-sim-render). Day draws ink on paper; Night
+   swaps them in one step (no crossfade). The dark theme's paper is a little
+   dimmer so the canvas does not glare in a dark workspace. */
+:root {
+  --sim-ink: #121212;
+  --sim-paper: #e6e1d6;
+}
+:root[data-theme="light"] {
+  --sim-ink: #141414;
+  --sim-paper: #f4f1ea;
+}
+
+/* The simulation canvas is upscaled by whole factors: never smoothed. */
+.sim-canvas {
+  image-rendering: pixelated;
+}
+
+/* Correlation heatmaps (Marketplace statistics): two poles, the surface at zero. */
+:root {
+  --corr-pos: 183.5 56% 52%;
+  --corr-neg: 24 85% 60%;
+}
+:root[data-theme="light"] {
+  --corr-pos: 183.5 70% 30%;
+  --corr-neg: 20 80% 45%;
+}
+
+/* Log colours (lib/ansi.ts): the 16 terminal colours, readable on each theme. */
+:root {
+  --ansi-0: 0 0% 45%;
+  --ansi-1: 358 75% 64%;
+  --ansi-2: 122 45% 55%;
+  --ansi-3: 45 85% 60%;
+  --ansi-4: 212 85% 66%;
+  --ansi-5: 300 45% 68%;
+  --ansi-6: 183 56% 55%;
+  --ansi-7: 0 0% 80%;
+  --ansi-8: 0 0% 58%;
+  --ansi-9: 358 90% 70%;
+  --ansi-10: 122 60% 62%;
+  --ansi-11: 50 95% 66%;
+  --ansi-12: 212 95% 74%;
+  --ansi-13: 300 60% 75%;
+  --ansi-14: 183 70% 65%;
+  --ansi-15: 0 0% 95%;
+}
+:root[data-theme="light"] {
+  --ansi-0: 0 0% 20%;
+  --ansi-1: 358 70% 40%;
+  --ansi-2: 122 60% 26%;
+  --ansi-3: 38 90% 28%;
+  --ansi-4: 214 80% 38%;
+  --ansi-5: 300 50% 36%;
+  --ansi-6: 183 75% 26%;
+  --ansi-7: 0 0% 35%;
+  --ansi-8: 0 0% 42%;
+  --ansi-9: 358 75% 45%;
+  --ansi-10: 122 60% 30%;
+  --ansi-11: 40 95% 30%;
+  --ansi-12: 214 85% 44%;
+  --ansi-13: 300 55% 42%;
+  --ansi-14: 183 80% 30%;
+  --ansi-15: 0 0% 15%;
+}
+
+/* An indeterminate progress band (ui/progress-row): the total is not known. */
+@keyframes qs-indeterminate {
+  from {
+    left: -33%;
+  }
+  to {
+    left: 100%;
+  }
+}
+.qs-indeterminate {
+  animation: qs-indeterminate 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs-indeterminate {
+    animation: none;
+    left: 0;
+    width: 100%;
+    opacity: 0.35;
+  }
+}

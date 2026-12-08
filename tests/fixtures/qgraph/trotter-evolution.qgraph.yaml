@@ -1,0 +1,25 @@
+schema: qstudio-graph/v0.2
+name: Trotter–Suzuki evolution
+description: Evolves |00> under a two-qubit Ising Hamiltonian with a second-order product formula, then
+  measures.
+nodes:
+  evo:
+    type: trotter_evolution
+    params:
+      hamiltonian:
+      - [1.0, ZZ]
+      - [0.5, XI]
+      - [0.5, IX]
+      n: 2
+      order: 2
+      steps: 8
+      time: 1.0
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - evo.out -> m.in
+layout:
+  evo: [0, 60]
+  m: [300, 60]

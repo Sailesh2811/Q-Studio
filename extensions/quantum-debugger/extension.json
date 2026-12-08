@@ -1,0 +1,28 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.quantum-debugger",
+  "version": "1.0.0",
+  "engines": {"qaulium-studio": ">=0.9.0-beta.1 <1", "qaulium-sdk": ">=0.2 <1"},
+  "displayName": "Quantum Debugger",
+  "description": "Step through a circuit on MENOS, inspect its state, set breakpoints, check its shots against the exact distribution, replay and investigate.",
+  "publisher": "Qaulium AI",
+  "categories": ["Debugging"],
+  "activationEvents": ["onCommand:qaulium.quantum-debugger.open", "onView:qaulium.quantum-debugger.main"],
+  "permissions": ["workflow.read", "compiler.compile", "engine.run", "runs.read"],
+  "python": {"path": "python"},
+  "contributes": {
+    "commands": [
+      {"id": "qaulium.quantum-debugger.open", "title": "Open Quantum Debugger", "category": "Quantum Debugger", "run": {"kind": "openView", "view": "qaulium.quantum-debugger.main"}},
+      {"id": "qaulium.quantum-debugger.steps", "title": "List the circuit's instructions", "category": "Quantum Debugger", "input": "workflow", "run": {"kind": "service", "function": "debugger.main:steps", "showIn": "view", "view": "qaulium.quantum-debugger.main"}},
+      {"id": "qaulium.quantum-debugger.state", "title": "Inspect the state at a step", "category": "Quantum Debugger", "input": "workflow", "run": {"kind": "service", "function": "debugger.main:state", "showIn": "view", "view": "qaulium.quantum-debugger.main"}},
+      {"id": "qaulium.quantum-debugger.run-to", "title": "Run to a breakpoint", "category": "Quantum Debugger", "input": "workflow", "run": {"kind": "service", "function": "debugger.main:run_to", "showIn": "view", "view": "qaulium.quantum-debugger.main"}},
+      {"id": "qaulium.quantum-debugger.shots", "title": "Analyse shots", "category": "Quantum Debugger", "input": "workflow", "run": {"kind": "service", "function": "debugger.main:shots", "showIn": "view", "view": "qaulium.quantum-debugger.main"}},
+      {"id": "qaulium.quantum-debugger.replay", "title": "Replay with a seed", "category": "Quantum Debugger", "input": "workflow", "run": {"kind": "service", "function": "debugger.main:replay", "showIn": "view", "view": "qaulium.quantum-debugger.main"}},
+      {"id": "qaulium.quantum-debugger.investigate", "title": "Investigate errors", "category": "Quantum Debugger", "input": "workflow", "run": {"kind": "service", "function": "debugger.main:investigate", "showIn": "view", "view": "qaulium.quantum-debugger.main"}},
+      {"id": "qaulium.quantum-debugger.trace", "title": "Trace a run", "category": "Quantum Debugger", "run": {"kind": "service", "function": "debugger.main:trace", "showIn": "view", "view": "qaulium.quantum-debugger.main"}}
+    ],
+    "views": [{"id": "qaulium.quantum-debugger.main", "title": "Quantum Debugger", "entry": "ui/index.html"}],
+    "menus": {"view": [{"command": "qaulium.quantum-debugger.open"}], "sendTo": [{"command": "qaulium.quantum-debugger.steps"}]},
+    "keybindings": [{"command": "qaulium.quantum-debugger.open", "key": "Mod+Shift+D"}]
+  }
+}

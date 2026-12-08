@@ -1,0 +1,35 @@
+{
+ "kind": "qstudio.bench.steady/v1",
+ "method": "cases.run_level: parse, run to steady state (residual check every 100 steps), metrics; one run",
+ "machine": {
+  "cpu": "AMD Ryzen 7 170 with Radeon Graphics",
+  "logical_cpus": 16,
+  "mem_gib": 14.4,
+  "os": "Linux 7.0.0-38-generic",
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "solver_version": "qstudio-physics/lbm-d2q9-d2q5/0.4.0",
+  "threads": "one process, NumPy's default BLAS threads (the stencil is element-wise, so single-threaded)",
+  "date": "2026-11-01T17:06:21+00:00"
+ },
+ "results": [
+  {
+   "case": "lid_driven_cavity",
+   "template": "mp-lid-driven-cavity",
+   "Re": 100.0,
+   "n": 128,
+   "grid": [
+    130,
+    129
+   ],
+   "u_lattice": 0.05,
+   "tau": 0.692,
+   "steady_tolerance": 1e-08,
+   "steps": 69800,
+   "converged": true,
+   "wall_seconds": 88.94,
+   "mlups_overall": 13.16,
+   "heap": "worker"
+  }
+ ]
+}

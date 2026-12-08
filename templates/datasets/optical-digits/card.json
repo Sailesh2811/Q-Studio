@@ -1,0 +1,303 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "optical-digits",
+  "title": "Optical Recognition of Handwritten Digits",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "vision",
+  "label": "digit",
+  "summary": "5620 handwritten digits as 8×8 grids of counts (0 to 16), written by 43 people, with the digit 0 to 9.",
+  "intended_use": "Image-like multi-class classification; encoding 64 features (or a reduced set) into qubits.",
+  "limitations": "Low resolution (8×8 counts of a 32×32 bitmap); 64 features exceed most simulators' qubits without reduction.",
+  "biases": "43 writers, from one study; handwriting styles beyond them are not represented.",
+  "provenance": "Alpaydin and Kaynak, via the UCI Machine Learning Repository (dataset 80): the training (optdigits.tra) and test (optdigits.tes) files, joined.",
+  "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+  "license_spdx": "CC-BY-4.0",
+  "citation_bibtex": "@misc{optical_recognition_of_handwritten_digits_80,\n  author       = {Alpaydin, E. and Kaynak, C.},\n  title        = {{Optical Recognition of Handwritten Digits}},\n  year         = {1998},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C50P49}\n}",
+  "sha256": "76ce6df67d597c49f79e4122d02eabfad8a000eb6b31a5964dc37fefee2d7c23",
+  "authors": [
+    "E. Alpaydin",
+    "C. Kaynak"
+  ],
+  "doi": "10.24432/C50P49",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "76ce6df67d597c49f79e4122d02eabfad8a000eb6b31a5964dc37fefee2d7c23",
+      "bytes": 828923
+    }
+  ],
+  "schema": {
+    "rows": 5620,
+    "columns": [
+      {
+        "name": "pixel_0",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_1",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_2",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_3",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_4",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_5",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_6",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_7",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_8",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_9",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_10",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_11",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_12",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_13",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_14",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_15",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_16",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_17",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_18",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_19",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_20",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_21",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_22",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_23",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_24",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_25",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_26",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_27",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_28",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_29",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_30",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_31",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_32",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_33",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_34",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_35",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_36",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_37",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_38",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_39",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_40",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_41",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_42",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_43",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_44",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_45",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_46",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_47",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_48",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_49",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_50",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_51",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_52",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_53",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_54",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_55",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_56",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_57",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_58",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_59",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_60",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_61",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_62",
+        "type": "int64"
+      },
+      {
+        "name": "pixel_63",
+        "type": "int64"
+      }
+    ],
+    "more_columns": 1
+  },
+  "qubits": 64
+}

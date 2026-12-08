@@ -1,0 +1,32 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Thermal partition function",
+  "description": "Estimates Z = Σ exp(−βE) of a three-spin Ising model by amplitude estimation, with a confidence interval around the exact value.",
+  "id": "thermal-partition-function",
+  "version": "1.0.0",
+  "demonstrates": "Computing a thermal property with amplitude estimation.",
+  "tags": ["hamiltonian", "simulation", "amplitude-estimation"],
+  "qubits": 9,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Thermal partition function",
+    "nodes": [
+      {
+        "id": "pf",
+        "type": "partition_function",
+        "params": {
+          "t": 5
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "pf": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

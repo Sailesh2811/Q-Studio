@@ -1,0 +1,617 @@
+{
+ "qstudio admin-contract": {
+  "extra_args": true,
+  "params": {}
+ },
+ "qstudio alerts": {
+  "extra_args": true,
+  "params": {}
+ },
+ "qstudio artifacts get": {
+  "extra_args": false,
+  "params": {
+   "art_id": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "art_id"
+    ],
+    "required": true,
+    "type": "str"
+   },
+   "out": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--out",
+     "-o"
+    ],
+    "required": false,
+    "type": "path"
+   }
+  }
+ },
+ "qstudio artifacts lineage": {
+  "extra_args": false,
+  "params": {
+   "art_id": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "art_id"
+    ],
+    "required": true,
+    "type": "str"
+   },
+   "as_json": {
+    "choices": [],
+    "default": false,
+    "is_flag": true,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--json"
+    ],
+    "required": false,
+    "type": "boolean"
+   }
+  }
+ },
+ "qstudio artifacts list": {
+  "extra_args": false,
+  "params": {
+   "kind": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--kind"
+    ],
+    "required": false,
+    "type": "str"
+   },
+   "limit": {
+    "choices": [],
+    "default": 50,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--limit"
+    ],
+    "required": false,
+    "type": "int"
+   },
+   "run": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--run"
+    ],
+    "required": false,
+    "type": "str"
+   },
+   "tag": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--tag"
+    ],
+    "required": false,
+    "type": "str"
+   },
+   "workflow": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--workflow"
+    ],
+    "required": false,
+    "type": "str"
+   }
+  }
+ },
+ "qstudio backup": {
+  "extra_args": true,
+  "params": {}
+ },
+ "qstudio build": {
+  "extra_args": false,
+  "params": {
+   "file": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "file"
+    ],
+    "required": true,
+    "type": "path"
+   },
+   "out": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--out",
+     "-o"
+    ],
+    "required": false,
+    "type": "path"
+   }
+  }
+ },
+ "qstudio dataset list": {
+  "extra_args": false,
+  "params": {
+   "q": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--q"
+    ],
+    "required": false,
+    "type": "str"
+   }
+  }
+ },
+ "qstudio dataset pull": {
+  "extra_args": false,
+  "params": {
+   "out": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--out",
+     "-o"
+    ],
+    "required": false,
+    "type": "path"
+   },
+   "parquet": {
+    "choices": [],
+    "default": false,
+    "is_flag": true,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--parquet"
+    ],
+    "required": false,
+    "type": "boolean"
+   },
+   "ref": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "ref"
+    ],
+    "required": true,
+    "type": "str"
+   }
+  }
+ },
+ "qstudio dataset upload": {
+  "extra_args": false,
+  "params": {
+   "dataset": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--dataset"
+    ],
+    "required": false,
+    "type": "str"
+   },
+   "description": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--description"
+    ],
+    "required": false,
+    "type": "str"
+   },
+   "file": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "file"
+    ],
+    "required": true,
+    "type": "file"
+   },
+   "name": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--name"
+    ],
+    "required": false,
+    "type": "str"
+   },
+   "tag": {
+    "choices": [],
+    "default": [],
+    "is_flag": false,
+    "kind": "option",
+    "multiple": true,
+    "nargs": 1,
+    "opts": [
+     "--tag"
+    ],
+    "required": false,
+    "type": "str"
+   }
+  }
+ },
+ "qstudio doctor": {
+  "extra_args": false,
+  "params": {
+   "as_json": {
+    "choices": [],
+    "default": false,
+    "is_flag": true,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--json"
+    ],
+    "required": false,
+    "type": "boolean"
+   },
+   "offline": {
+    "choices": [],
+    "default": false,
+    "is_flag": true,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--no-offline",
+     "--offline"
+    ],
+    "required": false,
+    "type": "boolean"
+   },
+   "url": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--url"
+    ],
+    "required": false,
+    "type": "str"
+   }
+  }
+ },
+ "qstudio keys rotate": {
+  "extra_args": false,
+  "params": {
+   "dry_run": {
+    "choices": [],
+    "default": false,
+    "is_flag": true,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--dry-run"
+    ],
+    "required": false,
+    "type": "boolean"
+   }
+  }
+ },
+ "qstudio ledger": {
+  "extra_args": true,
+  "params": {}
+ },
+ "qstudio migrate": {
+  "extra_args": true,
+  "params": {}
+ },
+ "qstudio queue": {
+  "extra_args": true,
+  "params": {}
+ },
+ "qstudio retention": {
+  "extra_args": true,
+  "params": {}
+ },
+ "qstudio run": {
+  "extra_args": false,
+  "params": {
+   "backend": {
+    "choices": [],
+    "default": "menos",
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--backend"
+    ],
+    "required": false,
+    "type": "str"
+   },
+   "csv_out": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--csv"
+    ],
+    "required": false,
+    "type": "path"
+   },
+   "file": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "file"
+    ],
+    "required": true,
+    "type": "path"
+   },
+   "json_out": {
+    "choices": [],
+    "default": false,
+    "is_flag": true,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--json"
+    ],
+    "required": false,
+    "type": "boolean"
+   },
+   "seed": {
+    "choices": [],
+    "default": 1234,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--seed"
+    ],
+    "required": false,
+    "type": "int"
+   },
+   "shots": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--shots"
+    ],
+    "required": false,
+    "type": "int"
+   },
+   "sweep": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--sweep"
+    ],
+    "required": false,
+    "type": "path"
+   }
+  }
+ },
+ "qstudio seed-dev": {
+  "extra_args": true,
+  "params": {}
+ },
+ "qstudio serve": {
+  "extra_args": false,
+  "params": {
+   "gateway": {
+    "choices": [],
+    "default": true,
+    "is_flag": true,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--gateway",
+     "--no-gateway"
+    ],
+    "required": false,
+    "type": "boolean"
+   },
+   "host": {
+    "choices": [],
+    "default": "127.0.0.1",
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--host"
+    ],
+    "required": false,
+    "type": "str"
+   },
+   "port": {
+    "choices": [],
+    "default": 8000,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--port"
+    ],
+    "required": false,
+    "type": "int"
+   }
+  }
+ },
+ "qstudio sync": {
+  "extra_args": false,
+  "params": {
+   "file": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "file"
+    ],
+    "required": true,
+    "type": "path"
+   },
+   "interval": {
+    "choices": [],
+    "default": 0.5,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--interval"
+    ],
+    "required": false,
+    "type": "float"
+   },
+   "once": {
+    "choices": [],
+    "default": false,
+    "is_flag": true,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "--no-once",
+     "--once"
+    ],
+    "required": false,
+    "type": "boolean"
+   }
+  }
+ },
+ "qstudio validate": {
+  "extra_args": false,
+  "params": {
+   "file": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "file"
+    ],
+    "required": true,
+    "type": "path"
+   }
+  }
+ },
+ "qstudio verify": {
+  "extra_args": false,
+  "params": {
+   "file": {
+    "choices": [],
+    "default": null,
+    "is_flag": false,
+    "kind": "option",
+    "multiple": false,
+    "nargs": 1,
+    "opts": [
+     "file"
+    ],
+    "required": true,
+    "type": "path"
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+schema: qstudio-graph/v0.2
+name: Physics · Lid-driven cavity
+description: Fluid fills a closed square box. The top wall slides sideways at a constant speed; the other
+  three walls are fixed. The flow settles into a large central vortex with small corner vortices. We compute
+  that steady flow for a chosen Reynolds number and compare the velocity along the two centrelines, and
+  the extrema of the main vortex, with the published benchmark of Marchi, Suero and Araki (2009). The
+  classic tables of Ghia, Ghia and Shin (1982) are not used, because we could not obtain them from a traceable
+  copy.
+nodes:
+  metrics:
+    type: field_metrics
+    params:
+      case:
+        Re: 100
+        case: lid_driven_cavity
+        estimate: gci-3grid
+        n: 64
+  compare:
+    type: benchmark_compare
+    params:
+      reference: marchi2009
+edges:
+  dataflow:
+  - metrics.metrics -> compare.metrics
+layout:
+  metrics: [0, 60]
+  compare: [320, 60]

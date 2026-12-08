@@ -1,0 +1,126 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "qplib-qubo-subset",
+  "title": "QPLIB QUBO instances (3 smallest unconstrained binary)",
+  "publisher": "QPLIB (Zuse Institute Berlin and GAMS)",
+  "task": "hamiltonian",
+  "domain": "optimization",
+  "summary": "The three smallest QPLIB instances of class QBN (quadratic objective, binary variables, no constraints): QPLIB_5881 (120 variables), QPLIB_5882 (150) and QPLIB_5875 (200), as one table of objective terms; solutions.json holds each instance's sense, constant, best known objective and best known 0/1 solution.",
+  "intended_use": "QUBO / Ising benchmarks for QAOA, annealing-style and classical heuristics: map each binary variable to a qubit (n_qubits) and compare with the best known objective.",
+  "limitations": "Three instances only (maximisation problems). 120 to 200 qubits: beyond exact simulation, so these are for heuristics and hardware-scale studies. Objective = constant + sum(objective_coefficient * x_i * x_j) over quadratic terms + sum(objective_coefficient * x_i) over linear ones; objective_coefficient is half the listed QPLIB value for i != j (checked: each published solution reproduces its published objective exactly).",
+  "biases": "Selected by size only (the smallest QBN instances).",
+  "provenance": "QPLIB_5881.qplib, QPLIB_5882.qplib, QPLIB_5875.qplib, sol/QPLIB_*.sol and qplib.solu from qplib.zib.de (downloaded 2026-11-04; source_files records their sha256). Terms in file order (quadratic, then non-zero linear with the default applied). In the .sol files the GAMS names b2..b(n+1) are the n binaries (objvar is variable 1).",
+  "source_url": "https://qplib.zib.de/",
+  "authors": [
+    "Fabio Furini",
+    "Emiliano Traversi",
+    "Pietro Belotti",
+    "Antonio Frangioni",
+    "Ambros Gleixner",
+    "Nick Gould",
+    "Leo Liberti",
+    "Andrea Lodi",
+    "Ruth Misener",
+    "Hans Mittelmann",
+    "Nikolaos V. Sahinidis",
+    "Stefan Vigerske",
+    "Angelika Wiegele"
+  ],
+  "license_spdx": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://qplib.zib.de/",
+    "date": "2026-11-04",
+    "statement": "'August, 30, 2021: QPLIB is now licensed under CC-BY 4.0.' and 'QPLIB is licensed under CC-BY 4.0.' (each instance page links https://creativecommons.org/licenses/by/4.0/)."
+  },
+  "citation_bibtex": "@article{furini2019qplib,\n  author  = {Furini, Fabio and Traversi, Emiliano and Belotti, Pietro and Frangioni, Antonio and Gleixner, Ambros and Gould, Nick and Liberti, Leo and Lodi, Andrea and Misener, Ruth and Mittelmann, Hans and Sahinidis, Nikolaos V. and Vigerske, Stefan and Wiegele, Angelika},\n  title   = {{QPLIB}: a library of quadratic programming instances},\n  journal = {Mathematical Programming Computation},\n  volume  = {11},\n  number  = {2},\n  pages   = {237--265},\n  year    = {2019},\n  doi     = {10.1007/s12532-018-0147-4}\n}",
+  "files": [
+    {
+      "path": "data.json",
+      "role": "data",
+      "sha256": "70a693660c9e1181eaf6cde2f926463b70493647819858e8a76c792974b19d46",
+      "bytes": 1279558
+    },
+    {
+      "path": "solutions.json",
+      "role": "reference",
+      "sha256": "4aa173b84ba85163932523fa8f6757283302b4f5c31ad370d98f3752c2378026",
+      "bytes": 3210
+    }
+  ],
+  "format": "json",
+  "sha256": "70a693660c9e1181eaf6cde2f926463b70493647819858e8a76c792974b19d46",
+  "schema": {
+    "rows": 27154,
+    "columns": [
+      {
+        "name": "instance",
+        "type": "string"
+      },
+      {
+        "name": "n_qubits",
+        "type": "int64"
+      },
+      {
+        "name": "term",
+        "type": "string"
+      },
+      {
+        "name": "i",
+        "type": "int64"
+      },
+      {
+        "name": "j",
+        "type": "int64"
+      },
+      {
+        "name": "coefficient_as_listed",
+        "type": "double"
+      },
+      {
+        "name": "objective_coefficient",
+        "type": "double"
+      }
+    ]
+  },
+  "qubits": 200,
+  "source_files": [
+    {
+      "url": "https://qplib.zib.de/qplib.solu",
+      "sha256": "2ce625836e9cabd299e101034056cc66c52a9059f14ee0c0b1fad01d4237bb34",
+      "bytes": 28624
+    },
+    {
+      "url": "https://qplib.zib.de/qplib/QPLIB_5881.qplib",
+      "sha256": "8c222877aa35446260020bd1428c2a95f8853736e7a900852e4903bc51dae81b",
+      "bytes": 27454
+    },
+    {
+      "url": "https://qplib.zib.de/sol/QPLIB_5881.sol",
+      "sha256": "7244787e0f4aa82794bb90115588287f5d6dc82ceb9cc36b3a53f95268aa5232",
+      "bytes": 4108
+    },
+    {
+      "url": "https://qplib.zib.de/qplib/QPLIB_5882.qplib",
+      "sha256": "276a00f0a5bcc89902893ad126277a5491213c704c8d416ae5a17931c8bee47a",
+      "bytes": 112325
+    },
+    {
+      "url": "https://qplib.zib.de/sol/QPLIB_5882.sol",
+      "sha256": "7cd71196860c3b73edd3ab52f9728a659d0b1b973e3081c8d5649dbde6e9eaf3",
+      "bytes": 4680
+    },
+    {
+      "url": "https://qplib.zib.de/qplib/QPLIB_5875.qplib",
+      "sha256": "d21c127a2d80d24889c9f069d164797e52ae1d7d56e481f24e6a85ecd940a9b8",
+      "bytes": 205929
+    },
+    {
+      "url": "https://qplib.zib.de/sol/QPLIB_5875.sol",
+      "sha256": "8b7d7534aa55ff5255bd32ce0484f99a60ef71f9e79042d89a3b6484d36e113b",
+      "bytes": 6552
+    }
+  ]
+}

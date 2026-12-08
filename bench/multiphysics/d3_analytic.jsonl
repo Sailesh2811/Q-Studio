@@ -1,0 +1,34 @@
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "xy", "n": 16, "error": 0.043819978494141466, "seconds": 0.11666430899640545}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "xy", "n": 32, "error": 0.011061396694596931, "seconds": 1.01827365400095}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "xy", "n": 64, "error": 0.0027719865224782453, "seconds": 17.83244552200631}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "xy", "n": 128, "error": 0.0006934112679029164, "seconds": 216.05380778999825}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "yz", "n": 16, "error": 0.04381997849403332, "seconds": 0.07956239600025583}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "yz", "n": 32, "error": 0.011061396694614265, "seconds": 0.5065977499980363}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "yz", "n": 64, "error": 0.002771986522691249, "seconds": 8.562648225000885}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "zx", "n": 16, "error": 0.04381997849404357, "seconds": 0.07573717900231713}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "zx", "n": 32, "error": 0.011061396694457994, "seconds": 0.47162332000152674}
+{"case": "A2-3D taylor-green", "collision": "bgk", "plane": "zx", "n": 64, "error": 0.00277198652273179, "seconds": 7.7318686450016685}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "xy", "n": 16, "error": 0.02517105402992082, "seconds": 0.11033001999749104}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "xy", "n": 32, "error": 0.006328621979462883, "seconds": 0.6754525020005531}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "xy", "n": 64, "error": 0.0015843812076243077, "seconds": 10.246632555994438}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "xy", "n": 128, "error": 0.0003962342395130012, "seconds": 289.90521598699706}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "yz", "n": 16, "error": 0.02517105402994106, "seconds": 0.12141769599838881}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "yz", "n": 32, "error": 0.006328621979184857, "seconds": 0.8855228569955216}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "yz", "n": 64, "error": 0.001584381207120675, "seconds": 13.314203263995296}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "zx", "n": 16, "error": 0.02517105402983449, "seconds": 0.13868993600044632}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "zx", "n": 32, "error": 0.006328621979117903, "seconds": 0.9979012859985232}
+{"case": "A2-3D taylor-green", "collision": "regularized", "plane": "zx", "n": 64, "error": 0.001584381207591607, "seconds": 14.001159573999757}
+{"case": "A1-3D duct", "collision": "bgk", "n": 8, "error": 0.014954497941043777, "steps": 1600, "seconds": 0.9929740440056776}
+{"case": "A1-3D duct", "collision": "bgk", "n": 16, "error": 0.0037277004293850224, "steps": 4000, "seconds": 3.0291639269998996}
+{"case": "A1-3D duct", "collision": "bgk", "n": 32, "error": 0.0009309602928184137, "steps": 13200, "seconds": 18.20985104000283}
+{"case": "A1-3D duct", "collision": "bgk", "n": 64, "error": 0.0002327182463797038, "steps": 48600, "seconds": 258.2924165000004}
+{"case": "A1-3D duct", "collision": "regularized", "n": 8, "error": 0.007780239988385893, "steps": 1600, "seconds": 1.78597442300088}
+{"case": "A1-3D duct", "collision": "regularized", "n": 16, "error": 0.0018489571616776774, "steps": 4000, "seconds": 6.786940953999874}
+{"case": "A1-3D duct", "collision": "regularized", "n": 32, "error": 0.00045462951828899187, "steps": 13200, "seconds": 50.61956247300259}
+{"case": "A1-3D duct", "collision": "regularized", "n": 64, "error": 0.00011313253421917435, "steps": 48600, "seconds": 726.037510330003}
+{"case": "A3-3D diffusion", "n": 16, "error": 0.06762404535656169, "seconds": 0.2351431400020374}
+{"case": "A3-3D diffusion", "n": 32, "error": 0.017392623003494805, "seconds": 7.687704556999961}
+{"case": "A3-3D diffusion", "n": 64, "error": 0.004379052027427344, "seconds": 391.5337421969962}
+{"case": "A4-3D advected sine", "n": 16, "error": 0.015675540753659213, "seconds": 0.28516070100158686}
+{"case": "A4-3D advected sine", "n": 32, "error": 0.0042036949980105735, "seconds": 9.77961718699953}
+{"case": "A4-3D advected sine", "n": 64, "error": 0.0010692911963114129, "seconds": 388.9316959449934}

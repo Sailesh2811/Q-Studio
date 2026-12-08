@@ -1,0 +1,114 @@
+{
+  "id": "qaoa_embedding",
+  "label": "QAOA embedding",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "Trainable feature map: RX(x_i) feature layers alternating with RZZ couplings and local fields (as PennyLane's QAOAEmbedding).",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 3,
+        "description": "Qubits"
+      },
+      "num_features": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "description": "Features (at most n; the other qubits get H). Default: n"
+      },
+      "layers": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 1,
+        "description": "Layers"
+      },
+      "local_field": {
+        "enum": [
+          "rx",
+          "ry",
+          "rz"
+        ],
+        "default": "ry",
+        "description": "Local-field rotation"
+      },
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 12,
+        "description": "Optional: bind the features to these values (to measure the encoded state alone). Unset: the symbol x stays free for a model's slot."
+      },
+      "weights": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 192,
+        "description": "Optional: bind the weights (layers x (1, 3 or 2n), row by row). Unset: they stay the trainable symbol theta"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.encodings:QAOAEmbedding"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/qaoa_embedding",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "encoding"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "S. Lloyd, M. Schuld, A. Ijaz, J. Izaac, N. Killoran, Quantum embeddings for machine learning (2020)",
+        "arxiv": "2001.03622",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "pennylane 0.45.1 qml.QAOAEmbedding",
+    "check": "qaoa_embedding.matches_pennylane",
+    "tolerance": "statevector equal to PennyLane's QAOAEmbedding (up to a global phase) to 1e-9 for n = 1, 2, 3, 4, fewer features than qubits, 1..2 layers, each local field",
+    "limits": "Its weights are the symbol theta, as an ansatz's are: in a model's feature_map slot, bind them with the weights parameter. Up to 12 qubits.",
+    "docs": "/components/qaoa_embedding"
+  }
+}

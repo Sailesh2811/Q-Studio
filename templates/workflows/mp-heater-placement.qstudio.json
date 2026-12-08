@@ -1,0 +1,274 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Physics · Heater placement (QAOA vs exhaustive)",
+  "description": "Setup: a closed square box of air is cooled along its right wall. Twelve places along the floor and the left wall could each hold a heater, and we may switch on exactly three. Goal: keep a target region in the middle of the box as close as possible to a set temperature. Model: we simulate the response to every single heater and every pair, and fit a pairwise model of the objective. We turn the model into a QUBO and solve it with QAOA on MENOS. Honest comparison: we compare against the true best placement, found by simulating all 220 possible choices. The best placement, the QAOA pick and the brute-force pick are then simulated once more with their frames kept, so each can be watched in the Simulation window. At this size, exhaustive search is cheaper and exact. This template shows a measured, coupled pipeline, not a quantum advantage.",
+  "id": "mp-heater-placement",
+  "version": "1.1.0",
+  "demonstrates": "A coupled simulation → QUBO → QAOA pipeline, measured against the exhaustive truth (298 heat-transfer simulations, each cached by content), with the best placement and each method's pick simulated again to watch.",
+  "tags": ["physics", "heat transfer", "optimisation", "qaoa"],
+  "experimental": "optimality is reported, not asserted. Measured on n = 16 (VERIFICATION.md, M7): the pairwise model's ranking is uncorrelated with the 220 simulations (Kendall tau -0.02); QAOA's pick (x mixer, p = 2) ranked 202nd of 220, brute force on the QUBO 5th, and the exhaustive search finds the best exactly.",
+  "qubits": 12,
+  "backends": ["menos"],
+  "savedAt": "2026-11-01T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Physics · Heater placement (QAOA vs exhaustive)",
+    "nodes": [
+      {
+        "id": "model_sweep",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "heater_placement",
+            "n": 16,
+            "Ra": 10000,
+            "Pr": 0.71,
+            "steady_tolerance": 1e-08
+          },
+          "sweep": {
+            "params": {
+              "case.active_sites": {
+                "subsets": {
+                  "of": 12,
+                  "sizes": [
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              }
+            },
+            "keep": [
+              "case",
+              "metrics",
+              "converged"
+            ]
+          }
+        }
+      },
+      {
+        "id": "qubo",
+        "type": "qubo_builder",
+        "params": {
+          "n": 12,
+          "k": 3,
+          "metric": "J"
+        }
+      },
+      {
+        "id": "qaoa",
+        "type": "qaoa_qubo",
+        "params": {
+          "p": 2,
+          "mixer": "x",
+          "shots": 4096,
+          "optimizer": "cobyla",
+          "max_iters": 100
+        }
+      },
+      {
+        "id": "classical",
+        "type": "qubo_classical",
+        "params": {
+          "seed": 7
+        }
+      },
+      {
+        "id": "truth_sweep",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "heater_placement",
+            "n": 16,
+            "Ra": 10000,
+            "Pr": 0.71,
+            "steady_tolerance": 1e-08
+          },
+          "sweep": {
+            "params": {
+              "case.active_sites": {
+                "subsets": {
+                  "of": 12,
+                  "sizes": [
+                    3
+                  ]
+                }
+              }
+            },
+            "keep": [
+              "case",
+              "metrics",
+              "converged"
+            ]
+          }
+        }
+      },
+      {
+        "id": "rank",
+        "type": "placement_rank",
+        "params": {
+          "metric": "J"
+        }
+      },
+      {
+        "id": "sim_best",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "heater_placement",
+            "n": 16,
+            "Ra": 10000,
+            "Pr": 0.71,
+            "steady_tolerance": 1e-08
+          }
+        }
+      },
+      {
+        "id": "sim_qaoa",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "heater_placement",
+            "n": 16,
+            "Ra": 10000,
+            "Pr": 0.71,
+            "steady_tolerance": 1e-08
+          }
+        }
+      },
+      {
+        "id": "sim_brute_force",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "heater_placement",
+            "n": 16,
+            "Ra": 10000,
+            "Pr": 0.71,
+            "steady_tolerance": 1e-08
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "model_sweep.metrics->qubo.points",
+        "source": "model_sweep",
+        "sourcePort": "metrics",
+        "target": "qubo",
+        "targetPort": "points",
+        "kind": "dataflow"
+      },
+      {
+        "id": "qubo.qubo->qaoa.qubo",
+        "source": "qubo",
+        "sourcePort": "qubo",
+        "target": "qaoa",
+        "targetPort": "qubo",
+        "kind": "dataflow"
+      },
+      {
+        "id": "qubo.qubo->classical.qubo",
+        "source": "qubo",
+        "sourcePort": "qubo",
+        "target": "classical",
+        "targetPort": "qubo",
+        "kind": "dataflow"
+      },
+      {
+        "id": "truth_sweep.metrics->rank.truth",
+        "source": "truth_sweep",
+        "sourcePort": "metrics",
+        "target": "rank",
+        "targetPort": "truth",
+        "kind": "dataflow"
+      },
+      {
+        "id": "qubo.qubo->rank.qubo",
+        "source": "qubo",
+        "sourcePort": "qubo",
+        "target": "rank",
+        "targetPort": "qubo",
+        "kind": "dataflow"
+      },
+      {
+        "id": "qaoa.result->rank.quantum",
+        "source": "qaoa",
+        "sourcePort": "result",
+        "target": "rank",
+        "targetPort": "quantum",
+        "kind": "dataflow"
+      },
+      {
+        "id": "classical.solutions->rank.classical",
+        "source": "classical",
+        "sourcePort": "solutions",
+        "target": "rank",
+        "targetPort": "classical",
+        "kind": "dataflow"
+      },
+      {
+        "id": "rank.best->sim_best.placement",
+        "source": "rank",
+        "sourcePort": "best",
+        "target": "sim_best",
+        "targetPort": "placement",
+        "kind": "dataflow"
+      },
+      {
+        "id": "rank.qaoa_pick->sim_qaoa.placement",
+        "source": "rank",
+        "sourcePort": "qaoa_pick",
+        "target": "sim_qaoa",
+        "targetPort": "placement",
+        "kind": "dataflow"
+      },
+      {
+        "id": "rank.brute_force_pick->sim_brute_force.placement",
+        "source": "rank",
+        "sourcePort": "brute_force_pick",
+        "target": "sim_brute_force",
+        "targetPort": "placement",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "model_sweep": {
+      "x": 0,
+      "y": 0
+    },
+    "qubo": {
+      "x": 320,
+      "y": 0
+    },
+    "qaoa": {
+      "x": 640,
+      "y": -80
+    },
+    "classical": {
+      "x": 640,
+      "y": 80
+    },
+    "truth_sweep": {
+      "x": 320,
+      "y": 220
+    },
+    "rank": {
+      "x": 960,
+      "y": 60
+    },
+    "sim_best": {
+      "x": 1280,
+      "y": -80
+    },
+    "sim_qaoa": {
+      "x": 1280,
+      "y": 60
+    },
+    "sim_brute_force": {
+      "x": 1280,
+      "y": 200
+    }
+  }
+}

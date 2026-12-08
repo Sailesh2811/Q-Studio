@@ -1,0 +1,4 @@
+# User-visible strings the production gate may let through (reviewed; one per line, exact text).
+you@example.com  # the sign-in placeholder: example.com is the reserved example domain (RFC 2606)
+https://hooks.example.com/qstudio  # alarm webhook URL input placeholder (RFC 2606 example domain)
+https://app.example.com  # bucket CORS origins input placeholder (RFC 2606 example domain)

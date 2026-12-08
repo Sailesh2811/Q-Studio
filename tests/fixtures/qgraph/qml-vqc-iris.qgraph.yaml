@@ -1,0 +1,57 @@
+schema: qstudio-graph/v0.2
+name: QML · VQC on Iris, against a classical baseline
+description: 'Real data: the Iris flowers (scikit-learn''s copy). Two petal measurements are scaled to
+  angles and angle-encoded; a variational classifier learns the three species (one-vs-rest) on the training
+  split. A logistic regression trains on the same split, and Evaluate compares both on the held-out test
+  rows, with a decision boundary.'
+nodes:
+  d:
+    type: dataset
+    params:
+      label: species
+      sample: iris
+      split:
+        seed: 3
+        stratify: true
+        test: 0.2
+        train: 0.6
+        val: 0.2
+  sel:
+    type: select_features
+    params:
+      columns: [petal_length_cm, petal_width_cm]
+  s:
+    type: minmax_angle
+    params: {}
+  v:
+    type: vqc
+    params:
+      max_iters: 40
+      n: 2
+      optimizer: cobyla
+      reps: 2
+  b:
+    type: classical_baseline
+    params:
+      model: logistic_regression
+  ev:
+    type: evaluate
+    params:
+      boundary_grid: 20
+      split: test
+edges:
+  dataflow:
+  - d.data -> sel.data
+  - sel.data -> s.data
+  - s.data -> v.data
+  - s.data -> b.data
+  - s.data -> ev.data
+  - v.model -> ev.model
+  - b.model -> ev.baseline
+layout:
+  d: [0, 80]
+  sel: [260, 80]
+  s: [520, 80]
+  v: [800, 0]
+  b: [800, 220]
+  ev: [1100, 100]

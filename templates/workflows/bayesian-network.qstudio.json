@@ -1,0 +1,30 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Bayesian network inference",
+  "description": "Rain, sprinkler and wet grass as a quantum circuit: sampling with the evidence 'the grass is wet' gives the posterior of each cause.",
+  "id": "bayesian-network",
+  "version": "1.0.0",
+  "demonstrates": "Probabilistic inference by sampling a Bayesian network.",
+  "tags": ["inference", "sampling"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Bayesian network inference",
+    "nodes": [
+      {
+        "id": "bayes",
+        "type": "quantum_bayesian_inference",
+        "params": {}
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "bayes": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

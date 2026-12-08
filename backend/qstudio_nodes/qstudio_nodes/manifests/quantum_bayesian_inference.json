@@ -1,0 +1,142 @@
+{
+  "id": "quantum_bayesian_inference",
+  "label": "Quantum Bayesian inference",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Posterior marginals of a binary Bayesian network: the network's joint distribution as amplitudes, then rejection sampling on the evidence, optionally with amplitude amplification.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "posterior",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "network"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "default": 3,
+        "description": "Network nodes (one qubit each)"
+      },
+      "network": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "default": [
+          {
+            "name": "rain",
+            "parents": [],
+            "cpt": [
+              0.2
+            ]
+          },
+          {
+            "name": "sprinkler",
+            "parents": [
+              "rain"
+            ],
+            "cpt": [
+              0.4,
+              0.01
+            ]
+          },
+          {
+            "name": "wet",
+            "parents": [
+              "sprinkler",
+              "rain"
+            ],
+            "cpt": [
+              0.0,
+              0.9,
+              0.8,
+              0.99
+            ]
+          }
+        ],
+        "description": "Nodes in topological order: name, parents, cpt = P(node = 1 given the parents), first parent the lowest bit"
+      },
+      "evidence": {
+        "type": "object",
+        "default": {
+          "wet": 1
+        },
+        "description": "Observed values {node: 0 or 1}"
+      },
+      "query": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "rain",
+          "sprinkler"
+        ],
+        "description": "Nodes whose posterior P(node = 1 given the evidence) is reported"
+      },
+      "amplification": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20,
+        "default": 0,
+        "description": "Grover iterations on the evidence (0 = plain rejection sampling)"
+      }
+    }
+  },
+  "registers": {
+    "nodes": "n"
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:QuantumBayesianInference"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/quantum_bayesian_inference",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "bayesian",
+      "qml"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "G. H. Low, T. J. Yoder, I. L. Chuang, Quantum inference on Bayesian networks, Phys. Rev. A 89, 062315 (2014)",
+        "doi": "10.1103/PhysRevA.89.062315",
+        "arxiv": "1402.7359",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. Möttönen, J. J. Vartiainen, V. Bergholm, M. M. Salomaa, Transformation of quantum states using uniformly controlled rotations, Quantum Inf. Comput. 5, 467 (2005)",
+        "arxiv": "quant-ph/0407010",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "exact enumeration of the joint distribution",
+    "check": "bayes.posterior_matches_classical",
+    "tolerance": "the prepared amplitudes squared equal the network's joint distribution within 1e-12; shot posteriors agree with exact enumeration within 4.5 standard errors, with and without amplification; the acceptance rate matches sin^2((2k+1) asin sqrt(P(e))) within 4.5 standard errors",
+    "limits": "Binary nodes only. Each node needs a rotation controlled by all its parents (2^parents angles). Rejection sampling needs about 1/P(e) shots per accepted sample; amplitude amplification cuts that to about 1/sqrt(P(e)) but the number of iterations must suit P(e).",
+    "docs": "/components/quantum_bayesian_inference"
+  }
+}

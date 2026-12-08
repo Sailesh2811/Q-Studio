@@ -1,0 +1,25 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "Composer-built oracle marking 1011, attached to Grover",
+  "nodes": [
+    {
+      "id": "oracle",
+      "type": "circuit_block",
+      "params": {
+        "num_qubits": 4,
+        "source": "composer",
+        "ops": [
+          {"op": "x", "q": [2]},
+          {"op": "mcz", "q": [0, 1, 2, 3]},
+          {"op": "x", "q": [2]}
+        ]
+      }
+    },
+    {"id": "search", "type": "grover", "params": {"n": 4, "num_solutions": 1}},
+    {"id": "m", "type": "measure"}
+  ],
+  "edges": [
+    {"source": "oracle", "sourcePort": "unitary", "target": "search", "targetPort": "oracle"},
+    {"source": "search", "sourcePort": "out", "target": "m", "targetPort": "in"}
+  ]
+}

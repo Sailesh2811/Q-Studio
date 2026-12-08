@@ -1,0 +1,86 @@
+{
+  "bindings": [],
+  "content_hash": "sha256:59d1e4d347c6d10e0c69edafae11a887959ac8a475ab8d85052c4685e89d938a",
+  "edges": [],
+  "graph_hash": "sha256:2afa231db2fbef0f11c1d17488b23ccbaa66f4e21e523dfbb3e05c23b9f688f2",
+  "nodes": {
+    "vqe": {
+      "engine": "hybrid",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "params": {
+        "gradient": "finite_difference",
+        "hamiltonian": [
+          [
+            1.0,
+            "ZZ"
+          ],
+          [
+            0.5,
+            "XI"
+          ],
+          [
+            0.5,
+            "IX"
+          ]
+        ],
+        "learning_rate": 0.1,
+        "max_iters": 200,
+        "n": 2,
+        "optimizer": "cobyla",
+        "reps": 2,
+        "tol": 1e-06
+      },
+      "role": "hybrid",
+      "type": "vqe",
+      "version": "0.1.0",
+      "widths": {
+        "ansatz": 2
+      }
+    }
+  },
+  "schema": "qstudio-ir/v0.4",
+  "stages": [
+    {
+      "bounds": {
+        "max_iters": 200,
+        "optimizer": "cobyla"
+      },
+      "depends_on": [],
+      "engine": "hybrid",
+      "id": "s0",
+      "inputs": [],
+      "nodes": [
+        "vqe"
+      ],
+      "outputs": [
+        {
+          "kind": "Expectation",
+          "node": "vqe",
+          "port": "energy"
+        },
+        {
+          "kind": "Params",
+          "node": "vqe",
+          "port": "params"
+        }
+      ],
+      "subroutines": []
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Expectation",
+      "node": "vqe",
+      "port": "energy",
+      "stage": "s0"
+    },
+    {
+      "kind": "Params",
+      "node": "vqe",
+      "port": "params",
+      "stage": "s0"
+    }
+  ]
+}

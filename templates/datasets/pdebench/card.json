@@ -1,0 +1,33 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "pdebench",
+  "version": "source",
+  "title": "PDEBench",
+  "publisher": "University of Stuttgart (DaRUS)",
+  "task": "other",
+  "domain": "physics",
+  "summary": "Simulated solutions of 1D to 3D PDEs (advection, Burgers, diffusion-reaction, Darcy flow, compressible and incompressible Navier-Stokes, shallow water) for scientific machine learning: 336 files.",
+  "intended_use": "Benchmarking PDE surrogates; import single files from DaRUS.",
+  "limitations": "Not hosted: the collection is very large (most files 1 to 8 GB). Its HDF5 files hold arrays of different lengths, which a Studio dataset (one table) cannot ingest as they are, so no one-click import is offered.",
+  "provenance": "DaRUS dataset doi:10.18419/darus-2986, version 8 (released 2024-02-13), via the Dataverse API.",
+  "source_url": "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/darus-2986",
+  "authors": [
+    "Makoto Takamoto",
+    "Timothy Praditia",
+    "Raphael Leiteritz",
+    "Dan MacKinlay",
+    "Francesco Alesiani",
+    "Dirk Pflüger",
+    "Mathias Niepert"
+  ],
+  "license_spdx": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0",
+  "license_checked": {
+    "url": "https://darus.uni-stuttgart.de/api/datasets/:persistentId/?persistentId=doi:10.18419/darus-2986",
+    "date": "2026-11-04",
+    "statement": "latestVersion.license: {'name': 'CC BY 4.0', 'uri': 'http://creativecommons.org/licenses/by/4.0'} (version 8, 336 files)."
+  },
+  "size_note": "336 files; the smallest (Sod6.hdf5) is 4.9 MB, most are 1 to 8 GB.",
+  "citation_bibtex": "@misc{darus-2986_2022,\n  author    = {Takamoto, Makoto and Praditia, Timothy and Leiteritz, Raphael and MacKinlay, Dan and Alesiani, Francesco and Pfl{\\\"u}ger, Dirk and Niepert, Mathias},\n  publisher = {DaRUS},\n  title     = {{PDEBench Datasets}},\n  year      = {2022},\n  doi       = {10.18419/darus-2986}\n}"
+}

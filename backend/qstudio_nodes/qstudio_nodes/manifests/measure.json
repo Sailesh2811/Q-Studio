@@ -1,0 +1,51 @@
+{
+  "id": "measure",
+  "label": "Measure",
+  "kind": "measure",
+  "node_type": "measurement",
+  "unitary": false,
+  "category": "output",
+  "description": "Quantum→classical boundary: measures a register into Counts.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Register width",
+        "default": 2
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.core:Measure"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#measure",
+    "tags": [
+      "measurement",
+      "output"
+    ]
+  }
+}

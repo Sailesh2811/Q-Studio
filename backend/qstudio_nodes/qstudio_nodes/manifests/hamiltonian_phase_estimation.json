@@ -1,0 +1,151 @@
+{
+  "id": "hamiltonian_phase_estimation",
+  "label": "Hamiltonian phase estimation",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Eigenvalues of a Pauli Hamiltonian: phase estimation of exp(-iHt) (a Trotter circuit) on a prepared state, read as signed energies.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "energies",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "hamiltonian"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 6,
+        "default": 2,
+        "description": "System qubits"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Terms [coefficient, Pauli label]; label character n-1-q acts on qubit q (Qiskit order).",
+        "default": [
+          [
+            0.5,
+            "ZZ"
+          ],
+          [
+            0.3,
+            "XI"
+          ],
+          [
+            0.3,
+            "IX"
+          ],
+          [
+            0.1,
+            "II"
+          ]
+        ]
+      },
+      "state": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Amplitudes of the input state (optional; the all-zero state when absent)"
+      },
+      "t": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 10,
+        "default": 5,
+        "description": "Counting qubits"
+      },
+      "time": {
+        "type": "number",
+        "default": 0.0,
+        "description": "Evolution time; 0 maps the sum of abs(c_k) to the top of the signed range"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 8,
+        "description": "Trotter steps for exp(-iHt)"
+      },
+      "order": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          4
+        ],
+        "default": 2,
+        "description": "Product-formula order"
+      }
+    }
+  },
+  "registers": {
+    "system": "n",
+    "counting": "t"
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:HamiltonianPhaseEstimation"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/hamiltonian_phase_estimation",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "hamiltonian",
+      "qpe"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "D. S. Abrams, S. Lloyd, A Quantum Algorithm Providing Exponential Speed Increase for Finding Eigenvalues and Eigenvectors, Phys. Rev. Lett. 83, 5162–5165 (1999)",
+        "doi": "10.1103/PhysRevLett.83.5162",
+        "arxiv": "quant-ph/9807070",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "A. Yu. Kitaev, Quantum measurements and the Abelian Stabilizer Problem (1995, preprint)",
+        "arxiv": "quant-ph/9511026",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "numpy.linalg.eigvalsh",
+    "check": "hpe.eigenvalues_match_exact",
+    "tolerance": "for eigenstate inputs of 1- and 2-qubit Hamiltonians, the most frequent energy is one of the two grid points around the exact eigenvalue (within one grid step 2 pi / (2^t time) of numpy.linalg.eigvalsh); an eigenvalue on the grid is read exactly; for an equal superposition of two eigenstates, the two grid points around each eigenvalue carry at least 8/pi^2 of its weight 1/2 (the phase-estimation bound); a shot run reads an on-grid eigenvalue exactly",
+    "limits": "Resolution 2 pi / (2^t time); an eigenvalue off the grid spreads over neighbouring outcomes (the peak still has probability >= 4/pi^2). The input should overlap the wanted eigenvector; preparing such a state is the hard part in practice. Trotter error grows with time 2^(t-1).",
+    "docs": "/components/hamiltonian_phase_estimation"
+  }
+}

@@ -1,0 +1,12 @@
+schema: qstudio-graph/v0.2
+name: Simon's algorithm
+description: Finds the hidden mask 110 of a two-to-one function from a few quantum queries and a GF(2)
+  solve.
+nodes:
+  simon:
+    type: simon
+    params:
+      mask: '110'
+      n: 3
+layout:
+  simon: [0, 60]

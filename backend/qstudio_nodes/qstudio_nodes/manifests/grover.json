@@ -1,0 +1,102 @@
+{
+  "id": "grover",
+  "label": "Grover Search",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Amplitude amplification. Slots: oracle (Oracle[n]) and diffuser (Unitary[n]).",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    },
+    {
+      "name": "oracle",
+      "kind": "Oracle",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    },
+    {
+      "name": "diffuser",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    },
+    {
+      "name": "num_solutions",
+      "kind": "Values",
+      "optional": true,
+      "label": "num solutions"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Register width",
+        "default": 3
+      },
+      "iterations": {
+        "anyOf": [
+          {
+            "const": "auto"
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          }
+        ],
+        "default": "auto"
+      },
+      "num_solutions": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "marked": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[01]+$"
+        }
+      },
+      "prepare": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.search:Grover"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#grover",
+    "tags": [
+      "algorithm",
+      "circuit"
+    ]
+  }
+}

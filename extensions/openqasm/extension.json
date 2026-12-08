@@ -1,0 +1,22 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.openqasm",
+  "version": "1.0.0",
+  "engines": {"qaulium-studio": ">=0.9.0-beta.1 <1", "qaulium-sdk": ">=0.2 <1"},
+  "displayName": "OpenQASM",
+  "description": "Export the open workflow's circuits as OpenQASM 2 or 3 with what the export loses; check OpenQASM text with Qiskit's reader and MENOS's own.",
+  "publisher": "Qaulium AI",
+  "categories": ["Interoperability"],
+  "activationEvents": ["onCommand:qaulium.openqasm.open", "onView:qaulium.openqasm.main"],
+  "permissions": ["workflow.read", "compiler.compile", "engine.run"],
+  "python": {"path": "python"},
+  "contributes": {
+    "commands": [
+      {"id": "qaulium.openqasm.open", "title": "Open OpenQASM", "category": "OpenQASM", "run": {"kind": "openView", "view": "qaulium.openqasm.main"}},
+      {"id": "qaulium.openqasm.export", "title": "Export as OpenQASM", "category": "OpenQASM", "input": "workflow", "run": {"kind": "service", "function": "openqasm_ext.main:export", "showIn": "view", "view": "qaulium.openqasm.main"}},
+      {"id": "qaulium.openqasm.check", "title": "Check OpenQASM text", "category": "OpenQASM", "run": {"kind": "service", "function": "openqasm_ext.main:check", "showIn": "view", "view": "qaulium.openqasm.main"}}
+    ],
+    "views": [{"id": "qaulium.openqasm.main", "title": "OpenQASM", "entry": "ui/index.html"}],
+    "menus": {"view": [{"command": "qaulium.openqasm.open"}], "sendTo": [{"command": "qaulium.openqasm.export"}]}
+  }
+}

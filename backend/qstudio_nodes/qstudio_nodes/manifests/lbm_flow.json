@@ -1,0 +1,110 @@
+{
+  "id": "lbm_flow",
+  "label": "LBM flow (2D/3D)",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "Laminar incompressible flow with the lattice Boltzmann method: D2Q9 in 2D (regularized collision by default; BGK and MRT selectable) and D3Q19 in 3D (grid nz > 1: closed or periodic boxes with walls and moving walls; regularized or BGK). Takes a flow scenario (grid, blocks, parameters with units), checks the guards before running, and returns metrics, diagnostics and a summary of the final fields. Frames and the final fields are stored as artifacts (Arrow IPC, zstd; a 3D run stores the whole volume per frame, served as slices); field_ref names them for field_metrics, the frame API and the exports.",
+  "inputs": [
+    {
+      "name": "scenario",
+      "kind": "Values",
+      "optional": true,
+      "label": "scenario"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "metrics",
+      "kind": "Values"
+    },
+    {
+      "name": "diagnostics",
+      "kind": "Values"
+    },
+    {
+      "name": "fields",
+      "kind": "Values"
+    },
+    {
+      "name": "field_ref",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "scenario": {
+        "type": "object",
+        "description": "The flow scenario, used when nothing is connected to the scenario input: {module: 'flow', grid: {nx, ny, nz, length}, periodic, blocks, parameters}. nz = 1 is 2D; nz > 1 is 3D, where each block is a footprint extruded over its layers z: [k0, k1] (default all). See the qstudio_physics.scenario docstring."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.physics:LbmFlow"
+  },
+  "version": "0.2.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "scenario",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "metrics",
+        "dtype": "record",
+        "unit": null,
+        "format": "json",
+        "uncertainty": {
+          "kind": "discretization",
+          "method": "none",
+          "unit": "same-as-value",
+          "observed_order": false
+        }
+      },
+      {
+        "name": "diagnostics",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "fields",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "field_ref",
+        "dtype": "record",
+        "unit": null,
+        "format": "ref"
+      }
+    ],
+    "resources": {
+      "cpu": 1,
+      "gpu": 0,
+      "memory_mb": 512
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#lbm-flow",
+    "tags": [
+      "classical",
+      "physics",
+      "simulation"
+    ]
+  }
+}

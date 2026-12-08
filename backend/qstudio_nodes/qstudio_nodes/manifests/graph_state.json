@@ -1,0 +1,100 @@
+{
+  "id": "graph_state",
+  "label": "Graph state",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "state",
+  "description": "The stabilizer state of a graph: Hadamard on every qubit, then CZ on every edge.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 30,
+        "default": 4,
+        "description": "Qubits (vertices)"
+      },
+      "edges": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "default": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "description": "Edges as [i, j] pairs"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:GraphState"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/graph_state",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "state",
+      "benchmark"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "S. Bravyi, D. Gosset, R. König, Quantum advantage with shallow circuits, Science 362, 308–311 (2018)",
+        "arxiv": "1704.00690",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "graph_state.stabilizers",
+    "tolerance": "every generator K_v = X_v prod Z_neighbours has expectation +1 (1e-9)",
+    "limits": "Prepares the state from |0...0> only.",
+    "docs": "/components/graph_state"
+  }
+}

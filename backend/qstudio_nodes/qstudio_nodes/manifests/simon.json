@@ -1,0 +1,80 @@
+{
+  "id": "simon",
+  "label": "Simon's algorithm",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Finds the hidden XOR-mask s of a 2-to-1 function f(x) = f(x XOR s) from O(n) quantum queries, then solves y . s = 0 over GF(2).",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "mask",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 3,
+        "description": "Input width (the circuit uses 2n qubits)"
+      },
+      "mask": {
+        "type": "string",
+        "pattern": "^[01]+$",
+        "default": "110",
+        "description": "The hidden mask s (non-zero)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:Simon"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/simon",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "oracle"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "D. R. Simon, On the Power of Quantum Computation, SIAM J. Comput. 26(5), 1474–1483 (1997)",
+        "doi": "10.1137/S0097539796298637",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. A. Nielsen, I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (10th anniversary ed.)",
+        "doi": "10.1017/CBO9780511976667",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "simon.recovers_mask",
+    "tolerance": "exact: the mask is recovered for every non-zero mask up to n = 5",
+    "limits": "Exponential separation from classical query complexity, for this oracle problem only; no known practical use. Needs about n linearly independent shots.",
+    "docs": "/components/simon"
+  },
+  "registers": {
+    "x": "n",
+    "y": "n"
+  }
+}

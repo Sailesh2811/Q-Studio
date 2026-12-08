@@ -1,0 +1,20 @@
+schema: qstudio-graph/v0.2
+name: QAOA embedding
+description: Encodes two features with a one-layer QAOA embedding (fixed weights) and measures it.
+nodes:
+  enc:
+    type: qaoa_embedding
+    params:
+      features: [0.4, 1.2]
+      layers: 1
+      n: 2
+      weights: [0.1, 0.7, -0.3]
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - enc.out -> m.in
+layout:
+  enc: [0, 60]
+  m: [290, 60]

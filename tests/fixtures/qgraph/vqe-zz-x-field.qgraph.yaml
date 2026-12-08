@@ -1,0 +1,15 @@
+schema: qstudio-graph/v0.2
+name: VQE · ZZ + X field
+description: Variational ground-state search, bounded by max_iters.
+nodes:
+  vqe:
+    type: vqe
+    params:
+      hamiltonian:
+      - [1, ZZ]
+      - [0.5, XI]
+      - [0.5, IX]
+      max_iters: 200
+      n: 2
+layout:
+  vqe: [0, 60]

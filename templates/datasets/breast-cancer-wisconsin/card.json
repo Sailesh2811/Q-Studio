@@ -1,0 +1,172 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "breast-cancer-wisconsin",
+  "title": "Breast Cancer Wisconsin (Diagnostic)",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "medicine",
+  "label": "diagnosis",
+  "summary": "30 features computed from digitized images of fine needle aspirates of breast masses (569 cases), each diagnosed malignant or benign.",
+  "intended_use": "Binary classification benchmarks and teaching. Not for clinical use.",
+  "limitations": "Features describe cell nuclei in one image per case; 30 features need reducing before most quantum models. Not a diagnostic tool.",
+  "biases": "Cases from one hospital (University of Wisconsin) in the early 1990s; class balance (357 benign, 212 malignant) does not reflect any screening population.",
+  "provenance": "Wolberg, Street and Mangasarian, via the UCI Machine Learning Repository (dataset 17, wdbc.data). The ID column is dropped; M/B are written malignant/benign.",
+  "source_url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+  "license_spdx": "CC-BY-4.0",
+  "citation_bibtex": "@misc{breast_cancer_wisconsin_(diagnostic)_17,\n  author       = {Wolberg, William, Mangasarian, Olvi, Street, Nick, and Street, W.},\n  title        = {{Breast Cancer Wisconsin (Diagnostic)}},\n  year         = {1993},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C5DW2B}\n}",
+  "sha256": "75b8021d12b47399e50ab6ca4fbc11a8435f91540ecb6bb2434de557a5049510",
+  "authors": [
+    "William Wolberg",
+    "Olvi Mangasarian",
+    "Nick Street",
+    "W. Street"
+  ],
+  "doi": "10.24432/C5DW2B",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "75b8021d12b47399e50ab6ca4fbc11a8435f91540ecb6bb2434de557a5049510",
+      "bytes": 123835
+    }
+  ],
+  "schema": {
+    "rows": 569,
+    "columns": [
+      {
+        "name": "radius_mean",
+        "type": "double"
+      },
+      {
+        "name": "texture_mean",
+        "type": "double"
+      },
+      {
+        "name": "perimeter_mean",
+        "type": "double"
+      },
+      {
+        "name": "area_mean",
+        "type": "double"
+      },
+      {
+        "name": "smoothness_mean",
+        "type": "double"
+      },
+      {
+        "name": "compactness_mean",
+        "type": "double"
+      },
+      {
+        "name": "concavity_mean",
+        "type": "double"
+      },
+      {
+        "name": "concave_points_mean",
+        "type": "double"
+      },
+      {
+        "name": "symmetry_mean",
+        "type": "double"
+      },
+      {
+        "name": "fractal_dimension_mean",
+        "type": "double"
+      },
+      {
+        "name": "radius_se",
+        "type": "double"
+      },
+      {
+        "name": "texture_se",
+        "type": "double"
+      },
+      {
+        "name": "perimeter_se",
+        "type": "double"
+      },
+      {
+        "name": "area_se",
+        "type": "double"
+      },
+      {
+        "name": "smoothness_se",
+        "type": "double"
+      },
+      {
+        "name": "compactness_se",
+        "type": "double"
+      },
+      {
+        "name": "concavity_se",
+        "type": "double"
+      },
+      {
+        "name": "concave_points_se",
+        "type": "double"
+      },
+      {
+        "name": "symmetry_se",
+        "type": "double"
+      },
+      {
+        "name": "fractal_dimension_se",
+        "type": "double"
+      },
+      {
+        "name": "radius_worst",
+        "type": "double"
+      },
+      {
+        "name": "texture_worst",
+        "type": "double"
+      },
+      {
+        "name": "perimeter_worst",
+        "type": "double"
+      },
+      {
+        "name": "area_worst",
+        "type": "double"
+      },
+      {
+        "name": "smoothness_worst",
+        "type": "double"
+      },
+      {
+        "name": "compactness_worst",
+        "type": "double"
+      },
+      {
+        "name": "concavity_worst",
+        "type": "double"
+      },
+      {
+        "name": "concave_points_worst",
+        "type": "double"
+      },
+      {
+        "name": "symmetry_worst",
+        "type": "double"
+      },
+      {
+        "name": "fractal_dimension_worst",
+        "type": "double"
+      },
+      {
+        "name": "diagnosis",
+        "type": "string"
+      }
+    ]
+  },
+  "qubits": 30
+}

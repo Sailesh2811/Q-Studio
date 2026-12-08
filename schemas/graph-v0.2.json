@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qauliumai.com/schemas/graph-v0.2.json",
+  "title": "qstudio-graph/v0.2",
+  "description": "Canvas graph sent by the frontend. UI-only fields (position, selection, ...) are allowed and ignored by the Build Factory. v0.2 adds optional edge kind, modifiers and qubit_map; v0.1 graphs (no such fields) are accepted and upgraded.",
+  "type": "object",
+  "required": [
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "qstudio-graph/v0.2",
+        "qstudio-graph/v0.1"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "library": {
+      "description": "Saved composite definitions, referenced by composite nodes via params.ref.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/compositeDef"
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[^/]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Node manifest id, e.g. grover, circuit_block, composite."
+        },
+        "version": {
+          "type": "string",
+          "description": "Optional pin; must match the installed manifest version."
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "source",
+        "sourcePort",
+        "target",
+        "targetPort"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "sourcePort": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "targetPort": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "dataflow",
+            "compose",
+            "invoke",
+            "measure"
+          ],
+          "description": "Optional; must equal the kind implied by the ports (checked, not hashed)."
+        },
+        "modifiers": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Invoke edges only. The invoked node must be unitary.",
+          "properties": {
+            "ctrl": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "inv": {
+              "type": "boolean"
+            },
+            "power": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "repeat": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "qubit_map": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "description": "Compose edges only: target qubit i takes source qubit qubit_map[i]; null allocates a fresh ancilla. Required when the widths differ."
+        }
+      }
+    },
+    "endpoint": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      ]
+    },
+    "compositeDef": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "kind",
+              "to"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "arity": {
+                "type": "integer"
+              },
+              "to": {
+                "$ref": "#/$defs/endpoint"
+              }
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "kind",
+              "from"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "arity": {
+                "type": "integer"
+              },
+              "from": {
+                "$ref": "#/$defs/endpoint"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

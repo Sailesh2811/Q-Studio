@@ -1,0 +1,11 @@
+{
+  "name": "@qstudio/q-sim-render",
+  "version": "0.9.0-beta.1",
+  "description": "Q-Sim-Render: the 1-bit isometric renderer of the Simulation window (WebGL2 and a CPU reference).",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

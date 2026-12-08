@@ -1,0 +1,8 @@
+# Source (primary, not retrieved): E. Tric, G. Labrosse, M. Betrouni, Int. J. Heat Mass Transfer 43:4043-4056 (2000),
+#   doi:10.1016/S0017-9310(00)00037-5: the hot-wall mean Nusselt number of the differentially heated cube, Pr = 0.71.
+# Values as tabulated by two secondary sources, which agree:
+#   C.-A. Wang, H. Sadat, C. Prax, arXiv:1809.02502 (2018), Table 1, column "PSC [29]" (retrieved 2026-11-02), as here;
+#   A. R. Rahmati, M. Ashrafizaadeh, J. Appl. Fluid Mech. 2(1):71-96 (2009), Table 7 "Tric's work": 1.07, 2.0542, 4.337, 8.641.
+# e_ref (chosen): half a unit of the last digit printed by the more precise copy (5e-5).
+quantity,Ra_1e3,Ra_1e4,Ra_1e5,Ra_1e6,e_ref
+Nu_0,1.0700,2.0542,4.3371,8.6407,0.00005

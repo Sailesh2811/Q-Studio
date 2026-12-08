@@ -1,0 +1,32 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Superdense coding",
+  "description": "Sends the two bits 10 by transmitting one qubit of a shared Bell pair.",
+  "id": "superdense-coding",
+  "version": "1.0.0",
+  "demonstrates": "Two classical bits through one qubit of a shared Bell pair.",
+  "tags": ["protocol", "phase-2.2"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Superdense coding",
+    "nodes": [
+      {
+        "id": "sdc",
+        "type": "superdense_coding",
+        "params": {
+          "message": "10"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "sdc": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

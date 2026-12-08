@@ -1,0 +1,59 @@
+{
+  "id": "entanglement_swapping",
+  "label": "Entanglement swapping",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "protocol",
+  "description": "Entangles two qubits that never interact, by a Bell measurement on their partners and feed-forward; checks the resulting Bell pair.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "fidelity",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:EntanglementSwapping"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/entanglement_swapping",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "protocol",
+      "dynamic"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "M. A. Nielsen, I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (10th anniversary ed.)",
+        "doi": "10.1017/CBO9780511976667",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "entanglement_swapping.bell_fidelity_one",
+    "tolerance": "P(00) = 1 after mapping the pair back",
+    "limits": "Dynamic circuit (mid-circuit measurement and feed-forward).",
+    "docs": "/components/entanglement_swapping"
+  },
+  "registers": {
+    "q": 4
+  }
+}

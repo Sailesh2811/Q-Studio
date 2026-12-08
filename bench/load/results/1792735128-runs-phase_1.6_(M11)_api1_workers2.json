@@ -1,0 +1,98 @@
+{
+ "host": {
+  "cpu": "AMD Ryzen 7 170 with Radeon Graphics",
+  "cores": 16,
+  "memory_gib": 14.4,
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "python": "3.12.13"
+ },
+ "label": "phase 1.6 (M11) api=1 workers=2",
+ "scenario": "runs",
+ "started": "2026-10-23T11:28:48",
+ "levels": [
+  {
+   "concurrency": 10,
+   "client_processes": 8,
+   "scenario": "runs",
+   "seconds": 45.6,
+   "completed": 728,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 15.97,
+   "submit_ms": {
+    "p50": 15.1,
+    "p95": 19.8
+   },
+   "e2e_ms": {
+    "p50": 586.7,
+    "p95": 656.3
+   },
+   "queue_ms": {
+    "p50": 456.1,
+    "p95": 513.0
+   },
+   "exec_ms": {
+    "p50": 115.4,
+    "p95": 133.6
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 100,
+   "client_processes": 8,
+   "scenario": "runs",
+   "seconds": 51.0,
+   "completed": 808,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 15.83,
+   "submit_ms": {
+    "p50": 17.7,
+    "p95": 1049.0
+   },
+   "e2e_ms": {
+    "p50": 6161.3,
+    "p95": 6492.2
+   },
+   "queue_ms": {
+    "p50": 6020.0,
+    "p95": 6343.0
+   },
+   "exec_ms": {
+    "p50": 118.8,
+    "p95": 141.0
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 1000,
+   "client_processes": 8,
+   "scenario": "runs",
+   "seconds": 105.4,
+   "completed": 466,
+   "errors": 5155,
+   "error_examples": [
+    "ConnectionClosedError: no close frame received or sent",
+    "submit 429: {\"detail\":{\"code\":\"concurrency\",\"message\":\"2 run(s) already queued or running and this needs 1 more; the Free plan allow"
+   ],
+   "throughput_per_s": 4.42,
+   "submit_ms": {
+    "p50": 6608.8,
+    "p95": 11664.1
+   },
+   "e2e_ms": {
+    "p50": 17664.9,
+    "p95": 64694.1
+   },
+   "queue_ms": {
+    "p50": 13076.7,
+    "p95": 62511.4
+   },
+   "exec_ms": {
+    "p50": 136.1,
+    "p95": 166.2
+   },
+   "cache_hits": 0
+  }
+ ]
+}

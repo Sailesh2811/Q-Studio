@@ -1,0 +1,111 @@
+{
+  "bindings": [],
+  "content_hash": "sha256:a8580bac98335ce42e8d26c882b0f8a7c83d52fb363ab55827c82436aac218b3",
+  "edges": [],
+  "graph_hash": "sha256:cdf8e68db1052b082974fbd5c2750d7af81084e391a2f1bc90e30b0f47e2bdc4",
+  "nodes": {
+    "qaoa": {
+      "engine": "hybrid",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "params": {
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "gradient": "finite_difference",
+        "learning_rate": 0.1,
+        "max_iters": 150,
+        "n": 4,
+        "optimizer": "cobyla",
+        "p": 2,
+        "shots": 2048,
+        "tol": 1e-06
+      },
+      "role": "hybrid",
+      "type": "qaoa",
+      "version": "0.1.0",
+      "widths": {}
+    }
+  },
+  "schema": "qstudio-ir/v0.4",
+  "stages": [
+    {
+      "bounds": {
+        "max_iters": 150,
+        "optimizer": "cobyla"
+      },
+      "depends_on": [],
+      "engine": "hybrid",
+      "id": "s0",
+      "inputs": [],
+      "nodes": [
+        "qaoa"
+      ],
+      "outputs": [
+        {
+          "kind": "Counts",
+          "node": "qaoa",
+          "port": "counts"
+        },
+        {
+          "kind": "Bitstrings",
+          "node": "qaoa",
+          "port": "best"
+        },
+        {
+          "kind": "Expectation",
+          "node": "qaoa",
+          "port": "energy"
+        },
+        {
+          "kind": "Params",
+          "node": "qaoa",
+          "port": "params"
+        }
+      ],
+      "subroutines": []
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Counts",
+      "node": "qaoa",
+      "port": "counts",
+      "stage": "s0"
+    },
+    {
+      "kind": "Bitstrings",
+      "node": "qaoa",
+      "port": "best",
+      "stage": "s0"
+    },
+    {
+      "kind": "Expectation",
+      "node": "qaoa",
+      "port": "energy",
+      "stage": "s0"
+    },
+    {
+      "kind": "Params",
+      "node": "qaoa",
+      "port": "params",
+      "stage": "s0"
+    }
+  ]
+}

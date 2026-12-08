@@ -1,0 +1,362 @@
+{
+  "bindings": [
+    {
+      "boundary": {
+        "format": "json",
+        "max_bytes": 1000000,
+        "type": "dataflow",
+        "where": "same_worker"
+      },
+      "from": {
+        "node": "vqc",
+        "port": "weights",
+        "stage": "s0"
+      },
+      "kind": "Params",
+      "to": {
+        "node": "c2o",
+        "port": "weights",
+        "stage": "s1"
+      }
+    },
+    {
+      "boundary": {
+        "format": "json",
+        "max_bytes": 1000000,
+        "type": "dataflow",
+        "where": "same_worker"
+      },
+      "from": {
+        "node": "c2o",
+        "port": "num_solutions",
+        "stage": "s1"
+      },
+      "kind": "Values",
+      "to": {
+        "node": "search",
+        "port": "num_solutions",
+        "stage": "s2"
+      }
+    },
+    {
+      "boundary": {
+        "format": "json",
+        "max_bytes": 1000000,
+        "type": "dataflow",
+        "where": "same_worker"
+      },
+      "from": {
+        "node": "c2o",
+        "port": "oracle",
+        "stage": "s1"
+      },
+      "kind": "Oracle",
+      "to": {
+        "node": "search",
+        "port": "oracle",
+        "stage": "s2"
+      }
+    }
+  ],
+  "content_hash": "sha256:5de1f4d09925c21225d12f9b03e1d0743ca28d15dcdc19dd463db643dc55f4d3",
+  "edges": [
+    {
+      "from": {
+        "node": "c2o",
+        "port": "num_solutions"
+      },
+      "kind": "dataflow",
+      "to": {
+        "node": "search",
+        "port": "num_solutions"
+      }
+    },
+    {
+      "from": {
+        "node": "c2o",
+        "port": "oracle"
+      },
+      "kind": "invoke",
+      "to": {
+        "node": "search",
+        "port": "oracle"
+      }
+    },
+    {
+      "from": {
+        "node": "search",
+        "port": "out"
+      },
+      "kind": "measure",
+      "to": {
+        "node": "m",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "vqc",
+        "port": "weights"
+      },
+      "kind": "dataflow",
+      "to": {
+        "node": "c2o",
+        "port": "weights"
+      }
+    }
+  ],
+  "graph_hash": "sha256:fa59121fd88669a3fe082aa36cfd5628fcf8a84751dc80c2c0745519c302bc5a",
+  "nodes": {
+    "c2o": {
+      "engine": "hybrid",
+      "is_unitary": true,
+      "kind": "bridge",
+      "node_type": "subroutine",
+      "params": {
+        "n": 4
+      },
+      "role": "hybrid",
+      "type": "classifier_to_oracle",
+      "version": "0.1.0",
+      "widths": {
+        "oracle": 4
+      }
+    },
+    "m": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "measure",
+      "node_type": "measurement",
+      "params": {
+        "n": 4
+      },
+      "role": "wired",
+      "type": "measure",
+      "version": "0.1.0",
+      "widths": {
+        "in": 4
+      }
+    },
+    "search": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "operands": {
+        "oracle": {
+          "bound": {
+            "node": "c2o",
+            "port": "oracle"
+          }
+        }
+      },
+      "params": {
+        "iterations": "auto",
+        "n": 4,
+        "num_solutions": 1,
+        "prepare": true
+      },
+      "role": "wired",
+      "type": "grover",
+      "version": "0.1.0",
+      "widths": {
+        "diffuser": 4,
+        "in": 4,
+        "oracle": 4,
+        "out": 4
+      }
+    },
+    "vqc": {
+      "engine": "hybrid",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "params": {
+        "batch_size": 0,
+        "dataset": {
+          "bits": [
+            0,
+            1
+          ],
+          "rule": "all_ones"
+        },
+        "gradient": "finite_difference",
+        "learning_rate": 0.1,
+        "max_iters": 150,
+        "n": 4,
+        "optimizer": "cobyla",
+        "readout": 0,
+        "reps": 3,
+        "tol": 1e-06
+      },
+      "role": "hybrid",
+      "type": "vqc",
+      "version": "0.1.0",
+      "widths": {
+        "ansatz": 4,
+        "feature_map": 4
+      }
+    }
+  },
+  "schema": "qstudio-ir/v0.4",
+  "stages": [
+    {
+      "bounds": {
+        "max_iters": 150,
+        "optimizer": "cobyla"
+      },
+      "depends_on": [],
+      "engine": "hybrid",
+      "id": "s0",
+      "inputs": [],
+      "nodes": [
+        "vqc"
+      ],
+      "outputs": [
+        {
+          "kind": "Params",
+          "node": "vqc",
+          "port": "weights"
+        },
+        {
+          "kind": "Expectation",
+          "node": "vqc",
+          "port": "loss"
+        },
+        {
+          "kind": "Model",
+          "node": "vqc",
+          "port": "model"
+        }
+      ],
+      "subroutines": []
+    },
+    {
+      "depends_on": [
+        "s0"
+      ],
+      "engine": "hybrid",
+      "id": "s1",
+      "inputs": [
+        {
+          "from": {
+            "node": "vqc",
+            "port": "weights",
+            "stage": "s0"
+          },
+          "kind": "Params",
+          "node": "c2o",
+          "port": "weights"
+        }
+      ],
+      "nodes": [
+        "c2o"
+      ],
+      "outputs": [
+        {
+          "kind": "Oracle",
+          "node": "c2o",
+          "port": "oracle"
+        },
+        {
+          "kind": "Bitstrings",
+          "node": "c2o",
+          "port": "positives"
+        },
+        {
+          "kind": "Values",
+          "node": "c2o",
+          "port": "num_solutions"
+        }
+      ],
+      "subroutines": []
+    },
+    {
+      "depends_on": [
+        "s1"
+      ],
+      "engine": "quantum",
+      "id": "s2",
+      "inputs": [
+        {
+          "from": {
+            "node": "c2o",
+            "port": "num_solutions",
+            "stage": "s1"
+          },
+          "kind": "Values",
+          "node": "search",
+          "port": "num_solutions"
+        },
+        {
+          "from": {
+            "node": "c2o",
+            "port": "oracle",
+            "stage": "s1"
+          },
+          "kind": "Oracle",
+          "node": "search",
+          "port": "oracle"
+        }
+      ],
+      "layout": {
+        "m": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "search": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "nodes": [
+        "search",
+        "m"
+      ],
+      "num_qubits": 4,
+      "outputs": [
+        {
+          "kind": "Counts",
+          "node": "m",
+          "port": "counts"
+        }
+      ],
+      "subroutines": [],
+      "target_hints": {
+        "measured": true,
+        "num_qubits": 4,
+        "statevector_ok": true
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Expectation",
+      "node": "vqc",
+      "port": "loss",
+      "stage": "s0"
+    },
+    {
+      "kind": "Model",
+      "node": "vqc",
+      "port": "model",
+      "stage": "s0"
+    },
+    {
+      "kind": "Bitstrings",
+      "node": "c2o",
+      "port": "positives",
+      "stage": "s1"
+    },
+    {
+      "kind": "Counts",
+      "node": "m",
+      "port": "counts",
+      "stage": "s2"
+    }
+  ]
+}

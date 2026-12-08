@@ -1,0 +1,65 @@
+schema: qstudio-graph/v0.2
+name: QML · QNN regression on penguin body mass
+description: 'Real data: Palmer Penguins (CC0). Bill length, bill depth and flipper length are reduced
+  by PCA to 2 features scaled to angles, and an EfficientSU2 ansatz is trained so that ⟨Z⟩ predicts body
+  mass (the two penguins measured without a body mass are left out). Ridge regression on the same split
+  is the baseline; Evaluate reports MSE, MAE and R² on the test rows.'
+nodes:
+  d:
+    type: dataset
+    params:
+      features: [bill_length_mm, bill_depth_mm, flipper_length_mm]
+      label: body_mass_g
+      sample: penguins
+      split:
+        seed: 3
+        stratify: false
+        test: 0.2
+        train: 0.6
+        val: 0.2
+  p:
+    type: pca
+    params:
+      n_components: 2
+  s:
+    type: minmax_angle
+    params: {}
+  ans:
+    type: efficient_su2
+    params:
+      entanglement: linear
+      n: 2
+      reps: 2
+  r:
+    type: qnn_regressor
+    params:
+      max_iters: 60
+      n: 2
+      optimizer: cobyla
+  b:
+    type: classical_baseline
+    params:
+      model: ridge
+  ev:
+    type: evaluate
+    params:
+      split: test
+edges:
+  dataflow:
+  - d.data -> p.data
+  - p.data -> s.data
+  - s.data -> r.data
+  - s.data -> b.data
+  - s.data -> ev.data
+  - r.model -> ev.model
+  - b.model -> ev.baseline
+  invoke:
+  - ans.unitary -> r.ansatz
+layout:
+  d: [0, 80]
+  p: [260, 80]
+  s: [520, 80]
+  ans: [520, -120]
+  r: [800, 0]
+  b: [800, 220]
+  ev: [1100, 100]

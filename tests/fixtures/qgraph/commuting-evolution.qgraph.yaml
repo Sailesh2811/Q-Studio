@@ -1,0 +1,16 @@
+schema: qstudio-graph/v0.2
+name: Commuting evolution
+description: XX, YY and ZZ commute, so exp(−iHt) is exact in one step with no Trotter error.
+nodes:
+  ce:
+    type: commuting_evolution
+    params: {}
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - ce.out -> m.in
+layout:
+  ce: [0, 60]
+  m: [300, 60]

@@ -1,0 +1,38 @@
+{
+  "id": "result",
+  "label": "Result",
+  "kind": "sink",
+  "node_type": "classical",
+  "unitary": false,
+  "engine": "classical",
+  "category": "output",
+  "description": "Collects a classical value for display in Results.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "Any"
+    }
+  ],
+  "outputs": [],
+  "params": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.core:ResultSink"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#result",
+    "tags": [
+      "classical",
+      "output"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+schema: qstudio-graph/v0.2
+name: Physics · Differentially heated cube (3D)
+description: Air fills a closed cube. The left face is hot, the right face is cold, and the other four
+  faces are insulated. Warm air rises along the hot face and cold air sinks along the cold one, so a circulation
+  forms that is fully three-dimensional near the front and back faces. We compute the steady flow and
+  temperature at Ra = 10⁴ with the Prandtl number of air (0.71) on three grids (16, 24 and 36 cells per
+  side, D3Q19 flow with a D3Q7 temperature) and compare the hot face's mean Nusselt number with the spectral
+  solution of Tric, Labrosse and Betrouni (2000), as two open papers tabulate it. The finest grid has
+  38³ cells, more than the Free plan allows.
+nodes:
+  metrics:
+    type: field_metrics
+    params:
+      case:
+        Pr: 0.71
+        Ra: 10000
+        case: heated_cavity_3d
+        estimate: gci-3grid
+        n: 36
+  compare:
+    type: benchmark_compare
+    params:
+      reference: tric2000
+edges:
+  dataflow:
+  - metrics.metrics -> compare.metrics
+layout:
+  metrics: [0, 60]
+  compare: [320, 60]

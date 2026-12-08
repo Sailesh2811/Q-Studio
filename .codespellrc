@@ -1,0 +1,7 @@
+# Spelling check for the docs (Phase 2.5 M8). codespell (GPL-2.0) is a CI-only tool: it is installed in the
+# docs job and by hand, never added to the project's dependencies or shipped in an image.
+# Words that are right here but look like misspellings to codespell: config/codespell-ignore.txt.
+[codespell]
+skip = ./docs/node_modules,./docs/.vitepress/dist,./docs/.vitepress/cache,./docs/package-lock.json,./docs/public,*.json,*.svg,*.png
+ignore-words = config/codespell-ignore.txt
+check-hidden = no

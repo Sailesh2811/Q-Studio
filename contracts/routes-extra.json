@@ -1,0 +1,4 @@
+[
+ "WS /runs/{run_id}/log",
+ "WS /workflows/{wf_id}/watch"
+]

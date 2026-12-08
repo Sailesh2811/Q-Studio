@@ -1,0 +1,146 @@
+# High or critical findings of scripts/security_scan.py that are reviewed and accepted
+# (Phase 1.12 decision 8). Every entry needs:
+#   id       the advisory (CVE / GHSA / PYSEC id), or ids: a list of advisories with one root cause
+#   reason   why it does not reach what users run
+#   expires  YYYY-MM-DD; past it the scan FAILS, whether or not the finding still
+#            appears, so the entry is reviewed: renewed with a new reason, or removed
+# and may have:
+#   images   only findings in these images (substring of the image reference) are accepted
+# An entry without reason or expires fails the scan. Moderate and low findings, image
+# packages with no fixed version released, and engine images of features that are off
+# in the production profile are reported by the scan, not listed here.
+# See docs/THREAT_MODEL.md (T15, T25).
+accepted:
+  - id: GHSA-vfj7-8cjw-p6xm
+    package: braces (through tailwindcss 3 → chokidar, micromatch, fast-glob)
+    scope: frontend build tooling only
+    reason: >-
+      Stack exhaustion on deeply nested glob patterns. tailwindcss runs only at
+      build time, on the patterns in our own tailwind.config.mjs; no user input
+      reaches it, and the built app does not contain it. The fix is tailwindcss 4,
+      a major migration of the stylesheet setup, planned separately.
+    expires: 2027-01-23
+  - id: GHSA-fx2h-pf6j-xcff
+    package: vite 5 (through vitepress 1, docs only)
+    scope: the docs dev server (vitepress dev) on a developer's machine
+    reason: >-
+      A server.fs.deny bypass on Windows paths in Vite's dev server. The published
+      docs are static files built by vitepress build; no dev server runs anywhere
+      users reach. vitepress 1.6.4 (the latest release) uses Vite 5.4; the fix needs
+      vitepress 2, still in alpha.
+    expires: 2027-01-23
+  - id: GHSA-587h-7wmj-h5pm
+    package: launch-editor (through vite 5, vitepress 1, docs only)
+    scope: the docs dev server on a developer's machine (Windows)
+    reason: >-
+      An existence check bypass in launch-editor on Windows, used only by Vite's
+      dev server to open files in an editor. Not part of the built docs. Same fix
+      as above (vitepress 2).
+    expires: 2027-01-23
+  # Caddy 2.11.7, the latest release, is built with Go 1.26.8; these are fixed in
+  # Go 1.26.9/1.26.10 and golang.org/x/net 0.60.0. Remedy: a Caddy release built with
+  # them, or building Caddy ourselves (xcaddy) with a patched Go. Short review date.
+  - id: CVE-2026-111943
+    images: [qstudio-web]
+    package: Go stdlib 1.26.8 in Caddy (qstudio-web image)
+    scope: crypto/x509 intermediate-certificate validation
+    reason: >-
+      Caddy here serves plain HTTP behind the platform's own entry (or TLS with
+      server certificates only); it does not verify client or upstream certificate
+      chains, which is where this applies. No fixed Caddy release exists yet.
+    expires: 2026-11-23
+  - id: CVE-2026-78667
+    images: [qstudio-web]
+    package: Go stdlib 1.26.8 in Caddy (qstudio-web image)
+    scope: denial of service through crafted HTTP Range headers on static files
+    reason: >-
+      A denial of service on the static canvas and docs. The public URL is locked
+      until a security sign-off; no fixed Caddy release exists yet.
+    expires: 2026-11-23
+  - id: CVE-2026-78669
+    images: [qstudio-web]
+    package: Go stdlib 1.26.8 and golang.org/x/net 0.59.0 in Caddy (qstudio-web image)
+    scope: denial of service through HTTP/2 SETTINGS frames
+    reason: >-
+      Same exposure as above (HTTP/2 to Caddy). No fixed Caddy release exists yet.
+    expires: 2026-11-23
+  - id: CVE-2026-97031
+    images: [qstudio-web]
+    package: Go stdlib 1.26.8 in Caddy (qstudio-web image)
+    scope: denial of service through TLS ECH extensions
+    reason: >-
+      Applies only where Caddy terminates TLS with ECH; the compose setup serves
+      HTTP on the local machine. No fixed Caddy release exists yet.
+    expires: 2026-11-23
+  - id: CVE-2026-116587
+    images: [qstudio-web]
+    package: github.com/go-jose/go-jose/v4 4.1.5 in Caddy (qstudio-web image)
+    scope: denial of service when parsing JWKs that contain RSA keys
+    reason: >-
+      Fixed in go-jose 4.1.6; Caddy 2.11.7 (the latest release, 2026-10-03) still ships
+      4.1.5. Caddy parses JWKs only in its ACME client, i.e. only when QSTUDIO_SITE is a
+      domain and Caddy obtains certificates itself, and the keys come from the ACME
+      directory it is configured to trust. The compose default serves plain HTTP on the
+      local machine, and the public URL is locked until a security sign-off. Same remedy
+      as the Go stdlib entries above: a Caddy release with the fix, or an xcaddy build.
+    expires: 2026-11-23
+  - id: CVE-2026-111497
+    images: [qstudio-web]
+    package: brotli-libs 1.2.0-r0 in Caddy (qstudio-web image)
+    scope: brotli decompression in Caddy static asset serving
+    reason: >-
+      Out-of-bounds write in Google Brotli decoder. Caddy in qstudio-web only serves
+      local static assets or forwards requests to the FastAPI backend; it does not
+      decode untrusted client-supplied brotli streams.
+    expires: 2027-01-23
+
+  # VictoriaLogs v1.53.0 (the latest release, 2026-10-01) inside qstudio-logs (Monitor's log store,
+  # on in the production profile, so it gates) is built with Go 1.27.1; fixed in Go 1.27.2/1.27.3.
+  # Remedy: the next VictoriaLogs release (move the pin in deploy/monitor/logs.Dockerfile).
+  - id: CVE-2026-111943
+    images: [qstudio-logs]
+    package: Go stdlib 1.27.1 in VictoriaLogs (qstudio-logs image)
+    scope: crypto/x509 chain validation
+    reason: >-
+      VictoriaLogs serves plain HTTP on the private network (OTLP and queries from the API);
+      it does not verify client or upstream certificate chains. No fixed release exists yet.
+    expires: 2026-11-23
+  - id: CVE-2026-78667
+    images: [qstudio-logs]
+    package: Go stdlib 1.27.1 in VictoriaLogs (qstudio-logs image)
+    scope: denial of service through crafted HTTP Range headers
+    reason: >-
+      The log store is reachable only from the API and the collector on the private
+      network (never published); a denial of service needs code already inside it.
+      No fixed release exists yet.
+    expires: 2026-11-23
+  - id: CVE-2026-78669
+    images: [qstudio-logs]
+    package: Go stdlib 1.27.1 in VictoriaLogs (qstudio-logs image)
+    scope: denial of service through HTTP/2 SETTINGS frames
+    reason: >-
+      Same exposure as above (private network only). No fixed release exists yet.
+    expires: 2026-11-23
+  - id: CVE-2026-97031
+    images: [qstudio-logs]
+    package: Go stdlib 1.27.1 in VictoriaLogs (qstudio-logs image)
+    scope: denial of service through TLS ECH extensions
+    reason: >-
+      The log store does not terminate TLS. No fixed release exists yet.
+    expires: 2026-11-23
+
+  # gosu 1.19 (built with Go 1.24.6) inside the official postgres:17.11-alpine image, the laptop
+  # stack's platform database (compose; production uses Railway's managed PostgreSQL). gosu only
+  # drops from root to the postgres user when the container starts, then execs postgres: it
+  # parses no network input, certificates, URLs or HTTP. The 17.11-alpine tag was re-pulled on
+  # 2026-10-29 (pushed 2026-10-26) and still ships it; no newer PostgreSQL 17 image exists.
+  # Remedy: the next postgres image with a rebuilt gosu.
+  - ids: [CVE-2025-61726, CVE-2025-61729, CVE-2025-68121, CVE-2026-111943, CVE-2026-25679, CVE-2026-27145, CVE-2026-32280, CVE-2026-32281, CVE-2026-32283, CVE-2026-33811, CVE-2026-33814, CVE-2026-33818, CVE-2026-39820, CVE-2026-39821, CVE-2026-39822, CVE-2026-39836, CVE-2026-42499, CVE-2026-42504, CVE-2026-56853, CVE-2026-56858, CVE-2026-56859, CVE-2026-56860, CVE-2026-56862, CVE-2026-78667, CVE-2026-78669, CVE-2026-97031]
+    images: ["postgres:17.11-alpine"]
+    package: Go stdlib 1.24.6 in gosu 1.19 (postgres:17.11-alpine)
+    scope: Go standard library (crypto/tls, crypto/x509, net/http, net/mail, mime, encoding/xml, html/template, net/url)
+    reason: >-
+      gosu runs once at container start to drop privileges, then execs postgres; it serves no
+      network, parses no certificates, mail, MIME, XML, templates or URLs from anyone. No image
+      with a rebuilt gosu has been released.
+    expires: 2026-11-23

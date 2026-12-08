@@ -1,0 +1,38 @@
+# Source: G. de Vahl Davis, "Natural convection of air in a square cavity: a bench mark numerical solution",
+#   Int. J. Numer. Methods Fluids 3(3):249-264 (1983), doi:10.1002/fld.1650030305, Table V "The bench mark solution", p. 256.
+# Retrieved 2026-10-30 from the university-hosted copy
+#   https://elearning.univ-bejaia.dz/pluginfile.php/310888/mod_resource/content/0/Ref%20%5B4%5D.pdf
+#   (transcribed from the rendered page image of p. 256; the Ra = 1e6 column header is cropped in the scan,
+#    the paper states solutions at Ra = 1e3, 1e4, 1e5 and 1e6).
+# Problem (paper, "The problem"): Boussinesq fluid, Pr = 0.71, upright square cavity of side L, no-slip walls,
+#   horizontal walls insulated, vertical walls at T_h (x = 0) and T_c (x = 1).
+# Scales (paper): length L, stream function kappa, time L^2/kappa, so velocities are in units of kappa/L;
+#   x horizontal, z vertical (upwards), both in units of L.
+# Quantities (paper, list before Table I):
+#   psi_mid      |stream function| at the cavity mid-point
+#   psi_max      maximum |stream function| (with its location x,z); "-" where the maximum is at the mid-point
+#   u_max        maximum horizontal velocity on the vertical mid-plane (location z)
+#   w_max        maximum vertical velocity on the horizontal mid-plane (location x)
+#   Nu_bar       average Nusselt number throughout the cavity
+#   Nu_half      average Nusselt number on the vertical mid-plane
+#   Nu_0         average Nusselt number on the boundary x = 0
+#   Nu_max       maximum local Nusselt number on x = 0 (location z)
+#   Nu_min       minimum local Nusselt number on x = 0 (location z)
+# Estimated error of the bench mark solution (paper, Table VII): Ra 1e3 0.1 %, 1e4 0.2 %, 1e5 0.3 %, 1e6 1 %.
+# Empty cells are "-" in the paper.
+quantity,location,Ra_1e3,Ra_1e4,Ra_1e5,Ra_1e6
+psi_mid,,1.174,5.071,9.111,16.32
+psi_max,,,,9.612,16.750
+psi_max,x,,,0.285,0.151
+psi_max,z,,,0.601,0.547
+u_max,,3.649,16.178,34.73,64.63
+u_max,z,0.813,0.823,0.855,0.850
+w_max,,3.697,19.617,68.59,219.36
+w_max,x,0.178,0.119,0.066,0.0379
+Nu_bar,,1.118,2.243,4.519,8.800
+Nu_half,,1.118,2.243,4.519,8.799
+Nu_0,,1.117,2.238,4.509,8.817
+Nu_max,,1.505,3.528,7.717,17.925
+Nu_max,z,0.092,0.143,0.081,0.0378
+Nu_min,,0.692,0.586,0.729,0.989
+Nu_min,z,1,1,1,1

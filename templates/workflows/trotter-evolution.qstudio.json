@@ -1,0 +1,67 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Trotter–Suzuki evolution",
+  "description": "Evolves |00> under a two-qubit Ising Hamiltonian with a second-order product formula, then measures.",
+  "id": "trotter-evolution",
+  "version": "1.0.0",
+  "demonstrates": "Hamiltonian time evolution by a Trotter–Suzuki product formula.",
+  "tags": ["hamiltonian", "simulation", "phase-2.2"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Trotter–Suzuki evolution",
+    "nodes": [
+      {
+        "id": "evo",
+        "type": "trotter_evolution",
+        "params": {
+          "n": 2,
+          "hamiltonian": [
+            [
+              1.0,
+              "ZZ"
+            ],
+            [
+              0.5,
+              "XI"
+            ],
+            [
+              0.5,
+              "IX"
+            ]
+          ],
+          "time": 1.0,
+          "steps": 8,
+          "order": 2
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "evo.out->m.in",
+        "source": "evo",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "evo": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 300,
+      "y": 60
+    }
+  }
+}

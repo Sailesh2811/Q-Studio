@@ -1,0 +1,131 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.sdk-manager",
+  "version": "1.0.0",
+  "engines": {
+    "qaulium-studio": ">=0.9.0-beta.1 <1",
+    "qaulium-sdk": ">=0.2 <1"
+  },
+  "displayName": "Qaulium SDK Manager (.NET)",
+  "description": "Qaulium's own .NET SDK manager (not the Microsoft .NET Install Tool): finds dotnet, lists SDKs and runtimes, checks global.json and target frameworks, plans and runs official dotnet-install installs into a per-user folder.",
+  "publisher": "Qaulium AI",
+  "license": "Proprietary",
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onCommand:qaulium.sdk-manager.detect",
+    "onFileType:cs"
+  ],
+  "permissions": [
+    "network",
+    "project.files.write"
+  ],
+  "python": {
+    "path": "python"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "qaulium.sdk-manager.detect",
+        "title": "Detect .NET",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:detect"
+        }
+      },
+      {
+        "id": "qaulium.sdk-manager.list",
+        "title": "List installed SDKs and runtimes",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:list_installed"
+        }
+      },
+      {
+        "id": "qaulium.sdk-manager.global-json",
+        "title": "Check global.json",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:global_json"
+        }
+      },
+      {
+        "id": "qaulium.sdk-manager.check-target",
+        "title": "Check runtimes for a target framework",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:check_target"
+        }
+      },
+      {
+        "id": "qaulium.sdk-manager.plan-install",
+        "title": "Plan a .NET install",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:plan_install"
+        }
+      },
+      {
+        "id": "qaulium.sdk-manager.install",
+        "title": "Install .NET (downloads the official script)",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:install"
+        }
+      },
+      {
+        "id": "qaulium.sdk-manager.uninstall",
+        "title": "Uninstall a version this extension installed",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:uninstall"
+        }
+      },
+      {
+        "id": "qaulium.sdk-manager.use-sdk",
+        "title": "Pin an SDK in global.json",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:use_sdk"
+        }
+      },
+      {
+        "id": "qaulium.sdk-manager.path-instructions",
+        "title": "Show how to use the per-user install",
+        "category": ".NET SDK",
+        "run": {
+          "kind": "service",
+          "function": "sdk_manager.main:path_instructions"
+        }
+      }
+    ],
+    "settings": [
+      {
+        "key": "qaulium.sdk-manager.dotnetPath",
+        "type": "string",
+        "default": "",
+        "title": "dotnet path",
+        "description": "Full path of the dotnet executable to use first; empty searches PATH and the default locations."
+      },
+      {
+        "key": "qaulium.sdk-manager.installTimeoutSeconds",
+        "type": "integer",
+        "default": 1800,
+        "title": "Install timeout (s)",
+        "description": "How long an install may run.",
+        "minimum": 60,
+        "maximum": 7200
+      }
+    ]
+  }
+}

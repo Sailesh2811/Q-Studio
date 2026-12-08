@@ -1,0 +1,172 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QML · Trainable quantum kernel",
+  "description": "Trains a re-uploading feature map's angles for kernel-target alignment on breast-cancer data, then an SVM on it, beside a classical SVM.",
+  "id": "qml-trainable-kernel",
+  "version": "1.0.0",
+  "demonstrates": "A quantum kernel trained for kernel-target alignment, then an SVM on it.",
+  "tags": ["qml", "kernel", "phase-2.2"],
+  "qubits": 2,
+  "backends": ["menos"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QML · Trainable quantum kernel",
+    "nodes": [
+      {
+        "id": "d",
+        "type": "dataset",
+        "params": {
+          "sample": "breast_cancer",
+          "label": "diagnosis",
+          "subsample": {
+            "rows": 60,
+            "seed": 1
+          },
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2,
+            "stratify": true,
+            "seed": 3
+          }
+        }
+      },
+      {
+        "id": "st",
+        "type": "standardize",
+        "params": {}
+      },
+      {
+        "id": "p",
+        "type": "pca",
+        "params": {
+          "n_components": 2
+        }
+      },
+      {
+        "id": "s",
+        "type": "minmax_angle",
+        "params": {}
+      },
+      {
+        "id": "q",
+        "type": "trainable_kernel",
+        "params": {
+          "n": 2,
+          "shots": 1024
+        }
+      },
+      {
+        "id": "b",
+        "type": "classical_baseline",
+        "params": {
+          "model": "svm_rbf"
+        }
+      },
+      {
+        "id": "ev",
+        "type": "evaluate",
+        "params": {
+          "split": "test"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "d.data->st.data",
+        "source": "d",
+        "sourcePort": "data",
+        "target": "st",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "st.data->p.data",
+        "source": "st",
+        "sourcePort": "data",
+        "target": "p",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "p.data->s.data",
+        "source": "p",
+        "sourcePort": "data",
+        "target": "s",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->q.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "q",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->b.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "b",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->ev.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "ev",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "q.model->ev.model",
+        "source": "q",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "model",
+        "kind": "dataflow"
+      },
+      {
+        "id": "b.model->ev.baseline",
+        "source": "b",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "baseline",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "d": {
+      "x": 0,
+      "y": 60
+    },
+    "st": {
+      "x": 260,
+      "y": 200
+    },
+    "p": {
+      "x": 520,
+      "y": 60
+    },
+    "s": {
+      "x": 780,
+      "y": 200
+    },
+    "q": {
+      "x": 1040,
+      "y": 60
+    },
+    "b": {
+      "x": 1300,
+      "y": 200
+    },
+    "ev": {
+      "x": 1560,
+      "y": 60
+    }
+  }
+}

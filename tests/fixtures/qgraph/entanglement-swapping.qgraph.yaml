@@ -1,0 +1,9 @@
+schema: qstudio-graph/v0.2
+name: Entanglement swapping
+description: Entangles two qubits that never interact, by a Bell measurement on their partners.
+nodes:
+  swap:
+    type: entanglement_swapping
+    params: {}
+layout:
+  swap: [0, 60]

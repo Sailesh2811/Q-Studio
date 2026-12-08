@@ -1,0 +1,24 @@
+{
+  "_comment": "Railway error answers (shapes observed live 2026-10-29 without a token, railway-notes section 1-2; traceId at the error's top level). Hand-written: no real ids or tokens.",
+  "not_authorized": {
+    "status": 200,
+    "body": {"errors": [{"message": "Not Authorized", "path": ["project"], "extensions": {"code": "INTERNAL_SERVER_ERROR"}, "traceId": "4711000000000001"}], "data": null}
+  },
+  "project_token_not_found": {
+    "status": 200,
+    "body": {"errors": [{"message": "Project Token not found", "path": ["projectToken"], "extensions": {"code": "INTERNAL_SERVER_ERROR"}, "traceId": "4711000000000002"}], "data": null}
+  },
+  "execution_error": {
+    "status": 200,
+    "body": {"errors": [{"message": "Service name already taken in this project", "path": ["serviceCreate"], "extensions": {"code": "INTERNAL_SERVER_ERROR"}, "traceId": "4711000000000003"}], "data": null}
+  },
+  "validation_error": {
+    "status": 400,
+    "body": {"errors": [{"message": "Cannot query field \"nope\" on type \"Project\".", "extensions": {"code": "GRAPHQL_VALIDATION_FAILED"}, "traceId": "4711000000000004"}]}
+  },
+  "rate_limited": {
+    "status": 429,
+    "headers": {"Retry-After": "7", "X-RateLimit-Limit": "1000", "X-RateLimit-Remaining": "0", "RateLimit-Policy": "\"default\";q=1000;w=3600"},
+    "body": {"errors": [{"message": "Too many requests", "extensions": {"code": "RATE_LIMITED"}}]}
+  }
+}

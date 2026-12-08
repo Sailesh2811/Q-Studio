@@ -1,0 +1,60 @@
+schema: qstudio-graph/v0.2
+name: QML · Trainable quantum kernel
+description: Trains a re-uploading feature map's angles for kernel-target alignment on breast-cancer data,
+  then an SVM on it, beside a classical SVM.
+nodes:
+  d:
+    type: dataset
+    params:
+      label: diagnosis
+      sample: breast_cancer
+      split:
+        seed: 3
+        stratify: true
+        test: 0.2
+        train: 0.6
+        val: 0.2
+      subsample:
+        rows: 60
+        seed: 1
+  st:
+    type: standardize
+    params: {}
+  p:
+    type: pca
+    params:
+      n_components: 2
+  s:
+    type: minmax_angle
+    params: {}
+  q:
+    type: trainable_kernel
+    params:
+      n: 2
+      shots: 1024
+  b:
+    type: classical_baseline
+    params:
+      model: svm_rbf
+  ev:
+    type: evaluate
+    params:
+      split: test
+edges:
+  dataflow:
+  - d.data -> st.data
+  - st.data -> p.data
+  - p.data -> s.data
+  - s.data -> q.data
+  - s.data -> b.data
+  - s.data -> ev.data
+  - q.model -> ev.model
+  - b.model -> ev.baseline
+layout:
+  d: [0, 60]
+  st: [260, 200]
+  p: [520, 60]
+  s: [780, 200]
+  q: [1040, 60]
+  b: [1300, 200]
+  ev: [1560, 60]

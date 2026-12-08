@@ -1,0 +1,32 @@
+schema: qstudio-graph/v0.2
+name: State fidelity
+description: 'The overlap of RY(1.0)|0> and RY(0.4)|0> by compute-uncompute: cos^2(0.3).'
+nodes:
+  A:
+    type: circuit_block
+    params:
+      num_qubits: 1
+      ops:
+      - op: ry
+        p: [1.0]
+        q: [0]
+  B:
+    type: circuit_block
+    params:
+      num_qubits: 1
+      ops:
+      - op: ry
+        p: [0.4]
+        q: [0]
+  fid:
+    type: state_fidelity
+    params:
+      n: 1
+edges:
+  invoke:
+  - A.unitary -> fid.a
+  - B.unitary -> fid.b
+layout:
+  A: [0, 40]
+  B: [0, 220]
+  fid: [290, 60]

@@ -1,0 +1,27 @@
+schema: qstudio-graph/v0.2
+name: Phase adder
+description: 'Adds the constant 6 to x = 3 in the Fourier basis: 9 mod 8 = 1.'
+nodes:
+  x:
+    type: state_prep
+    params:
+      mode: basis
+      n: 3
+      state: '011'
+  add:
+    type: phase_adder
+    params:
+      k: 6
+      n: 3
+  m:
+    type: measure
+    params: {}
+edges:
+  compose:
+  - x.out -> add.in
+  measure:
+  - add.out -> m.in
+layout:
+  x: [0, 60]
+  add: [290, 60]
+  m: [580, 60]

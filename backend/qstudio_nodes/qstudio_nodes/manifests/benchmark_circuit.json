@@ -1,0 +1,157 @@
+{
+  "id": "benchmark_circuit",
+  "label": "Benchmark circuits",
+  "kind": "circuit_block",
+  "node_type": "circuit_block",
+  "unitary": true,
+  "category": "benchmark",
+  "description": "Quantum volume model circuits, IQP circuits, the hidden linear function circuit and Fourier checking.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "family",
+      "n"
+    ],
+    "properties": {
+      "family": {
+        "enum": [
+          "quantum_volume",
+          "iqp",
+          "hidden_linear_function",
+          "fourier_checking"
+        ],
+        "default": "quantum_volume",
+        "description": "Which circuit"
+      },
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 3,
+        "description": "Qubits"
+      },
+      "depth": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "description": "quantum_volume: layers (default n)"
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0,
+        "description": "quantum_volume: seed of the random permutations and SU(4) blocks"
+      },
+      "interactions": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "description": "iqp: symmetric integer matrix (CP(pi/2 A_ij) off the diagonal, P(pi/4 A_ii) on it)"
+      },
+      "adjacency": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "enum": [
+              0,
+              1
+            ]
+          }
+        },
+        "description": "hidden_linear_function: symmetric 0/1 matrix (CZ on edges, S on the diagonal)"
+      },
+      "f": {
+        "type": "array",
+        "items": {
+          "enum": [
+            1,
+            -1
+          ]
+        },
+        "description": "fourier_checking: f as 2^n values of +1/-1"
+      },
+      "g": {
+        "type": "array",
+        "items": {
+          "enum": [
+            1,
+            -1
+          ]
+        },
+        "description": "fourier_checking: g as 2^n values of +1/-1"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.circuits:BenchmarkCircuit"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/benchmark_circuit",
+    "tags": [
+      "phase-2.2",
+      "circuit_block",
+      "benchmark"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "A. W. Cross, L. S. Bishop, S. Sheldon, P. D. Nation, J. M. Gambetta, Validating quantum computers using randomized model circuits, Phys. Rev. A 100, 032328 (2019)",
+        "arxiv": "1811.12926",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "S. Bravyi, D. Gosset, R. König, Quantum advantage with shallow circuits, Science 362, 308–311 (2018)",
+        "arxiv": "1704.00690",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "S. Aaronson, BQP and the Polynomial Hierarchy (2009)",
+        "arxiv": "0910.4698",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "F. Mezzadri, How to generate random matrices from the classical compact groups, Notices of the AMS 54, 592–604 (2007)",
+        "arxiv": "math-ph/0609050",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "qiskit 2.5.2 iqp, hidden_linear_function, fourier_checking (quantum_volume: the structure of Cross et al.)",
+    "check": "benchmark_circuits.structure_and_distributions",
+    "tolerance": "iqp, hidden_linear_function, fourier_checking: unitary equal to Qiskit's function (up to a global phase) to 1e-9; quantum_volume: unitary equal to the product of its generated SU(4) layers to 1e-8 and ideal heavy-output probability above 2/3 for the seeds tested; Fourier checking P(0...0) equal to its formula; sampled distributions within total variation 0.05 of the exact ones (8000 shots)",
+    "limits": "Quantum volume here is the model circuit only (no heavy-output protocol over many circuits); it uses Studio's own seeded generator, so its circuits differ from Qiskit's quantum_volume for the same seed. Up to 20 qubits.",
+    "docs": "/components/benchmark_circuit"
+  }
+}

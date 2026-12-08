@@ -1,0 +1,58 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Physics · Differentially heated cube (3D)",
+  "description": "Air fills a closed cube. The left face is hot, the right face is cold, and the other four faces are insulated. Warm air rises along the hot face and cold air sinks along the cold one, so a circulation forms that is fully three-dimensional near the front and back faces. We compute the steady flow and temperature at Ra = 10⁴ with the Prandtl number of air (0.71) on three grids (16, 24 and 36 cells per side, D3Q19 flow with a D3Q7 temperature) and compare the hot face's mean Nusselt number with the spectral solution of Tric, Labrosse and Betrouni (2000), as two open papers tabulate it. The finest grid has 38³ cells, more than the Free plan allows.",
+  "id": "mp-heated-cavity-3d",
+  "version": "1.0.0",
+  "demonstrates": "3D natural convection (D3Q19 flow, D3Q7 temperature) checked against a published 3D benchmark, with a three-grid uncertainty.",
+  "tags": ["physics", "heat transfer", "benchmark", "3d"],
+  "qubits": null,
+  "backends": [],
+  "savedAt": "2026-11-02T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Physics · Differentially heated cube (3D)",
+    "nodes": [
+      {
+        "id": "metrics",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "heated_cavity_3d",
+            "n": 36,
+            "Ra": 10000,
+            "Pr": 0.71,
+            "estimate": "gci-3grid"
+          }
+        }
+      },
+      {
+        "id": "compare",
+        "type": "benchmark_compare",
+        "params": {
+          "reference": "tric2000"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "metrics.metrics->compare.metrics",
+        "source": "metrics",
+        "sourcePort": "metrics",
+        "target": "compare",
+        "targetPort": "metrics",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "metrics": {
+      "x": 0,
+      "y": 60
+    },
+    "compare": {
+      "x": 320,
+      "y": 60
+    }
+  }
+}

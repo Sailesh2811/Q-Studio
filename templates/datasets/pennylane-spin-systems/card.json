@@ -1,0 +1,27 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "pennylane-spin-systems",
+  "version": "source",
+  "title": "PennyLane spin-system datasets",
+  "publisher": "PennyLane (Xanadu)",
+  "task": "hamiltonian",
+  "domain": "physics",
+  "summary": "Transverse-field Ising, XXZ Heisenberg, Fermi-Hubbard and Bose-Hubbard Hamiltonians with ground states and order parameters over a range of couplings and lattices.",
+  "intended_use": "Phase-classification and ground-state workflows with qml.data.load.",
+  "limitations": "Not hosted here (PLAN §10 Q11): CC BY-SA 4.0 is share-alike, so no copy enters this repository; import from PennyLane (qml.data) under its terms. The licence is stated only in the pages' machine-readable metadata.",
+  "provenance": "pennylane.ai/datasets (qspin collection): transverse-field-ising-model, xxz-heisenberg-model, fermi-hubbard-model, bose-hubbard-model.",
+  "source_url": "https://pennylane.ai/datasets/collection/qspin",
+  "authors": [
+    "PennyLane"
+  ],
+  "license_spdx": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license_checked": {
+    "url": "https://pennylane.ai/datasets/sitemap-0.xml",
+    "date": "2026-11-03",
+    "statement": "Each dataset page's schema.org JSON-LD: \"license\":\"http://creativecommons.org/licenses/by-sa/4.0/\" (publisher PennyLane). No visible licence text on the pages."
+  },
+  "size_note": "HDF5 files per model, lattice and size.",
+  "citation_bibtex": "@misc{pennylane_qspin,\n  author = {{PennyLane}},\n  title  = {PennyLane Quantum Spin Systems Datasets},\n  url    = {https://pennylane.ai/datasets/collection/qspin}\n}"
+}

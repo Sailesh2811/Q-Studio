@@ -1,0 +1,40 @@
+# Built by scripts/build-desktop.sh, which first assembles build/studio-<platform> (the Python runtime, the
+# backend, its configuration and templates, and the built interface).
+appId: ai.qaulium.studio
+productName: Qaulium Studio
+copyright: Copyright © 2026 Qaulium AI
+directories:
+  output: ../out
+  buildResources: build
+files:
+  - main.js
+  - preload.js
+  - splash/**
+  - package.json
+asar: true
+linux:
+  target: deb
+  category: Science
+  executableName: qaulium-studio
+  icon: build/icons
+  synopsis: Quantum workflows on a visual canvas
+  extraResources:
+    - from: build/studio-linux
+      to: studio
+deb:
+  # Electron's own needs; the Python runtime and every package come inside the app.
+  depends: [libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0]
+  maintainer: "Qaulium AI <unset>"
+win:
+  target: nsis
+  icon: build/icons/256x256.png
+  extraResources:
+    - from: build/studio-win
+      to: studio
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  license: ../LICENSE
+artifactName: "qaulium-studio_${version}_${arch}.${ext}"

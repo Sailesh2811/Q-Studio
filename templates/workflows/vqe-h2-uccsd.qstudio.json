@@ -1,0 +1,123 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "VQE H2 with UCCSD",
+  "description": "VQE with the UCCSD ansatz on the H2 Hamiltonian (STO-3G, 4 qubits), from the Hartree–Fock state.",
+  "id": "vqe-h2-uccsd",
+  "version": "1.0.0",
+  "demonstrates": "VQE for H2 with the UCCSD ansatz from the Hartree–Fock state.",
+  "tags": ["vqe", "chemistry", "phase-2.2"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "VQE H2 with UCCSD",
+    "nodes": [
+      {
+        "id": "ans",
+        "type": "chemistry_ansatz",
+        "params": {
+          "ansatz": "uccsd",
+          "n": 4,
+          "electrons": 2
+        }
+      },
+      {
+        "id": "vqe",
+        "type": "vqe",
+        "params": {
+          "n": 4,
+          "hamiltonian": [
+            [
+              -0.0420725519,
+              "IIII"
+            ],
+            [
+              0.1777135823,
+              "IIIZ"
+            ],
+            [
+              0.1777135823,
+              "IIZI"
+            ],
+            [
+              0.1705975928,
+              "IIZZ"
+            ],
+            [
+              -0.2427450126,
+              "IZII"
+            ],
+            [
+              0.1229333045,
+              "IZIZ"
+            ],
+            [
+              0.1676833886,
+              "IZZI"
+            ],
+            [
+              0.0447500841,
+              "YXXY"
+            ],
+            [
+              -0.0447500841,
+              "XXYY"
+            ],
+            [
+              -0.0447500841,
+              "YYXX"
+            ],
+            [
+              0.0447500841,
+              "XYYX"
+            ],
+            [
+              -0.2427450126,
+              "ZIII"
+            ],
+            [
+              0.1676833886,
+              "ZIIZ"
+            ],
+            [
+              0.1229333045,
+              "ZIZI"
+            ],
+            [
+              0.1762766139,
+              "ZZII"
+            ]
+          ],
+          "optimizer": "cobyla",
+          "max_iters": 100,
+          "initial_params": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "ans.unitary->vqe.ansatz",
+        "source": "ans",
+        "sourcePort": "unitary",
+        "target": "vqe",
+        "targetPort": "ansatz",
+        "kind": "invoke"
+      }
+    ]
+  },
+  "layout": {
+    "ans": {
+      "x": 0,
+      "y": 220
+    },
+    "vqe": {
+      "x": 290,
+      "y": 60
+    }
+  }
+}

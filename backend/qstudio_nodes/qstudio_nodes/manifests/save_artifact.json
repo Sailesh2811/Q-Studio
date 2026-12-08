@@ -1,0 +1,58 @@
+{
+  "id": "save_artifact",
+  "label": "Save to Artifacts",
+  "kind": "sink",
+  "node_type": "classical",
+  "unitary": false,
+  "engine": "classical",
+  "category": "output",
+  "description": "Saves the connected value as a named, tagged artifact in the chosen format, with full lineage. (Every run already saves its outputs automatically; use this to name a value or pick CSV or Parquet.)",
+  "inputs": [
+    {
+      "name": "value",
+      "kind": "Any"
+    }
+  ],
+  "outputs": [],
+  "params": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "default": "",
+        "description": "Artifact name (default: the node's id)."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [],
+        "description": "Tags to find it by."
+      },
+      "format": {
+        "enum": [
+          "json",
+          "csv",
+          "parquet"
+        ],
+        "default": "json",
+        "description": "JSON keeps any value; CSV and Parquet write counts, records or columns as a table."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.core:ResultSink"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/artifacts#save-to-artifacts",
+    "tags": [
+      "classical",
+      "output",
+      "artifacts"
+    ]
+  }
+}

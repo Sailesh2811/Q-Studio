@@ -1,0 +1,103 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Shor · nested composites",
+  "description": "Shor with composite(composite(IQFT)) in its slot — nesting at any depth.",
+  "id": "shor-nested",
+  "version": "1.0.0",
+  "demonstrates": "The same factoring, built from nested composite blocks.",
+  "tags": ["shor", "factoring", "composite"],
+  "qubits": 12,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Shor · nested composites",
+    "nodes": [
+      {
+        "id": "wrap",
+        "type": "composite",
+        "params": {
+          "label": "Wrapped IQFT",
+          "graph": {
+            "nodes": [
+              {
+                "id": "core",
+                "type": "composite",
+                "params": {
+                  "label": "IQFT (8)",
+                  "graph": {
+                    "nodes": [
+                      {
+                        "id": "inv",
+                        "type": "iqft",
+                        "params": {
+                          "n": 8
+                        },
+                        "position": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    ],
+                    "edges": [],
+                    "inputs": [],
+                    "outputs": [
+                      {
+                        "name": "unitary",
+                        "kind": "Unitary",
+                        "arity": 8,
+                        "from": ["inv", "unitary"]
+                      }
+                    ]
+                  }
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ],
+            "edges": [],
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "unitary",
+                "kind": "Unitary",
+                "arity": 8,
+                "from": ["core", "unitary"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "shor",
+        "type": "shor",
+        "params": {
+          "a": 7,
+          "t": 8
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "wrap.unitary->shor.iqft",
+        "source": "wrap",
+        "sourcePort": "unitary",
+        "target": "shor",
+        "targetPort": "iqft",
+        "kind": "invoke"
+      }
+    ]
+  },
+  "layout": {
+    "wrap": {
+      "x": 0,
+      "y": 120
+    },
+    "shor": {
+      "x": 290,
+      "y": 40
+    }
+  }
+}

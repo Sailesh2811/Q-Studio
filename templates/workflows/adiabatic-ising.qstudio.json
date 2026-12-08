@@ -1,0 +1,33 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Adiabatic optimisation",
+  "description": "Slowly turns a transverse field into a three-spin Ising energy: the system ends in the lowest-energy configuration most of the time.",
+  "id": "adiabatic-ising",
+  "version": "1.0.0",
+  "demonstrates": "Adiabatic evolution to the ground state of an optimisation problem.",
+  "tags": ["optimisation", "adiabatic", "ising"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Adiabatic optimisation",
+    "nodes": [
+      {
+        "id": "adia",
+        "type": "adiabatic_evolution",
+        "params": {
+          "time": 10.0,
+          "steps": 100
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "adia": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

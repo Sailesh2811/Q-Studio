@@ -1,0 +1,12 @@
+schema: qstudio-graph/v0.2
+name: Adiabatic optimisation
+description: 'Slowly turns a transverse field into a three-spin Ising energy: the system ends in the lowest-energy
+  configuration most of the time.'
+nodes:
+  adia:
+    type: adiabatic_evolution
+    params:
+      steps: 100
+      time: 10.0
+layout:
+  adia: [0, 60]

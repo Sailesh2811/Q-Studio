@@ -1,0 +1,53 @@
+{
+  "id": "strongly_entangling",
+  "label": "Strongly entangling layers",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "engine": "quantum",
+  "category": "operator",
+  "description": "Ansatz: per layer, Rot(\u03c6,\u03b8,\u03c9) = RZ\u00b7RY\u00b7RZ on every qubit, then CNOTs to the qubit r ahead (r = layer mod (n\u22121) + 1); 3n\u00b7layers parameters theta.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits (one per feature)"
+      },
+      "layers": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 2
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:StronglyEntangling"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/qml#strongly-entangling",
+    "tags": [
+      "qml",
+      "subroutine",
+      "ansatz"
+    ]
+  }
+}

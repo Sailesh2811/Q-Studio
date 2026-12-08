@@ -1,0 +1,34 @@
+schema: qstudio-graph/v0.2
+name: Amplitude amplification
+description: Two Grover iterates on a non-uniform two-qubit preparation raise P(q1 = 1) from 0.12 to sin^2(5
+  theta).
+nodes:
+  A:
+    type: circuit_block
+    params:
+      num_qubits: 2
+      ops:
+      - op: ry
+        p: [1.0]
+        q: [0]
+      - op: cry
+        p: [1.6]
+        q: [0, 1]
+  aa:
+    type: amplitude_amplification
+    params:
+      iterations: 2
+      n: 2
+      objective_qubits: [1]
+  m:
+    type: measure
+    params: {}
+edges:
+  invoke:
+  - A.unitary -> aa.state_prep
+  measure:
+  - aa.out -> m.in
+layout:
+  A: [0, 220]
+  aa: [290, 60]
+  m: [580, 60]

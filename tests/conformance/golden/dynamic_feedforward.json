@@ -1,0 +1,203 @@
+{
+  "bindings": [],
+  "content_hash": "sha256:f650c26cd653a456af955dae50ec770c51fcddb4c13fb0062ffde3f3497012f5",
+  "edges": [
+    {
+      "from": {
+        "node": "cond",
+        "port": "out"
+      },
+      "kind": "measure",
+      "to": {
+        "node": "m",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "mid",
+        "port": "bits"
+      },
+      "kind": "dataflow",
+      "to": {
+        "node": "cond",
+        "port": "bits"
+      }
+    },
+    {
+      "from": {
+        "node": "mid",
+        "port": "out"
+      },
+      "kind": "compose",
+      "to": {
+        "node": "cond",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "prep",
+        "port": "out"
+      },
+      "kind": "measure",
+      "to": {
+        "node": "mid",
+        "port": "in"
+      }
+    }
+  ],
+  "graph_hash": "sha256:9932cc29c116c28c18b0632ee8da6ffb028b3c7a789466ab10b4dcc637487b29",
+  "nodes": {
+    "cond": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "subroutine",
+      "params": {
+        "n": 2,
+        "ops": [
+          {
+            "op": "x",
+            "q": [
+              1
+            ]
+          }
+        ],
+        "value": 1
+      },
+      "role": "wired",
+      "type": "conditional",
+      "version": "0.1.0",
+      "widths": {
+        "body": 2,
+        "in": 2,
+        "out": 2
+      }
+    },
+    "m": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "measure",
+      "node_type": "measurement",
+      "params": {
+        "n": 2
+      },
+      "role": "wired",
+      "type": "measure",
+      "version": "0.1.0",
+      "widths": {
+        "in": 2
+      }
+    },
+    "mid": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "measure",
+      "node_type": "measurement",
+      "params": {
+        "n": 2,
+        "qubits": [
+          0
+        ]
+      },
+      "role": "wired",
+      "type": "mid_measure",
+      "version": "0.1.0",
+      "widths": {
+        "in": 2,
+        "out": 2
+      }
+    },
+    "prep": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "state_prep",
+      "node_type": "subroutine",
+      "params": {
+        "mode": "basis",
+        "n": 2,
+        "state": "01"
+      },
+      "role": "wired",
+      "type": "state_prep",
+      "version": "0.1.0",
+      "widths": {
+        "out": 2
+      }
+    }
+  },
+  "schema": "qstudio-ir/v0.4",
+  "stages": [
+    {
+      "depends_on": [],
+      "engine": "quantum",
+      "id": "s0",
+      "inputs": [
+        {
+          "dynamic": true,
+          "from": {
+            "node": "mid",
+            "port": "bits",
+            "stage": "s0"
+          },
+          "kind": "Bitstrings",
+          "node": "cond",
+          "port": "bits"
+        }
+      ],
+      "layout": {
+        "cond": [
+          0,
+          1
+        ],
+        "m": [
+          0,
+          1
+        ],
+        "mid": [
+          0,
+          1
+        ],
+        "prep": [
+          0,
+          1
+        ]
+      },
+      "nodes": [
+        "prep",
+        "mid",
+        "cond",
+        "m"
+      ],
+      "num_qubits": 2,
+      "outputs": [
+        {
+          "kind": "Bitstrings",
+          "node": "mid",
+          "port": "bits"
+        },
+        {
+          "kind": "Counts",
+          "node": "m",
+          "port": "counts"
+        }
+      ],
+      "subroutines": [],
+      "target_hints": {
+        "dynamic": true,
+        "measured": true,
+        "num_qubits": 2,
+        "statevector_ok": true
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Counts",
+      "node": "m",
+      "port": "counts",
+      "stage": "s0"
+    }
+  ]
+}

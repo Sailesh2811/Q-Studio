@@ -1,0 +1,15 @@
+{
+  "name": "qaulium-vscode-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Qaulium Studio Node.js extension host (VS Code extension API shim). No dependencies.",
+  "main": "host.js",
+  "scripts": {
+    "start": "node host.js",
+    "test:unit": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\" \"../tests/extension-system/compatibility/node/*.test.js\" \"../tests/extension-system/security/node/*.test.js\"",
+    "test:perf": "node --test --test-concurrency=1 \"../tests/extension-system/performance/node/*.test.js\"",
+    "support-table": "node test/print-support.js"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format": "qstudio-snippet/v1",
+  "id": "angle-encoding",
+  "title": "Encode features as angles",
+  "description": "An angle encoder for 4 features: RY(x_i) on qubit i. Wire it into a model's feature_map slot.",
+  "tags": [
+    "qml",
+    "encoding"
+  ],
+  "nodes": [
+    {
+      "id": "encoder",
+      "type": "angle_encoder",
+      "params": {
+        "n": 4
+      }
+    }
+  ],
+  "edges": [],
+  "attach": {
+    "output": {
+      "node": "encoder",
+      "port": "unitary"
+    }
+  },
+  "version": "1.0.0"
+}

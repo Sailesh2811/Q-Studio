@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qaulium-extension/v1",
+  "title": "Qaulium Studio extension manifest (extension.json), apiVersion 1",
+  "description": "The top level is checked here; each contribution is checked on its own by qstudio_ext/manifest.py, so one invalid contribution is refused without refusing the others. Unknown keys are ignored with a warning. See docs/extensions/MANIFEST.md.",
+  "type": "object",
+  "required": ["apiVersion", "id", "version", "engines", "displayName", "publisher"],
+  "properties": {
+    "apiVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,38}\\.[a-z0-9][a-z0-9-]{0,62}$"},
+    "version": {"type": "string", "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"},
+    "engines": {
+      "type": "object",
+      "required": ["qaulium-studio"],
+      "properties": {
+        "qaulium-studio": {"type": "string", "minLength": 1},
+        "qaulium-sdk": {"type": "string", "minLength": 1}
+      }
+    },
+    "displayName": {"type": "string", "minLength": 1, "maxLength": 80},
+    "description": {"type": "string", "maxLength": 500},
+    "publisher": {"type": "string", "minLength": 1, "maxLength": 80},
+    "categories": {"type": "array", "items": {"type": "string"}},
+    "icon": {"type": "string"},
+    "license": {"type": "string"},
+    "activationEvents": {"type": "array", "items": {"type": "string", "pattern": "^(onStartup|onCommand:.+|onView:.+|onSendTo|onFileType:.+)$"}},
+    "permissions": {"type": "array", "items": {"type": "string"}},
+    "dependencies": {
+      "type": "object",
+      "properties": {
+        "extensions": {"type": "object", "additionalProperties": {"type": "string"}},
+        "python": {
+          "type": "array",
+          "items": {"type": "object", "required": ["name", "version", "sha256"], "properties": {"name": {"type": "string"}, "version": {"type": "string"}, "sha256": {"type": "array", "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "minItems": 1}}}
+        }
+      }
+    },
+    "python": {"type": "object", "required": ["path"], "properties": {"path": {"type": "string"}, "activate": {"type": "string"}}},
+    "migrations": {"type": "array", "items": {"type": "object", "required": ["from", "function"], "properties": {"from": {"type": "string"}, "function": {"type": "string"}}}},
+    "contributes": {"type": "object"}
+  }
+}

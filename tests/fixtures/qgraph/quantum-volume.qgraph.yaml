@@ -1,0 +1,19 @@
+schema: qstudio-graph/v0.2
+name: Quantum volume circuit
+description: 'A three-qubit quantum-volume model circuit (seed 1): heavy outputs dominate.'
+nodes:
+  qv:
+    type: benchmark_circuit
+    params:
+      family: quantum_volume
+      n: 3
+      seed: 1
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - qv.out -> m.in
+layout:
+  qv: [0, 60]
+  m: [290, 60]

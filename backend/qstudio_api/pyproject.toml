@@ -1,0 +1,51 @@
+[project]
+name = "qstudio-api"
+version = "0.9.0b1"
+license = "LicenseRef-Proprietary"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "qstudio-config",
+  "qstudio-ext",
+  "qstudio-build",
+  "qstudio-compile",
+  "qstudio-exec",
+  "qstudio-verify",
+  "qstudio-middleware",
+  "qstudio",
+  "fastapi==0.156.1",
+  "uvicorn[standard]==0.54.0",
+  "pydantic==2.14.1",
+  "pyjwt[crypto]==2.15.1",
+  "cryptography==50.0.2",
+  "httpx==0.28.1",
+  "psycopg[binary]==3.3.6",
+  "redis==8.1.0",
+  "pymysql==1.2.3",
+  "pymongo==4.19.0",
+  "boto3==1.43.117",
+  "opentelemetry-sdk==1.45.1",
+  "opentelemetry-exporter-otlp-proto-http==1.45.1",
+  "docker==7.2.0",
+  "croniter==6.2.4",
+  "kubernetes==37.0.1",
+  "pyyaml==6.0.3",
+  "h5py==3.16.0",
+  "pillow==13.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qstudio_api"]
+
+[tool.uv.sources]
+qstudio-config = { workspace = true }
+qstudio-ext = { workspace = true }
+qstudio-verify = { workspace = true }
+qstudio-middleware = { workspace = true }
+qstudio = { workspace = true }
+qstudio-build = { workspace = true }
+qstudio-compile = { workspace = true }
+qstudio-exec = { workspace = true }

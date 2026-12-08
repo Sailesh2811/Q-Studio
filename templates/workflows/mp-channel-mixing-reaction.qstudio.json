@@ -1,0 +1,40 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Physics · Mixing and reaction in a channel",
+  "description": "Liquid flows through a straight 2D channel. Baffle blocks on the walls make the flow weave. At the inlet, a reactant enters through the lower half of the channel and clean liquid through the upper half. The reactant spreads by diffusion and is carried by the flow, and it is consumed by a first-order reaction. We report how well mixed the outlet is, how much reactant was converted, and the pressure drop across the channel.",
+  "id": "mp-channel-mixing-reaction",
+  "version": "1.0.0",
+  "demonstrates": "Flow carrying a reacting species: outlet mixing, conversion and pressure drop, each with a grid-convergence uncertainty.",
+  "tags": ["physics", "mixing", "reaction"],
+  "experimental": "no external benchmark; on n = 8, 16, 32 the conversion, pressure drop and outlet concentration converge at order 2.0-2.2, but the mixing index's observed order 2.57 is outside the frozen band 1.5-2.5 (VERIFICATION.md, M3).",
+  "qubits": null,
+  "backends": [],
+  "savedAt": "2026-10-30T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Physics · Mixing and reaction in a channel",
+    "nodes": [
+      {
+        "id": "metrics",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "channel_reaction",
+            "n": 32,
+            "Re": 10,
+            "Sc": 10,
+            "Da": 1,
+            "estimate": "gci-3grid"
+          }
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "metrics": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

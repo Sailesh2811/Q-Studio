@@ -1,0 +1,78 @@
+{
+  "id": "assert_expectation",
+  "label": "Assert expectation",
+  "kind": "circuit_block",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "verify",
+  "description": "The expectation of a Pauli observable here lies in [low, high]. Checked on an exact simulation of the circuit up to this point; the run fails with a clear message if it does not hold. It adds no gates.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "pauli",
+      "low",
+      "high"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Register width",
+        "default": 2
+      },
+      "qubits": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": "Optional: the qubits asserted on (default: all), listed rightmost-first in bitstrings."
+      },
+      "pauli": {
+        "type": "string",
+        "pattern": "^[IXYZ]+$",
+        "default": "ZI",
+        "description": "Qiskit order: character n\u22121\u2212q acts on qubit q of the asserted qubits."
+      },
+      "low": {
+        "type": "number",
+        "default": -1
+      },
+      "high": {
+        "type": "number",
+        "default": 1
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.assertions:Assertion"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#assert-expectation",
+    "tags": [
+      "verification",
+      "assertion"
+    ]
+  }
+}

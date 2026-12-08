@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qauliumai.com/schemas/qgraph-workflow-v1.json",
+  "title": ".qgraph.yaml (qstudio-workflow/v1 as a text file)",
+  "description": "A workflow as written by qstudio.qgraph.dumps and read by qstudio.qgraph.loads (backend/qstudio_sdk/qstudio/qgraph.py). The graph it describes is then checked against graph-v0.3.json. Keys not listed here are ignored by the reader.",
+  "type": "object",
+  "required": ["nodes"],
+  "properties": {
+    "schema": {"type": "string", "pattern": "^qstudio-graph/v0\\.[1-3]$"},
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "nodes": {
+      "type": "object",
+      "description": "node id -> block; nodes in the graph's order",
+      "propertyNames": {"pattern": "^[^/.\\s]+$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {"type": "string"},
+          "params": {"type": ["object", "null"]},
+          "compile": {"type": "object"}
+        }
+      }
+    },
+    "edges": {
+      "type": "object",
+      "description": "edges grouped by kind",
+      "propertyNames": {"enum": ["dataflow", "compose", "invoke", "measure"]},
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {"$ref": "#/$defs/edgeText"},
+            {
+              "type": "object",
+              "required": ["edge"],
+              "properties": {
+                "edge": {"$ref": "#/$defs/edgeText"},
+                "modifiers": {"type": "object"},
+                "qubit_map": {"type": "array", "items": {"type": ["integer", "null"]}}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "compile": {"type": "object"},
+    "library": {"type": "object"},
+    "verify": {"type": "object"},
+    "layout": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+    }
+  },
+  "$defs": {
+    "edgeText": {"type": "string", "pattern": "^\\s*[^.\\s]+\\.\\S+\\s*->\\s*[^.\\s]+\\.\\S+\\s*$"}
+  }
+}

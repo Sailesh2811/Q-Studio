@@ -1,0 +1,148 @@
+{
+  "id": "amplitude_estimation_qpe_free",
+  "label": "Amplitude estimation (iterative, ML, faster)",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "Estimates a = P(good) of a state preparation without phase estimation: iterative, maximum-likelihood or faster AE, with a confidence interval and the oracle-call count.",
+  "inputs": [
+    {
+      "name": "state_prep",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "estimate",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "method": {
+        "enum": [
+          "iterative",
+          "max_likelihood",
+          "faster"
+        ],
+        "default": "iterative",
+        "description": "iterative (Grinko et al.), max_likelihood (Suzuki et al.) or faster (Nakaji)"
+      },
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 1,
+        "description": "Qubits of the state preparation"
+      },
+      "probability": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.3,
+        "description": "Without a state_prep slot: the built-in one-qubit A with this P(1)"
+      },
+      "objective_qubits": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": "Good states have all these qubits at 1 (default: the last qubit)."
+      },
+      "shots": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 100000,
+        "default": 200,
+        "description": "Shots per circuit"
+      },
+      "epsilon": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 0.5,
+        "default": 0.01,
+        "description": "iterative: target half-width for theta (in units of pi)"
+      },
+      "alpha": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 0.5,
+        "default": 0.05,
+        "description": "Failure probability: the interval holds with confidence 1 - alpha"
+      },
+      "confint": {
+        "enum": [
+          "beta",
+          "chernoff"
+        ],
+        "default": "beta",
+        "description": "iterative: Clopper–Pearson (beta) or Chernoff intervals"
+      },
+      "evaluations": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 5,
+        "description": "max_likelihood: powers k = 0, 1, 2, 4, ..."
+      },
+      "maxiter": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 6,
+        "description": "faster: rounds (powers k = 1, 2, 4, ...)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.estimation:AmplitudeEstimationQPEFree"
+  },
+  "version": "0.1.0",
+  "engine": "hybrid",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/amplitude_estimation_qpe_free",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "estimation"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "D. Grinko, J. Gacon, C. Zoufal, S. Woerner, Iterative quantum amplitude estimation, npj Quantum Inf. 7, 52 (2021)",
+        "arxiv": "1912.05559",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "Y. Suzuki, S. Uno, R. Raymond, T. Tanaka, T. Onodera, N. Yamamoto, Amplitude estimation without phase estimation, Quantum Inf. Process. 19, 75 (2020)",
+        "arxiv": "1904.10246",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "K. Nakaji, Faster amplitude estimation, Quantum Inf. Comput. 20 (2020)",
+        "arxiv": "2003.02417",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "G. Brassard, P. Høyer, M. Mosca, A. Tapp, Quantum Amplitude Amplification and Estimation, AMS Contemp. Math. 305, 53–74 (2002)",
+        "arxiv": "quant-ph/0005055",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "amplitude_estimation_qpe_free.covers_known_probabilities",
+    "tolerance": "for a = 0.1, 0.3, 0.5, 0.75 and a two-qubit A: the true a lies inside the reported interval (confidence 0.95) for all three methods, and iterative AE's interval is at most 2 epsilon wide in theta",
+    "limits": "Each method runs several circuits (the oracle-call count is reported). Faster AE adds one qubit (the problem is rescaled by 1/4). The faster-AE second stage uses the sine only to pick the half-circle (see the docs). Up to 20 qubits.",
+    "docs": "/components/amplitude_estimation_qpe_free"
+  }
+}

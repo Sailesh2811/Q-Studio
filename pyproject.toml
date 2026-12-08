@@ -1,0 +1,65 @@
+[project]
+name = "qstudio-platform"
+version = "0.9.0b1"
+license = "LicenseRef-Proprietary"
+description = "Qaulium Studio"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "qstudio-config",
+  "qstudio-nodes",
+  "qstudio-physics",
+  "qstudio-build",
+  "qstudio-compile",
+  "qstudio-exec",
+  "qstudio-verify",
+  "qstudio-middleware",
+  "qstudio-api",
+  "qstudio-cli",
+  "qstudio",
+  "qaulium-sdk",
+  "qstudio-ext",
+]
+
+[project.optional-dependencies]
+# mypyc-compiled Build Factory. Measured below the 2x threshold
+# (docs/build_factory_benchmarks.md), so it is opt-in: `uv sync --extra native`.
+native = ["qstudio-build-native"]
+
+[dependency-groups]
+# pytest-repeat (--count) and pytest-randomly (random order, seed printed, `-p no:randomly` to turn off): flake hunting (Phase 1.12 M1).
+# graphql-core: validates the railway driver's GraphQL documents against Railway's schema snapshot (tests only; Phase 1.12 M3).
+dev = ["pytest==9.1.1", "pytest-benchmark==5.3.0", "httpx==0.28.1", "mypy==2.4.0", "pytest-repeat==0.9.4", "pytest-randomly==5.0.0", "graphql-core==3.2.12"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["backend/*"]
+
+[tool.uv.sources]
+qstudio-config = { workspace = true }
+qaulium-sdk = { workspace = true }
+qstudio-ext = { workspace = true }
+qstudio-nodes = { workspace = true }
+qstudio-physics = { workspace = true }
+qstudio-build = { workspace = true }
+qstudio-compile = { workspace = true }
+qstudio-exec = { workspace = true }
+qstudio-verify = { workspace = true }
+qstudio-middleware = { workspace = true }
+qstudio-api = { workspace = true }
+qstudio-cli = { workspace = true }
+qstudio = { workspace = true }
+# Compiled with mypyc: install as a built wheel, not an editable source tree.
+qstudio-build-native = { workspace = true, editable = false }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "slow: end-to-end acceptance tests that run simulations",
+  "parity: cross-SDK statistical parity tests",
+  "qpu: needs real QPU credentials",
+  "integration: needs Postgres, Redis and S3 (docker compose; see tests/integration)",
+  "supabase_e2e: against a hosted Supabase DEV project; needs QSTUDIO_E2E_SUPABASE_URL and its keys (tests/e2e_supabase)",
+]
+addopts = "-m 'not integration and not supabase_e2e'"

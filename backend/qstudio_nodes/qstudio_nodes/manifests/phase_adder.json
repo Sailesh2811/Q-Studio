@@ -1,0 +1,83 @@
+{
+  "id": "phase_adder",
+  "label": "Phase adder (constant)",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "arithmetic",
+  "description": "Adds a classical constant in the Fourier basis: x <- x + k mod 2^n, no ancilla.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 3,
+        "description": "Bits"
+      },
+      "k": {
+        "type": "integer",
+        "minimum": -4096,
+        "maximum": 4096,
+        "default": 1,
+        "description": "The constant (any integer; taken mod 2^n)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.circuits:PhaseAdder"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/phase_adder",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "arithmetic"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "T. G. Draper, Addition on a Quantum Computer (2000)",
+        "arxiv": "quant-ph/0008033",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "S. Beauregard, Circuit for Shor's algorithm using 2n+3 qubits, Quantum Inf. Comput. 3(2), 175–185 (2003)",
+        "arxiv": "quant-ph/0205095",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "pennylane 0.45.1 qml.PhaseAdder (mod 2^n)",
+    "check": "phase_adder.truth_table",
+    "tolerance": "exact for every x and every k (negative included), n = 1..4, and equal to PennyLane's PhaseAdder (inside its QFT) up to a global phase",
+    "limits": "Modulus 2^n only (Beauregard's modular adder for other moduli needs an extra qubit and comparisons; not built). Up to 12 bits.",
+    "docs": "/components/phase_adder"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "qubo_classical",
+  "label": "QUBO classical solvers",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "Minimises a qubo_builder QUBO by brute force (every bitstring) and by seeded simulated annealing (single-bit flips, geometric temperature schedule from the largest single-flip change down by sa_t_ratio). Reports each solution, its runtime and evaluations.",
+  "inputs": [
+    {
+      "name": "qubo",
+      "kind": "Values",
+      "label": "qubo"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "solutions",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "methods": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "brute_force",
+            "simulated_annealing"
+          ]
+        },
+        "default": [
+          "brute_force",
+          "simulated_annealing"
+        ]
+      },
+      "sa_sweeps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000,
+        "default": 200,
+        "description": "Annealing sweeps (n flips each) per restart."
+      },
+      "sa_restarts": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 10
+      },
+      "sa_t_ratio": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1,
+        "default": 0.0001,
+        "description": "Final over initial temperature."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 7,
+        "description": "Annealing seed."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qubo:QuboClassical"
+  },
+  "version": "0.1.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "qubo",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "solutions",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "resources": {
+      "cpu": 0.5,
+      "gpu": 0,
+      "memory_mb": 64
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#qubo-classical",
+    "tags": [
+      "classical",
+      "optimisation"
+    ]
+  }
+}

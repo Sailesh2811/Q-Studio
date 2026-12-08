@@ -1,0 +1,18 @@
+schema: qstudio-graph/v0.2
+name: qDRIFT evolution
+description: 'Time evolution under H = ZZ + ½X₁ + ½X₂ by 2,000 randomly sampled exponentials (qDRIFT),
+  compared with the exact evolution: its error shrinks as 1/N.'
+nodes:
+  qd:
+    type: qdrift_evolution
+    params:
+      samples: 2000
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - qd.out -> m.in
+layout:
+  qd: [0, 60]
+  m: [300, 60]

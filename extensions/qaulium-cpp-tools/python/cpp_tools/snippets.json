@@ -1,0 +1,309 @@
+{
+ "note": "Served by the snippets command; the manifest snippets kind accepts python, qasm and markdown only in this Studio version.",
+ "snippets": [
+  {
+   "id": "qaulium.cpp-tools.c-main",
+   "language": "c",
+   "prefix": "c-main",
+   "title": "main function",
+   "description": "main function (C)",
+   "body": "int main(int argc, char **argv) {\n    ${1}\n    return 0;\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-main",
+   "language": "cpp",
+   "prefix": "cpp-main",
+   "title": "main function",
+   "description": "main function (C++)",
+   "body": "int main(int argc, char **argv) {\n    ${1}\n    return 0;\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-inc",
+   "language": "c",
+   "prefix": "c-inc",
+   "title": "#include <...>",
+   "description": "#include <...> (C)",
+   "body": "#include <${1:iostream}>\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-inc",
+   "language": "cpp",
+   "prefix": "cpp-inc",
+   "title": "#include <...>",
+   "description": "#include <...> (C++)",
+   "body": "#include <${1:iostream}>\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-incq",
+   "language": "c",
+   "prefix": "c-incq",
+   "title": "#include \"...\"",
+   "description": "#include \"...\" (C)",
+   "body": "#include \"${1:header.h}\"\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-incq",
+   "language": "cpp",
+   "prefix": "cpp-incq",
+   "title": "#include \"...\"",
+   "description": "#include \"...\" (C++)",
+   "body": "#include \"${1:header.h}\"\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-guard",
+   "language": "c",
+   "prefix": "c-guard",
+   "title": "Include guard",
+   "description": "Include guard (C)",
+   "body": "#ifndef ${1:HEADER_H}\n#define ${1}\n\n${2}\n\n#endif /* ${1} */\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-guard",
+   "language": "cpp",
+   "prefix": "cpp-guard",
+   "title": "Include guard",
+   "description": "Include guard (C++)",
+   "body": "#ifndef ${1:HEADER_H}\n#define ${1}\n\n${2}\n\n#endif /* ${1} */\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-pragmaonce",
+   "language": "c",
+   "prefix": "c-pragmaonce",
+   "title": "#pragma once",
+   "description": "#pragma once (C)",
+   "body": "#pragma once\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-pragmaonce",
+   "language": "cpp",
+   "prefix": "cpp-pragmaonce",
+   "title": "#pragma once",
+   "description": "#pragma once (C++)",
+   "body": "#pragma once\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-for",
+   "language": "c",
+   "prefix": "c-for",
+   "title": "for loop",
+   "description": "for loop (C)",
+   "body": "for (int ${1:i} = 0; ${1} < ${2:n}; ++${1}) {\n    ${3}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-for",
+   "language": "cpp",
+   "prefix": "cpp-for",
+   "title": "for loop",
+   "description": "for loop (C++)",
+   "body": "for (int ${1:i} = 0; ${1} < ${2:n}; ++${1}) {\n    ${3}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-forr",
+   "language": "cpp",
+   "prefix": "cpp-forr",
+   "title": "range-based for",
+   "description": "range-based for (C++)",
+   "body": "for (const auto& ${1:item} : ${2:container}) {\n    ${3}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-while",
+   "language": "c",
+   "prefix": "c-while",
+   "title": "while loop",
+   "description": "while loop (C)",
+   "body": "while (${1:condition}) {\n    ${2}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-while",
+   "language": "cpp",
+   "prefix": "cpp-while",
+   "title": "while loop",
+   "description": "while loop (C++)",
+   "body": "while (${1:condition}) {\n    ${2}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-if",
+   "language": "c",
+   "prefix": "c-if",
+   "title": "if statement",
+   "description": "if statement (C)",
+   "body": "if (${1:condition}) {\n    ${2}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-if",
+   "language": "cpp",
+   "prefix": "cpp-if",
+   "title": "if statement",
+   "description": "if statement (C++)",
+   "body": "if (${1:condition}) {\n    ${2}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-ife",
+   "language": "c",
+   "prefix": "c-ife",
+   "title": "if / else",
+   "description": "if / else (C)",
+   "body": "if (${1:condition}) {\n    ${2}\n} else {\n    ${3}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-ife",
+   "language": "cpp",
+   "prefix": "cpp-ife",
+   "title": "if / else",
+   "description": "if / else (C++)",
+   "body": "if (${1:condition}) {\n    ${2}\n} else {\n    ${3}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-switch",
+   "language": "c",
+   "prefix": "c-switch",
+   "title": "switch",
+   "description": "switch (C)",
+   "body": "switch (${1:value}) {\ncase ${2:0}:\n    ${3}\n    break;\ndefault:\n    break;\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-switch",
+   "language": "cpp",
+   "prefix": "cpp-switch",
+   "title": "switch",
+   "description": "switch (C++)",
+   "body": "switch (${1:value}) {\ncase ${2:0}:\n    ${3}\n    break;\ndefault:\n    break;\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-struct",
+   "language": "c",
+   "prefix": "c-struct",
+   "title": "struct",
+   "description": "struct (C)",
+   "body": "struct ${1:Name} {\n    ${2:int value;}\n};\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-struct",
+   "language": "cpp",
+   "prefix": "cpp-struct",
+   "title": "struct",
+   "description": "struct (C++)",
+   "body": "struct ${1:Name} {\n    ${2:int value;}\n};\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-class",
+   "language": "cpp",
+   "prefix": "cpp-class",
+   "title": "class",
+   "description": "class (C++)",
+   "body": "class ${1:Name} {\npublic:\n    ${1}() = default;\n    ~${1}() = default;\n\nprivate:\n    ${2}\n};\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-enumc",
+   "language": "cpp",
+   "prefix": "cpp-enumc",
+   "title": "enum class",
+   "description": "enum class (C++)",
+   "body": "enum class ${1:Name} {\n    ${2:First},\n    ${3:Second},\n};\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-ns",
+   "language": "cpp",
+   "prefix": "cpp-ns",
+   "title": "namespace",
+   "description": "namespace (C++)",
+   "body": "namespace ${1:name} {\n\n${2}\n\n} // namespace ${1}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-tmpl",
+   "language": "cpp",
+   "prefix": "cpp-tmpl",
+   "title": "template function",
+   "description": "template function (C++)",
+   "body": "template <typename ${1:T}>\n${2:T} ${3:name}(${4:T value}) {\n    ${5}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-lambda",
+   "language": "cpp",
+   "prefix": "cpp-lambda",
+   "title": "lambda",
+   "description": "lambda (C++)",
+   "body": "[${1:&}](${2:int x}) {\n    ${3}\n}${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-uptr",
+   "language": "cpp",
+   "prefix": "cpp-uptr",
+   "title": "std::unique_ptr",
+   "description": "std::unique_ptr (C++)",
+   "body": "auto ${1:p} = std::make_unique<${2:T}>(${3});\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-vec",
+   "language": "cpp",
+   "prefix": "cpp-vec",
+   "title": "std::vector",
+   "description": "std::vector (C++)",
+   "body": "std::vector<${1:int}> ${2:v};\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-cout",
+   "language": "cpp",
+   "prefix": "cpp-cout",
+   "title": "std::cout",
+   "description": "std::cout (C++)",
+   "body": "std::cout << ${1:\"text\"} << '\n';\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.cpp-trycatch",
+   "language": "cpp",
+   "prefix": "cpp-trycatch",
+   "title": "try / catch",
+   "description": "try / catch (C++)",
+   "body": "try {\n    ${1}\n} catch (const std::exception& ${2:e}) {\n    ${3}\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-printf",
+   "language": "c",
+   "prefix": "c-printf",
+   "title": "printf",
+   "description": "printf (C)",
+   "body": "printf(\"${1:%d}\n\", ${2:value});\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-cmain",
+   "language": "c",
+   "prefix": "c-cmain",
+   "title": "main function (C)",
+   "description": "main function (C) (C)",
+   "body": "#include <stdio.h>\n\nint main(void) {\n    ${1}\n    return 0;\n}\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-typedefs",
+   "language": "c",
+   "prefix": "c-typedefs",
+   "title": "typedef struct",
+   "description": "typedef struct (C)",
+   "body": "typedef struct ${1:Name} {\n    ${2:int value;}\n} ${1}_t;\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-fopen",
+   "language": "c",
+   "prefix": "c-fopen",
+   "title": "fopen / fclose",
+   "description": "fopen / fclose (C)",
+   "body": "FILE *${1:f} = fopen(\"${2:file.txt}\", \"${3:r}\");\nif (!${1}) {\n    perror(\"fopen\");\n    return 1;\n}\n${4}\nfclose(${1});\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-malloc",
+   "language": "c",
+   "prefix": "c-malloc",
+   "title": "malloc with check",
+   "description": "malloc with check (C)",
+   "body": "${1:int} *${2:p} = malloc(${3:n} * sizeof *${2});\nif (!${2}) {\n    return 1;\n}\n${4}\nfree(${2});\n${}"
+  },
+  {
+   "id": "qaulium.cpp-tools.c-fnptr",
+   "language": "c",
+   "prefix": "c-fnptr",
+   "title": "function pointer typedef",
+   "description": "function pointer typedef (C)",
+   "body": "typedef ${1:int} (*${2:handler_t})(${3:int});\n${}"
+  }
+ ]
+}

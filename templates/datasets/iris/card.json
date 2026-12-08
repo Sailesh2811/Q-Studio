@@ -1,0 +1,65 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "iris",
+  "title": "Iris",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "biology",
+  "label": "species",
+  "summary": "Four measurements (sepal and petal length and width, in cm) of 150 iris flowers, 50 from each of three species.",
+  "intended_use": "Teaching and testing small classifiers; a first dataset for a quantum classifier (4 features fit 4 qubits).",
+  "limitations": "Very small (150 rows), and two of the three species overlap little with the third: most models score near the top, so it says little about real-world difficulty.",
+  "biases": "All flowers come from one collector's measurements in one region; it is not a sample of iris populations at large.",
+  "provenance": "Measured by Edgar Anderson and published by R. A. Fisher (1936). Copied from the UCI Machine Learning Repository (dataset 53, iris.data); species names had the 'Iris-' prefix removed.",
+  "source_url": "https://archive.ics.uci.edu/dataset/53/iris",
+  "license_spdx": "CC-BY-4.0",
+  "citation_bibtex": "@misc{iris_53,\n  author       = {Fisher, R. A.},\n  title        = {{Iris}},\n  year         = {1936},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C56C76}\n}",
+  "sha256": "3c3d1995815c9d9c37c2b4c5a7f189b0dd204228fa4f6f3b935d5c12a273a431",
+  "authors": [
+    "R. A. Fisher"
+  ],
+  "doi": "10.24432/C56C76",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/53/iris",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "3c3d1995815c9d9c37c2b4c5a7f189b0dd204228fa4f6f3b935d5c12a273a431",
+      "bytes": 3870
+    }
+  ],
+  "schema": {
+    "rows": 150,
+    "columns": [
+      {
+        "name": "sepal_length_cm",
+        "type": "double"
+      },
+      {
+        "name": "sepal_width_cm",
+        "type": "double"
+      },
+      {
+        "name": "petal_length_cm",
+        "type": "double"
+      },
+      {
+        "name": "petal_width_cm",
+        "type": "double"
+      },
+      {
+        "name": "species",
+        "type": "string"
+      }
+    ]
+  },
+  "qubits": 4
+}

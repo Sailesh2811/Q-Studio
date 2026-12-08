@@ -1,0 +1,254 @@
+{
+  "bindings": [
+    {
+      "from": {
+        "node": "m0",
+        "port": "counts",
+        "stage": "s0"
+      },
+      "kind": "Counts",
+      "to": {
+        "node": "bridge",
+        "port": "bits",
+        "stage": "s1"
+      }
+    }
+  ],
+  "content_hash": "sha256:e49c0df93eee9dfddac2d51931280ed9e6e37024d9ef1a1aa6f50f6e1de7f2e2",
+  "edges": [
+    {
+      "from": {
+        "node": "bridge",
+        "port": "oracle"
+      },
+      "kind": "invoke",
+      "to": {
+        "node": "search",
+        "port": "oracle"
+      }
+    },
+    {
+      "from": {
+        "node": "m0",
+        "port": "counts"
+      },
+      "kind": "dataflow",
+      "to": {
+        "node": "bridge",
+        "port": "bits"
+      }
+    },
+    {
+      "from": {
+        "node": "prep",
+        "port": "out"
+      },
+      "kind": "measure",
+      "to": {
+        "node": "m0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "node": "search",
+        "port": "out"
+      },
+      "kind": "measure",
+      "to": {
+        "node": "m1",
+        "port": "in"
+      }
+    }
+  ],
+  "graph_hash": "sha256:e8192ec6ccdc527c089852700bce1ae90c2088106d3fb4668c8a879a1007fbc1",
+  "nodes": {
+    "bridge": {
+      "engine": "quantum",
+      "is_unitary": true,
+      "kind": "bridge",
+      "node_type": "subroutine",
+      "params": {
+        "n": 3,
+        "top_k": 1
+      },
+      "role": "subroutine",
+      "type": "bitstrings_to_oracle",
+      "version": "0.1.0",
+      "widths": {
+        "oracle": 3
+      }
+    },
+    "m0": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "measure",
+      "node_type": "measurement",
+      "params": {
+        "n": 3
+      },
+      "role": "wired",
+      "type": "measure",
+      "version": "0.1.0",
+      "widths": {
+        "in": 3
+      }
+    },
+    "m1": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "measure",
+      "node_type": "measurement",
+      "params": {
+        "n": 3
+      },
+      "role": "wired",
+      "type": "measure",
+      "version": "0.1.0",
+      "widths": {
+        "in": 3
+      }
+    },
+    "prep": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "state_prep",
+      "node_type": "subroutine",
+      "params": {
+        "mode": "basis",
+        "n": 3,
+        "state": "110"
+      },
+      "role": "wired",
+      "type": "state_prep",
+      "version": "0.1.0",
+      "widths": {
+        "out": 3
+      }
+    },
+    "search": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "operands": {
+        "oracle": {
+          "sub": "bridge"
+        }
+      },
+      "params": {
+        "iterations": "auto",
+        "n": 3,
+        "num_solutions": 1,
+        "prepare": true
+      },
+      "role": "wired",
+      "type": "grover",
+      "version": "0.1.0",
+      "widths": {
+        "diffuser": 3,
+        "in": 3,
+        "oracle": 3,
+        "out": 3
+      }
+    }
+  },
+  "schema": "qstudio-ir/v0.2",
+  "stages": [
+    {
+      "depends_on": [],
+      "engine": "quantum",
+      "id": "s0",
+      "inputs": [],
+      "layout": {
+        "m0": [
+          0,
+          1,
+          2
+        ],
+        "prep": [
+          0,
+          1,
+          2
+        ]
+      },
+      "nodes": [
+        "prep",
+        "m0"
+      ],
+      "num_qubits": 3,
+      "outputs": [
+        {
+          "kind": "Counts",
+          "node": "m0",
+          "port": "counts"
+        }
+      ],
+      "subroutines": [],
+      "target_hints": {
+        "measured": true,
+        "num_qubits": 3,
+        "statevector_ok": true
+      }
+    },
+    {
+      "depends_on": [
+        "s0"
+      ],
+      "engine": "quantum",
+      "id": "s1",
+      "inputs": [
+        {
+          "from": {
+            "node": "m0",
+            "port": "counts",
+            "stage": "s0"
+          },
+          "kind": "Counts",
+          "node": "bridge",
+          "port": "bits"
+        }
+      ],
+      "layout": {
+        "m1": [
+          0,
+          1,
+          2
+        ],
+        "search": [
+          0,
+          1,
+          2
+        ]
+      },
+      "nodes": [
+        "search",
+        "m1"
+      ],
+      "num_qubits": 3,
+      "outputs": [
+        {
+          "kind": "Counts",
+          "node": "m1",
+          "port": "counts"
+        }
+      ],
+      "subroutines": [
+        "bridge"
+      ],
+      "target_hints": {
+        "measured": true,
+        "num_qubits": 3,
+        "statevector_ok": true
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Counts",
+      "node": "m1",
+      "port": "counts",
+      "stage": "s1"
+    }
+  ]
+}

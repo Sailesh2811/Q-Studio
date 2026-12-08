@@ -1,0 +1,34 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QAOA · MaxCut on a square",
+  "description": "QAOA p=2 on a 4-cycle; samples the best cuts.",
+  "id": "qaoa-maxcut",
+  "version": "1.0.0",
+  "demonstrates": "QAOA solving MaxCut on a 4-node square.",
+  "tags": ["qaoa", "maxcut", "optimisation"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QAOA · MaxCut on a square",
+    "nodes": [
+      {
+        "id": "qaoa",
+        "type": "qaoa",
+        "params": {
+          "n": 4,
+          "edges": [[0, 1], [1, 2], [2, 3], [3, 0]],
+          "p": 2
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "qaoa": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

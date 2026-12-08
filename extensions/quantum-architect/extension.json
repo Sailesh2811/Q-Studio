@@ -1,0 +1,30 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.quantum-architect",
+  "version": "1.0.0",
+  "engines": {"qaulium-studio": ">=0.9.0-beta.1 <1", "qaulium-sdk": ">=0.2 <1"},
+  "displayName": "Quantum Architect",
+  "description": "Instruction sets, hardware architectures, an instruction simulator, a circuit designer and the compatibility of a workflow with a target.",
+  "publisher": "Qaulium AI",
+  "categories": ["Design", "Targets"],
+  "activationEvents": ["onCommand:qaulium.quantum-architect.open", "onView:qaulium.quantum-architect.main"],
+  "permissions": ["workflow.read", "compiler.compile", "engine.run"],
+  "python": {"path": "python"},
+  "contributes": {
+    "commands": [
+      {"id": "qaulium.quantum-architect.open", "title": "Open Quantum Architect", "category": "Quantum Architect", "run": {"kind": "openView", "view": "qaulium.quantum-architect.main"}},
+      {"id": "qaulium.quantum-architect.verdict", "title": "Check compatibility with a target", "category": "Quantum Architect", "input": "workflow", "run": {"kind": "service", "function": "architect.main:verdict", "showIn": "view", "view": "qaulium.quantum-architect.main"}},
+      {"id": "qaulium.quantum-architect.explore", "title": "Explore an instruction set", "category": "Quantum Architect", "run": {"kind": "service", "function": "architect.main:explore", "showIn": "view", "view": "qaulium.quantum-architect.main"}},
+      {"id": "qaulium.quantum-architect.architecture", "title": "Show a target's architecture", "category": "Quantum Architect", "run": {"kind": "service", "function": "architect.main:architecture", "showIn": "view", "view": "qaulium.quantum-architect.main"}},
+      {"id": "qaulium.quantum-architect.simulate-gate", "title": "Simulate one instruction", "category": "Quantum Architect", "run": {"kind": "service", "function": "architect.main:simulate_gate", "showIn": "view", "view": "qaulium.quantum-architect.main"}},
+      {"id": "qaulium.quantum-architect.validate-circuit", "title": "Check a circuit", "category": "Quantum Architect", "run": {"kind": "service", "function": "architect.main:validate_circuit", "showIn": "view", "view": "qaulium.quantum-architect.main"}},
+      {"id": "qaulium.quantum-architect.templates", "title": "List technology templates", "category": "Quantum Architect", "run": {"kind": "service", "function": "architect.main:templates", "showIn": "view", "view": "qaulium.quantum-architect.main"}}
+    ],
+    "views": [{"id": "qaulium.quantum-architect.main", "title": "Quantum Architect", "entry": "ui/index.html"}],
+    "menus": {
+      "view": [{"command": "qaulium.quantum-architect.open"}],
+      "sendTo": [{"command": "qaulium.quantum-architect.verdict"}]
+    },
+    "settings": [{"key": "qaulium.quantum-architect.default-target", "type": "string", "default": "backend:menos", "title": "Default target", "description": "The target the commands use when none is chosen (a target id: backend:menos, sdk:fake_manila, …)."}]
+  }
+}

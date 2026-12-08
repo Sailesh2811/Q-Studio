@@ -1,0 +1,32 @@
+schema: qstudio-graph/v0.2
+name: Hilbert–Schmidt test
+description: How close are RX(0.6) and RZ(0.4) as gates? |Tr(V^dagger U)|^2 / d^2 from one circuit.
+nodes:
+  U:
+    type: circuit_block
+    params:
+      num_qubits: 1
+      ops:
+      - op: rx
+        p: [0.6]
+        q: [0]
+  V:
+    type: circuit_block
+    params:
+      num_qubits: 1
+      ops:
+      - op: rz
+        p: [0.4]
+        q: [0]
+  hst:
+    type: hilbert_schmidt_test
+    params:
+      n: 1
+edges:
+  invoke:
+  - U.unitary -> hst.u
+  - V.unitary -> hst.v
+layout:
+  U: [0, 40]
+  V: [0, 220]
+  hst: [290, 60]

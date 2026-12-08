@@ -1,0 +1,53 @@
+name: Dead controls
+
+# The dead-control matrix (Phase 2.5 M9; docs/release/DEAD_CONTROLS.md): every screen of the production build,
+# every visible button, link, menu item and tab clicked, each must do something observable or say why it is
+# disabled. It takes 15-20 minutes, so it is not part of CI's e2e job; run it before a release (also
+# `scripts/release_check.sh --dead-controls` locally).
+#
+# Manual: Actions -> Dead controls -> Run workflow. A nightly run is written below and DISABLED; the owner enables
+# it by uncommenting the `schedule` block.
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "23 2 * * *"   # nightly, 02:23 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dead-controls-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dead-controls:
+    name: Dead-control matrix (production build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa # v10.3.1
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --locked
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      # `vite build` + the API (QSTUDIO_ENV=staging, dev sign-in) with the production feature profile.
+      - run: npm run test:dead-controls
+        working-directory: frontend
+      # The per-screen results (and, on failure, the traces); DEAD_CONTROLS.md's table comes from them:
+      # node scripts/dead_controls_report.mjs test-results/dead-controls
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: dead-controls-report
+          path: frontend/test-results

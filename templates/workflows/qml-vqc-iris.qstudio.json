@@ -1,0 +1,157 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QML · VQC on Iris, against a classical baseline",
+  "description": "Real data: the Iris flowers (scikit-learn's copy). Two petal measurements are scaled to angles and angle-encoded; a variational classifier learns the three species (one-vs-rest) on the training split. A logistic regression trains on the same split, and Evaluate compares both on the held-out test rows, with a decision boundary.",
+  "id": "qml-vqc-iris",
+  "version": "1.0.0",
+  "demonstrates": "A variational classifier on a real dataset, scored on held-out rows against a classical baseline.",
+  "tags": ["qml", "vqc", "classification", "dataset"],
+  "qubits": 2,
+  "backends": ["menos"],
+  "savedAt": "2026-10-24T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QML · VQC on Iris, against a classical baseline",
+    "nodes": [
+      {
+        "id": "d",
+        "type": "dataset",
+        "params": {
+          "sample": "iris",
+          "label": "species",
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2,
+            "stratify": true,
+            "seed": 3
+          }
+        }
+      },
+      {
+        "id": "sel",
+        "type": "select_features",
+        "params": {
+          "columns": [
+            "petal_length_cm",
+            "petal_width_cm"
+          ]
+        }
+      },
+      {
+        "id": "s",
+        "type": "minmax_angle",
+        "params": {}
+      },
+      {
+        "id": "v",
+        "type": "vqc",
+        "params": {
+          "n": 2,
+          "reps": 2,
+          "max_iters": 40,
+          "optimizer": "cobyla"
+        }
+      },
+      {
+        "id": "b",
+        "type": "classical_baseline",
+        "params": {
+          "model": "logistic_regression"
+        }
+      },
+      {
+        "id": "ev",
+        "type": "evaluate",
+        "params": {
+          "split": "test",
+          "boundary_grid": 20
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "d.data->sel.data",
+        "source": "d",
+        "sourcePort": "data",
+        "target": "sel",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "sel.data->s.data",
+        "source": "sel",
+        "sourcePort": "data",
+        "target": "s",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->v.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "v",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->b.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "b",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->ev.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "ev",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "v.model->ev.model",
+        "source": "v",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "model",
+        "kind": "dataflow"
+      },
+      {
+        "id": "b.model->ev.baseline",
+        "source": "b",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "baseline",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "d": {
+      "x": 0,
+      "y": 80
+    },
+    "sel": {
+      "x": 260,
+      "y": 80
+    },
+    "s": {
+      "x": 520,
+      "y": 80
+    },
+    "v": {
+      "x": 800,
+      "y": 0
+    },
+    "b": {
+      "x": 800,
+      "y": 220
+    },
+    "ev": {
+      "x": 1100,
+      "y": 100
+    }
+  }
+}

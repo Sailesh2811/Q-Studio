@@ -1,0 +1,12 @@
+schema: qstudio-graph/v0.2
+name: Teleportation
+description: Sends a qubit state with a Bell pair and two bits of feed-forward; every shot confirms the
+  state arrived.
+nodes:
+  tele:
+    type: teleportation
+    params:
+      phi: 0.7
+      theta: 1.1
+layout:
+  tele: [0, 60]

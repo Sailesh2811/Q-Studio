@@ -1,0 +1,101 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "VQC → Grover Bridge",
+  "description": "A VQC is trained (bounded loop); its classifier becomes Grover's oracle and the positives are amplified.",
+  "id": "vqc-grover",
+  "version": "1.0.0",
+  "demonstrates": "A trained variational classifier becomes an oracle; Grover then finds the inputs it accepts.",
+  "tags": ["qml", "vqc", "grover", "multi-stage"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "VQC → Grover Bridge",
+    "nodes": [
+      {
+        "id": "vqc",
+        "type": "vqc",
+        "params": {
+          "n": 4,
+          "dataset": {
+            "rule": "all_ones",
+            "bits": [0, 1]
+          },
+          "max_iters": 150
+        }
+      },
+      {
+        "id": "c2o",
+        "type": "classifier_to_oracle",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "search",
+        "type": "grover",
+        "params": {
+          "n": 4
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "vqc.weights->c2o.weights",
+        "source": "vqc",
+        "sourcePort": "weights",
+        "target": "c2o",
+        "targetPort": "weights",
+        "kind": "dataflow"
+      },
+      {
+        "id": "c2o.oracle->search.oracle",
+        "source": "c2o",
+        "sourcePort": "oracle",
+        "target": "search",
+        "targetPort": "oracle",
+        "kind": "invoke"
+      },
+      {
+        "id": "c2o.num_solutions->search.num_solutions",
+        "source": "c2o",
+        "sourcePort": "num_solutions",
+        "target": "search",
+        "targetPort": "num_solutions",
+        "kind": "dataflow"
+      },
+      {
+        "id": "search.out->m.in",
+        "source": "search",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "vqc": {
+      "x": 0,
+      "y": 40
+    },
+    "c2o": {
+      "x": 290,
+      "y": 40
+    },
+    "search": {
+      "x": 580,
+      "y": 40
+    },
+    "m": {
+      "x": 870,
+      "y": 60
+    }
+  }
+}

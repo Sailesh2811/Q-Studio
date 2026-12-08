@@ -1,0 +1,19 @@
+schema: qstudio-graph/v0.2
+name: IQP embedding
+description: Encodes three features with the IQP embedding and measures the encoded state.
+nodes:
+  enc:
+    type: iqp_embedding
+    params:
+      features: [0.3, 1.1, -0.7]
+      n: 3
+      repeats: 1
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - enc.out -> m.in
+layout:
+  enc: [0, 60]
+  m: [290, 60]

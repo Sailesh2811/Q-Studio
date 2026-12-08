@@ -1,0 +1,136 @@
+{
+  "id": "monte_carlo_estimation",
+  "label": "Quantum Monte Carlo estimation",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "E[f(X)] for a discrete distribution by amplitude estimation: a rotation loads f(x) into an objective qubit, and phase estimation reads its probability with error O(1/M) for M oracle calls.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "estimate",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "probabilities",
+      "values"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 3,
+        "description": "Distribution qubits (2^n points)"
+      },
+      "probabilities": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "default": [
+          0.027537833058,
+          0.09142882555,
+          0.194633122289,
+          0.265662703825,
+          0.232500910252,
+          0.130466483493,
+          0.04694112421,
+          0.010828997323
+        ],
+        "description": "p(x) for each point (normalised)"
+      },
+      "values": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "default": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "description": "f(x) for each point"
+      },
+      "low": {
+        "type": "number",
+        "description": "Lower end of the range of f (optional; default min f). f is rescaled to [0, 1] with high"
+      },
+      "high": {
+        "type": "number",
+        "description": "Upper end of the range of f (optional; default max f)"
+      },
+      "t": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 10,
+        "default": 4,
+        "description": "Counting qubits (M = 2^t)"
+      }
+    }
+  },
+  "registers": {
+    "distribution": "n",
+    "objective": 1,
+    "counting": "t"
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:MonteCarloEstimation"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/monte_carlo_estimation",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "amplitude-estimation",
+      "finance"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "A. Montanaro, Quantum speedup of Monte Carlo methods, Proc. R. Soc. A 471, 20150301 (2015)",
+        "doi": "10.1098/rspa.2015.0301",
+        "arxiv": "1504.06987",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "G. Brassard, P. Høyer, M. Mosca, A. Tapp, Quantum amplitude amplification and estimation, Contemp. Math. 305, 53–74 (2002)",
+        "doi": "10.1090/conm/305/05215",
+        "arxiv": "quant-ph/0005055",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "M. Möttönen, J. J. Vartiainen, V. Bergholm, M. M. Salomaa, Transformation of quantum states using uniformly controlled rotations, Quantum Inf. Comput. 5, 467 (2005)",
+        "arxiv": "quant-ph/0407010",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "the exact sum over the table",
+    "check": "qmc.expectation_within_interval",
+    "tolerance": "the exact E[f] lies in the reported interval (Brassard et al. Theorem 12, k = 1) for normal, skewed and uniform distributions; over all outcomes of the exact output distribution, the probability that the interval holds is >= 8/pi^2; one shot run end to end",
+    "limits": "The distribution and f are tabulated (2^n amplitudes and 2^n rotation angles), so loading is exponential in n here; the speed-up assumes both are cheap circuits. Canonical estimation needs 2^t - 1 controlled Grover iterations in depth.",
+    "docs": "/components/monte_carlo_estimation"
+  }
+}

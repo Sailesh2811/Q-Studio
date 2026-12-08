@@ -1,0 +1,40 @@
+{
+  "base": "http://localhost:3032",
+  "date": "2026-10-26T00:01:00.745Z",
+  "welcome_first_contentful_paint_ms": {
+    "runs": [
+      504,
+      556,
+      280,
+      268
+    ],
+    "median": 504
+  },
+  "project_panel_500_workflows": {
+    "frames": 225,
+    "median_ms": 16.7,
+    "p95_ms": 17.9,
+    "max_ms": 67.8,
+    "over_20ms": 3,
+    "scroll_height_px": 14000
+  },
+  "artifacts_5000": {
+    "frames": 8926,
+    "median_ms": 16.6,
+    "p95_ms": 22.1,
+    "max_ms": 240.1,
+    "over_20ms": 2703,
+    "scroll_height_px": 357537
+  },
+  "artifacts_filter_ms": {
+    "runs": [
+      263.7,
+      247.2,
+      255.4,
+      247,
+      255.8
+    ],
+    "median": 255.4,
+    "p95": 263.7
+  }
+}

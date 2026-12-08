@@ -1,0 +1,19 @@
+{
+  "name": "qstudio-docs",
+  "private": true,
+  "version": "0.9.0-beta.1",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev --open",
+    "dev:host": "vitepress dev --host 0.0.0.0",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "serve": "vitepress build && node serve.mjs",
+    "gen": "cd .. && uv run python scripts/gen_docs.py",
+    "gen:check": "cd .. && uv run python scripts/gen_docs.py --check"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

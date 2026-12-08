@@ -1,0 +1,51 @@
+[project]
+name = "qstudio-exec"
+version = "0.9.0b1"
+license = "LicenseRef-Proprietary"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "qstudio-config",
+  "qstudio-nodes",
+  "qstudio-physics",
+  "qstudio-compile",
+  "qstudio-build",
+  "qstudio-verify",
+  "qiskit-aer==0.18.0",
+  "menos[qiskit]==1.2.0",
+  "pyarrow==26.0.0",
+  "scipy==1.18.1",
+  "pennylane==0.45.1",
+  "pennylane-lightning==0.45.0",
+  "qiskit-ibm-runtime==0.50.0",
+  "opentelemetry-api==1.45.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qstudio_exec"]
+
+[tool.uv.sources]
+qstudio-config = { workspace = true }
+qstudio-verify = { workspace = true }
+qstudio-nodes = { workspace = true }
+qstudio-physics = { workspace = true }
+qstudio-compile = { workspace = true }
+qstudio-build = { workspace = true }
+
+[tool.hatch.build.targets.wheel.force-include]
+"qstudio_gomp_preload.py" = "qstudio_gomp_preload.py"
+"qstudio_gomp_preload.pth" = "qstudio_gomp_preload.pth"
+
+[project.entry-points."qstudio.backends"]
+menos = "qstudio_exec.menos_backend:MenosBackend"
+aer_statevector = "qstudio_exec.aer:AerStatevector"
+aer_shots = "qstudio_exec.aer:AerShots"
+aer_noisy = "qstudio_exec.aer:AerNoisy"
+aer_calibrated = "qstudio_exec.aer:AerCalibrated"
+pennylane_default = "qstudio_exec.pennylane_backend:PennyLaneDefault"
+pennylane_lightning = "qstudio_exec.pennylane_backend:PennyLaneLightning"
+ibm_runtime = "qstudio_exec.ibm:IBMRuntime"
+braket = "qstudio_exec.braket:BraketStub"

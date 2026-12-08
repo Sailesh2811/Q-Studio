@@ -1,0 +1,19 @@
+schema: qstudio-graph/v0.2
+name: Deutsch–Jozsa
+description: Decides with one oracle query whether a 3-bit function is constant or balanced. A balanced
+  function never reads all zeros.
+nodes:
+  dj:
+    type: deutsch_jozsa
+    params:
+      function: balanced
+      n: 3
+  m:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - dj.out -> m.in
+layout:
+  dj: [0, 60]
+  m: [300, 60]

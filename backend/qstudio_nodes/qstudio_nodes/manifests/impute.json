@@ -1,0 +1,100 @@
+{
+  "id": "impute",
+  "label": "Impute missing values",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "Fill missing values with the training split's mean, median or most frequent value (or a constant), or drop rows that have any. Fitted on the training split only, then applied to all three.",
+  "inputs": [
+    {
+      "name": "data",
+      "kind": "Table"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "data",
+      "kind": "Table"
+    },
+    {
+      "name": "stats",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "strategy": {
+        "enum": [
+          "mean",
+          "median",
+          "most_frequent",
+          "constant",
+          "drop"
+        ],
+        "default": "mean"
+      },
+      "value": {
+        "description": "The fill value for strategy constant.",
+        "default": 0
+      },
+      "columns": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": []
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.preprocess:Impute"
+  },
+  "version": "0.1.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "data",
+        "dtype": "table",
+        "shape": null,
+        "unit": null,
+        "format": "ref"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "data",
+        "dtype": "table",
+        "shape": null,
+        "unit": null,
+        "format": "ref"
+      },
+      {
+        "name": "stats",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "resources": {
+      "cpu": 1,
+      "gpu": 0,
+      "memory_mb": 2048
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "tags": [
+      "classical",
+      "data",
+      "preprocessing"
+    ],
+    "docs": "/guide/datasets#impute"
+  }
+}

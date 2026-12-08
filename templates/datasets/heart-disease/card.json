@@ -1,0 +1,111 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "heart-disease",
+  "title": "Heart Disease (Cleveland)",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "medicine",
+  "label": "num",
+  "summary": "The processed Cleveland subset of the Heart Disease database: 303 patients, 13 clinical attributes and the diagnosis of angiographic disease (num: 0 none, 1 to 4 increasing).",
+  "intended_use": "Binary (num > 0) or multi-class classification teaching examples; small enough for a quantum kernel on a few PCA components.",
+  "limitations": "303 rows; 'ca' and 'thal' have missing values (6 rows, blank here); categorical codes (cp, restecg, slope, thal) are integers and should be one-hot encoded. Not for clinical use.",
+  "biases": "One hospital (Cleveland Clinic Foundation), 1980s patients referred for angiography, mostly male.",
+  "provenance": "Janosi, Steinbrunn, Pfisterer and Detrano (1989), via the UCI Machine Learning Repository (dataset 45): processed.cleveland.data from heart+disease.zip, '?' written as blank, with the 14 attribute names of heart-disease.names. De-identified by the donors (names and social security numbers removed).",
+  "source_url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+  "doi": "10.24432/C52P4X",
+  "authors": [
+    "Andras Janosi",
+    "William Steinbrunn",
+    "Matthias Pfisterer",
+    "Robert Detrano"
+  ],
+  "license_spdx": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "citation_bibtex": "@misc{heart_disease_45,\n  author       = {Janosi, Andras and Steinbrunn, William and Pfisterer, Matthias and Detrano, Robert},\n  title        = {{Heart Disease}},\n  year         = {1989},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C52P4X}\n}",
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "c1a68b0099f13630967e05a357aa7f856bf0b784124f9ae4a01612d5378617a9",
+      "bytes": 18532
+    }
+  ],
+  "sha256": "c1a68b0099f13630967e05a357aa7f856bf0b784124f9ae4a01612d5378617a9",
+  "schema": {
+    "rows": 303,
+    "columns": [
+      {
+        "name": "age",
+        "type": "double"
+      },
+      {
+        "name": "sex",
+        "type": "double"
+      },
+      {
+        "name": "cp",
+        "type": "double"
+      },
+      {
+        "name": "trestbps",
+        "type": "double"
+      },
+      {
+        "name": "chol",
+        "type": "double"
+      },
+      {
+        "name": "fbs",
+        "type": "double"
+      },
+      {
+        "name": "restecg",
+        "type": "double"
+      },
+      {
+        "name": "thalach",
+        "type": "double"
+      },
+      {
+        "name": "exang",
+        "type": "double"
+      },
+      {
+        "name": "oldpeak",
+        "type": "double"
+      },
+      {
+        "name": "slope",
+        "type": "double"
+      },
+      {
+        "name": "ca",
+        "type": "double"
+      },
+      {
+        "name": "thal",
+        "type": "double"
+      },
+      {
+        "name": "num",
+        "type": "int64"
+      }
+    ]
+  },
+  "qubits": 13,
+  "source_files": [
+    {
+      "url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+      "sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+      "bytes": 128894
+    }
+  ]
+}

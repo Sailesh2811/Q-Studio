@@ -1,0 +1,11 @@
+{
+  "name": "@qaulium/ext-sdk",
+  "version": "0.9.0-beta.1",
+  "description": "The Qaulium Extension SDK for an extension's user interface: the shared data model (QTD, QEG) and the message channel to Qaulium Studio.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

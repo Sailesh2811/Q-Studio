@@ -1,0 +1,63 @@
+{
+  "id": "iqft",
+  "label": "Inverse QFT",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "Inverse quantum Fourier transform. Wire it on qubits or use its Unitary in a slot.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Register width",
+        "default": 3
+      },
+      "swaps": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.fourier:IQFT"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#iqft",
+    "tags": [
+      "subroutine",
+      "operator"
+    ]
+  }
+}

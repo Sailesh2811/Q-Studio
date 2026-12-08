@@ -1,0 +1,192 @@
+{
+  "id": "dataset",
+  "label": "Dataset",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "input",
+  "description": "A pinned version of a dataset from your workspace, split into train / validation / test (seeded, optionally stratified). Its Table passes by reference: the rows stay in storage, and the same graph always sees the same rows.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "data",
+      "kind": "Table"
+    },
+    {
+      "name": "info",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "dataset_id": {
+        "type": "string",
+        "default": "",
+        "description": "The dataset (pick it in the inspector, or drop a file on the canvas)."
+      },
+      "sample": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "enum": [
+              "iris",
+              "breast_cancer",
+              "wine",
+              "penguins",
+              "diabetes"
+            ]
+          }
+        ],
+        "default": null,
+        "description": "Instead of an uploaded dataset: a sample that ships with the product (Iris, Breast Cancer Wisconsin, Wine and Diabetes from scikit-learn; Palmer Penguins from the curated catalog), imported into the workspace on first use."
+      },
+      "version": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "const": "latest"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "A version number, or \"latest\" (resolved to a concrete version and checksum each time the graph is built)."
+      },
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [],
+        "description": "Feature columns; empty = every column except the label."
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "The label column (classification or regression target); none for unlabelled data."
+      },
+      "split": {
+        "type": "object",
+        "default": {
+          "train": 0.7,
+          "val": 0.15,
+          "test": 0.15,
+          "stratify": true,
+          "seed": 0
+        },
+        "properties": {
+          "train": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "val": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "test": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "stratify": {
+            "type": "boolean"
+          },
+          "seed": {
+            "type": "integer"
+          }
+        },
+        "description": "Ratios add up to 1. Stratified keeps each class's share in every split. The seed fixes which rows go where."
+      },
+      "shuffle_seed": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "default": 0,
+        "description": "Row order inside each split (null keeps the file's order)."
+      },
+      "subsample": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "rows": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "fraction": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "seed": {
+                "type": "integer"
+              }
+            }
+          }
+        ],
+        "default": null,
+        "description": "Use a seeded random subset: {rows: N} or {fraction: f}."
+      },
+      "resolved": {
+        "type": "object",
+        "description": "Set by the server when the graph is built: the concrete version, its checksums and column schema."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.preprocess:Dataset"
+  },
+  "version": "0.1.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "data",
+        "dtype": "table",
+        "shape": null,
+        "unit": null,
+        "format": "ref"
+      },
+      {
+        "name": "info",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "resources": {
+      "cpu": 1,
+      "gpu": 0,
+      "memory_mb": 2048
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "tags": [
+      "classical",
+      "data"
+    ],
+    "docs": "/guide/datasets#the-dataset-node"
+  }
+}

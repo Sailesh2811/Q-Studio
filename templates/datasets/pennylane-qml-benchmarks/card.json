@@ -1,0 +1,29 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "pennylane-qml-benchmarks",
+  "version": "source",
+  "title": "PennyLane QML benchmark datasets",
+  "publisher": "PennyLane (Xanadu)",
+  "task": "classification",
+  "domain": "machine-learning",
+  "summary": "Synthetic classification benchmarks from 'Better than classical?' (hidden manifold, linearly separable, two curves, hyperplanes, bars and stripes, ...), and Ising data for generative QML.",
+  "intended_use": "Benchmarking quantum classifiers against classical baselines, with qml.data.load.",
+  "limitations": "Not hosted here (PLAN §10 Q11): CC BY-SA 4.0 is share-alike, so no copy enters this repository; import from PennyLane (qml.data) under its terms. The licence is stated only in the pages' machine-readable metadata. The MNIST-derived sets (downscaled-mnist, binarized-mnist) inherit MNIST's inconsistent licence.",
+  "provenance": "pennylane.ai/datasets (qml-benchmarks collection).",
+  "source_url": "https://pennylane.ai/datasets/collection/qml-benchmarks",
+  "authors": [
+    "Joseph Bowles",
+    "Shahnawaz Ahmed",
+    "Maria Schuld"
+  ],
+  "license_spdx": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license_checked": {
+    "url": "https://pennylane.ai/datasets/sitemap-0.xml",
+    "date": "2026-11-03",
+    "statement": "Each dataset page's schema.org JSON-LD: \"license\":\"http://creativecommons.org/licenses/by-sa/4.0/\" (publisher PennyLane). No visible licence text on the pages."
+  },
+  "size_note": "One HDF5 file per dataset and size.",
+  "citation_bibtex": "@misc{bowles2024better,\n  author        = {Bowles, Joseph and Ahmed, Shahnawaz and Schuld, Maria},\n  title         = {Better than classical? The subtle art of benchmarking quantum machine learning models},\n  year          = {2024},\n  eprint        = {2403.07059},\n  archivePrefix = {arXiv}\n}"
+}

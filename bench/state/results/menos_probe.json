@@ -1,0 +1,75 @@
+{
+ "when": "2026-10-23T00:34:12+0530",
+ "menos": "1.2.0",
+ "qiskit": "2.5.2",
+ "machine": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+ "rows": [
+  {
+   "case": "GHZ-50 counts",
+   "ok": true,
+   "wall_s": 0.5674,
+   "execute_s": 0.000289166,
+   "strategy": "direct_mps",
+   "candidates": [
+    "candidate 0strategy=direct_dense feasible=false winner=false reason=\"direct dense simulation requires 18014398509481984 bytes, budget is 7752503296 bytes\"",
+    "candidate 1strategy=direct_stabilizer feasible=true winner=false peak_bytes=808 work_units=7600",
+    "candidate 2strategy=direct_mps feasible=true winner=true peak_bytes=6272 work_units=850"
+   ],
+   "replans": []
+  },
+  {
+   "case": "brickwork-60 depth 9 counts (low entanglement)",
+   "ok": true,
+   "wall_s": 0.0202,
+   "execute_s": 0.004052879,
+   "strategy": "direct_mps",
+   "candidates": [
+    "candidate 0strategy=direct_dense feasible=false winner=false reason=\"checked_add: 17293822569102704640 + 2305843009213693952 overflows uint64_t\"",
+    "candidate 1strategy=direct_stabilizer feasible=false winner=false reason=\"operation 0 (ry) is not a Clifford gate\"",
+    "candidate 2strategy=direct_mps feasible=true winner=true peak_bytes=29312 work_units=15292 est_seconds=1.94218e-05"
+   ],
+   "replans": []
+  },
+  {
+   "case": "GHZ-40 statevector (expected infeasible)",
+   "ok": false,
+   "error": "ResourceExceededError",
+   "reason": "plan_job: no feasible candidate -- direct dense simulation requires 17592186044416 bytes, budget is 7752503296 bytes; the stabilizer engine does not track global phase -- only the dense engine can produce a statevector; the MPS engine cannot produce a statevector -- reconstructing the full state defeats the reason to use it"
+  },
+  {
+   "case": "MENOSBackend Bell counts",
+   "ok": true,
+   "wall_s": 0.0007,
+   "counts": {
+    "00": 507,
+    "11": 493
+   }
+  },
+  {
+   "case": "MENOSSampler (SamplerV2) Bell",
+   "ok": true,
+   "counts": {
+    "00": 248,
+    "11": 252
+   },
+   "note": "present in 1.2.0 although the docs' Limitations page says there is no SamplerV2"
+  },
+  {
+   "case": "MENOSEstimator <ZZ> on Bell",
+   "ok": true,
+   "value": 1.0
+  },
+  {
+   "case": "MENOSEstimator with parameter values",
+   "ok": false,
+   "error": "UnsupportedFeatureError",
+   "reason": "MENOSEstimator does not currently support parameterized circuits (1 unbound parameter(s)); bind all parameters first (QuantumCircuit.assign_parameters)."
+  },
+  {
+   "case": "mid-circuit measure + reset",
+   "ok": false,
+   "error": "UnsupportedFeatureError",
+   "reason": "operation 2 (reset): not a MENOS-supported named gate and has no matrix representation; unsupported. Try transpile(qc, backend) first."
+  }
+ ]
+}

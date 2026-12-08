@@ -1,0 +1,28 @@
+schema: qstudio-graph/v0.2
+name: Integer comparator
+description: 'Compares x = 5 with 3: the target flips because 5 >= 3.'
+nodes:
+  x:
+    type: state_prep
+    params:
+      mode: basis
+      n: 3
+      state: '101'
+  cmp:
+    type: integer_comparator
+    params:
+      geq: true
+      n: 3
+      value: 3
+  m:
+    type: measure
+    params: {}
+edges:
+  compose:
+  - x.out -> cmp.x
+  measure:
+  - cmp.target_out -> m.in
+layout:
+  x: [0, 60]
+  cmp: [290, 60]
+  m: [580, 60]

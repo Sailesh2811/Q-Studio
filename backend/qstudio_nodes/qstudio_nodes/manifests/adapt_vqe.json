@@ -1,0 +1,136 @@
+{
+  "id": "adapt_vqe",
+  "label": "ADAPT-VQE",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "Grows a VQE ansatz one operator at a time: each round adds the pool operator with the largest energy gradient and re-optimises all parameters.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "energy",
+      "kind": "Expectation"
+    },
+    {
+      "name": "params",
+      "kind": "Params"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "hamiltonian"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 3,
+        "description": "Qubits"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Terms [coefficient, Pauli label]; label character n-1-q acts on qubit q (Qiskit order).",
+        "default": [
+          [
+            -1.0,
+            "ZZI"
+          ],
+          [
+            -1.0,
+            "IZZ"
+          ],
+          [
+            -1.0,
+            "XII"
+          ],
+          [
+            -1.0,
+            "IXI"
+          ],
+          [
+            -1.0,
+            "IIX"
+          ]
+        ]
+      },
+      "reference": {
+        "type": "string",
+        "pattern": "^[01]+$",
+        "default": "000",
+        "description": "Reference basis state"
+      },
+      "pool": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[IXYZ]+$"
+        },
+        "description": "Pauli generators (default: every Y and every two-qubit string with one Y)"
+      },
+      "gradient_tolerance": {
+        "type": "number",
+        "default": 0.001,
+        "description": "Stop when every pool gradient is below this"
+      },
+      "max_operators": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 60,
+        "default": 12,
+        "description": "Most operators to add"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:AdaptVQE"
+  },
+  "version": "0.1.0",
+  "engine": "hybrid",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/adapt_vqe",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "variational",
+      "chemistry"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "H. R. Grimsley, S. E. Economou, E. Barnes, N. J. Mayhall, An adaptive variational algorithm for exact molecular simulations on a quantum computer, Nat. Commun. 10, 3007 (2019)",
+        "doi": "10.1038/s41467-019-10988-2",
+        "arxiv": "1812.11173",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "numpy.linalg.eigvalsh",
+    "check": "adapt_vqe.exact_with_fewer_parameters",
+    "tolerance": "on a 3-qubit transverse-field Ising chain and a 3-qubit XXZ chain with fields, the energy is within 1e-6 of numpy's ground energy with fewer parameters (6 and 3) than the smallest RealAmplitudes VQE that gets within 1e-4 (9 in both; reps 1-5, best of two starts)",
+    "limits": "Each round measures the gradient of every pool operator (2 energy evaluations each), so the measurement cost grows with the pool. The qubit pool used here is a generic one, not a fermionic (chemistry) pool; ADAPT can stall in a symmetry sector the pool cannot leave: the reference must lie in the ground state's symmetry sector (for the XXZ chain |000> is itself an eigenvector, every gradient vanishes and ADAPT stops at once).",
+    "docs": "/components/adapt_vqe"
+  }
+}

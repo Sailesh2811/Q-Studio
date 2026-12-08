@@ -1,0 +1,108 @@
+{
+  "id": "durr_hoyer_minimum",
+  "label": "Dürr–Høyer minimum",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "Finds the index of the smallest table entry with O(sqrt(N)) oracle calls: Grover searches for anything below the current best, with exponentially growing iteration counts.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "minimum",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "values"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 3,
+        "description": "Index qubits (N = 2^n entries)"
+      },
+      "values": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "default": [
+          5.0,
+          3.0,
+          7.0,
+          1.0,
+          6.0,
+          4.0,
+          8.0,
+          2.0
+        ],
+        "description": "f(0), ..., f(N - 1)"
+      },
+      "max_queries": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000,
+        "default": 0,
+        "description": "Oracle-call budget (0 = 22.5 sqrt(N) + 1.4 log2(N)^2, the paper's)"
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "default": 0,
+        "description": "Seed of the random threshold and iteration counts"
+      },
+      "shots_per_circuit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000,
+        "default": 256,
+        "description": "Shots of each distinct Grover circuit; every round draws one of them"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:DurrHoyerMinimum"
+  },
+  "version": "0.1.0",
+  "engine": "hybrid",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/durr_hoyer_minimum",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "algorithm",
+      "search",
+      "optimisation"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "C. Dürr, P. Høyer, A Quantum Algorithm for Finding the Minimum (1996, preprint)",
+        "arxiv": "quant-ph/9607014",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. Boyer, G. Brassard, P. Høyer, A. Tapp, Tight bounds on quantum searching, Fortschr. Phys. 46, 493–506 (1998)",
+        "arxiv": "quant-ph/9605034",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "min() over the table",
+    "check": "durr_hoyer.finds_minimum",
+    "tolerance": "over 20 seeded runs each on random 3- and 4-qubit tables, the success rate at the paper budget 22.5 sqrt(N) + 1.4 log2(N)^2 is >= 1/2 (the theorem) and the success curve against the query budget reaches >= 0.95 at three times that budget",
+    "limits": "The oracle that marks 'below the threshold' is built from the whole table here, so this shows the query count, not a speed-up. Each distinct circuit runs once with 256 shots and every round draws one of those outcomes (a simulator with a fixed seed repeats a 1-shot result); a new threshold means a new circuit.",
+    "docs": "/components/durr_hoyer_minimum"
+  }
+}

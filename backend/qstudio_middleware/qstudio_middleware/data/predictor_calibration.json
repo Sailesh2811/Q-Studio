@@ -1,0 +1,129 @@
+{
+ "device": "fake_brisbane (2025-02-26T14:33:06-05:00, snapshot shipped with the SDK, not live)",
+ "profile_hash": "1111850d148e639abc2ed3e008fdf6f8c9b4fc72747ccc1539a1b5be7702dab6",
+ "measured": "2026-11-04",
+ "n": 13,
+ "residual_q05": 0.016982,
+ "residual_q95": 0.30371,
+ "residual_mean": 0.09223,
+ "residual_mae": 0.092686,
+ "rows": [
+  {
+   "circuit": "ghz-2",
+   "p_hat": 0.934115,
+   "exact": 0.931154,
+   "residual": -0.002961,
+   "hellinger": 0.935271,
+   "two_qubit": 1,
+   "depth": 8
+  },
+  {
+   "circuit": "ghz-3",
+   "p_hat": 0.895213,
+   "exact": 0.912196,
+   "residual": 0.016982,
+   "hellinger": 0.917737,
+   "two_qubit": 2,
+   "depth": 11
+  },
+  {
+   "circuit": "ghz-4",
+   "p_hat": 0.826282,
+   "exact": 0.866559,
+   "residual": 0.040277,
+   "hellinger": 0.87571,
+   "two_qubit": 3,
+   "depth": 14
+  },
+  {
+   "circuit": "ghz-5",
+   "p_hat": 0.742039,
+   "exact": 0.816672,
+   "residual": 0.074633,
+   "hellinger": 0.830408,
+   "two_qubit": 4,
+   "depth": 17
+  },
+  {
+   "circuit": "ghz-6",
+   "p_hat": 0.567181,
+   "exact": 0.660151,
+   "residual": 0.092971,
+   "hellinger": 0.672616,
+   "two_qubit": 5,
+   "depth": 18
+  },
+  {
+   "circuit": "qft-3",
+   "p_hat": 0.824951,
+   "exact": 0.876027,
+   "residual": 0.051076,
+   "hellinger": 0.999968,
+   "two_qubit": 12,
+   "depth": 53
+  },
+  {
+   "circuit": "qft-4",
+   "p_hat": 0.476803,
+   "exact": 0.780512,
+   "residual": 0.30371,
+   "hellinger": 0.999935,
+   "two_qubit": 27,
+   "depth": 83
+  },
+  {
+   "circuit": "qft-5",
+   "p_hat": 0.386363,
+   "exact": 0.74565,
+   "residual": 0.359287,
+   "hellinger": 0.999747,
+   "two_qubit": 38,
+   "depth": 109
+  },
+  {
+   "circuit": "layered-3x3",
+   "p_hat": 0.822404,
+   "exact": 0.880873,
+   "residual": 0.058469,
+   "hellinger": 0.977384,
+   "two_qubit": 6,
+   "depth": 28
+  },
+  {
+   "circuit": "layered-4x3",
+   "p_hat": 0.758426,
+   "exact": 0.813607,
+   "residual": 0.055181,
+   "hellinger": 0.943152,
+   "two_qubit": 9,
+   "depth": 28
+  },
+  {
+   "circuit": "layered-4x6",
+   "p_hat": 0.635332,
+   "exact": 0.706597,
+   "residual": 0.071265,
+   "hellinger": 0.940664,
+   "two_qubit": 18,
+   "depth": 52
+  },
+  {
+   "circuit": "layered-5x4",
+   "p_hat": 0.612176,
+   "exact": 0.662526,
+   "residual": 0.05035,
+   "hellinger": 0.900811,
+   "two_qubit": 16,
+   "depth": 36
+  },
+  {
+   "circuit": "layered-6x3",
+   "p_hat": 0.538366,
+   "exact": 0.56612,
+   "residual": 0.027753,
+   "hellinger": 0.877462,
+   "two_qubit": 15,
+   "depth": 28
+  }
+ ]
+}

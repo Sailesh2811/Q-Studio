@@ -1,0 +1,3 @@
+qstudio_build_native/
+build/
+*.egg-info/

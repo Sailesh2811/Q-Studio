@@ -1,0 +1,17 @@
+schema: qstudio-graph/v0.2
+name: VQD excited states
+description: The ground and first excited energies of ZZ + 0.5 X1 + 0.5 X0 by variational quantum deflation.
+nodes:
+  vqd:
+    type: vqd
+    params:
+      hamiltonian:
+      - [1.0, ZZ]
+      - [0.5, XI]
+      - [0.5, IX]
+      k: 2
+      max_iters: 150
+      n: 2
+      reps: 2
+layout:
+  vqd: [0, 60]

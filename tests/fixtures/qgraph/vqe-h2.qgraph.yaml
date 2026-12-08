@@ -1,0 +1,18 @@
+schema: qstudio-graph/v0.2
+name: VQE · H₂ molecule
+description: Ground-state energy of H₂ (bond 0.735 Å, STO-3G, parity mapping with two-qubit reduction;
+  nuclear repulsion excluded). The exact electronic energy is −1.857275 Ha.
+nodes:
+  vqe:
+    type: vqe
+    params:
+      hamiltonian:
+      - [-1.052373245772859, II]
+      - [0.39793742484318045, IZ]
+      - [-0.39793742484318045, ZI]
+      - [-0.01128010425623538, ZZ]
+      - [0.18093119978423156, XX]
+      max_iters: 200
+      n: 2
+layout:
+  vqe: [0, 60]

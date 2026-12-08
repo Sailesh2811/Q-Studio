@@ -1,0 +1,44 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Swap test",
+  "description": "Estimates the overlap of two one-qubit states from a single ancilla.",
+  "id": "swap-test",
+  "version": "1.0.0",
+  "demonstrates": "The overlap of two states from one ancilla.",
+  "tags": ["utility", "phase-2.2"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Swap test",
+    "nodes": [
+      {
+        "id": "st",
+        "type": "swap_test",
+        "params": {
+          "k": 1,
+          "a": [
+            [
+              0.4,
+              0.0
+            ]
+          ],
+          "b": [
+            [
+              1.3,
+              0.5
+            ]
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "st": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

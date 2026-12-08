@@ -1,0 +1,33 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "Composite in a composite in Grover's diffuser slot",
+  "library": {
+    "inner_diffuser": {
+      "nodes": [
+        {"id": "blk", "type": "circuit_block", "params": {"num_qubits": 2, "ops": [
+          {"op": "h", "q": [0]}, {"op": "h", "q": [1]},
+          {"op": "x", "q": [0]}, {"op": "x", "q": [1]},
+          {"op": "cz", "q": [0, 1]},
+          {"op": "x", "q": [0]}, {"op": "x", "q": [1]},
+          {"op": "h", "q": [0]}, {"op": "h", "q": [1]}
+        ]}}
+      ],
+      "edges": [],
+      "outputs": [{"name": "unitary", "kind": "Unitary", "arity": 2, "from": ["blk", "unitary"]}]
+    },
+    "outer_diffuser": {
+      "nodes": [{"id": "core", "type": "composite", "params": {"ref": "inner_diffuser"}}],
+      "edges": [],
+      "outputs": [{"name": "unitary", "kind": "Unitary", "arity": 2, "from": ["core", "unitary"]}]
+    }
+  },
+  "nodes": [
+    {"id": "diff", "type": "composite", "params": {"ref": "outer_diffuser"}},
+    {"id": "search", "type": "grover", "params": {"n": 2, "marked": ["10"]}},
+    {"id": "m", "type": "measure"}
+  ],
+  "edges": [
+    {"source": "diff", "sourcePort": "unitary", "target": "search", "targetPort": "diffuser"},
+    {"source": "search", "sourcePort": "out", "target": "m", "targetPort": "in"}
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "banknote-authentication",
+  "title": "Banknote Authentication",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "security",
+  "label": "class",
+  "summary": "Four wavelet-transform features of 1372 images of genuine and forged banknotes.",
+  "intended_use": "A small, 4-feature binary classification task that fits 4 qubits directly.",
+  "limitations": "Only four derived features; how forgeries were made is not described in the data.",
+  "biases": "Banknote-like specimens imaged with one industrial camera setup.",
+  "provenance": "Volker Lohweg, via the UCI Machine Learning Repository (dataset 267, data_banknote_authentication.txt), unchanged; the class is 0 or 1 as published (genuine vs forged).",
+  "source_url": "https://archive.ics.uci.edu/dataset/267/banknote+authentication",
+  "license_spdx": "CC-BY-4.0",
+  "citation_bibtex": "@misc{banknote_authentication_267,\n  author       = {Lohweg, Volker},\n  title        = {{Banknote Authentication}},\n  year         = {2012},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C55P57}\n}",
+  "sha256": "a4e6eb57f00dc0c5696badf6553001e8871644b5b98ab1b2869054af1d255125",
+  "authors": [
+    "Volker Lohweg"
+  ],
+  "doi": "10.24432/C55P57",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/267/banknote+authentication",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "a4e6eb57f00dc0c5696badf6553001e8871644b5b98ab1b2869054af1d255125",
+      "bytes": 45071
+    }
+  ],
+  "schema": {
+    "rows": 1372,
+    "columns": [
+      {
+        "name": "variance",
+        "type": "double"
+      },
+      {
+        "name": "skewness",
+        "type": "double"
+      },
+      {
+        "name": "curtosis",
+        "type": "double"
+      },
+      {
+        "name": "entropy",
+        "type": "double"
+      },
+      {
+        "name": "class",
+        "type": "int64"
+      }
+    ]
+  },
+  "qubits": 4
+}

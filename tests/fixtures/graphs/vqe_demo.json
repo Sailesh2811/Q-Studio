@@ -1,0 +1,29 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "vqe_demo",
+  "nodes": [
+    {
+      "id": "vqe",
+      "type": "vqe",
+      "params": {
+        "n": 2,
+        "hamiltonian": [
+          [
+            1.0,
+            "ZZ"
+          ],
+          [
+            0.5,
+            "XI"
+          ],
+          [
+            0.5,
+            "IX"
+          ]
+        ],
+        "max_iters": 200
+      }
+    }
+  ],
+  "edges": []
+}

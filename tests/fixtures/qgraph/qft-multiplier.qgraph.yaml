@@ -1,0 +1,35 @@
+schema: qstudio-graph/v0.2
+name: QFT multiplier
+description: 'Multiplies a = 3 by b = 2 into a fresh 4-bit register: 6.'
+nodes:
+  a:
+    type: state_prep
+    params:
+      mode: basis
+      n: 2
+      state: '11'
+  b:
+    type: state_prep
+    params:
+      mode: basis
+      n: 2
+      state: '10'
+  mul:
+    type: qft_multiplier
+    params:
+      m: 4
+      n: 2
+  m:
+    type: measure
+    params: {}
+edges:
+  compose:
+  - a.out -> mul.a
+  - b.out -> mul.b
+  measure:
+  - mul.r_out -> m.in
+layout:
+  a: [0, 60]
+  b: [290, 60]
+  mul: [580, 60]
+  m: [870, 60]

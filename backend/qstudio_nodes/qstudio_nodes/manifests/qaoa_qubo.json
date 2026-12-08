@@ -1,0 +1,129 @@
+{
+  "id": "qaoa_qubo",
+  "label": "QAOA QUBO",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "engine": "hybrid",
+  "category": "compute",
+  "description": "QAOA on a QUBO's Ising form, with linear Z terms (rz) as well as couplings (rzz). Mixer x: the penalised QUBO from |+>^n. Mixer xy: the ring XY mixer from a weight-k state (Dicke or basis), which keeps exactly k sites. Optimises p layers in the variational loop, then samples; reports the feasible fraction and the best sampled k-site placement.",
+  "inputs": [
+    {
+      "name": "qubo",
+      "kind": "Values",
+      "label": "qubo"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "kind": "Values"
+    },
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "energy",
+      "kind": "Expectation"
+    },
+    {
+      "name": "params",
+      "kind": "Params"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "p": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 2
+      },
+      "mixer": {
+        "enum": [
+          "x",
+          "xy"
+        ],
+        "default": "x",
+        "description": "x: rx mixer on the penalised QUBO. xy: ring XY mixer (rxx·ryy, decomposed into rzz with basis changes) on the objective alone, keeping k sites."
+      },
+      "init": {
+        "enum": [
+          "plus",
+          "dicke",
+          "basis"
+        ],
+        "description": "Initial state: plus (x mixer, default), dicke (xy default: exact preparation of the uniform weight-k state) or basis (xy: sites 0..k-1)."
+      },
+      "shots": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 4096
+      },
+      "optimizer": {
+        "enum": [
+          "cobyla",
+          "lbfgsb",
+          "spsa",
+          "adam"
+        ],
+        "default": "cobyla",
+        "description": "COBYLA and L-BFGS-B (SciPy), SPSA, or Adam. SPSA and Adam resume exactly from a checkpoint; COBYLA and L-BFGS-B restart from the best parameters so far."
+      },
+      "max_iters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 100,
+        "description": "Bound on optimizer iterations (the loop's stage bound)."
+      },
+      "tol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1e-06,
+        "description": "Convergence tolerance (step size for COBYLA, function and gradient for L-BFGS-B, gradient norm for Adam)."
+      },
+      "time_cap_s": {
+        "type": "number",
+        "minimum": 0.1,
+        "description": "Optional: stop the loop after this many seconds (the best parameters so far are kept)."
+      },
+      "battery_cap": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Optional: stop the loop once it has drained about this many batteries (estimated live from simulator time; the ledger records the exact drain)."
+      },
+      "gradient": {
+        "enum": [
+          "finite_difference",
+          "parameter_shift"
+        ],
+        "default": "finite_difference",
+        "description": "Gradient for L-BFGS-B and Adam. Parameter shift is exact only when each parameter enters one rx/ry/rz/p rotation with coefficient 1."
+      },
+      "learning_rate": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 0.1,
+        "description": "Adam's step size."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.hybrid:QAOAQubo"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#qaoa-qubo",
+    "tags": [
+      "algorithm",
+      "compute",
+      "hybrid",
+      "optimisation"
+    ]
+  }
+}

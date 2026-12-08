@@ -1,0 +1,37 @@
+schema: qstudio-graph/v0.2
+name: VQC → Grover Bridge
+description: A VQC is trained (bounded loop); its classifier becomes Grover's oracle and the positives
+  are amplified.
+nodes:
+  vqc:
+    type: vqc
+    params:
+      dataset:
+        bits: [0, 1]
+        rule: all_ones
+      max_iters: 150
+      n: 4
+  c2o:
+    type: classifier_to_oracle
+    params:
+      n: 4
+  search:
+    type: grover
+    params:
+      n: 4
+  m:
+    type: measure
+    params: {}
+edges:
+  dataflow:
+  - vqc.weights -> c2o.weights
+  - c2o.num_solutions -> search.num_solutions
+  invoke:
+  - c2o.oracle -> search.oracle
+  measure:
+  - search.out -> m.in
+layout:
+  vqc: [0, 40]
+  c2o: [290, 40]
+  search: [580, 40]
+  m: [870, 60]

@@ -1,0 +1,51 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Grover Search",
+  "description": "Grover's algorithm with a built-in phase oracle, measured on the simulator.",
+  "id": "grover-search",
+  "version": "1.0.0",
+  "demonstrates": "Amplitude amplification with a built-in phase oracle: the marked item comes out on top.",
+  "tags": ["grover", "search", "oracle"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Grover Search",
+    "nodes": [
+      {
+        "id": "search",
+        "type": "grover",
+        "params": {
+          "n": 3,
+          "marked": ["101"]
+        }
+      },
+      {
+        "id": "readout",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "search.out->readout.in",
+        "source": "search",
+        "sourcePort": "out",
+        "target": "readout",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "search": {
+      "x": 0,
+      "y": 60
+    },
+    "readout": {
+      "x": 290,
+      "y": 80
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "VQD excited states",
+  "description": "The ground and first excited energies of ZZ + 0.5 X1 + 0.5 X0 by variational quantum deflation.",
+  "id": "vqd-excited-states",
+  "version": "1.0.0",
+  "demonstrates": "Excited-state energies by variational quantum deflation.",
+  "tags": ["vqe", "excited-states", "phase-2.2"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "VQD excited states",
+    "nodes": [
+      {
+        "id": "vqd",
+        "type": "vqd",
+        "params": {
+          "n": 2,
+          "hamiltonian": [
+            [
+              1.0,
+              "ZZ"
+            ],
+            [
+              0.5,
+              "XI"
+            ],
+            [
+              0.5,
+              "IX"
+            ]
+          ],
+          "k": 2,
+          "reps": 2,
+          "max_iters": 150
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "vqd": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Graph state",
+  "description": "Prepares the stabilizer state of a 4-cycle; in the Z basis every outcome is equally likely.",
+  "id": "graph-state",
+  "version": "1.0.0",
+  "demonstrates": "A graph state from Hadamards and CZs.",
+  "tags": ["state", "benchmark", "phase-2.2"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Graph state",
+    "nodes": [
+      {
+        "id": "g",
+        "type": "graph_state",
+        "params": {
+          "n": 4,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "g.out->m.in",
+        "source": "g",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "g": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 300,
+      "y": 60
+    }
+  }
+}

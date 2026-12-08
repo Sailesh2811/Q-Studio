@@ -1,0 +1,39 @@
+# Deployed instances in production (Railway): select with QSTUDIO_INSTANCES_CONFIG=config/instances.production.yaml.
+# Same keys as config/instances.yaml; the driver is `railway` (docs/release/RAILWAY_DRIVER.md).
+# With QSTUDIO_ENV=production the API refuses `local-docker` (development-only, needs the Docker socket)
+# unless QSTUDIO_ALLOW_DOCKER_IN_PRODUCTION=1, and refuses to start with no driver at all.
+
+driver: railway               # railway | none (deployment off); QSTUDIO_INSTANCES_DRIVER overrides
+max_running_instances: 2      # replicas running at once, all orgs: the cost cap the owner set 2026-11-11 (~$40/month at most; Railway bills each replica)
+max_replicas: 2               # per instance (never above the cap)
+# The railway driver cannot sleep or wake instances (capability matrix in RAILWAY_DRIVER.md): an
+# instance idle this long (or whose batteries ran out) is STOPPED instead (status `stopped`, no replica
+# runs or bills); deploying a version or rolling back starts it again.
+sleep_after_minutes: 10
+wake_timeout_s: 60
+sync_timeout_s: 30            # POST /v1/run longer than this becomes an async job (202)
+rate_limit_per_minute: 120    # per API key
+network: qstudio-instances    # unused by the railway driver (Railway's private network is per environment)
+
+# Sizes: per-replica limits (serviceInstanceLimitsUpdate: vCPUs, memoryGB) and what a running replica drains.
+sizes:
+  small:
+    cpus: 0.5
+    memory_mb: 768
+    max_jobs: 2
+    batteries_per_hour: 0.5
+    simulation: {memory_budget_mb: 384, time_budget_s: 60}
+  medium:
+    cpus: 1.0
+    memory_mb: 1536
+    max_jobs: 4
+    batteries_per_hour: 1.0
+    simulation: {memory_budget_mb: 768, time_budget_s: 120}
+  large:
+    cpus: 2.0
+    memory_mb: 3072
+    max_jobs: 8
+    batteries_per_hour: 2.0
+    simulation: {memory_budget_mb: 1536, time_budget_s: 300}
+
+environments: [development, staging, production]

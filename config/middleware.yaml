@@ -1,0 +1,25 @@
+# The Studio Middleware's run policy (docs/middleware/PLAN.md §2.2). Project settings and run
+# options are layered on top; the merged policy is content-hashed and kept with each run.
+#
+# Modes: observe (record only, never blocks), warn (shown, never blocks), enforce (a failure blocks).
+# New stages start in observe. Promotion needs the criteria in PLAN.md §15 (C2) and approval.
+# The Phase 1.9 checks (validation, debug checks, the fidelity target, the cost gate) keep
+# blocking exactly as before, whatever the mode here: their blocks are their own.
+version: 1
+stages:
+  s0_spec: warn
+  s1_gates: warn
+  s2_load: observe
+  s3_compress: observe
+  s4_compile: observe
+  s5_suppress: observe
+  s6_bounds: observe
+  s7_execute: enforce
+  s8_post: observe
+  s9_provenance: observe
+thresholds:
+  fidelity_target: null
+  # A Device Profile field that changes by more than this (relative) between snapshots is flagged as drift.
+  drift_flag_rel: 0.25
+  # S2 recommends the shallowest Data loader whose state fidelity (measured on MENOS) reaches this.
+  loader_fidelity_min: 0.99

@@ -1,0 +1,53 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Option pricing by amplitude estimation",
+  "description": "Prices a European call (strike 95) on a discretised price distribution: amplitude estimation returns the expected payoff with a confidence interval.",
+  "id": "monte-carlo-option-pricing",
+  "version": "1.0.0",
+  "demonstrates": "Estimating an expectation value with quadratically fewer samples.",
+  "tags": ["estimation", "finance", "amplitude-estimation"],
+  "qubits": 9,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Option pricing by amplitude estimation",
+    "nodes": [
+      {
+        "id": "mc",
+        "type": "monte_carlo_estimation",
+        "params": {
+          "n": 3,
+          "probabilities": [
+            0.0078125,
+            0.0546875,
+            0.1640625,
+            0.2734375,
+            0.2734375,
+            0.1640625,
+            0.0546875,
+            0.0078125
+          ],
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0
+          ],
+          "t": 5
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "mc": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

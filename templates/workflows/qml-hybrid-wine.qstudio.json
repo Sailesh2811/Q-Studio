@@ -1,0 +1,190 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QML · Hybrid quantum-classical classifier on wine",
+  "description": "Real data: the Wine cultivars (scikit-learn's copy). Standardize, PCA to 3 features scaled to angles. Strongly entangling layers produce ⟨Z⟩ on each qubit, and a classical softmax head turns them into one of three cultivars; circuit and head train together with SPSA on mini-batches. A small MLP on the same split is the baseline.",
+  "id": "qml-hybrid-wine",
+  "version": "1.0.0",
+  "demonstrates": "A hybrid model: a parameterised circuit feeding a classical head, on three classes.",
+  "tags": ["qml", "hybrid", "classification", "dataset"],
+  "qubits": 3,
+  "backends": ["menos"],
+  "savedAt": "2026-10-24T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QML · Hybrid quantum-classical classifier on wine",
+    "nodes": [
+      {
+        "id": "d",
+        "type": "dataset",
+        "params": {
+          "sample": "wine",
+          "label": "cultivar",
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2,
+            "stratify": true,
+            "seed": 3
+          }
+        }
+      },
+      {
+        "id": "st",
+        "type": "standardize",
+        "params": {}
+      },
+      {
+        "id": "p",
+        "type": "pca",
+        "params": {
+          "n_components": 3
+        }
+      },
+      {
+        "id": "s",
+        "type": "minmax_angle",
+        "params": {}
+      },
+      {
+        "id": "ans",
+        "type": "strongly_entangling",
+        "params": {
+          "n": 3,
+          "layers": 2
+        }
+      },
+      {
+        "id": "h",
+        "type": "hybrid_head",
+        "params": {
+          "n": 3,
+          "max_iters": 80,
+          "optimizer": "spsa",
+          "batch_size": 32
+        }
+      },
+      {
+        "id": "b",
+        "type": "classical_baseline",
+        "params": {
+          "model": "mlp"
+        }
+      },
+      {
+        "id": "ev",
+        "type": "evaluate",
+        "params": {
+          "split": "test"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "d.data->st.data",
+        "source": "d",
+        "sourcePort": "data",
+        "target": "st",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "st.data->p.data",
+        "source": "st",
+        "sourcePort": "data",
+        "target": "p",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "p.data->s.data",
+        "source": "p",
+        "sourcePort": "data",
+        "target": "s",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->h.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "h",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "ans.unitary->h.ansatz",
+        "source": "ans",
+        "sourcePort": "unitary",
+        "target": "h",
+        "targetPort": "ansatz",
+        "kind": "invoke"
+      },
+      {
+        "id": "s.data->b.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "b",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->ev.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "ev",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "h.model->ev.model",
+        "source": "h",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "model",
+        "kind": "dataflow"
+      },
+      {
+        "id": "b.model->ev.baseline",
+        "source": "b",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "baseline",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "d": {
+      "x": 0,
+      "y": 80
+    },
+    "st": {
+      "x": 240,
+      "y": 80
+    },
+    "p": {
+      "x": 480,
+      "y": 80
+    },
+    "s": {
+      "x": 720,
+      "y": 80
+    },
+    "ans": {
+      "x": 720,
+      "y": -120
+    },
+    "h": {
+      "x": 980,
+      "y": 0
+    },
+    "b": {
+      "x": 980,
+      "y": 220
+    },
+    "ev": {
+      "x": 1260,
+      "y": 100
+    }
+  }
+}

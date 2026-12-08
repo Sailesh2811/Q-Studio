@@ -1,0 +1,124 @@
+{
+  "id": "trotter_evolution",
+  "label": "Trotter–Suzuki evolution",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "exp(-i H t) for H = sum of weighted Pauli strings, by a product formula of order 1, 2 or 4 with a chosen number of steps.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array"
+        },
+        "default": [
+          [
+            1.0,
+            "ZZ"
+          ],
+          [
+            0.5,
+            "XI"
+          ],
+          [
+            0.5,
+            "IX"
+          ]
+        ],
+        "description": "[coefficient, Pauli string] terms"
+      },
+      "time": {
+        "type": "number",
+        "default": 1.0,
+        "description": "Evolution time t"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 4,
+        "description": "Trotter steps"
+      },
+      "order": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          4
+        ],
+        "default": 2,
+        "description": "Product-formula order"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:TrotterEvolution"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/trotter_evolution",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "hamiltonian"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "H. F. Trotter, On the product of semi-groups of operators, Proc. Amer. Math. Soc. 10, 545–551 (1959)",
+        "doi": "10.1090/S0002-9939-1959-0108732-6",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "M. Suzuki, General theory of fractal path integrals with applications to many-body theories and statistical physics, J. Math. Phys. 32, 400–407 (1991)",
+        "doi": "10.1063/1.529425",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "qiskit 2.5.2 PauliEvolutionGate with LieTrotter / SuzukiTrotter",
+    "check": "trotter.error_scaling",
+    "tolerance": "operator-norm error vs exact exp(-iHt) falls with the step count at the order's rate (slope within 0.3 of -1, -2, -4)",
+    "limits": "Error bounds depend on commutators of the terms; gate count grows linearly with steps (and 5x per step at order 4).",
+    "docs": "/components/trotter_evolution"
+  }
+}

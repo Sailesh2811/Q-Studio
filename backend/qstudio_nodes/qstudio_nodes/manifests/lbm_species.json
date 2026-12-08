@@ -1,0 +1,110 @@
+{
+  "id": "lbm_species",
+  "label": "LBM species transport (2D)",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "2D laminar flow (D2Q9 lattice Boltzmann) carrying one species by advection-diffusion with a first-order reaction sink (D2Q5, one-way coupled). Takes a species scenario (grid, blocks with inlet concentrations and emitters, Re, Sc, Da), checks the guards before running, and returns metrics (species flow per block, conversion, dimensionless groups), diagnostics (species balance, residual histories) and a summary of the final fields. Frames and the final fields are stored as artifacts (Arrow IPC, zstd); field_ref names them for field_metrics, the frame API and the exports.",
+  "inputs": [
+    {
+      "name": "scenario",
+      "kind": "Values",
+      "optional": true,
+      "label": "scenario"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "metrics",
+      "kind": "Values"
+    },
+    {
+      "name": "diagnostics",
+      "kind": "Values"
+    },
+    {
+      "name": "fields",
+      "kind": "Values"
+    },
+    {
+      "name": "field_ref",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "scenario": {
+        "type": "object",
+        "description": "The species scenario, used when nothing is connected to the scenario input: {module: 'species', grid: {nx, ny, nz, length}, periodic, blocks (solid, inlet with concentration, outlet, moving_wall, emitter), parameters (Re, Sc, Da, ...)}. See the qstudio_physics.scenario docstring."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.physics:LbmSpecies"
+  },
+  "version": "0.1.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "scenario",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "metrics",
+        "dtype": "record",
+        "unit": null,
+        "format": "json",
+        "uncertainty": {
+          "kind": "discretization",
+          "method": "none",
+          "unit": "same-as-value",
+          "observed_order": false
+        }
+      },
+      {
+        "name": "diagnostics",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "fields",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "field_ref",
+        "dtype": "record",
+        "unit": null,
+        "format": "ref"
+      }
+    ],
+    "resources": {
+      "cpu": 1,
+      "gpu": 0,
+      "memory_mb": 1024
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#lbm-species",
+    "tags": [
+      "classical",
+      "physics",
+      "simulation"
+    ]
+  }
+}

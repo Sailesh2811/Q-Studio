@@ -1,0 +1,31 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "the-well",
+  "version": "source",
+  "title": "The Well: physics simulations for machine learning",
+  "publisher": "Polymathic AI",
+  "task": "other",
+  "domain": "physics",
+  "summary": "About 15 TB of numerical simulations across 16 datasets (fluids, acoustics, MHD, astrophysics, reaction-diffusion), from 6.9 GB to 5.1 TB each.",
+  "intended_use": "Surrogate-model training at scale, imported per dataset from Hugging Face.",
+  "limitations": "Not hosted: far too large to mirror. Licences differ per dataset: 16 Hugging Face repos are tagged CC BY 4.0, 4 have no licence (MHD_64, turbulent_radiative_layer_3D, supernova_explosion_128, euler_multi_quadrants_openBC). Code is BSD-3-Clause.",
+  "provenance": "github.com/PolymathicAI/the_well and the Hugging Face API (author polymathic-ai).",
+  "source_url": "https://github.com/PolymathicAI/the_well",
+  "authors": [
+    "Ruben Ohana",
+    "Michael McCabe",
+    "Lucas Meyer",
+    "Rudy Morel",
+    "et al."
+  ],
+  "license_spdx": "LicenseRef-Mixed-Per-Dataset",
+  "license_url": "https://huggingface.co/polymathic-ai",
+  "license_checked": {
+    "url": "https://huggingface.co/api/datasets?author=polymathic-ai&full=true",
+    "date": "2026-11-03",
+    "statement": "license:cc-by-4.0 on 16 of 20 data repos; none on 4. Code: BSD 3-Clause, (c) 2024 Polymathic AI."
+  },
+  "size_note": "About 15 TB.",
+  "citation_bibtex": "@inproceedings{ohana2024well,\n  author    = {Ohana, Ruben and McCabe, Michael and Meyer, Lucas and Morel, Rudy and others},\n  title     = {The Well: a Large-Scale Collection of Diverse Physics Simulations for Machine Learning},\n  booktitle = {NeurIPS 2024 Datasets and Benchmarks Track},\n  volume    = {37},\n  pages     = {44989--45037},\n  year      = {2024}\n}"
+}

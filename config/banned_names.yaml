@@ -1,0 +1,26 @@
+# Names that must never appear in anything users see (docs/middleware/PLAN.md §15 Q8): frontend strings,
+# API responses, error messages, emails, Aiden's output and knowledge text, the published docs.
+# Matched case-insensitively, as whole words. Checked in CI by scripts/check_banned_names.py.
+# Extend this list freely. Exemptions (with a reason each) live in banned_names_exemptions.yaml.
+#
+# Integration and technology names are NOT on this list and are allowed: IBM, IBM Quantum, Qiskit,
+# PennyLane, Amazon Braket, AWS, Azure Quantum, Cirq, CUDA-Q, pytket, Railway, Supabase, MENOS.
+banned:
+  - Haiqu
+  - Haiqu SDK
+  - Haiqu Runtime
+  - Error Shield
+  - Rivet
+  - Rivet-transpiler
+  - Q-CTRL
+  - QCTRL
+  - Boulder Opal
+  - Fire Opal
+  - Black Opal
+  - Ironstone Opal
+  - Qvertex
+  - Qvertex QML
+  - Aethelgard
+  - Aether-Control
+  # Dropped from the product entirely (user decision 2026-11-04): no adapter, no mention.
+  - Classiq

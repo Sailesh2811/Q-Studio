@@ -1,0 +1,36 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Iterative amplitude estimation",
+  "description": "Estimates P(1) = 0.3 of a one-qubit preparation without phase estimation, with a 95% confidence interval.",
+  "id": "amplitude-estimation-iterative",
+  "version": "1.0.0",
+  "demonstrates": "Amplitude estimation without phase estimation, with a confidence interval.",
+  "tags": ["estimation", "hybrid", "phase-2.2"],
+  "qubits": null,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Iterative amplitude estimation",
+    "nodes": [
+      {
+        "id": "ae",
+        "type": "amplitude_estimation_qpe_free",
+        "params": {
+          "method": "iterative",
+          "probability": 0.3,
+          "epsilon": 0.01,
+          "alpha": 0.05,
+          "shots": 200
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "ae": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

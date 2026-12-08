@@ -1,0 +1,69 @@
+{
+  "id": "amplitude_estimation",
+  "label": "Amplitude Estimation",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Canonical QAE: estimates a = P(good) for state_prep A and an oracle marking good states.",
+  "inputs": [
+    {
+      "name": "state_prep",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true
+    },
+    {
+      "name": "oracle",
+      "kind": "Oracle",
+      "arity": "n",
+      "slot": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "estimate",
+      "kind": "Values"
+    }
+  ],
+  "registers": {
+    "work": "n",
+    "counting": "t"
+  },
+  "params": {
+    "type": "object",
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 1,
+        "description": "Register width"
+      },
+      "t": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 4
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.algorithms:AmplitudeEstimation"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#amplitude-estimation",
+    "tags": [
+      "algorithm",
+      "circuit"
+    ]
+  }
+}

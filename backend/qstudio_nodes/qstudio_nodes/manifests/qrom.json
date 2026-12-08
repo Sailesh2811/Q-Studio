@@ -1,0 +1,111 @@
+{
+  "id": "qrom",
+  "label": "QROM lookup",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "Quantum read-only memory: writes the table entry d_l into a data register for every address l, in superposition.",
+  "inputs": [
+    {
+      "name": "address",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "address_out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "address"
+    },
+    {
+      "name": "data",
+      "kind": "QReg",
+      "arity": "w"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "w",
+      "data"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 2,
+        "description": "Address qubits"
+      },
+      "w": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "default": 3,
+        "description": "Word size (data qubits)"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "default": [
+          5,
+          0,
+          3,
+          7
+        ],
+        "description": "Table entries d_0, d_1, ... (missing entries are 0)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:QROM"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/qrom",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "subroutine",
+      "data-loading"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "R. Babbush, C. Gidney, D. W. Berry, N. Wiebe, J. McClean, A. Paler, A. Fowler, H. Neven, Encoding Electronic Spectra in Quantum Circuits with Linear T Complexity, Phys. Rev. X 8, 041015 (2018)",
+        "doi": "10.1103/PhysRevX.8.041015",
+        "arxiv": "1805.03662",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "V. Giovannetti, S. Lloyd, L. Maccone, Quantum Random Access Memory, Phys. Rev. Lett. 100, 160501 (2008)",
+        "doi": "10.1103/PhysRevLett.100.160501",
+        "arxiv": "0708.1879",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. Möttönen, J. J. Vartiainen, V. Bergholm, M. M. Salomaa, Transformation of quantum states using uniformly controlled rotations, Quantum Inf. Comput. 5, 467 (2005)",
+        "arxiv": "quant-ph/0407010",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "a dense truth table",
+    "check": "qrom.lookup_and_state_prep",
+    "tolerance": "every address maps to |l>|d_l> exactly and a superposed query gives sum a_l |l>|d_l> (1e-9); resource counts equal one multi-controlled X per set data bit; the State Prep rotations mode prepares random complex states exactly (1e-9) and inverts to |0...0>",
+    "limits": "The plain lookup: one n-controlled X per set bit, so the cost is O(L w) multi-controlled gates, not the 4L T gates of Babbush et al.'s unary iteration. Bucket-brigade QRAM is not included. Exact amplitude preparation (State Prep, rotations mode) needs 2^n rotations.",
+    "docs": "/components/qrom"
+  }
+}

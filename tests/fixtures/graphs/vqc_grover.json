@@ -1,0 +1,65 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "VQC -> Grover bridge",
+  "nodes": [
+    {
+      "id": "vqc",
+      "type": "vqc",
+      "params": {
+        "n": 4,
+        "dataset": {
+          "rule": "all_ones",
+          "bits": [
+            0,
+            1
+          ]
+        },
+        "max_iters": 150
+      }
+    },
+    {
+      "id": "c2o",
+      "type": "classifier_to_oracle",
+      "params": {
+        "n": 4
+      }
+    },
+    {
+      "id": "search",
+      "type": "grover",
+      "params": {
+        "n": 4
+      }
+    },
+    {
+      "id": "m",
+      "type": "measure"
+    }
+  ],
+  "edges": [
+    {
+      "source": "vqc",
+      "sourcePort": "weights",
+      "target": "c2o",
+      "targetPort": "weights"
+    },
+    {
+      "source": "c2o",
+      "sourcePort": "oracle",
+      "target": "search",
+      "targetPort": "oracle"
+    },
+    {
+      "source": "c2o",
+      "sourcePort": "num_solutions",
+      "target": "search",
+      "targetPort": "num_solutions"
+    },
+    {
+      "source": "search",
+      "sourcePort": "out",
+      "target": "m",
+      "targetPort": "in"
+    }
+  ]
+}

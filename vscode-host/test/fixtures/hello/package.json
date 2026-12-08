@@ -1,0 +1,20 @@
+{
+  "name": "hello",
+  "publisher": "qtest",
+  "version": "1.0.0",
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onCommand:hello.say"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "hello.say",
+        "title": "Say Hello"
+      }
+    ]
+  }
+}

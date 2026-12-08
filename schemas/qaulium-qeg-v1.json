@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qaulium-qeg/v1",
+  "title": "Qaulium Execution Graph (QEG) v1",
+  "description": "The compile-and-run record of one workload: a view over the IR, the assembled fragments, the per-pass compile records, the compiled program, the run's events and results. `unavailable` names what was not recorded and why. See docs/extensions/SDK.md.",
+  "type": "object",
+  "required": ["qeg", "kind", "stages", "unavailable"],
+  "additionalProperties": true,
+  "$defs": {
+    "program": {
+      "type": ["object", "null"],
+      "required": ["qasm3", "metrics"],
+      "properties": {
+        "qasm3": {"type": ["string", "null"]},
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "depth": {"type": ["integer", "null"]},
+            "gate_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "two_qubit_gates": {"type": ["integer", "null"]},
+            "swaps": {"type": "integer"},
+            "measurements": {"type": "integer"}
+          }
+        },
+        "layout": {
+          "type": ["object", "null"],
+          "description": "Where the compile placed the circuit's qubits (OpenQASM drops this). `initial[v]`: the physical qubit of virtual qubit v (ancillas after the circuit's own qubits); `final[p]`: where the state on physical qubit p ends after routing; `input_qubits`: how many virtual qubits the source had.",
+          "required": ["initial", "final", "input_qubits"],
+          "properties": {
+            "initial": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+            "final": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+            "input_qubits": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "pass": {
+      "type": "object",
+      "required": ["stage", "index", "pass", "kind", "ms"],
+      "properties": {
+        "stage": {"type": "string"},
+        "index": {"type": "integer", "minimum": 0},
+        "pass": {"type": "string"},
+        "kind": {"enum": ["analysis", "transformation", "unobserved"]},
+        "ms": {"type": "number", "minimum": 0},
+        "ops": {"type": "integer"},
+        "two_qubit": {"type": "integer"},
+        "depth": {"type": ["integer", "null"]},
+        "swaps": {"type": "integer"},
+        "gate_counts": {"type": "object"},
+        "added": {"type": "object"},
+        "removed": {"type": "object"},
+        "snapshot": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    }
+  },
+  "properties": {
+    "qeg": {"const": "qaulium-qeg/v1"},
+    "kind": {"enum": ["run", "observed-compile"]},
+    "run": {"type": ["object", "null"]},
+    "graph_hash": {"type": ["string", "null"]},
+    "ir_hash": {"type": ["string", "null"]},
+    "target": {"type": ["string", "null"]},
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "engine"],
+        "properties": {
+          "id": {"type": ["string", "null"]},
+          "engine": {"type": ["string", "null"]},
+          "target": {"type": ["string", "null"]},
+          "nodes": {"type": "array", "items": {"type": "string"}},
+          "num_qubits": {"type": ["integer", "null"]},
+          "ir_operations": {"type": ["object", "null"], "description": "The assembled fragment (qstudio_nodes.fragment): the IR operations of the stage."},
+          "source_spans": {
+            "type": ["array", "null"],
+            "items": {"type": "object", "required": ["node", "first", "end"], "properties": {"node": {"type": "string"}, "first": {"type": "integer"}, "end": {"type": "integer"}}}
+          },
+          "source": {"$ref": "#/$defs/program"},
+          "compile": {
+            "type": ["object", "null"],
+            "properties": {
+              "compiler": {"type": ["string", "null"]},
+              "optimization_level": {"type": ["integer", "null"]},
+              "recipe": {"type": ["string", "null"]},
+              "compile_ms": {"type": ["number", "null"]},
+              "cached": {"type": "boolean"},
+              "passes": {"type": ["array", "null"], "items": {"$ref": "#/$defs/pass"}},
+              "passes_unavailable": {"type": ["string", "null"]}
+            }
+          },
+          "compiled": {"$ref": "#/$defs/program"},
+          "schedule": {"type": ["array", "null"]},
+          "execution": {"type": ["object", "null"]},
+          "results": {"type": ["object", "null"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "events": {"type": "array"},
+    "checks": {},
+    "middleware": {},
+    "unavailable": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qaulium-qtd/v1",
+  "title": "Qaulium Quantum Target Description (QTD) v1",
+  "description": "A view over what Qaulium Studio knows about one execution target. Every field that real data may lack is nullable; `unavailable` says which facts the source does not give. `source` says where the description came from. See docs/extensions/SDK.md.",
+  "type": "object",
+  "required": ["qtd", "id", "name", "kind", "source", "qubits", "connectivity", "instructions", "capabilities", "unavailable"],
+  "additionalProperties": true,
+  "properties": {
+    "qtd": {"const": "qaulium-qtd/v1"},
+    "id": {"type": "string", "pattern": "^(backend|sdk|user|template):[A-Za-z0-9_.-]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["simulator", "hardware", "template"]},
+    "technology": {"type": ["string", "null"], "description": "Only when the source states it, or for a template."},
+    "source": {
+      "type": "object",
+      "required": ["kind", "detail"],
+      "properties": {
+        "kind": {"enum": ["menos", "simulator", "provider", "sdk-snapshot", "user-imported", "user-authored-template"]},
+        "detail": {"type": "string"},
+        "calibration_ref": {"type": ["string", "null"], "description": "Content hash of the calibration snapshot this describes (DeviceProfile.content_hash)."},
+        "calibration_date": {"type": ["string", "null"]},
+        "fetched_at": {"type": ["string", "null"]}
+      }
+    },
+    "qubits": {
+      "type": "object",
+      "required": ["count"],
+      "properties": {
+        "count": {"type": ["integer", "null"], "minimum": 0, "description": "Physical qubits; null for a simulator, whose limit is max."},
+        "max": {"type": ["integer", "null"], "minimum": 0},
+        "properties": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["index"],
+            "properties": {
+              "index": {"type": "integer", "minimum": 0},
+              "t1_s": {"type": ["number", "null"]},
+              "t2_s": {"type": ["number", "null"]},
+              "readout_error": {"type": ["number", "null"]},
+              "prob_meas0_prep1": {"type": ["number", "null"]},
+              "prob_meas1_prep0": {"type": ["number", "null"]},
+              "frequency_hz": {"type": ["number", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "connectivity": {
+      "type": "object",
+      "required": ["all_to_all", "directed_edges"],
+      "properties": {
+        "all_to_all": {"type": "boolean"},
+        "directed_edges": {"type": ["array", "null"], "items": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2}}
+      }
+    },
+    "instructions": {
+      "type": ["array", "null"],
+      "description": "null: the target accepts any instruction its SDK can express (no native set).",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "arity", "parameters"],
+        "properties": {
+          "name": {"type": "string"},
+          "type": {"enum": ["gate", "measure", "reset", "delay", "control-flow", "other"]},
+          "arity": {"type": ["integer", "null"], "minimum": 0},
+          "parameters": {"type": ["integer", "null"], "minimum": 0},
+          "definition": {"type": ["string", "null"], "description": "Where the instruction's meaning is defined (e.g. the Qiskit standard gate)."},
+          "classical": {"type": "boolean", "description": "Reads or writes classical bits."},
+          "decomposition": {"type": ["string", "null"]},
+          "dependencies": {"type": ["array", "null"], "items": {"type": "string"}},
+          "per_qubits": {
+            "type": ["array", "null"],
+            "description": "Where the instruction may act, with its measured properties; null: any qubits.",
+            "items": {
+              "type": "object",
+              "required": ["qubits"],
+              "properties": {
+                "qubits": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+                "duration_s": {"type": ["number", "null"]},
+                "error": {"type": ["number", "null"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "measurement_groups": {"type": ["array", "null"]},
+    "simultaneity": {"type": ["array", "null"]},
+    "dt_s": {"type": ["number", "null"]},
+    "timing_constraints": {"type": ["object", "null"]},
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "statevector": {"type": ["boolean", "null"]},
+        "mid_circuit_measure": {"type": ["boolean", "null"]},
+        "available": {"type": "boolean"},
+        "unavailable_reason": {"type": ["string", "null"]}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}, "description": "Facts about the target the fields above cannot say."},
+    "unavailable": {"type": "array", "items": {"type": "string"}, "description": "Facts this source does not give, each with the reason."}
+  }
+}

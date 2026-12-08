@@ -1,0 +1,10 @@
+# Source (primary, not retrieved): H. C. Ku, R. S. Hirsh, T. D. Taylor, J. Comput. Phys. 70:439-462 (1987), doi:10.1016/0021-9991(87)90190-2.
+# Values as tabulated by the secondary source A. R. Rahmati, M. Ashrafizaadeh, J. Appl. Fluid Mech. 2(1):71-96 (2009),
+#   doi:10.36884/jafm.2.01.11858, Table 4 "Positions of the main vortex (mid-plane of Y = 0.5) ...", p. 84, column "Ku et al.",
+#   retrieved 2026-11-02 from https://www.jafmonline.net/article_1209_842d9d8f59a1e98da0ca035c3c7b1c1d.pdf (born-digital text layer).
+# Their axes: lid on the top face (z vertical) moving along x, span Y. Ours: y vertical, z the span, so their (x, z)
+#   in the mid-plane Y = 0.5 is our (x_vortex, y_vortex) in the mid-plane z = 1/2.
+# e_ref (chosen): half a unit of the last printed digit (0.005), the rounding of the tabulated value.
+quantity,Re_100,e_ref
+x_vortex,0.6,0.005
+y_vortex,0.75,0.005

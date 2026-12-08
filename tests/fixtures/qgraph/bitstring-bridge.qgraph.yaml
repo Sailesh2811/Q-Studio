@@ -1,0 +1,40 @@
+schema: qstudio-graph/v0.2
+name: Bitstring → Grover Bridge
+description: Stage 1 measures a prepared state; its counts become Grover's oracle in stage 2 across an
+  execution boundary.
+nodes:
+  prep:
+    type: state_prep
+    params:
+      mode: basis
+      n: 3
+      state: '110'
+  m0:
+    type: measure
+    params: {}
+  bridge:
+    type: bitstrings_to_oracle
+    params:
+      n: 3
+      top_k: 1
+  search:
+    type: grover
+    params:
+      n: 3
+  m1:
+    type: measure
+    params: {}
+edges:
+  dataflow:
+  - m0.counts -> bridge.bits
+  invoke:
+  - bridge.oracle -> search.oracle
+  measure:
+  - prep.out -> m0.in
+  - search.out -> m1.in
+layout:
+  prep: [0, 40]
+  m0: [290, 50]
+  bridge: [580, 40]
+  search: [870, 40]
+  m1: [1160, 60]

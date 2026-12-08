@@ -1,0 +1,24 @@
+{
+  "format": "qstudio-snippet/v1",
+  "id": "load-dataset",
+  "title": "Load a dataset",
+  "description": "A Dataset node: pick a dataset, its features and label; it splits the rows (seeded, stratified).",
+  "tags": [
+    "data"
+  ],
+  "nodes": [
+    {
+      "id": "data",
+      "type": "dataset",
+      "params": {}
+    }
+  ],
+  "edges": [],
+  "attach": {
+    "output": {
+      "node": "data",
+      "port": "data"
+    }
+  },
+  "version": "1.0.0"
+}

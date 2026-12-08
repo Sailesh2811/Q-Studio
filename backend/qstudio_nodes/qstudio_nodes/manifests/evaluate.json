@@ -1,0 +1,66 @@
+{
+  "id": "evaluate",
+  "label": "Evaluate",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "engine": "hybrid",
+  "category": "compute",
+  "description": "Metrics from real predictions on a held-out split: accuracy, precision, recall, F1, confusion matrix and ROC/AUC (classification); MSE, MAE and R\u00b2 (regression). Optionally beside a classical baseline on the same split, and a 2-D decision boundary.",
+  "inputs": [
+    {
+      "name": "model",
+      "kind": "Model"
+    },
+    {
+      "name": "data",
+      "kind": "Table"
+    },
+    {
+      "name": "baseline",
+      "kind": "Model",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "metrics",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "split": {
+        "enum": [
+          "test",
+          "val",
+          "train"
+        ],
+        "default": "test"
+      },
+      "boundary_grid": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60,
+        "default": 0,
+        "description": "Opt-in: draw the decision boundary on a G\u00d7G grid (two-feature models only; G\u00b2 model evaluations)."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:Evaluate"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/qml#evaluate",
+    "tags": [
+      "qml",
+      "hybrid",
+      "evaluation"
+    ]
+  }
+}

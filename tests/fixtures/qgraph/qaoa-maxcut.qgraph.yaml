@@ -1,0 +1,16 @@
+schema: qstudio-graph/v0.2
+name: QAOA · MaxCut on a square
+description: QAOA p=2 on a 4-cycle; samples the best cuts.
+nodes:
+  qaoa:
+    type: qaoa
+    params:
+      edges:
+      - [0, 1]
+      - [1, 2]
+      - [2, 3]
+      - [3, 0]
+      n: 4
+      p: 2
+layout:
+  qaoa: [0, 60]

@@ -1,0 +1,35 @@
+schema: qstudio-graph/v0.2
+name: QML · QAOA agent → Grover
+description: 'A QAOA model is trained to find the maximum cut of a 4-node ring. Its two best cuts (0101
+  and 1010) become Grover''s oracle, and Grover amplifies them from a uniform start: about 95% of the
+  shots land on the two cuts.'
+nodes:
+  agent:
+    type: qaoa
+    params:
+      n: 4
+      p: 2
+  mark:
+    type: bitstrings_to_oracle
+    params:
+      n: 4
+      top_k: 2
+  search:
+    type: grover
+    params:
+      n: 4
+      num_solutions: 2
+  m:
+    type: measure
+edges:
+  dataflow:
+  - agent.best -> mark.bits
+  invoke:
+  - mark.oracle -> search.oracle
+  measure:
+  - search.out -> m.in
+layout:
+  agent: [0, 40]
+  mark: [290, 40]
+  search: [580, 40]
+  m: [870, 60]

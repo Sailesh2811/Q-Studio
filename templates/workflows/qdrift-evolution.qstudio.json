@@ -1,0 +1,50 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "qDRIFT evolution",
+  "description": "Time evolution under H = ZZ + ½X₁ + ½X₂ by 2,000 randomly sampled exponentials (qDRIFT), compared with the exact evolution: its error shrinks as 1/N.",
+  "id": "qdrift-evolution",
+  "version": "1.0.0",
+  "demonstrates": "Randomised Hamiltonian simulation (qDRIFT).",
+  "tags": ["hamiltonian", "simulation"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "qDRIFT evolution",
+    "nodes": [
+      {
+        "id": "qd",
+        "type": "qdrift_evolution",
+        "params": {
+          "samples": 2000
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "qd.out->m.in",
+        "source": "qd",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "qd": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 300,
+      "y": 60
+    }
+  }
+}

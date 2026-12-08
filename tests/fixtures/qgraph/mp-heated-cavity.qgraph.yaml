@@ -1,0 +1,27 @@
+schema: qstudio-graph/v0.2
+name: Physics · Differentially heated cavity
+description: Air fills a closed square box. The left wall is hot, the right wall is cold, and the top
+  and bottom are insulated. Warm air rises along the hot wall and cold air sinks along the cold wall,
+  so a circulation forms. We compute the steady flow and temperature for a chosen Rayleigh number, with
+  the Prandtl number of air (0.71), and compare the average heat transfer (Nusselt number) and the peak
+  velocities with the benchmark of de Vahl Davis (1983).
+nodes:
+  metrics:
+    type: field_metrics
+    params:
+      case:
+        Pr: 0.71
+        Ra: 10000
+        case: heated_cavity
+        estimate: gci-3grid
+        n: 64
+  compare:
+    type: benchmark_compare
+    params:
+      reference: de_vahl_davis1983
+edges:
+  dataflow:
+  - metrics.metrics -> compare.metrics
+layout:
+  metrics: [0, 60]
+  compare: [320, 60]

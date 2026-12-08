@@ -1,0 +1,61 @@
+{
+  "id": "assert_uniform",
+  "label": "Assert uniform",
+  "kind": "circuit_block",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "verify",
+  "description": "Measuring the qubits here gives every outcome with equal probability (a uniform superposition, e.g. after Hadamards). Checked on an exact simulation of the circuit up to this point; the run fails with a clear message if it does not hold. It adds no gates.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Register width",
+        "default": 2
+      },
+      "qubits": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": "Optional: the qubits asserted on (default: all), listed rightmost-first in bitstrings."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.assertions:Assertion"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#assert-uniform",
+    "tags": [
+      "verification",
+      "assertion"
+    ]
+  }
+}

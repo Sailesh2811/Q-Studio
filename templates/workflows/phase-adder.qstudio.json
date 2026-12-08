@@ -1,0 +1,72 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Phase adder",
+  "description": "Adds the constant 6 to x = 3 in the Fourier basis: 9 mod 8 = 1.",
+  "id": "phase-adder",
+  "version": "1.0.0",
+  "demonstrates": "Adding a constant in the Fourier basis.",
+  "tags": ["arithmetic", "qft", "phase-2.2"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Phase adder",
+    "nodes": [
+      {
+        "id": "x",
+        "type": "state_prep",
+        "params": {
+          "n": 3,
+          "mode": "basis",
+          "state": "011"
+        }
+      },
+      {
+        "id": "add",
+        "type": "phase_adder",
+        "params": {
+          "n": 3,
+          "k": 6
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "x.out->add.in",
+        "source": "x",
+        "sourcePort": "out",
+        "target": "add",
+        "targetPort": "in",
+        "kind": "compose"
+      },
+      {
+        "id": "add.out->m.in",
+        "source": "add",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "x": {
+      "x": 0,
+      "y": 60
+    },
+    "add": {
+      "x": 290,
+      "y": 60
+    },
+    "m": {
+      "x": 580,
+      "y": 60
+    }
+  }
+}

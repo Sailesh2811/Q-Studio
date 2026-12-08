@@ -1,0 +1,51 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Deutsch–Jozsa",
+  "description": "Decides with one oracle query whether a 3-bit function is constant or balanced. A balanced function never reads all zeros.",
+  "id": "deutsch-jozsa",
+  "version": "1.0.0",
+  "demonstrates": "Telling a constant function from a balanced one with a single query.",
+  "tags": ["oracle", "textbook"],
+  "qubits": 3,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Deutsch–Jozsa",
+    "nodes": [
+      {
+        "id": "dj",
+        "type": "deutsch_jozsa",
+        "params": {
+          "n": 3,
+          "function": "balanced"
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "dj.out->m.in",
+        "source": "dj",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "dj": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 300,
+      "y": 60
+    }
+  }
+}

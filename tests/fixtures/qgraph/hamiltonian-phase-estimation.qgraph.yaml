@@ -1,0 +1,10 @@
+schema: qstudio-graph/v0.2
+name: Hamiltonian phase estimation
+description: 'Reads the energies of a two-qubit Hamiltonian from the phases of exp(−iHt): each peak sits
+  on an eigenvalue, weighted by the input state''s overlap.'
+nodes:
+  hpe:
+    type: hamiltonian_phase_estimation
+    params: {}
+layout:
+  hpe: [0, 60]

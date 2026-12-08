@@ -1,0 +1,71 @@
+{
+  "id": "shor",
+  "label": "Shor (N=15)",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Order finding for N=15 with modular multiplication, then continued fractions. Slot iqft takes the inverse QFT (default built in).",
+  "inputs": [
+    {
+      "name": "iqft",
+      "kind": "Unitary",
+      "arity": "t",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "factors",
+      "kind": "Values"
+    }
+  ],
+  "registers": {
+    "counting": "t",
+    "work": 4
+  },
+  "params": {
+    "type": "object",
+    "properties": {
+      "N": {
+        "const": 15,
+        "default": 15
+      },
+      "a": {
+        "enum": [
+          2,
+          7,
+          8,
+          11,
+          13
+        ],
+        "default": 7
+      },
+      "t": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 10,
+        "default": 8
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.algorithms:Shor"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#shor",
+    "tags": [
+      "algorithm",
+      "circuit"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+schema: qstudio-graph/v0.2
+name: Superdense coding
+description: Sends the two bits 10 by transmitting one qubit of a shared Bell pair.
+nodes:
+  sdc:
+    type: superdense_coding
+    params:
+      message: '10'
+layout:
+  sdc: [0, 60]

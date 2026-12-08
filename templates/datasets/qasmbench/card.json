@@ -1,0 +1,30 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "qasmbench",
+  "version": "source",
+  "title": "QASMBench",
+  "publisher": "Pacific Northwest National Laboratory",
+  "task": "circuit-benchmark",
+  "domain": "algorithms",
+  "summary": "A low-level OpenQASM benchmark suite for NISQ evaluation and simulation: small, medium and large circuits from many algorithm families.",
+  "intended_use": "Simulator, compiler and hardware benchmarks; import the .qasm files from the repository.",
+  "limitations": "Not hosted (PLAN §10 Q12): its Battelle licence is BSD-like but not the exact BSD-3-Clause text, so it is not on the hosting allowlist. Redistribution is permitted by that licence with its notice; link-out is the conservative choice.",
+  "provenance": "github.com/pnnl/QASMBench and its LICENSE (raw).",
+  "source_url": "https://github.com/pnnl/QASMBench",
+  "authors": [
+    "Ang Li",
+    "Samuel Stein",
+    "Sriram Krishnamoorthy",
+    "James Ang"
+  ],
+  "license_spdx": "LicenseRef-Battelle-BSD-Style",
+  "license_url": "https://raw.githubusercontent.com/pnnl/QASMBench/master/LICENSE",
+  "license_checked": {
+    "url": "https://raw.githubusercontent.com/pnnl/QASMBench/master/LICENSE",
+    "date": "2026-11-03",
+    "statement": "Copyright © 2020, Battelle Memorial Institute: permission to redistribute and use in source and binary forms, with or without modification, with the notice retained and no use of the Battelle name. Not verbatim SPDX BSD-3-Clause."
+  },
+  "size_note": "Hundreds of .qasm files.",
+  "citation_bibtex": "@article{li2023qasmbench,\n  author  = {Li, Ang and Stein, Samuel and Krishnamoorthy, Sriram and Ang, James},\n  title   = {{QASMBench}: A Low-Level Quantum Benchmark Suite for {NISQ} Evaluation and Simulation},\n  journal = {ACM Transactions on Quantum Computing},\n  volume  = {4},\n  number  = {2},\n  pages   = {1--26},\n  year    = {2023},\n  doi     = {10.1145/3550488}\n}"
+}

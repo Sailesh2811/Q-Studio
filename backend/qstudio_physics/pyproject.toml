@@ -1,0 +1,28 @@
+[project]
+name = "qstudio-physics"
+version = "0.9.0b1"
+license = "LicenseRef-Proprietary"
+description = "Qaulium Studio - multiphysics solvers (Phase 2.0): D2Q9 lattice Boltzmann flow, units, guards, diagnostics"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "qstudio-config",
+  "numpy==2.5.4",
+  # Physical units for the physical <-> lattice mapping (docs/multiphysics/PLAN.md §6, SOURCES.md P3).
+  "pint==0.26.1",
+  # pint's dependency, pinned to a release at least two weeks old (4.14.0 came out 2026-10-28).
+  "platformdirs==4.13.0",
+  # Server-wide grid/step caps from config/multiphysics.yaml (the same pin as qstudio-api).
+  "pyyaml==6.0.3",
+  # Frames and fields as Arrow IPC files with zstd (PLAN.md §12; M4): the pin qstudio-exec and qstudio-nodes already use.
+  "pyarrow==26.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qstudio_physics"]
+
+[tool.uv.sources]
+qstudio-config = { workspace = true }

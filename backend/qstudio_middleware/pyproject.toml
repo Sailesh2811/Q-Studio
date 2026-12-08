@@ -1,0 +1,28 @@
+[project]
+name = "qstudio-middleware"
+version = "0.9.0b1"
+license = "LicenseRef-Proprietary"
+description = "The Studio Middleware: a run's stages S0-S9 with a contract, a policy (observe / warn / enforce), spans and a report."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "qstudio-config",
+  "pyyaml==6.0.3",
+  "opentelemetry-api==1.45.1",
+  # Imported where used (profiles, error control, signing); the engine, policy and spec need none of them.
+  "qiskit==2.5.2",
+  "qiskit-aer==0.18.0",
+  "qiskit-ibm-runtime==0.50.0",
+  "numpy==2.5.4",
+  "scipy==1.18.1",
+  "cryptography==50.0.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qstudio_middleware"]
+
+[tool.uv.sources]
+qstudio-config = { workspace = true }

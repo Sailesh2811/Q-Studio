@@ -1,0 +1,37 @@
+schema: qstudio-graph/v0.2
+name: Circuit with assertions
+description: 'A GHZ state checked as it is built: the run stops with a clear message if the state is not
+  what the assertions say.'
+nodes:
+  ghz:
+    type: ghz
+    params:
+      n: 3
+  ap:
+    type: assert_probability
+    params:
+      bitstring: '000'
+      n: 3
+      op: '>'
+      p: 0.4
+  ae:
+    type: assert_expectation
+    params:
+      high: 1.01
+      low: 0.99
+      n: 3
+      pauli: ZZI
+  m:
+    type: measure
+    params: {}
+edges:
+  compose:
+  - ghz.out -> ap.in
+  - ap.out -> ae.in
+  measure:
+  - ae.out -> m.in
+layout:
+  ghz: [0, 60]
+  ap: [300, 60]
+  ae: [600, 60]
+  m: [900, 60]

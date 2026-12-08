@@ -1,0 +1,82 @@
+{
+  "id": "quantum_walk_cycle",
+  "label": "Quantum walk on a cycle",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Discrete-time Hadamard walk on a cycle of 2^m sites: a coin flip, then a coin-controlled step, repeated; measures the position.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "distribution",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "m"
+    ],
+    "properties": {
+      "m": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 6,
+        "default": 3,
+        "description": "Position qubits (2^m sites)"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 32,
+        "default": 3,
+        "description": "Steps"
+      },
+      "symmetric": {
+        "type": "boolean",
+        "default": true,
+        "description": "Start the coin in (|0> + i|1>)/sqrt(2)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:QuantumWalkCycle"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/quantum_walk_cycle",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "walk"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "Abhijith J. et al., Quantum Algorithm Implementations for Beginners, ACM Trans. Quantum Comput. 3(4) (2022)",
+        "doi": "10.1145/3517340",
+        "arxiv": "1804.03719",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "quantum_walk.matches_exact_simulation",
+    "tolerance": "total variation distance to the exact (numpy) walk distribution below 0.03 at 20,000 shots",
+    "limits": "Ballistic spreading (variance ~ steps^2) on small cycles; no algorithmic speed-up is claimed at these sizes.",
+    "docs": "/components/quantum_walk_cycle"
+  },
+  "registers": {
+    "position": "m",
+    "coin": 1
+  }
+}

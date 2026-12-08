@@ -1,0 +1,159 @@
+{
+  "id": "trainable_kernel",
+  "label": "Trainable quantum kernel",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "Trains a feature map's angles to align its fidelity kernel with the labels, then fits an SVM on the trained kernel.",
+  "inputs": [
+    {
+      "name": "data",
+      "kind": "Table"
+    },
+    {
+      "name": "feature_map",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "weights",
+      "kind": "Values"
+    },
+    {
+      "name": "kernel",
+      "kind": "Values"
+    },
+    {
+      "name": "model",
+      "kind": "Model"
+    },
+    {
+      "name": "loss",
+      "kind": "Expectation"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 6,
+        "default": 2,
+        "description": "Qubits (one feature each)"
+      },
+      "align_rows": {
+        "type": "integer",
+        "minimum": 4,
+        "maximum": 40,
+        "default": 16,
+        "description": "Training rows the alignment is optimised on (a seeded subsample; each step computes their kernel)"
+      },
+      "max_train": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 200,
+        "default": 80
+      },
+      "shots": {
+        "type": "integer",
+        "minimum": 64,
+        "maximum": 100000,
+        "default": 2048,
+        "description": "Shots per kernel entry of the final SVM kernel"
+      },
+      "C": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1.0
+      },
+      "optimizer": {
+        "enum": [
+          "cobyla",
+          "lbfgsb",
+          "spsa",
+          "adam"
+        ],
+        "default": "cobyla",
+        "description": "COBYLA and L-BFGS-B (SciPy), SPSA, or Adam."
+      },
+      "max_iters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 40,
+        "description": "Bound on optimizer iterations (the loop's stage bound)."
+      },
+      "tol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1e-06,
+        "description": "Convergence tolerance."
+      },
+      "time_cap_s": {
+        "type": "number",
+        "minimum": 0.1,
+        "description": "Optional: stop the loop after this many seconds (the best parameters so far are kept)."
+      },
+      "gradient": {
+        "enum": [
+          "finite_difference",
+          "parameter_shift"
+        ],
+        "default": "finite_difference",
+        "description": "Gradient for L-BFGS-B and Adam."
+      },
+      "learning_rate": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 0.1,
+        "description": "Adam's step size."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml_ext:TrainableKernel"
+  },
+  "version": "0.1.0",
+  "engine": "hybrid",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/trainable_kernel",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "qml",
+      "kernel"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "T. Hubregtsen, D. Wierichs, E. Gil-Fuster, P.-J. H. S. Derks, P. K. Faehrmann, J. J. Meyer, Training quantum embedding kernels on near-term quantum computers, Phys. Rev. A 106, 042431 (2022)",
+        "doi": "10.1103/PhysRevA.106.042431",
+        "arxiv": "2105.02276",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "V. Havlíček, A. D. Córcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, J. M. Gambetta, Supervised learning with quantum-enhanced feature spaces, Nature 567, 209–212 (2019)",
+        "arxiv": "1804.11326",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "trainable_kernel.aligns_and_classifies",
+    "tolerance": "on the hosted breast-cancer sample (60 rows, 2 PCA components, seeded split): kernel-target alignment rises, the trained kernel is symmetric with unit diagonal and PSD to 1e-9 (exact, aer_statevector), and test accuracy is at least the classical RBF SVM's minus 0.10",
+    "limits": "Binary labels only. Each optimisation step computes the kernel of align_rows rows exactly (2^n Z-strings per entry), so n <= 6 and align_rows <= 40.",
+    "docs": "/components/trainable_kernel"
+  }
+}

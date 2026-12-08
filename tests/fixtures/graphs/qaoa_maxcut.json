@@ -1,0 +1,33 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "qaoa_maxcut",
+  "nodes": [
+    {
+      "id": "qaoa",
+      "type": "qaoa",
+      "params": {
+        "n": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "p": 2
+      }
+    }
+  ],
+  "edges": []
+}

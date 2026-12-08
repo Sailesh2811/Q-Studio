@@ -1,0 +1,56 @@
+# Real hardware (QPU) safety limits, enforced by the server for every provider job (Phase 2.5 M3).
+# Read and validated when the API, the scheduler and every worker start (qstudio_api/hardware.py);
+# a missing key, a wrong type or a value out of range refuses to start with the reason.
+# QSTUDIO_HARDWARE_CONFIG points at another file. Hardware is off unless QSTUDIO_HARDWARE_ENABLED
+# is on (default on in development, off in staging and production); QSTUDIO_HARDWARE_KILL=on (or the
+# platform kill switch in the database, PUT /admin/hardware/kill-switch) stops it at the next job.
+
+caps:
+  # Shots per circuit in one QPU job. A run asking for more is refused before it starts.
+  max_shots_per_job: 10000
+  # Provider jobs per run (a variational loop submits one or more per iteration). The loop is stopped
+  # at the job that would cross it; the estimate a person approves assumes the run may use them all.
+  max_jobs_per_run: 200
+  # QPU seconds per run (as the provider reports them; a job it reports no time for counts at its estimate).
+  max_qpu_seconds_per_run: 600
+  # QPU seconds per UTC day, counted over finished and in-flight jobs. The job that would cross a
+  # daily cap is refused, and the run stops there.
+  qpu_seconds_per_user_per_day: 1200
+  qpu_seconds_per_org_per_day: 3600
+  qpu_seconds_global_per_day: 14400
+
+jobs:
+  # How long one job may take, the provider's queue included, before it is cancelled at the provider
+  # and the stage fails with the reason.
+  result_timeout_seconds: 7200
+  # The longest pause between two status polls (they start at 50 ms and back off to this).
+  poll_interval_seconds: 5
+  # A rate-limited submission (the provider made no job) is retried this many times, with exponential
+  # backoff from backoff_base_seconds, at most backoff_max_seconds, with jitter. Nothing else is retried.
+  submit_retries: 3
+  backoff_base_seconds: 2
+  backoff_max_seconds: 60
+
+estimate:
+  # A variational loop's jobs before it runs: max_iters x evaluations per iteration x observables (+1
+  # for a final sampling), capped at max_jobs_per_run. Evaluations per optimizer step, by optimizer.
+  evaluations_per_iteration:
+    cobyla: 1
+    nelder-mead: 2
+    powell: 2
+    spsa: 3
+    default: 2
+  # QPU seconds of one job when the vendor publishes no formula in batteries.yaml (estimate_seconds).
+  seconds_per_job: 2.0
+  seconds_per_execution: 0.00035
+
+approvals:
+  # How long a person's approval of an estimate stays valid before it must be given again.
+  ttl_seconds: 900
+
+reconcile:
+  # Actual QPU seconds of a run more than this fraction away from its approved estimate log a
+  # structured warning (hardware.estimate_mismatch).
+  mismatch_warn_ratio: 0.5
+  # A job submitted but not finished this long after its run stopped is looked up at the provider.
+  stale_job_seconds: 600

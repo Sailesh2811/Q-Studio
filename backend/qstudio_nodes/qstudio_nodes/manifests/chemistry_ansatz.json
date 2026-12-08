@@ -1,0 +1,120 @@
+{
+  "id": "chemistry_ansatz",
+  "label": "Chemistry ansatz",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "UCCSD, all singles and doubles (Givens rotations) or an excitation-preserving ansatz, from the Hartree–Fock state, for VQE and VQD.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "ansatz",
+      "n",
+      "electrons"
+    ],
+    "properties": {
+      "ansatz": {
+        "enum": [
+          "uccsd",
+          "all_singles_doubles",
+          "excitation_preserving"
+        ],
+        "default": "uccsd",
+        "description": "Which ansatz"
+      },
+      "n": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 12,
+        "default": 4,
+        "description": "Spin orbitals (qubits)"
+      },
+      "electrons": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 11,
+        "default": 2,
+        "description": "Electrons (the first ones occupied in Hartree–Fock)"
+      },
+      "repeats": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 1,
+        "description": "uccsd: repetitions"
+      },
+      "reps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 2,
+        "description": "excitation_preserving: layers"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.chemistry:ChemistryAnsatz"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/chemistry_ansatz",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "chemistry"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "J. Romero, R. Babbush, J. R. McClean, C. Hempel, P. Love, A. Aspuru-Guzik, Strategies for quantum computing molecular energies using the unitary coupled cluster ansatz (2017)",
+        "arxiv": "1701.02691",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "J. M. Arrazola, O. Di Matteo, N. Quesada, S. Jahangiri, A. Delgado, N. Killoran, Universal quantum circuits for quantum chemistry, Quantum 6, 742 (2022)",
+        "doi": "10.22331/q-2022-06-20-742",
+        "arxiv": "2106.13839",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "P. Kl. Barkoutsos et al., Quantum algorithms for electronic structure calculations: particle/hole Hamiltonian and optimized wavefunction expansions, Phys. Rev. A 98, 022322 (2018)",
+        "doi": "10.1103/PhysRevA.98.022322",
+        "arxiv": "1805.04340",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "pennylane 0.45.1 qml.UCCSD, qml.AllSinglesDoubles; qiskit 2.5.2 excitation_preserving",
+    "check": "chemistry_ansatz.vqe_reaches_exact",
+    "tolerance": "states equal PennyLane's UCCSD and AllSinglesDoubles (and Qiskit's excitation_preserving unitary) to 1e-9 for random angles; VQE with UCCSD and with all singles and doubles reaches the exact ground energy (numpy eigvalsh in the 2-electron sector) of H2 (4 qubits) and LiH (6 qubits, 2 active electrons in 3 orbitals), both built in the test with pennylane.qchem, within 1e-5 Ha",
+    "limits": "Molecular Hamiltonians are not shipped: build them where needed (pennylane.qchem's own Hartree–Fock needs no pyscf). UCCSD depth grows with the fourth power of the orbitals; keep to small active spaces (n <= 12).",
+    "docs": "/components/chemistry_ansatz"
+  }
+}

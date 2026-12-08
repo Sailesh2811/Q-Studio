@@ -1,0 +1,29 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "qdataset",
+  "version": "source",
+  "title": "QDataSet: quantum datasets for machine learning",
+  "publisher": "Perrier, Youssry, Ferrie",
+  "task": "other",
+  "domain": "physics",
+  "summary": "52 datasets of simulated one- and two-qubit systems under noise and control (about 14 TB compressed), for quantum control and tomography with machine learning.",
+  "intended_use": "Quantum control, noise characterisation and tomography models; import from the authors' host.",
+  "limitations": "Not hosted: about 14 TB, and no licence is stated for the data (the GitHub repository is MIT, which may cover only the code; the article is CC BY 4.0).",
+  "provenance": "github.com/eperrier/QDataSet and Crossref metadata of the Scientific Data article.",
+  "source_url": "https://github.com/eperrier/QDataSet",
+  "authors": [
+    "Elija Perrier",
+    "Akram Youssry",
+    "Chris Ferrie"
+  ],
+  "license_spdx": "LicenseRef-None-Stated",
+  "license_url": "https://github.com/eperrier/QDataSet",
+  "license_checked": {
+    "url": "https://github.com/eperrier/QDataSet",
+    "date": "2026-11-03",
+    "statement": "Repository MIT; no separate data licence. Article (Sci. Data 9, 582) CC BY 4.0 per Crossref."
+  },
+  "size_note": "About 14 TB compressed (about 100 TB uncompressed).",
+  "citation_bibtex": "@article{perrier2022qdataset,\n  author  = {Perrier, Elija and Youssry, Akram and Ferrie, Chris},\n  title   = {{QDataSet}, quantum datasets for machine learning},\n  journal = {Scientific Data},\n  volume  = {9},\n  pages   = {582},\n  year    = {2022},\n  doi     = {10.1038/s41597-022-01639-1}\n}"
+}

@@ -1,0 +1,178 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QML · QNN regression on penguin body mass",
+  "description": "Real data: Palmer Penguins (CC0). Bill length, bill depth and flipper length are reduced by PCA to 2 features scaled to angles, and an EfficientSU2 ansatz is trained so that ⟨Z⟩ predicts body mass (the two penguins measured without a body mass are left out). Ridge regression on the same split is the baseline; Evaluate reports MSE, MAE and R² on the test rows.",
+  "id": "qml-qnn-penguins",
+  "version": "1.0.0",
+  "demonstrates": "QNN regression on a real dataset, with R² and error against a linear baseline.",
+  "tags": ["qml", "qnn", "regression", "dataset"],
+  "qubits": 2,
+  "backends": ["menos"],
+  "savedAt": "2026-10-24T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QML · QNN regression on penguin body mass",
+    "nodes": [
+      {
+        "id": "d",
+        "type": "dataset",
+        "params": {
+          "sample": "penguins",
+          "label": "body_mass_g",
+          "features": [
+            "bill_length_mm",
+            "bill_depth_mm",
+            "flipper_length_mm"
+          ],
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2,
+            "stratify": false,
+            "seed": 3
+          }
+        }
+      },
+      {
+        "id": "p",
+        "type": "pca",
+        "params": {
+          "n_components": 2
+        }
+      },
+      {
+        "id": "s",
+        "type": "minmax_angle",
+        "params": {}
+      },
+      {
+        "id": "ans",
+        "type": "efficient_su2",
+        "params": {
+          "n": 2,
+          "reps": 2,
+          "entanglement": "linear"
+        }
+      },
+      {
+        "id": "r",
+        "type": "qnn_regressor",
+        "params": {
+          "n": 2,
+          "max_iters": 60,
+          "optimizer": "cobyla"
+        }
+      },
+      {
+        "id": "b",
+        "type": "classical_baseline",
+        "params": {
+          "model": "ridge"
+        }
+      },
+      {
+        "id": "ev",
+        "type": "evaluate",
+        "params": {
+          "split": "test"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "d.data->p.data",
+        "source": "d",
+        "sourcePort": "data",
+        "target": "p",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "p.data->s.data",
+        "source": "p",
+        "sourcePort": "data",
+        "target": "s",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->r.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "r",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "ans.unitary->r.ansatz",
+        "source": "ans",
+        "sourcePort": "unitary",
+        "target": "r",
+        "targetPort": "ansatz",
+        "kind": "invoke"
+      },
+      {
+        "id": "s.data->b.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "b",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->ev.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "ev",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "r.model->ev.model",
+        "source": "r",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "model",
+        "kind": "dataflow"
+      },
+      {
+        "id": "b.model->ev.baseline",
+        "source": "b",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "baseline",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "d": {
+      "x": 0,
+      "y": 80
+    },
+    "p": {
+      "x": 260,
+      "y": 80
+    },
+    "s": {
+      "x": 520,
+      "y": 80
+    },
+    "ans": {
+      "x": 520,
+      "y": -120
+    },
+    "r": {
+      "x": 800,
+      "y": 0
+    },
+    "b": {
+      "x": 800,
+      "y": 220
+    },
+    "ev": {
+      "x": 1100,
+      "y": 100
+    }
+  }
+}

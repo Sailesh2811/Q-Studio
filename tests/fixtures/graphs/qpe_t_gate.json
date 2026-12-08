@@ -1,0 +1,51 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "qpe_t_gate",
+  "nodes": [
+    {
+      "id": "prep",
+      "type": "state_prep",
+      "params": {
+        "n": 1,
+        "mode": "basis",
+        "state": "1"
+      }
+    },
+    {
+      "id": "t",
+      "type": "circuit_block",
+      "params": {
+        "num_qubits": 1,
+        "ops": [
+          {
+            "op": "t",
+            "q": [
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "qpe",
+      "type": "qpe",
+      "params": {
+        "t": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "prep",
+      "sourcePort": "out",
+      "target": "qpe",
+      "targetPort": "target"
+    },
+    {
+      "source": "t",
+      "sourcePort": "unitary",
+      "target": "qpe",
+      "targetPort": "unitary"
+    }
+  ]
+}

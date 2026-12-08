@@ -1,0 +1,165 @@
+{
+  "bindings": [],
+  "content_hash": "sha256:b4b45c1b4f67f35432354767a1fcda7933ecced69ab3891c36fe17765e620765",
+  "edges": [
+    {
+      "from": {
+        "node": "oracle",
+        "port": "unitary"
+      },
+      "kind": "invoke",
+      "to": {
+        "node": "search",
+        "port": "oracle"
+      }
+    },
+    {
+      "from": {
+        "node": "search",
+        "port": "out"
+      },
+      "kind": "measure",
+      "to": {
+        "node": "m",
+        "port": "in"
+      }
+    }
+  ],
+  "graph_hash": "sha256:d0814aef2def5341fb8d4c89a9fd41132c32095170679ec6d722b5a505c7c483",
+  "nodes": {
+    "m": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "measure",
+      "node_type": "measurement",
+      "params": {
+        "n": 4
+      },
+      "role": "wired",
+      "type": "measure",
+      "version": "0.1.0",
+      "widths": {
+        "in": 4
+      }
+    },
+    "oracle": {
+      "engine": "quantum",
+      "is_unitary": true,
+      "kind": "circuit_block",
+      "node_type": "circuit_block",
+      "params": {
+        "num_qubits": 4,
+        "ops": [
+          {
+            "op": "x",
+            "q": [
+              2
+            ]
+          },
+          {
+            "op": "mcz",
+            "q": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "op": "x",
+            "q": [
+              2
+            ]
+          }
+        ],
+        "source": "composer",
+        "symbols": {}
+      },
+      "role": "subroutine",
+      "type": "circuit_block",
+      "version": "0.2.0",
+      "widths": {
+        "in": 4,
+        "out": 4,
+        "unitary": 4
+      }
+    },
+    "search": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "operands": {
+        "oracle": {
+          "sub": "oracle"
+        }
+      },
+      "params": {
+        "iterations": "auto",
+        "n": 4,
+        "num_solutions": 1,
+        "prepare": true
+      },
+      "role": "wired",
+      "type": "grover",
+      "version": "0.1.0",
+      "widths": {
+        "diffuser": 4,
+        "in": 4,
+        "oracle": 4,
+        "out": 4
+      }
+    }
+  },
+  "schema": "qstudio-ir/v0.4",
+  "stages": [
+    {
+      "depends_on": [],
+      "engine": "quantum",
+      "id": "s0",
+      "inputs": [],
+      "layout": {
+        "m": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "search": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "nodes": [
+        "search",
+        "m"
+      ],
+      "num_qubits": 4,
+      "outputs": [
+        {
+          "kind": "Counts",
+          "node": "m",
+          "port": "counts"
+        }
+      ],
+      "subroutines": [
+        "oracle"
+      ],
+      "target_hints": {
+        "measured": true,
+        "num_qubits": 4,
+        "statevector_ok": true
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Counts",
+      "node": "m",
+      "port": "counts",
+      "stage": "s0"
+    }
+  ]
+}

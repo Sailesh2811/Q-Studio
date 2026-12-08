@@ -1,0 +1,1002 @@
+{
+ "counts": {
+  "s0_spec": {
+   "passed": 50
+  },
+  "s1_gates": {
+   "passed": 45,
+   "warned": 5
+  },
+  "s2_load": {
+   "skipped": 50
+  },
+  "s3_compress": {
+   "skipped": 50
+  },
+  "s4_compile": {
+   "passed": 50
+  },
+  "s5_suppress": {
+   "skipped": 50
+  },
+  "s6_bounds": {
+   "passed": 50
+  },
+  "s7_execute": {
+   "passed": 50
+  },
+  "s8_post": {
+   "skipped": 50
+  },
+  "s8_post (after the run)": {
+   "passed": 40,
+   "skipped": 10
+  },
+  "s9_provenance": {
+   "skipped": 50
+  }
+ },
+ "findings": [
+  {
+   "backend": "aer_shots",
+   "check": "late_bound",
+   "message": "Stage s1 depends on upstream results; its gates are checked at run time.",
+   "mode": "observe",
+   "stage": "s1_gates",
+   "status": "warning",
+   "template": "bitstring-bridge"
+  },
+  {
+   "backend": "aer_shots",
+   "check": "late_bound",
+   "message": "Stage s1 depends on upstream results; its gates are checked at run time.",
+   "mode": "observe",
+   "stage": "s1_gates",
+   "status": "warning",
+   "template": "qml-qaoa-grover"
+  },
+  {
+   "backend": "aer_shots",
+   "check": "late_bound",
+   "message": "Stage s2 depends on upstream results; its gates are checked at run time.",
+   "mode": "observe",
+   "stage": "s1_gates",
+   "status": "warning",
+   "template": "qml-rule-search"
+  },
+  {
+   "backend": "aer_shots",
+   "check": "late_bound",
+   "message": "Stage s1 depends on upstream results; its gates are checked at run time.",
+   "mode": "observe",
+   "stage": "s1_gates",
+   "status": "warning",
+   "template": "qml-train-run"
+  },
+  {
+   "backend": "aer_shots",
+   "check": "late_bound",
+   "message": "Stage s2 depends on upstream results; its gates are checked at run time.",
+   "mode": "observe",
+   "stage": "s1_gates",
+   "status": "warning",
+   "template": "vqc-grover"
+  }
+ ],
+ "measured": "2026-11-04",
+ "modes": {
+  "s0_spec": "observe",
+  "s1_gates": "observe",
+  "s2_load": "observe",
+  "s3_compress": "observe",
+  "s4_compile": "observe",
+  "s5_suppress": "observe",
+  "s6_bounds": "observe",
+  "s7_execute": "enforce",
+  "s8_post": "observe",
+  "s9_provenance": "observe"
+ },
+ "runs": [
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "amplitude-amplification"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "amplitude-embedding"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "amplitude-estimation-iterative"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "bernstein-vazirani"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "warned",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "bitstring-bridge"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "custom-oracle-grover"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "draper-adder"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "dynamic-feedforward"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "entanglement-swapping"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "ghz-state"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "graph-state"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "grover-search"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "hilbert-schmidt-test"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "integer-comparator"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "iqp-embedding"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "iterative-qpe"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "pauli-feature-map"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "phase-adder"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qaoa-embedding"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qaoa-maxcut"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qaoa-maxsat"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qft-multiplier"
+  },
+  {
+   "backend": "menos",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-hybrid-wine"
+  },
+  {
+   "backend": "menos",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-pegasos-qsvc"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "warned",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-qaoa-grover"
+  },
+  {
+   "backend": "menos",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-qnn-classifier"
+  },
+  {
+   "backend": "menos",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-qnn-penguins"
+  },
+  {
+   "backend": "menos",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-qsvm-breast-cancer"
+  },
+  {
+   "backend": "menos",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-quantum-kernel"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "warned",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-rule-search"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "warned",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-train-run"
+  },
+  {
+   "backend": "menos",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-trainable-kernel"
+  },
+  {
+   "backend": "menos",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "skipped",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qml-vqc-iris"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "qpe-t-gate"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "quantum-counting"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "quantum-volume"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "quantum-walk"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "shor-15"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "shor-nested"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "simon-mask"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "state-fidelity"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "superdense-coding"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "swap-test"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "teleportation"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "trotter-evolution"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "warned",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "vqc-grover"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "vqd-excited-states"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "vqe-h2-uccsd"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "vqe-h2"
+  },
+  {
+   "backend": "aer_shots",
+   "stages": {
+    "s0_spec": "passed",
+    "s1_gates": "passed",
+    "s2_load": "skipped",
+    "s3_compress": "skipped",
+    "s4_compile": "passed",
+    "s5_suppress": "skipped",
+    "s6_bounds": "passed",
+    "s7_execute": "passed",
+    "s8_post": "skipped",
+    "s8_post (after the run)": "passed",
+    "s9_provenance": "skipped"
+   },
+   "status": "succeeded",
+   "template": "vqe-zz-x-field"
+  }
+ ],
+ "seconds": 158
+}

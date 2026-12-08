@@ -1,0 +1,93 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QFT multiplier",
+  "description": "Multiplies a = 3 by b = 2 into a fresh 4-bit register: 6.",
+  "id": "qft-multiplier",
+  "version": "1.0.0",
+  "demonstrates": "Multiplying two registers in the Fourier basis.",
+  "tags": ["arithmetic", "qft", "phase-2.2"],
+  "qubits": 8,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QFT multiplier",
+    "nodes": [
+      {
+        "id": "a",
+        "type": "state_prep",
+        "params": {
+          "n": 2,
+          "mode": "basis",
+          "state": "11"
+        }
+      },
+      {
+        "id": "b",
+        "type": "state_prep",
+        "params": {
+          "n": 2,
+          "mode": "basis",
+          "state": "10"
+        }
+      },
+      {
+        "id": "mul",
+        "type": "qft_multiplier",
+        "params": {
+          "n": 2,
+          "m": 4
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "a.out->mul.a",
+        "source": "a",
+        "sourcePort": "out",
+        "target": "mul",
+        "targetPort": "a",
+        "kind": "compose"
+      },
+      {
+        "id": "b.out->mul.b",
+        "source": "b",
+        "sourcePort": "out",
+        "target": "mul",
+        "targetPort": "b",
+        "kind": "compose"
+      },
+      {
+        "id": "mul.r_out->m.in",
+        "source": "mul",
+        "sourcePort": "r_out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "a": {
+      "x": 0,
+      "y": 60
+    },
+    "b": {
+      "x": 290,
+      "y": 60
+    },
+    "mul": {
+      "x": 580,
+      "y": 60
+    },
+    "m": {
+      "x": 870,
+      "y": 60
+    }
+  }
+}

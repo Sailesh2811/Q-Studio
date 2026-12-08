@@ -1,0 +1,59 @@
+{
+  "format": "qstudio-snippet/v1",
+  "id": "sweepable-rotation",
+  "title": "A circuit to sweep over θ",
+  "description": "One qubit, RY(θ), measured. Run it with a parameter sweep over θ (Run view → Sweep).",
+  "tags": [
+    "sweep",
+    "circuit"
+  ],
+  "nodes": [
+    {
+      "id": "rotation",
+      "type": "circuit_block",
+      "params": {
+        "num_qubits": 1,
+        "source": "snippet",
+        "ops": [
+          {
+            "op": "ry",
+            "q": [
+              0
+            ],
+            "p": [
+              {
+                "sym": "theta",
+                "i": 0
+              }
+            ]
+          }
+        ],
+        "symbols": {
+          "theta": 1
+        }
+      }
+    },
+    {
+      "id": "measure",
+      "type": "measure",
+      "params": {
+        "n": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "rotation",
+      "sourcePort": "out",
+      "target": "measure",
+      "targetPort": "in"
+    }
+  ],
+  "attach": {
+    "output": {
+      "node": "measure",
+      "port": "counts"
+    }
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,106 @@
+{
+  "bindings": [],
+  "content_hash": "sha256:2c843a726853f479c94773b3d747bf6ca27b2c29428ac339871bbcb3bf122662",
+  "edges": [
+    {
+      "from": {
+        "node": "search",
+        "port": "out"
+      },
+      "kind": "measure",
+      "to": {
+        "node": "readout",
+        "port": "in"
+      }
+    }
+  ],
+  "graph_hash": "sha256:af89ad7f5cb05e847cf3dbacc444a8c03b3b97304c08a30cb644b474260e93c8",
+  "nodes": {
+    "readout": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "measure",
+      "node_type": "measurement",
+      "params": {
+        "n": 3
+      },
+      "role": "wired",
+      "type": "measure",
+      "version": "0.1.0",
+      "widths": {
+        "in": 3
+      }
+    },
+    "search": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "params": {
+        "iterations": "auto",
+        "marked": [
+          "101"
+        ],
+        "n": 3,
+        "num_solutions": 1,
+        "prepare": true
+      },
+      "role": "wired",
+      "type": "grover",
+      "version": "0.1.0",
+      "widths": {
+        "diffuser": 3,
+        "in": 3,
+        "oracle": 3,
+        "out": 3
+      }
+    }
+  },
+  "schema": "qstudio-ir/v0.4",
+  "stages": [
+    {
+      "depends_on": [],
+      "engine": "quantum",
+      "id": "s0",
+      "inputs": [],
+      "layout": {
+        "readout": [
+          0,
+          1,
+          2
+        ],
+        "search": [
+          0,
+          1,
+          2
+        ]
+      },
+      "nodes": [
+        "search",
+        "readout"
+      ],
+      "num_qubits": 3,
+      "outputs": [
+        {
+          "kind": "Counts",
+          "node": "readout",
+          "port": "counts"
+        }
+      ],
+      "subroutines": [],
+      "target_hints": {
+        "measured": true,
+        "num_qubits": 3,
+        "statevector_ok": true
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Counts",
+      "node": "readout",
+      "port": "counts",
+      "stage": "s0"
+    }
+  ]
+}

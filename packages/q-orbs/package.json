@@ -1,0 +1,18 @@
+{
+  "name": "@qstudio/q-orbs",
+  "version": "0.9.0-beta.1",
+  "description": "Q-Orbs: animated dot indicators for what a quantum platform is doing, one design per real state.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.tsx"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true }
+  }
+}

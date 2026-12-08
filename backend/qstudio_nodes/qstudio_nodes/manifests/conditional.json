@@ -1,0 +1,85 @@
+{
+  "id": "conditional",
+  "label": "Conditional",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": false,
+  "engine": "quantum",
+  "category": "operator",
+  "dynamic": "sink",
+  "version": "0.1.0",
+  "description": "Applies its ops (or the body slot) when the measured bits equal value. In the same circuit this is a classically controlled block.",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n"
+    },
+    {
+      "name": "bits",
+      "kind": "Bitstrings"
+    },
+    {
+      "name": "body",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 2
+      },
+      "value": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 1,
+        "description": "Register value that triggers the ops (bit 0 = first measured qubit)"
+      },
+      "ops": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "default": [
+          {
+            "op": "x",
+            "q": [
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.dynamic:Conditional"
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#conditional",
+    "tags": [
+      "subroutine",
+      "operator",
+      "dynamic-circuit"
+    ]
+  }
+}

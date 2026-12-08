@@ -1,0 +1,30 @@
+schema: qstudio-graph/v0.2
+name: Phase Estimation · T gate
+description: 'QPE of the T gate on |1⟩: phase 1/8.'
+nodes:
+  prep:
+    type: state_prep
+    params:
+      mode: basis
+      n: 1
+      state: '1'
+  t:
+    type: circuit_block
+    params:
+      num_qubits: 1
+      ops:
+      - op: t
+        q: [0]
+  qpe:
+    type: qpe
+    params:
+      t: 3
+edges:
+  compose:
+  - prep.out -> qpe.target
+  invoke:
+  - t.unitary -> qpe.unitary
+layout:
+  prep: [0, 40]
+  t: [0, 220]
+  qpe: [290, 60]

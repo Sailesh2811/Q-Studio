@@ -1,0 +1,194 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QML · Quantum-kernel SVM on breast cancer data",
+  "description": "Real data: Breast Cancer Wisconsin (scikit-learn's copy), 100 sampled rows. Standardize, then PCA to 2 features scaled to angles. A ZZ feature map defines the fidelity kernel, estimated on the backend from compute-uncompute circuits; an SVM trains on it. An RBF SVM on the same split is the classical baseline.",
+  "id": "qml-qsvm-breast-cancer",
+  "version": "1.0.0",
+  "demonstrates": "A quantum-kernel SVM (ZZ feature map) after PCA, against a classical SVM.",
+  "tags": ["qml", "kernel", "classification", "dataset"],
+  "qubits": 2,
+  "backends": ["menos"],
+  "savedAt": "2026-10-24T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QML · Quantum-kernel SVM on breast cancer data",
+    "nodes": [
+      {
+        "id": "d",
+        "type": "dataset",
+        "params": {
+          "sample": "breast_cancer",
+          "label": "diagnosis",
+          "subsample": {
+            "rows": 100,
+            "seed": 1
+          },
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2,
+            "stratify": true,
+            "seed": 3
+          }
+        }
+      },
+      {
+        "id": "st",
+        "type": "standardize",
+        "params": {}
+      },
+      {
+        "id": "p",
+        "type": "pca",
+        "params": {
+          "n_components": 2
+        }
+      },
+      {
+        "id": "s",
+        "type": "minmax_angle",
+        "params": {}
+      },
+      {
+        "id": "fm",
+        "type": "zz_feature_map",
+        "params": {
+          "n": 2,
+          "reps": 2,
+          "entanglement": "full"
+        }
+      },
+      {
+        "id": "q",
+        "type": "qsvm",
+        "params": {
+          "n": 2,
+          "shots": 1024,
+          "C": 1.0
+        }
+      },
+      {
+        "id": "b",
+        "type": "classical_baseline",
+        "params": {
+          "model": "svm_rbf"
+        }
+      },
+      {
+        "id": "ev",
+        "type": "evaluate",
+        "params": {
+          "split": "test"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "d.data->st.data",
+        "source": "d",
+        "sourcePort": "data",
+        "target": "st",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "st.data->p.data",
+        "source": "st",
+        "sourcePort": "data",
+        "target": "p",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "p.data->s.data",
+        "source": "p",
+        "sourcePort": "data",
+        "target": "s",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->q.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "q",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "fm.unitary->q.feature_map",
+        "source": "fm",
+        "sourcePort": "unitary",
+        "target": "q",
+        "targetPort": "feature_map",
+        "kind": "invoke"
+      },
+      {
+        "id": "s.data->b.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "b",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "s.data->ev.data",
+        "source": "s",
+        "sourcePort": "data",
+        "target": "ev",
+        "targetPort": "data",
+        "kind": "dataflow"
+      },
+      {
+        "id": "q.model->ev.model",
+        "source": "q",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "model",
+        "kind": "dataflow"
+      },
+      {
+        "id": "b.model->ev.baseline",
+        "source": "b",
+        "sourcePort": "model",
+        "target": "ev",
+        "targetPort": "baseline",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "d": {
+      "x": 0,
+      "y": 80
+    },
+    "st": {
+      "x": 240,
+      "y": 80
+    },
+    "p": {
+      "x": 480,
+      "y": 80
+    },
+    "s": {
+      "x": 720,
+      "y": 80
+    },
+    "fm": {
+      "x": 720,
+      "y": -120
+    },
+    "q": {
+      "x": 980,
+      "y": 0
+    },
+    "b": {
+      "x": 980,
+      "y": 220
+    },
+    "ev": {
+      "x": 1260,
+      "y": 100
+    }
+  }
+}

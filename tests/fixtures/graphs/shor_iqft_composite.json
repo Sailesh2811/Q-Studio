@@ -1,0 +1,51 @@
+{
+  "schema": "qstudio-graph/v0.1",
+  "name": "Shor (N=15) with an IQFT composite in its slot",
+  "nodes": [
+    {
+      "id": "iqft8",
+      "type": "composite",
+      "params": {
+        "graph": {
+          "nodes": [
+            {
+              "id": "inv",
+              "type": "iqft",
+              "params": {
+                "n": 8
+              }
+            }
+          ],
+          "edges": [],
+          "outputs": [
+            {
+              "name": "unitary",
+              "kind": "Unitary",
+              "arity": 8,
+              "from": [
+                "inv",
+                "unitary"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shor",
+      "type": "shor",
+      "params": {
+        "a": 7,
+        "t": 8
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "iqft8",
+      "sourcePort": "unitary",
+      "target": "shor",
+      "targetPort": "iqft"
+    }
+  ]
+}

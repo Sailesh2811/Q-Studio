@@ -1,0 +1,40 @@
+schema: qstudio-graph/v0.2
+name: VQE H2 with UCCSD
+description: VQE with the UCCSD ansatz on the H2 Hamiltonian (STO-3G, 4 qubits), from the Hartree–Fock
+  state.
+nodes:
+  ans:
+    type: chemistry_ansatz
+    params:
+      ansatz: uccsd
+      electrons: 2
+      n: 4
+  vqe:
+    type: vqe
+    params:
+      hamiltonian:
+      - [-0.0420725519, IIII]
+      - [0.1777135823, IIIZ]
+      - [0.1777135823, IIZI]
+      - [0.1705975928, IIZZ]
+      - [-0.2427450126, IZII]
+      - [0.1229333045, IZIZ]
+      - [0.1676833886, IZZI]
+      - [0.0447500841, YXXY]
+      - [-0.0447500841, XXYY]
+      - [-0.0447500841, YYXX]
+      - [0.0447500841, XYYX]
+      - [-0.2427450126, ZIII]
+      - [0.1676833886, ZIIZ]
+      - [0.1229333045, ZIZI]
+      - [0.1762766139, ZZII]
+      initial_params: [0.0, 0.0, 0.0]
+      max_iters: 100
+      n: 4
+      optimizer: cobyla
+edges:
+  invoke:
+  - ans.unitary -> vqe.ansatz
+layout:
+  ans: [0, 220]
+  vqe: [290, 60]

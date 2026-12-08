@@ -1,0 +1,40 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "VQE · H₂ molecule",
+  "description": "Ground-state energy of H₂ (bond 0.735 Å, STO-3G, parity mapping with two-qubit reduction; nuclear repulsion excluded). The exact electronic energy is −1.857275 Ha.",
+  "id": "vqe-h2",
+  "version": "1.0.0",
+  "demonstrates": "VQE reaching the H₂ molecule's ground energy.",
+  "tags": ["vqe", "chemistry", "optimisation"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "VQE · H₂ molecule",
+    "nodes": [
+      {
+        "id": "vqe",
+        "type": "vqe",
+        "params": {
+          "n": 2,
+          "hamiltonian": [
+            [-1.052373245772859, "II"],
+            [0.39793742484318045, "IZ"],
+            [-0.39793742484318045, "ZI"],
+            [-0.01128010425623538, "ZZ"],
+            [0.18093119978423156, "XX"]
+          ],
+          "max_iters": 200
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "vqe": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

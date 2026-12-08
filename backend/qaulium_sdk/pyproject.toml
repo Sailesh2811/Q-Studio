@@ -1,0 +1,14 @@
+[project]
+name = "qaulium-sdk"
+version = "0.9.0b1"
+description = "The Qaulium Extension SDK (service side): IR, target descriptions (QTD), execution graphs (QEG), the compiler and MENOS"
+license = "LicenseRef-Proprietary"
+requires-python = ">=3.12,<3.13"
+dependencies = ["qstudio-api", "psutil>=7.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qaulium_sdk"]

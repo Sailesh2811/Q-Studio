@@ -1,0 +1,18 @@
+Each banned name once, as it would appear in user-facing text (the check must catch every one):
+Powered by Haiqu today.
+Powered by Haiqu SDK today.
+Powered by Haiqu Runtime today.
+Powered by Error Shield today.
+Powered by Rivet today.
+Powered by Rivet-transpiler today.
+Powered by Q-CTRL today.
+Powered by QCTRL today.
+Powered by Boulder Opal today.
+Powered by Fire Opal today.
+Powered by Black Opal today.
+Powered by Ironstone Opal today.
+Powered by Qvertex today.
+Powered by Qvertex QML today.
+Powered by Aethelgard today.
+Powered by Aether-Control today.
+Powered by Classiq today.

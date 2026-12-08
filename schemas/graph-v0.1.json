@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qauliumai.com/schemas/graph-v0.1.json",
+  "title": "qstudio-graph/v0.1",
+  "description": "Canvas graph sent by the frontend. UI-only fields (position, selection, ...) are allowed and ignored by the Build Factory.",
+  "type": "object",
+  "required": ["nodes", "edges"],
+  "properties": {
+    "schema": {"const": "qstudio-graph/v0.1"},
+    "name": {"type": "string"},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "library": {
+      "description": "Saved composite definitions, referenced by composite nodes via params.ref.",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/compositeDef"}
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[^/]+$"},
+        "type": {"type": "string", "description": "Node manifest id, e.g. grover, circuit_block, composite."},
+        "version": {"type": "string", "description": "Optional pin; must match the installed manifest version."},
+        "params": {"type": "object"}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["source", "sourcePort", "target", "targetPort"],
+      "properties": {
+        "id": {"type": "string"},
+        "source": {"type": "string"},
+        "sourcePort": {"type": "string"},
+        "target": {"type": "string"},
+        "targetPort": {"type": "string"}
+      }
+    },
+    "endpoint": {
+      "oneOf": [
+        {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}], "minItems": 2, "maxItems": 2},
+        {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}], "minItems": 2, "maxItems": 2}}
+      ]
+    },
+    "compositeDef": {
+      "type": "object",
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+        "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+        "inputs": {
+          "type": "array",
+          "items": {"type": "object", "required": ["name", "kind", "to"], "properties": {"name": {"type": "string"}, "kind": {"type": "string"}, "arity": {"type": "integer"}, "to": {"$ref": "#/$defs/endpoint"}}}
+        },
+        "outputs": {
+          "type": "array",
+          "items": {"type": "object", "required": ["name", "kind", "from"], "properties": {"name": {"type": "string"}, "kind": {"type": "string"}, "arity": {"type": "integer"}, "from": {"$ref": "#/$defs/endpoint"}}}
+        }
+      }
+    }
+  }
+}

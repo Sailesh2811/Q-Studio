@@ -1,0 +1,18 @@
+[project]
+name = "qstudio-build-native"
+version = "0.9.0b1"
+license = "LicenseRef-Proprietary"
+description = "mypyc-compiled Build Factory (same source as qstudio-build, compiled)"
+requires-python = ">=3.12,<3.13"
+dependencies = ["qstudio-nodes", "qstudio-build"]
+
+[build-system]
+requires = ["setuptools==80.9.0", "mypy==2.4.0", "jsonschema==4.26.0", "numpy==2.5.4"]
+build-backend = "setuptools.build_meta"
+
+[project.entry-points."qstudio.build_factory"]
+native = "qstudio_build_native:NativeBuildFactory"
+
+[tool.uv.sources]
+qstudio-nodes = { workspace = true }
+qstudio-build = { workspace = true }

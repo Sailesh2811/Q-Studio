@@ -1,0 +1,123 @@
+{
+  "bindings": [],
+  "content_hash": "sha256:6d828e5afbe607ab1504a5ec76d2e026d60cf5b1b87f9e81a7e708b8f509d41c",
+  "edges": [
+    {
+      "from": {
+        "node": "wrap/core/inv",
+        "port": "unitary"
+      },
+      "kind": "invoke",
+      "to": {
+        "node": "shor",
+        "port": "iqft"
+      }
+    }
+  ],
+  "graph_hash": "sha256:e44ccf69b2ffe51ed83d27b83d47df90757350c84a3228a779d33c7d8fc17f33",
+  "nodes": {
+    "shor": {
+      "engine": "quantum",
+      "is_unitary": false,
+      "kind": "algorithm",
+      "node_type": "algorithm",
+      "operands": {
+        "iqft": {
+          "sub": "wrap/core/inv"
+        }
+      },
+      "params": {
+        "N": 15,
+        "a": 7,
+        "t": 8
+      },
+      "role": "wired",
+      "type": "shor",
+      "version": "0.1.0",
+      "widths": {
+        "iqft": 8
+      }
+    },
+    "wrap/core/inv": {
+      "engine": "quantum",
+      "is_unitary": true,
+      "kind": "algorithm",
+      "node_type": "subroutine",
+      "params": {
+        "n": 8,
+        "swaps": true
+      },
+      "role": "subroutine",
+      "type": "iqft",
+      "version": "0.1.0",
+      "widths": {
+        "in": 8,
+        "out": 8,
+        "unitary": 8
+      }
+    }
+  },
+  "schema": "qstudio-ir/v0.4",
+  "stages": [
+    {
+      "depends_on": [],
+      "engine": "quantum",
+      "id": "s0",
+      "inputs": [],
+      "layout": {
+        "shor": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "nodes": [
+        "shor"
+      ],
+      "num_qubits": 12,
+      "outputs": [
+        {
+          "kind": "Counts",
+          "node": "shor",
+          "port": "counts"
+        },
+        {
+          "kind": "Values",
+          "node": "shor",
+          "port": "factors"
+        }
+      ],
+      "subroutines": [
+        "wrap/core/inv"
+      ],
+      "target_hints": {
+        "measured": true,
+        "num_qubits": 12,
+        "statevector_ok": true
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "kind": "Counts",
+      "node": "shor",
+      "port": "counts",
+      "stage": "s0"
+    },
+    {
+      "kind": "Values",
+      "node": "shor",
+      "port": "factors",
+      "stage": "s0"
+    }
+  ]
+}

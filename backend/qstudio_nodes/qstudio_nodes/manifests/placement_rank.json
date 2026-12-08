@@ -1,0 +1,152 @@
+{
+  "id": "placement_rank",
+  "label": "Placement rank",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "category": "classical",
+  "description": "Ranks every placement of an exhaustive sweep by its simulated objective and reports the true rank of each candidate (from qaoa_qubo and qubo_classical), the pairwise model's error against the simulations (max, RMS, Kendall tau, Spearman rho) and the measured runtimes. It states that brute force is cheaper and exact at this size. It also hands on the exhaustive best placement and the QAOA and brute-force picks (best, qaoa_pick, brute_force_pick); connect one to a heater-placement field_metrics' placement input to simulate and watch that placement.",
+  "inputs": [
+    {
+      "name": "truth",
+      "kind": "Values",
+      "label": "truth"
+    },
+    {
+      "name": "qubo",
+      "kind": "Values",
+      "label": "qubo",
+      "optional": true
+    },
+    {
+      "name": "quantum",
+      "kind": "Values",
+      "label": "quantum",
+      "optional": true
+    },
+    {
+      "name": "classical",
+      "kind": "Values",
+      "label": "classical",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "kind": "Values"
+    },
+    {
+      "name": "best",
+      "kind": "Values"
+    },
+    {
+      "name": "qaoa_pick",
+      "kind": "Values"
+    },
+    {
+      "name": "brute_force_pick",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "metric": {
+        "type": "string",
+        "default": "J",
+        "description": "The metric of each sweep point to model (field_metrics' metrics[metric].value); J is P4's objective."
+      },
+      "axis": {
+        "type": "string",
+        "description": "Optional: the swept parameter holding the sites (e.g. case.active_sites); found automatically when there is one list-valued axis."
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Placement size; default the QUBO's k."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qubo:PlacementRank"
+  },
+  "version": "0.1.0",
+  "engine": "classical",
+  "classical": {
+    "inputs": [
+      {
+        "name": "truth",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "qubo",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "quantum",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "classical",
+        "dtype": "record",
+        "shape": null,
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "report",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "best",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "qaoa_pick",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      },
+      {
+        "name": "brute_force_pick",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "resources": {
+      "cpu": 0.1,
+      "gpu": 0,
+      "memory_mb": 64
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#placement-rank",
+    "tags": [
+      "classical",
+      "optimisation",
+      "physics"
+    ]
+  }
+}

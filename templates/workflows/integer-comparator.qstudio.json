@@ -1,0 +1,73 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Integer comparator",
+  "description": "Compares x = 5 with 3: the target flips because 5 >= 3.",
+  "id": "integer-comparator",
+  "version": "1.0.0",
+  "demonstrates": "Comparing a register with a constant, with no ancilla.",
+  "tags": ["arithmetic", "phase-2.2"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Integer comparator",
+    "nodes": [
+      {
+        "id": "x",
+        "type": "state_prep",
+        "params": {
+          "n": 3,
+          "mode": "basis",
+          "state": "101"
+        }
+      },
+      {
+        "id": "cmp",
+        "type": "integer_comparator",
+        "params": {
+          "n": 3,
+          "value": 3,
+          "geq": true
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "x.out->cmp.x",
+        "source": "x",
+        "sourcePort": "out",
+        "target": "cmp",
+        "targetPort": "x",
+        "kind": "compose"
+      },
+      {
+        "id": "cmp.target_out->m.in",
+        "source": "cmp",
+        "sourcePort": "target_out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "x": {
+      "x": 0,
+      "y": 60
+    },
+    "cmp": {
+      "x": 290,
+      "y": 60
+    },
+    "m": {
+      "x": 580,
+      "y": 60
+    }
+  }
+}

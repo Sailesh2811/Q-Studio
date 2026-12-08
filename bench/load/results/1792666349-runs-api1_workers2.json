@@ -1,0 +1,176 @@
+{
+ "host": {
+  "cpu": "AMD Ryzen 7 170 with Radeon Graphics",
+  "cores": 16,
+  "memory_gib": 14.4,
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "python": "3.12.13"
+ },
+ "label": "api=1 workers=2",
+ "scenario": "runs",
+ "started": "2026-10-22T16:22:29",
+ "levels": [
+  {
+   "concurrency": 10,
+   "scenario": "runs",
+   "seconds": 45.5,
+   "completed": 852,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 18.72,
+   "submit_ms": {
+    "p50": 14.4,
+    "p95": 25.4
+   },
+   "e2e_ms": {
+    "p50": 515.4,
+    "p95": 576.0
+   },
+   "queue_ms": {
+    "p50": 400.7,
+    "p95": 450.7
+   },
+   "exec_ms": {
+    "p50": 101.9,
+    "p95": 117.4
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 50,
+   "scenario": "runs",
+   "seconds": 47.1,
+   "completed": 888,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 18.85,
+   "submit_ms": {
+    "p50": 66.6,
+    "p95": 414.7
+   },
+   "e2e_ms": {
+    "p50": 2562.6,
+    "p95": 3108.2
+   },
+   "queue_ms": {
+    "p50": 2072.6,
+    "p95": 2381.2
+   },
+   "exec_ms": {
+    "p50": 100.2,
+    "p95": 119.7
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 100,
+   "scenario": "runs",
+   "seconds": 49.8,
+   "completed": 936,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 18.81,
+   "submit_ms": {
+    "p50": 110.7,
+    "p95": 1040.4
+   },
+   "e2e_ms": {
+    "p50": 5047.9,
+    "p95": 6568.1
+   },
+   "queue_ms": {
+    "p50": 3956.0,
+    "p95": 4770.5
+   },
+   "exec_ms": {
+    "p50": 99.9,
+    "p95": 126.4
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 250,
+   "scenario": "runs",
+   "seconds": 57.2,
+   "completed": 1057,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 18.49,
+   "submit_ms": {
+    "p50": 418.5,
+    "p95": 3067.7
+   },
+   "e2e_ms": {
+    "p50": 12633.7,
+    "p95": 15193.7
+   },
+   "queue_ms": {
+    "p50": 8528.5,
+    "p95": 11529.0
+   },
+   "exec_ms": {
+    "p50": 100.7,
+    "p95": 129.0
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 500,
+   "scenario": "runs",
+   "seconds": 67.3,
+   "completed": 1187,
+   "errors": 0,
+   "error_examples": [],
+   "throughput_per_s": 17.64,
+   "submit_ms": {
+    "p50": 966.1,
+    "p95": 9686.2
+   },
+   "e2e_ms": {
+    "p50": 25200.1,
+    "p95": 33860.1
+   },
+   "queue_ms": {
+    "p50": 15733.0,
+    "p95": 23071.2
+   },
+   "exec_ms": {
+    "p50": 104.5,
+    "p95": 140.6
+   },
+   "cache_hits": 0
+  },
+  {
+   "concurrency": 1000,
+   "scenario": "runs",
+   "seconds": 75.7,
+   "completed": 1159,
+   "errors": 3642,
+   "error_examples": [
+    "InvalidStatus: server rejected WebSocket connection: HTTP 502",
+    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "submit 429: {\"detail\":{\"code\":\"concurrency\",\"message\":\"2 run(s) already queued or running; the Free plan allows 2 at once. Wait for ",
+    "submit 500: Internal Server Error",
+    "submit 502: "
+   ],
+   "throughput_per_s": 15.3,
+   "submit_ms": {
+    "p50": 5989.3,
+    "p95": 13794.1
+   },
+   "e2e_ms": {
+    "p50": 52174.8,
+    "p95": 58580.7
+   },
+   "queue_ms": {
+    "p50": 28879.7,
+    "p95": 45574.4
+   },
+   "exec_ms": {
+    "p50": 112.5,
+    "p95": 146.7
+   },
+   "cache_hits": 0
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+schema: qstudio-graph/v0.2
+name: Physics · Lid-driven cube (3D)
+description: Fluid fills a closed cube. The top face slides sideways at a constant speed; the other five
+  faces are fixed. A main vortex fills the cube, with secondary vortices near the front and back faces.
+  We compute the steady flow at Re = 100 on three grids (16, 24 and 36 cells per side, D3Q19 lattice Boltzmann)
+  and compare the centre of the main vortex in the mid-plane with Ku, Hirsh and Taylor (1987), as an open
+  paper tabulates it. The finest grid has 38³ cells, more than the Free plan allows.
+nodes:
+  metrics:
+    type: field_metrics
+    params:
+      case:
+        Re: 100
+        case: lid_driven_cavity_3d
+        estimate: gci-3grid
+        n: 36
+  compare:
+    type: benchmark_compare
+    params:
+      reference: ku1987
+edges:
+  dataflow:
+  - metrics.metrics -> compare.metrics
+layout:
+  metrics: [0, 60]
+  compare: [320, 60]

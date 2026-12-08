@@ -1,0 +1,16 @@
+{
+  "name": "diagnostics",
+  "publisher": "qtest",
+  "version": "1.0.0",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:plaintext"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "plaintext"
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "swap_test",
+  "label": "Swap test",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "circuit",
+  "description": "Estimates the overlap |<a|b>|^2 of two states with one ancilla: P(0) = (1 + |<a|b>|^2)/2.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "overlap",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "k"
+    ],
+    "properties": {
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 1,
+        "description": "Qubits in each state"
+      },
+      "a": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "default": [
+          [
+            0.4,
+            0.0
+          ]
+        ],
+        "description": "State a: [theta, phi] per qubit"
+      },
+      "b": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "default": [
+          [
+            1.3,
+            0.5
+          ]
+        ],
+        "description": "State b: [theta, phi] per qubit"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:SwapTest"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/swap_test",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "utility"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "H. Buhrman, R. Cleve, J. Watrous, R. de Wolf, Quantum Fingerprinting, Phys. Rev. Lett. 87, 167902 (2001)",
+        "arxiv": "quant-ph/0102001",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "check": "swap_test.matches_analytic_overlap",
+    "tolerance": "within 4 standard errors of |<a|b>|^2 (20,000 shots)",
+    "limits": "A sampled estimate: the error falls as 1/sqrt(shots).",
+    "docs": "/components/swap_test"
+  },
+  "registers": {
+    "ancilla": 1,
+    "a": "k",
+    "b": "k"
+  }
+}

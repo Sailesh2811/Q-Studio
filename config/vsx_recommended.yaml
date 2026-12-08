@@ -1,0 +1,56 @@
+# Curated recommendations for the VS Code extension marketplace (Extensions > Marketplace > Recommended).
+#
+# This file holds ONLY extension ids and a one-line reason. Names, versions, ratings, download counts, licences and
+# compatibility always come live from Open VSX when the list is shown; an id that is not on Open VSX is reported as
+# unavailable (never shown with made-up details). Every id below was checked to exist on open-vsx.org on 2026-11-29.
+#
+# Rules for adding an entry: open-source licence, an existing Open VSX package, and a reason that says what it does.
+# Microsoft's proprietary extensions (C/C++, Pylance, Remote) are NOT listed: they are not redistributable.
+# A category must be one of the 20 Studio categories (the loader refuses unknown ones).
+
+categories:
+  Productivity:
+    - {id: usernamehw.errorlens, why: "Shows errors and warnings inline, on the line where they occur."}
+    - {id: gruntfuggly.todo-tree, why: "Collects TODO and FIXME comments from the project into a tree."}
+    - {id: alefragnani.project-manager, why: "Save projects and switch between them quickly."}
+    - {id: alefragnani.bookmarks, why: "Mark lines and jump between the marks."}
+    - {id: editorconfig.editorconfig, why: "Applies the project's .editorconfig (indentation, line endings)."}
+    - {id: streetsidesoftware.code-spell-checker, why: "Catches spelling mistakes in code, comments and text."}
+    - {id: christian-kohler.path-intellisense, why: "Autocompletes file paths in imports and strings."}
+    - {id: oderwat.indent-rainbow, why: "Colours indentation levels so nested blocks are easy to read."}
+    - {id: wayou.vscode-todo-highlight, why: "Highlights TODO, FIXME and other keywords in the editor."}
+    - {id: formulahendry.code-runner, why: "Runs the current file or selection in many languages."}
+    - {id: njpwerner.autodocstring, why: "Generates Python docstring templates."}
+    - {id: esbenp.prettier-vscode, why: "Formats code with Prettier on demand or on save."}
+  Markdown:
+    - {id: DavidAnson.vscode-markdownlint, why: "Lints Markdown for style and structure problems."}
+    - {id: yzhang.markdown-all-in-one, why: "Shortcuts, table of contents and list editing for Markdown."}
+  Linters:
+    - {id: dbaeumer.vscode-eslint, why: "Lints JavaScript and TypeScript with ESLint."}
+    - {id: DavidAnson.vscode-markdownlint, why: "Lints Markdown for style and structure problems."}
+  Formatters:
+    - {id: esbenp.prettier-vscode, why: "Formats code with Prettier."}
+    - {id: editorconfig.editorconfig, why: "Applies the project's .editorconfig."}
+  Themes:
+    - {id: pkief.material-icon-theme, why: "Material file and folder icons."}
+    - {id: vscode-icons-team.vscode-icons, why: "A widely used file icon set."}
+    - {id: ms-vscode.cpptools-themes, why: "Colour themes for C and C++ code."}
+  Git and Version Control:
+    - {id: mhutchie.git-graph, why: "Shows the repository history as a graph."}
+    - {id: donjayamanne.githistory, why: "Browse a file's or line's Git history."}
+  Web Development:
+    - {id: ritwickdey.liveserver, why: "A local development server with live reload."}
+    - {id: christian-kohler.npm-intellisense, why: "Autocompletes npm package names in imports."}
+    - {id: wix.vscode-import-cost, why: "Shows the size of imported packages."}
+    - {id: firefox-devtools.vscode-firefox-debug, why: "Debug web pages in Firefox (needs a debug-adapter client; see limitations)."}
+  Documentation:
+    - {id: njpwerner.autodocstring, why: "Generates Python docstring templates."}
+    - {id: yzhang.markdown-all-in-one, why: "Shortcuts, table of contents and list editing for Markdown."}
+  Debuggers:
+    - {id: firefox-devtools.vscode-firefox-debug, why: "Debug web pages in Firefox (needs a debug-adapter client; see limitations)."}
+  Developer Utilities:
+    - {id: redhat.vscode-yaml, why: "YAML language support with schema validation."}
+    - {id: tamasfe.even-better-toml, why: "TOML language support."}
+    - {id: ms-dotnettools.vscode-dotnet-runtime, why: ".NET Install Tool: helps other extensions find or install a .NET runtime."}
+  Quantum Computing:
+    - {id: markusvankempen.quantum-openqasm-assistant, why: "OpenQASM assistance for quantum circuit code."}

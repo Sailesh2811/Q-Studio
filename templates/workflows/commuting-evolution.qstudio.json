@@ -1,0 +1,48 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Commuting evolution",
+  "description": "XX, YY and ZZ commute, so exp(−iHt) is exact in one step with no Trotter error.",
+  "id": "commuting-evolution",
+  "version": "1.0.0",
+  "demonstrates": "Exact time evolution of a Hamiltonian whose terms commute.",
+  "tags": ["hamiltonian", "simulation"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-06T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Commuting evolution",
+    "nodes": [
+      {
+        "id": "ce",
+        "type": "commuting_evolution",
+        "params": {}
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "ce.out->m.in",
+        "source": "ce",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "ce": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 300,
+      "y": 60
+    }
+  }
+}

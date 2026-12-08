@@ -1,0 +1,109 @@
+{
+  "id": "qft_multiplier",
+  "label": "QFT multiplier",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "arithmetic",
+  "description": "r <- r + a * b mod 2^m in the Fourier basis (a, b unchanged), with doubly controlled phases.",
+  "inputs": [
+    {
+      "name": "a",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    },
+    {
+      "name": "b",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    },
+    {
+      "name": "r",
+      "kind": "QReg",
+      "arity": "m",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "a_out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "a"
+    },
+    {
+      "name": "b_out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "b"
+    },
+    {
+      "name": "r_out",
+      "kind": "QReg",
+      "arity": "m",
+      "passthrough": "r"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "m"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 2,
+        "description": "Bits of each factor"
+      },
+      "m": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 4,
+        "description": "Bits of the product register (2n keeps the full product)"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.circuits:QFTMultiplier"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/qft_multiplier",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "arithmetic"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "L. Ruiz-Perez, J. C. Garcia-Escartin, Quantum arithmetic with the Quantum Fourier Transform, Quantum Inf. Process. 16, 152 (2017)",
+        "doi": "10.1007/s11128-017-1603-1",
+        "arxiv": "1411.5949",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "T. G. Draper, Addition on a Quantum Computer (2000)",
+        "arxiv": "quant-ph/0008033",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "qiskit 2.5.2 MultiplierGate",
+    "check": "qft_multiplier.truth_table",
+    "tolerance": "exact for every (a, b) and initial r, n = 1..2 with m = 2n and m < 2n, and equal to MultiplierGate on the out-of-place product (r = 0) for n = 2",
+    "limits": "n^2 m doubly controlled phases: small registers only (n <= 4, m <= 8).",
+    "docs": "/components/qft_multiplier"
+  }
+}

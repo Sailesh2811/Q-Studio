@@ -1,0 +1,59 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Pauli feature map",
+  "description": "Encodes two features with Z and XY Pauli terms and measures the encoded state.",
+  "id": "pauli-feature-map",
+  "version": "1.0.0",
+  "demonstrates": "A Pauli feature map with Z and XY terms, checked against Qiskit.",
+  "tags": ["encoding", "qml", "phase-2.2"],
+  "qubits": 2,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Pauli feature map",
+    "nodes": [
+      {
+        "id": "enc",
+        "type": "pauli_feature_map",
+        "params": {
+          "n": 2,
+          "reps": 2,
+          "paulis": [
+            "Z",
+            "XY"
+          ],
+          "features": [
+            0.5,
+            1.3
+          ]
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "enc.out->m.in",
+        "source": "enc",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "enc": {
+      "x": 0,
+      "y": 60
+    },
+    "m": {
+      "x": 290,
+      "y": 60
+    }
+  }
+}

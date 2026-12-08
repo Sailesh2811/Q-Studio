@@ -1,0 +1,12 @@
+# Clean Ubuntu with only the package's declared dependencies (Electron's libraries) and the test tools
+# (a virtual display, screenshot tools, curl). Built once with network; the package test runs in it with
+# networking off.
+ARG RELEASE=24.04
+FROM docker.io/library/ubuntu:${RELEASE}
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libgtk-3-0 libnotify4 libnss3 libxss1 libxtst6 xdg-utils libatspi2.0-0 libuuid1 libsecret-1-0 libgbm1 \
+      xvfb xauth x11-apps imagemagick curl iproute2 ca-certificates fonts-dejavu-core \
+    && (apt-get install -y --no-install-recommends libasound2t64 || apt-get install -y --no-install-recommends libasound2) \
+    && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -s /bin/bash tester

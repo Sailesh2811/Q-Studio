@@ -1,0 +1,8541 @@
+{
+ "account_status": {
+  "columns": {
+   "changed": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "changed_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "purge_after": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "reason": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "account_status_pkey": {
+    "definition": "CREATE UNIQUE INDEX account_status_pkey ON public.account_status USING btree (user_id)",
+    "unique": true
+   },
+   "account_status_purge": {
+    "definition": "CREATE INDEX account_status_purge ON public.account_status USING btree (status, purge_after)",
+    "unique": false
+   }
+  }
+ },
+ "admin_contract_audit": {
+  "columns": {
+   "actor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "after_value": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "args": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "before_value": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "fn": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "request_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "target": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "admin_contract_audit_pkey": {
+    "definition": "CREATE UNIQUE INDEX admin_contract_audit_pkey ON public.admin_contract_audit USING btree (id)",
+    "unique": true
+   },
+   "admin_contract_audit_request": {
+    "definition": "CREATE UNIQUE INDEX admin_contract_audit_request ON public.admin_contract_audit USING btree (fn, request_id)",
+    "unique": true
+   },
+   "admin_contract_audit_target": {
+    "definition": "CREATE INDEX admin_contract_audit_target ON public.admin_contract_audit USING btree (target, ts)",
+    "unique": false
+   }
+  }
+ },
+ "aiden_approvals": {
+  "columns": {
+   "approved": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "approved_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "chat_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "digest": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "estimate": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "issued": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "message_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "outcome": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reply_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "scope": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "subject": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "aiden_approvals_chat": {
+    "definition": "CREATE INDEX aiden_approvals_chat ON public.aiden_approvals USING btree (org_id, user_id, chat_id, issued)",
+    "unique": false
+   },
+   "aiden_approvals_pkey": {
+    "definition": "CREATE UNIQUE INDEX aiden_approvals_pkey ON public.aiden_approvals USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "aiden_buffer": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "provenance": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "task_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "aiden_buffer_pkey": {
+    "definition": "CREATE UNIQUE INDEX aiden_buffer_pkey ON public.aiden_buffer USING btree (id)",
+    "unique": true
+   },
+   "aiden_buffer_task": {
+    "definition": "CREATE INDEX aiden_buffer_task ON public.aiden_buffer USING btree (org_id, user_id, task_id, created)",
+    "unique": false
+   }
+  }
+ },
+ "aiden_episodes": {
+  "columns": {
+   "cost_actual": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "cost_estimate": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "decision": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "fields": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "outcome": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "proposal": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "quality": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "summary": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "aiden_episodes_pkey": {
+    "definition": "CREATE UNIQUE INDEX aiden_episodes_pkey ON public.aiden_episodes USING btree (id)",
+    "unique": true
+   },
+   "aiden_episodes_scope": {
+    "definition": "CREATE INDEX aiden_episodes_scope ON public.aiden_episodes USING btree (org_id, project_id, user_id, created)",
+    "unique": false
+   }
+  }
+ },
+ "aiden_proposals": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "outcome": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "payload": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "aiden_proposals_owner": {
+    "definition": "CREATE INDEX aiden_proposals_owner ON public.aiden_proposals USING btree (org_id, user_id, created)",
+    "unique": false
+   },
+   "aiden_proposals_pkey": {
+    "definition": "CREATE UNIQUE INDEX aiden_proposals_pkey ON public.aiden_proposals USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "aiden_settings": {
+  "columns": {
+   "daily_tokens": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "enabled": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "episodic": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "monthly_list_usd": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "retention_days": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_daily_tokens": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   }
+  },
+  "indexes": {
+   "aiden_settings_pkey": {
+    "definition": "CREATE UNIQUE INDEX aiden_settings_pkey ON public.aiden_settings USING btree (org_id)",
+    "unique": true
+   }
+  }
+ },
+ "aiden_usage": {
+  "columns": {
+   "cached_tokens": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "chat_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "input_tokens": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "list_usd": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "mode": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "model": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "outcome": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "output_tokens": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "reasoning_tokens": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "redactions": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "reply_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "seconds": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "task": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tool_choice": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "aiden_usage_org": {
+    "definition": "CREATE INDEX aiden_usage_org ON public.aiden_usage USING btree (org_id, ts)",
+    "unique": false
+   },
+   "aiden_usage_pkey": {
+    "definition": "CREATE UNIQUE INDEX aiden_usage_pkey ON public.aiden_usage USING btree (id)",
+    "unique": true
+   },
+   "aiden_usage_reply": {
+    "definition": "CREATE INDEX aiden_usage_reply ON public.aiden_usage USING btree (reply_id)",
+    "unique": false
+   }
+  }
+ },
+ "artifact_refs": {
+  "columns": {
+   "artifact_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ref_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "ref_type": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "relation": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "artifact_refs_pkey": {
+    "definition": "CREATE UNIQUE INDEX artifact_refs_pkey ON public.artifact_refs USING btree (artifact_id, ref_type, ref_id)",
+    "unique": true
+   },
+   "artifact_refs_ref": {
+    "definition": "CREATE INDEX artifact_refs_ref ON public.artifact_refs USING btree (org_id, ref_type, ref_id)",
+    "unique": false
+   }
+  }
+ },
+ "artifacts": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "cached_from": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "complete": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "display_name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "format": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "ir_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "lineage": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "media_type": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "node": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "pinned": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "port": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "preview": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stage": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "starred": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "tags": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_tags": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "artifacts_org": {
+    "definition": "CREATE INDEX artifacts_org ON public.artifacts USING btree (org_id, created)",
+    "unique": false
+   },
+   "artifacts_pkey": {
+    "definition": "CREATE UNIQUE INDEX artifacts_pkey ON public.artifacts USING btree (id)",
+    "unique": true
+   },
+   "artifacts_run": {
+    "definition": "CREATE INDEX artifacts_run ON public.artifacts USING btree (run_id)",
+    "unique": false
+   },
+   "artifacts_sha": {
+    "definition": "CREATE INDEX artifacts_sha ON public.artifacts USING btree (org_id, sha256)",
+    "unique": false
+   },
+   "artifacts_workflow": {
+    "definition": "CREATE INDEX artifacts_workflow ON public.artifacts USING btree (org_id, workflow_id, created)",
+    "unique": false
+   }
+  }
+ },
+ "assistant_chats": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "title": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "assistant_chats_pkey": {
+    "definition": "CREATE UNIQUE INDEX assistant_chats_pkey ON public.assistant_chats USING btree (id)",
+    "unique": true
+   },
+   "assistant_chats_user": {
+    "definition": "CREATE INDEX assistant_chats_user ON public.assistant_chats USING btree (org_id, user_id, updated)",
+    "unique": false
+   }
+  }
+ },
+ "assistant_messages": {
+  "columns": {
+   "chat_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "content": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "extra": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "role": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "thinking": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "assistant_messages_chat": {
+    "definition": "CREATE INDEX assistant_messages_chat ON public.assistant_messages USING btree (chat_id, created)",
+    "unique": false
+   },
+   "assistant_messages_pkey": {
+    "definition": "CREATE UNIQUE INDEX assistant_messages_pkey ON public.assistant_messages USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "assistant_notes": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "text": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "assistant_notes_pkey": {
+    "definition": "CREATE UNIQUE INDEX assistant_notes_pkey ON public.assistant_notes USING btree (id)",
+    "unique": true
+   },
+   "assistant_notes_user": {
+    "definition": "CREATE INDEX assistant_notes_user ON public.assistant_notes USING btree (org_id, user_id, created)",
+    "unique": false
+   }
+  }
+ },
+ "battery_alerts": {
+  "columns": {
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "period": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "DOUBLE PRECISION"
+   },
+   "threshold": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "INTEGER"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "battery_alerts_pkey": {
+    "definition": "CREATE UNIQUE INDEX battery_alerts_pkey ON public.battery_alerts USING btree (org_id, user_id, period, threshold)",
+    "unique": true
+   }
+  }
+ },
+ "battery_budgets": {
+  "columns": {
+   "monthly_cap": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "battery_budgets_pkey": {
+    "definition": "CREATE UNIQUE INDEX battery_budgets_pkey ON public.battery_budgets USING btree (org_id, user_id)",
+    "unique": true
+   }
+  }
+ },
+ "battery_ledger": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "delta": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "meta": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stage": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "battery_ledger_pkey": {
+    "definition": "CREATE UNIQUE INDEX battery_ledger_pkey ON public.battery_ledger USING btree (id)",
+    "unique": true
+   },
+   "ledger_org": {
+    "definition": "CREATE INDEX ledger_org ON public.battery_ledger USING btree (org_id, ts)",
+    "unique": false
+   },
+   "ledger_run": {
+    "definition": "CREATE INDEX ledger_run ON public.battery_ledger USING btree (run_id)",
+    "unique": false
+   }
+  }
+ },
+ "battery_periods": {
+  "columns": {
+   "done": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "start": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "battery_periods_pkey": {
+    "definition": "CREATE UNIQUE INDEX battery_periods_pkey ON public.battery_periods USING btree (org_id, start)",
+    "unique": true
+   }
+  }
+ },
+ "boosts": {
+  "columns": {
+   "amount": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "from_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "from_user": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "to_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "until": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "boosts_pkey": {
+    "definition": "CREATE UNIQUE INDEX boosts_pkey ON public.boosts USING btree (id)",
+    "unique": true
+   },
+   "boosts_to": {
+    "definition": "CREATE INDEX boosts_to ON public.boosts USING btree (to_org, until)",
+    "unique": false
+   }
+  }
+ },
+ "check_results": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "report": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "check_results_pkey": {
+    "definition": "CREATE UNIQUE INDEX check_results_pkey ON public.check_results USING btree (org_id, key)",
+    "unique": true
+   }
+  }
+ },
+ "compute_domains": {
+  "columns": {
+   "domain": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "compute_domains_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_domains_pkey ON public.compute_domains USING btree (domain)",
+    "unique": true
+   }
+  }
+ },
+ "compute_endpoints": {
+  "columns": {
+   "address": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "replica": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "revision": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "state": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "compute_endpoints_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_endpoints_pkey ON public.compute_endpoints USING btree (resource_id, replica)",
+    "unique": true
+   }
+  }
+ },
+ "compute_exec_grants": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "granted_by": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "compute_exec_grants_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_exec_grants_pkey ON public.compute_exec_grants USING btree (org_id, user_id)",
+    "unique": true
+   }
+  }
+ },
+ "compute_job_runs": {
+  "columns": {
+   "attempt": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "cause": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "container": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "exit_code": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "logs": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "slot": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "started": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "compute_job_runs_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_job_runs_pkey ON public.compute_job_runs USING btree (id)",
+    "unique": true
+   },
+   "compute_job_runs_res": {
+    "definition": "CREATE INDEX compute_job_runs_res ON public.compute_job_runs USING btree (resource_id, created)",
+    "unique": false
+   },
+   "compute_job_runs_resource_id_slot_attempt_key": {
+    "definition": "CREATE UNIQUE INDEX compute_job_runs_resource_id_slot_attempt_key ON public.compute_job_runs USING btree (resource_id, slot, attempt)",
+    "unique": true
+   }
+  }
+ },
+ "compute_meter": {
+  "columns": {
+   "metered_at": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "replica": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "size": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "compute_meter_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_meter_pkey ON public.compute_meter USING btree (replica)",
+    "unique": true
+   }
+  }
+ },
+ "compute_requests": {
+  "columns": {
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "method": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "path": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "replica": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "compute_requests_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_requests_pkey ON public.compute_requests USING btree (id)",
+    "unique": true
+   },
+   "compute_requests_ts": {
+    "definition": "CREATE INDEX compute_requests_ts ON public.compute_requests USING btree (resource_id, ts)",
+    "unique": false
+   }
+  }
+ },
+ "compute_revisions": {
+  "columns": {
+   "attempts": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "generation": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "logs": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "retry_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "revision": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "strategy": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "compute_revisions_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_revisions_pkey ON public.compute_revisions USING btree (id)",
+    "unique": true
+   },
+   "compute_revisions_res": {
+    "definition": "CREATE INDEX compute_revisions_res ON public.compute_revisions USING btree (resource_id, version)",
+    "unique": false
+   },
+   "compute_revisions_resource_id_version_key": {
+    "definition": "CREATE UNIQUE INDEX compute_revisions_resource_id_version_key ON public.compute_revisions USING btree (resource_id, version)",
+    "unique": true
+   }
+  }
+ },
+ "compute_snapshots": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "deleted": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "object_key": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "store": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "volume_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "volume_name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "compute_snapshots_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_snapshots_pkey ON public.compute_snapshots USING btree (id)",
+    "unique": true
+   },
+   "compute_snapshots_volume": {
+    "definition": "CREATE INDEX compute_snapshots_volume ON public.compute_snapshots USING btree (volume_id, created)",
+    "unique": false
+   }
+  }
+ },
+ "compute_state": {
+  "columns": {
+   "decision": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "desired": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "last_scale": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "op": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "op_error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "op_owner": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "op_until": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "restart_nonce": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stopped": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "wake_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "compute_state_pkey": {
+    "definition": "CREATE UNIQUE INDEX compute_state_pkey ON public.compute_state USING btree (resource_id)",
+    "unique": true
+   }
+  }
+ },
+ "database_backups": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "cause": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "database_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "database_name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "deleted": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "engine": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "image": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "meta": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "object_key": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "slot": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "store": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "wal_backup": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "database_backups_database_id_slot_key": {
+    "definition": "CREATE UNIQUE INDEX database_backups_database_id_slot_key ON public.database_backups USING btree (database_id, slot)",
+    "unique": true
+   },
+   "database_backups_db": {
+    "definition": "CREATE INDEX database_backups_db ON public.database_backups USING btree (database_id, created)",
+    "unique": false
+   },
+   "database_backups_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_backups_pkey ON public.database_backups USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "database_heartbeats": {
+  "columns": {
+   "at": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "DOUBLE PRECISION"
+   },
+   "database_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "walfile": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "database_heartbeats_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_heartbeats_pkey ON public.database_heartbeats USING btree (database_id, at)",
+    "unique": true
+   }
+  }
+ },
+ "database_meter": {
+  "columns": {
+   "database_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "metered_at": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "database_meter_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_meter_pkey ON public.database_meter USING btree (database_id)",
+    "unique": true
+   }
+  }
+ },
+ "database_ops": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "database_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "from_image": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "log": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "to_image": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "database_ops_db": {
+    "definition": "CREATE INDEX database_ops_db ON public.database_ops USING btree (database_id, created)",
+    "unique": false
+   },
+   "database_ops_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_ops_pkey ON public.database_ops USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "database_queries": {
+  "columns": {
+   "actor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "database_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "mode": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "row_count": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "statement": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "database_queries_db": {
+    "definition": "CREATE INDEX database_queries_db ON public.database_queries USING btree (database_id, ts)",
+    "unique": false
+   },
+   "database_queries_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_queries_pkey ON public.database_queries USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "database_state": {
+  "columns": {
+   "apply_generation": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "backup_metered_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "bootstrapped": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "config": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "creds": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "final_backup": {
+    "default": "1",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "image": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "measured": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "op": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "op_owner": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "op_until": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "pitr_earliest": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "pitr_latest": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "restore_error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "restore_status": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ship_error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "shipped_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "used_bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   }
+  },
+  "indexes": {
+   "database_state_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_state_pkey ON public.database_state USING btree (resource_id)",
+    "unique": true
+   }
+  }
+ },
+ "database_users": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "database_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "role": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "username": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "database_users_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_users_pkey ON public.database_users USING btree (database_id, username)",
+    "unique": true
+   }
+  }
+ },
+ "database_verifications": {
+  "columns": {
+   "backup_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "database_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "detail": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "seconds": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "database_verifications_db": {
+    "definition": "CREATE INDEX database_verifications_db ON public.database_verifications USING btree (database_id, created)",
+    "unique": false
+   },
+   "database_verifications_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_verifications_pkey ON public.database_verifications USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "database_wal": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "database_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "mtime": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "object_key": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "path": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "shipped": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "database_wal_pkey": {
+    "definition": "CREATE UNIQUE INDEX database_wal_pkey ON public.database_wal USING btree (database_id, path)",
+    "unique": true
+   }
+  }
+ },
+ "dataset_versions": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "dataset_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "filename": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "format": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "metadata": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "scan": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "table_bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "table_sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "dataset_versions_dataset_id_sha256_key": {
+    "definition": "CREATE UNIQUE INDEX dataset_versions_dataset_id_sha256_key ON public.dataset_versions USING btree (dataset_id, sha256)",
+    "unique": true
+   },
+   "dataset_versions_dataset_id_version_key": {
+    "definition": "CREATE UNIQUE INDEX dataset_versions_dataset_id_version_key ON public.dataset_versions USING btree (dataset_id, version)",
+    "unique": true
+   },
+   "dataset_versions_pkey": {
+    "definition": "CREATE UNIQUE INDEX dataset_versions_pkey ON public.dataset_versions USING btree (id)",
+    "unique": true
+   },
+   "dataset_versions_sha": {
+    "definition": "CREATE INDEX dataset_versions_sha ON public.dataset_versions USING btree (org_id, sha256)",
+    "unique": false
+   }
+  }
+ },
+ "datasets": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "description": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tags": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "datasets_org_id_name_key": {
+    "definition": "CREATE UNIQUE INDEX datasets_org_id_name_key ON public.datasets USING btree (org_id, name)",
+    "unique": true
+   },
+   "datasets_pkey": {
+    "definition": "CREATE UNIQUE INDEX datasets_pkey ON public.datasets USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "deployments": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "from_deployment": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "graph": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "image": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ir": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ir_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "logs": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "deployments_instance": {
+    "definition": "CREATE INDEX deployments_instance ON public.deployments USING btree (instance_id, version)",
+    "unique": false
+   },
+   "deployments_pkey": {
+    "definition": "CREATE UNIQUE INDEX deployments_pkey ON public.deployments USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "device_codes": {
+  "columns": {
+   "approved_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "client": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "delivered": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "device_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "last_poll": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "token": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_code": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "device_codes_pkey": {
+    "definition": "CREATE UNIQUE INDEX device_codes_pkey ON public.device_codes USING btree (device_hash)",
+    "unique": true
+   },
+   "device_codes_user_code_key": {
+    "definition": "CREATE UNIQUE INDEX device_codes_user_code_key ON public.device_codes USING btree (user_code)",
+    "unique": true
+   }
+  }
+ },
+ "device_profiles": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "calibration_date": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "content_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "snapshot": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "device_profiles_pkey": {
+    "definition": "CREATE UNIQUE INDEX device_profiles_pkey ON public.device_profiles USING btree (backend, content_hash)",
+    "unique": true
+   }
+  }
+ },
+ "entitlement_grants": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "expires": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "granted_by": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "perk": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "revoked_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "entitlement_grants_org": {
+    "definition": "CREATE INDEX entitlement_grants_org ON public.entitlement_grants USING btree (org_id, perk)",
+    "unique": false
+   },
+   "entitlement_grants_pkey": {
+    "definition": "CREATE UNIQUE INDEX entitlement_grants_pkey ON public.entitlement_grants USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "env_variables": {
+  "columns": {
+   "ciphertext": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "env_variables_pkey": {
+    "definition": "CREATE UNIQUE INDEX env_variables_pkey ON public.env_variables USING btree (org_id, environment, name)",
+    "unique": true
+   }
+  }
+ },
+ "forks": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "share_token": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "forks_pkey": {
+    "definition": "CREATE UNIQUE INDEX forks_pkey ON public.forks USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "functions_alias_history": {
+  "columns": {
+   "actor": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "shift_version": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "shift_weight": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "version": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "functions_alias_history_pkey": {
+    "definition": "CREATE UNIQUE INDEX functions_alias_history_pkey ON public.functions_alias_history USING btree (id)",
+    "unique": true
+   },
+   "functions_alias_history_res": {
+    "definition": "CREATE INDEX functions_alias_history_res ON public.functions_alias_history USING btree (resource_id, name, ts)",
+    "unique": false
+   }
+  }
+ },
+ "functions_aliases": {
+  "columns": {
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "shift_version": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "shift_weight": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "functions_aliases_pkey": {
+    "definition": "CREATE UNIQUE INDEX functions_aliases_pkey ON public.functions_aliases USING btree (resource_id, name)",
+    "unique": true
+   }
+  }
+ },
+ "functions_bundles": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "files": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "object_key": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "runtime": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "signature": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "size": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "unzipped": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   }
+  },
+  "indexes": {
+   "functions_bundles_org": {
+    "definition": "CREATE INDEX functions_bundles_org ON public.functions_bundles USING btree (org_id, kind, name)",
+    "unique": false
+   },
+   "functions_bundles_pkey": {
+    "definition": "CREATE UNIQUE INDEX functions_bundles_pkey ON public.functions_bundles USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "functions_invocations": {
+  "columns": {
+   "attempt": {
+    "default": "1",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "billed_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "cause": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "cold_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "cold_start": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "cost": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "dedupe": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "duration_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "function": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "gb_s": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "init_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "logs": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "memory_mb": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "memory_used_mb": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "metered": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "mode": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "owner": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "payload": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "payload_bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "project": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "qualifier": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "request_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "result": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "started": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "total_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "version": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "visible_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "worker": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "functions_invocations_dedupe": {
+    "definition": "CREATE UNIQUE INDEX functions_invocations_dedupe ON public.functions_invocations USING btree (dedupe)",
+    "unique": true
+   },
+   "functions_invocations_pkey": {
+    "definition": "CREATE UNIQUE INDEX functions_invocations_pkey ON public.functions_invocations USING btree (id)",
+    "unique": true
+   },
+   "functions_invocations_queue": {
+    "definition": "CREATE INDEX functions_invocations_queue ON public.functions_invocations USING btree (status, visible_at)",
+    "unique": false
+   },
+   "functions_invocations_req": {
+    "definition": "CREATE INDEX functions_invocations_req ON public.functions_invocations USING btree (request_id)",
+    "unique": false
+   },
+   "functions_invocations_res": {
+    "definition": "CREATE INDEX functions_invocations_res ON public.functions_invocations USING btree (resource_id, created)",
+    "unique": false
+   }
+  }
+ },
+ "functions_messages": {
+  "columns": {
+   "attributes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "body": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "queue": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "receive_count": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "visible_at": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "functions_messages_pkey": {
+    "definition": "CREATE UNIQUE INDEX functions_messages_pkey ON public.functions_messages USING btree (id)",
+    "unique": true
+   },
+   "functions_messages_q": {
+    "definition": "CREATE INDEX functions_messages_q ON public.functions_messages USING btree (org_id, project, environment, queue, status, visible_at)",
+    "unique": false
+   }
+  }
+ },
+ "functions_state": {
+  "columns": {
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "recounted": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "running": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "functions_state_pkey": {
+    "definition": "CREATE UNIQUE INDEX functions_state_pkey ON public.functions_state USING btree (resource_id)",
+    "unique": true
+   }
+  }
+ },
+ "functions_versions": {
+  "columns": {
+   "build_log": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "build_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "build_owner": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "build_until": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "config": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "config_key": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "image": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "image_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "number": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ready_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "signature": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "functions_versions_pkey": {
+    "definition": "CREATE UNIQUE INDEX functions_versions_pkey ON public.functions_versions USING btree (id)",
+    "unique": true
+   },
+   "functions_versions_resource_id_config_key_key": {
+    "definition": "CREATE UNIQUE INDEX functions_versions_resource_id_config_key_key ON public.functions_versions USING btree (resource_id, config_key)",
+    "unique": true
+   },
+   "functions_versions_resource_id_number_key": {
+    "definition": "CREATE UNIQUE INDEX functions_versions_resource_id_number_key ON public.functions_versions USING btree (resource_id, number)",
+    "unique": true
+   }
+  }
+ },
+ "functions_workers": {
+  "columns": {
+   "address": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "claimed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "cold_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "env_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "init_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "invocations": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "last_used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "scope": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "started": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "state": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "functions_workers_pkey": {
+    "definition": "CREATE UNIQUE INDEX functions_workers_pkey ON public.functions_workers USING btree (name)",
+    "unique": true
+   },
+   "functions_workers_res": {
+    "definition": "CREATE INDEX functions_workers_res ON public.functions_workers USING btree (resource_id, version, state)",
+    "unique": false
+   }
+  }
+ },
+ "gifts": {
+  "columns": {
+   "amount": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "from_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "from_user": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "note": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "seen": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "to_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "to_user": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "gifts_pkey": {
+    "definition": "CREATE UNIQUE INDEX gifts_pkey ON public.gifts USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "hardware_approvals": {
+  "columns": {
+   "consumed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "estimate": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "executed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "fingerprint": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "target": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "via": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "hardware_approvals_pkey": {
+    "definition": "CREATE UNIQUE INDEX hardware_approvals_pkey ON public.hardware_approvals USING btree (id)",
+    "unique": true
+   },
+   "hardware_approvals_run": {
+    "definition": "CREATE INDEX hardware_approvals_run ON public.hardware_approvals USING btree (run_id)",
+    "unique": false
+   },
+   "hardware_approvals_user": {
+    "definition": "CREATE INDEX hardware_approvals_user ON public.hardware_approvals USING btree (org_id, user_id, fingerprint)",
+    "unique": false
+   }
+  }
+ },
+ "hardware_jobs": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "charged": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "circuits": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "est_seconds": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "provider_job_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "seconds": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "shots": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "stage": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "submitted": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "hardware_jobs_day": {
+    "definition": "CREATE INDEX hardware_jobs_day ON public.hardware_jobs USING btree (created, org_id, user_id)",
+    "unique": false
+   },
+   "hardware_jobs_pkey": {
+    "definition": "CREATE UNIQUE INDEX hardware_jobs_pkey ON public.hardware_jobs USING btree (key)",
+    "unique": true
+   },
+   "hardware_jobs_run": {
+    "definition": "CREATE INDEX hardware_jobs_run ON public.hardware_jobs USING btree (run_id)",
+    "unique": false
+   },
+   "hardware_jobs_status": {
+    "definition": "CREATE INDEX hardware_jobs_status ON public.hardware_jobs USING btree (status)",
+    "unique": false
+   }
+  }
+ },
+ "instance_jobs": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "instance_jobs_instance": {
+    "definition": "CREATE INDEX instance_jobs_instance ON public.instance_jobs USING btree (instance_id, created)",
+    "unique": false
+   },
+   "instance_jobs_pkey": {
+    "definition": "CREATE UNIQUE INDEX instance_jobs_pkey ON public.instance_jobs USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "instance_keys": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "last_used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "prefix": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "instance_keys_hash_key": {
+    "definition": "CREATE UNIQUE INDEX instance_keys_hash_key ON public.instance_keys USING btree (hash)",
+    "unique": true
+   },
+   "instance_keys_pkey": {
+    "definition": "CREATE UNIQUE INDEX instance_keys_pkey ON public.instance_keys USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "instance_requests": {
+  "columns": {
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "key_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "method": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "path": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "instance_requests_pkey": {
+    "definition": "CREATE UNIQUE INDEX instance_requests_pkey ON public.instance_requests USING btree (id)",
+    "unique": true
+   },
+   "instance_requests_ts": {
+    "definition": "CREATE INDEX instance_requests_ts ON public.instance_requests USING btree (instance_id, ts)",
+    "unique": false
+   }
+  }
+ },
+ "instance_usage": {
+  "columns": {
+   "cached": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "job_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "key_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "micro": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "queue_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "instance_usage_pkey": {
+    "definition": "CREATE UNIQUE INDEX instance_usage_pkey ON public.instance_usage USING btree (id)",
+    "unique": true
+   },
+   "instance_usage_ts": {
+    "definition": "CREATE INDEX instance_usage_ts ON public.instance_usage USING btree (instance_id, ts)",
+    "unique": false
+   }
+  }
+ },
+ "instances": {
+  "columns": {
+   "backend": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "conditions": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "current_deployment": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "last_request": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "replicas": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "size": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tunnel_url": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "uptime_charged_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "instances_org": {
+    "definition": "CREATE INDEX instances_org ON public.instances USING btree (org_id, environment)",
+    "unique": false
+   },
+   "instances_pkey": {
+    "definition": "CREATE UNIQUE INDEX instances_pkey ON public.instances USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "invites": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "email": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "used_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "invites_email": {
+    "definition": "CREATE INDEX invites_email ON public.invites USING btree (email)",
+    "unique": false
+   },
+   "invites_pkey": {
+    "definition": "CREATE UNIQUE INDEX invites_pkey ON public.invites USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "ledger_checkpoints": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "digest": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "row_count": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "total": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "upto": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "ledger_checkpoints_org": {
+    "definition": "CREATE INDEX ledger_checkpoints_org ON public.ledger_checkpoints USING btree (org_id, upto)",
+    "unique": false
+   },
+   "ledger_checkpoints_pkey": {
+    "definition": "CREATE UNIQUE INDEX ledger_checkpoints_pkey ON public.ledger_checkpoints USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "library": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "description": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "is_unitary": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "node": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "node_type": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "owner_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tags": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "visibility": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "library_org_id_name_version_key": {
+    "definition": "CREATE UNIQUE INDEX library_org_id_name_version_key ON public.library USING btree (org_id, name, version)",
+    "unique": true
+   },
+   "library_pkey": {
+    "definition": "CREATE UNIQUE INDEX library_pkey ON public.library USING btree (id)",
+    "unique": true
+   },
+   "library_visibility": {
+    "definition": "CREATE INDEX library_visibility ON public.library USING btree (visibility)",
+    "unique": false
+   }
+  }
+ },
+ "listing_fetches": {
+  "columns": {
+   "bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "dataset_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "dataset_version": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "expected_sha256": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "listing_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "max_bytes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "url": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "listing_fetches_owner": {
+    "definition": "CREATE INDEX listing_fetches_owner ON public.listing_fetches USING btree (org_id, user_id, created)",
+    "unique": false
+   },
+   "listing_fetches_pkey": {
+    "definition": "CREATE UNIQUE INDEX listing_fetches_pkey ON public.listing_fetches USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "listing_reports": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "listing_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "notes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reporter": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reporter_org": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resolved": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "reviewer": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "listing_reports_pkey": {
+    "definition": "CREATE UNIQUE INDEX listing_reports_pkey ON public.listing_reports USING btree (id)",
+    "unique": true
+   },
+   "listing_reports_status": {
+    "definition": "CREATE INDEX listing_reports_status ON public.listing_reports USING btree (status, created)",
+    "unique": false
+   }
+  }
+ },
+ "listing_versions": {
+  "columns": {
+   "card": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "card_md": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "changelog": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "dataset_version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "latest": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "listing_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spark": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stats": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "listing_versions_listing_id_version_key": {
+    "definition": "CREATE UNIQUE INDEX listing_versions_listing_id_version_key ON public.listing_versions USING btree (listing_id, version)",
+    "unique": true
+   },
+   "listing_versions_pkey": {
+    "definition": "CREATE UNIQUE INDEX listing_versions_pkey ON public.listing_versions USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "listings": {
+  "columns": {
+   "adds": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "biases": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "card": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "citation_bibtex": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "curated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "dataset_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "domain": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "downloads": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "features": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "fetch_subset": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "format": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "intended_use": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": "'hosted'::text",
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "label": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "latest_version": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "license_spdx": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "license_url": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "limitations": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "max_bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "n_columns": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "n_rows": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "provenance": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "publisher": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "qubits": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "search_text": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "seed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source_url": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "summary": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "task": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "title": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "uses": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "verified": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "verified_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "verified_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "visibility": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "listings_pkey": {
+    "definition": "CREATE UNIQUE INDEX listings_pkey ON public.listings USING btree (id)",
+    "unique": true
+   },
+   "listings_seed": {
+    "definition": "CREATE INDEX listings_seed ON public.listings USING btree (seed)",
+    "unique": false
+   },
+   "listings_visible": {
+    "definition": "CREATE INDEX listings_visible ON public.listings USING btree (status, visibility, org_id)",
+    "unique": false
+   }
+  }
+ },
+ "memberships": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "role": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "memberships_pkey": {
+    "definition": "CREATE UNIQUE INDEX memberships_pkey ON public.memberships USING btree (org_id, user_id)",
+    "unique": true
+   }
+  }
+ },
+ "meta": {
+  "columns": {
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "meta_pkey": {
+    "definition": "CREATE UNIQUE INDEX meta_pkey ON public.meta USING btree (key)",
+    "unique": true
+   }
+  }
+ },
+ "middleware_cache": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "stage": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "middleware_cache_pkey": {
+    "definition": "CREATE UNIQUE INDEX middleware_cache_pkey ON public.middleware_cache USING btree (org_id, key)",
+    "unique": true
+   }
+  }
+ },
+ "monitor_alarm_history": {
+  "columns": {
+   "datapoints": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "from_state": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "to_state": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "value": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "monitor_alarm_history_pkey": {
+    "definition": "CREATE UNIQUE INDEX monitor_alarm_history_pkey ON public.monitor_alarm_history USING btree (id)",
+    "unique": true
+   },
+   "monitor_alarm_history_res": {
+    "definition": "CREATE INDEX monitor_alarm_history_res ON public.monitor_alarm_history USING btree (resource_id, ts)",
+    "unique": false
+   }
+  }
+ },
+ "monitor_alarm_state": {
+  "columns": {
+   "evaluated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "since": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "state": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "transitions": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "value": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "monitor_alarm_state_pkey": {
+    "definition": "CREATE UNIQUE INDEX monitor_alarm_state_pkey ON public.monitor_alarm_state USING btree (resource_id)",
+    "unique": true
+   }
+  }
+ },
+ "monitor_deliveries": {
+  "columns": {
+   "action": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "detail": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "event_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "target": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "monitor_deliveries_pkey": {
+    "definition": "CREATE UNIQUE INDEX monitor_deliveries_pkey ON public.monitor_deliveries USING btree (id)",
+    "unique": true
+   },
+   "monitor_deliveries_res": {
+    "definition": "CREATE INDEX monitor_deliveries_res ON public.monitor_deliveries USING btree (resource_id, ts)",
+    "unique": false
+   }
+  }
+ },
+ "monitor_leases": {
+  "columns": {
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "owner": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "until": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "monitor_leases_pkey": {
+    "definition": "CREATE UNIQUE INDEX monitor_leases_pkey ON public.monitor_leases USING btree (name)",
+    "unique": true
+   }
+  }
+ },
+ "monitor_log_cursors": {
+  "columns": {
+   "container": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "monitor_log_cursors_pkey": {
+    "definition": "CREATE UNIQUE INDEX monitor_log_cursors_pkey ON public.monitor_log_cursors USING btree (container)",
+    "unique": true
+   }
+  }
+ },
+ "monitor_spans": {
+  "columns": {
+   "attributes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "duration_ms": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "kind": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "parent_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "service": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "span_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "start": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "status": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "trace_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "monitor_spans_org": {
+    "definition": "CREATE INDEX monitor_spans_org ON public.monitor_spans USING btree (org_id, start)",
+    "unique": false
+   },
+   "monitor_spans_pkey": {
+    "definition": "CREATE UNIQUE INDEX monitor_spans_pkey ON public.monitor_spans USING btree (trace_id, span_id)",
+    "unique": true
+   },
+   "monitor_spans_start": {
+    "definition": "CREATE INDEX monitor_spans_start ON public.monitor_spans USING btree (start)",
+    "unique": false
+   }
+  }
+ },
+ "monitor_uptime_results": {
+  "columns": {
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "latency_ms": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "ok": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "status": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "monitor_uptime_results_pkey": {
+    "definition": "CREATE UNIQUE INDEX monitor_uptime_results_pkey ON public.monitor_uptime_results USING btree (id)",
+    "unique": true
+   },
+   "monitor_uptime_results_res": {
+    "definition": "CREATE INDEX monitor_uptime_results_res ON public.monitor_uptime_results USING btree (resource_id, ts)",
+    "unique": false
+   }
+  }
+ },
+ "org_plans": {
+  "columns": {
+   "anchor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "assigned_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "plan": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "org_plans_pkey": {
+    "definition": "CREATE UNIQUE INDEX org_plans_pkey ON public.org_plans USING btree (org_id)",
+    "unique": true
+   }
+  }
+ },
+ "orgs": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "personal": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "orgs_pkey": {
+    "definition": "CREATE UNIQUE INDEX orgs_pkey ON public.orgs USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "personal_tokens": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "last_used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "prefix": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "scopes": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "personal_tokens_hash_key": {
+    "definition": "CREATE UNIQUE INDEX personal_tokens_hash_key ON public.personal_tokens USING btree (hash)",
+    "unique": true
+   },
+   "personal_tokens_pkey": {
+    "definition": "CREATE UNIQUE INDEX personal_tokens_pkey ON public.personal_tokens USING btree (id)",
+    "unique": true
+   },
+   "personal_tokens_user": {
+    "definition": "CREATE INDEX personal_tokens_user ON public.personal_tokens USING btree (user_id, created)",
+    "unique": false
+   }
+  }
+ },
+ "plan_catalog": {
+  "columns": {
+   "is_default": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "perks": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "position": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "recharge": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "rollover_cap": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "storage_quota_gb": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "synced": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "plan_catalog_pkey": {
+    "definition": "CREATE UNIQUE INDEX plan_catalog_pkey ON public.plan_catalog USING btree (key)",
+    "unique": true
+   }
+  }
+ },
+ "plan_overrides": {
+  "columns": {
+   "approval": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "plan": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "recharge": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "request_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "rollover_cap": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "set_at": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "set_by": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "plan_overrides_pkey": {
+    "definition": "CREATE UNIQUE INDEX plan_overrides_pkey ON public.plan_overrides USING btree (id)",
+    "unique": true
+   },
+   "plan_overrides_plan": {
+    "definition": "CREATE INDEX plan_overrides_plan ON public.plan_overrides USING btree (plan, set_at)",
+    "unique": false
+   }
+  }
+ },
+ "platform_audit": {
+  "columns": {
+   "action": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "actor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "after_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "before_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "detail": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "environment": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "request_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "result": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "platform_audit_org": {
+    "definition": "CREATE INDEX platform_audit_org ON public.platform_audit USING btree (org_id, ts)",
+    "unique": false
+   },
+   "platform_audit_pkey": {
+    "definition": "CREATE UNIQUE INDEX platform_audit_pkey ON public.platform_audit USING btree (id)",
+    "unique": true
+   },
+   "platform_audit_resource": {
+    "definition": "CREATE INDEX platform_audit_resource ON public.platform_audit USING btree (resource_id, ts)",
+    "unique": false
+   }
+  }
+ },
+ "platform_event_cursors": {
+  "columns": {
+   "consumer": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "last_ts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "since": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "platform_event_cursors_pkey": {
+    "definition": "CREATE UNIQUE INDEX platform_event_cursors_pkey ON public.platform_event_cursors USING btree (consumer)",
+    "unique": true
+   }
+  }
+ },
+ "platform_event_receipts": {
+  "columns": {
+   "consumer": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "event_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "processed": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "platform_event_receipts_pkey": {
+    "definition": "CREATE UNIQUE INDEX platform_event_receipts_pkey ON public.platform_event_receipts USING btree (consumer, event_id)",
+    "unique": true
+   }
+  }
+ },
+ "platform_keys": {
+  "columns": {
+   "access_key_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "last_used": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "policy": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "prefix": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "rotated_from": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sealed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "platform_keys_access_key_id_key": {
+    "definition": "CREATE UNIQUE INDEX platform_keys_access_key_id_key ON public.platform_keys USING btree (access_key_id)",
+    "unique": true
+   },
+   "platform_keys_hash_key": {
+    "definition": "CREATE UNIQUE INDEX platform_keys_hash_key ON public.platform_keys USING btree (hash)",
+    "unique": true
+   },
+   "platform_keys_org": {
+    "definition": "CREATE INDEX platform_keys_org ON public.platform_keys USING btree (org_id, created)",
+    "unique": false
+   },
+   "platform_keys_pkey": {
+    "definition": "CREATE UNIQUE INDEX platform_keys_pkey ON public.platform_keys USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "platform_migrations": {
+  "columns": {
+   "applied": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "namespace": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "step": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "platform_migrations_pkey": {
+    "definition": "CREATE UNIQUE INDEX platform_migrations_pkey ON public.platform_migrations USING btree (namespace, step)",
+    "unique": true
+   }
+  }
+ },
+ "platform_outbox": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "data": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sent": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "subject": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "type": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "platform_outbox_org": {
+    "definition": "CREATE INDEX platform_outbox_org ON public.platform_outbox USING btree (org_id, id)",
+    "unique": false
+   },
+   "platform_outbox_pkey": {
+    "definition": "CREATE UNIQUE INDEX platform_outbox_pkey ON public.platform_outbox USING btree (id)",
+    "unique": true
+   },
+   "platform_outbox_unsent": {
+    "definition": "CREATE INDEX platform_outbox_unsent ON public.platform_outbox USING btree (sent, id)",
+    "unique": false
+   }
+  }
+ },
+ "platform_resources": {
+  "columns": {
+   "attempts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "conditions": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "deleted": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "generation": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "kind": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "lease_owner": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "lease_until": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "metered_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "next_attempt": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "observed_generation": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "outputs": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "phase": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "platform_resources_due": {
+    "definition": "CREATE INDEX platform_resources_due ON public.platform_resources USING btree (next_attempt)",
+    "unique": false
+   },
+   "platform_resources_org_id_project_environment_kind_name_key": {
+    "definition": "CREATE UNIQUE INDEX platform_resources_org_id_project_environment_kind_name_key ON public.platform_resources USING btree (org_id, project, environment, kind, name)",
+    "unique": true
+   },
+   "platform_resources_pkey": {
+    "definition": "CREATE UNIQUE INDEX platform_resources_pkey ON public.platform_resources USING btree (id)",
+    "unique": true
+   },
+   "platform_resources_scope": {
+    "definition": "CREATE INDEX platform_resources_scope ON public.platform_resources USING btree (org_id, project, environment)",
+    "unique": false
+   }
+  }
+ },
+ "platform_settings": {
+  "columns": {
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "platform_settings_pkey": {
+    "definition": "CREATE UNIQUE INDEX platform_settings_pkey ON public.platform_settings USING btree (key)",
+    "unique": true
+   }
+  }
+ },
+ "profiles": {
+  "columns": {
+   "cosmetics": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "profiles_pkey": {
+    "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (user_id)",
+    "unique": true
+   }
+  }
+ },
+ "project_folders": {
+  "columns": {
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "position": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "project_folders_pkey": {
+    "definition": "CREATE UNIQUE INDEX project_folders_pkey ON public.project_folders USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "project_secrets": {
+  "columns": {
+   "ciphertext": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "notebook": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "project_secrets_pkey": {
+    "definition": "CREATE UNIQUE INDEX project_secrets_pkey ON public.project_secrets USING btree (project_id, name)",
+    "unique": true
+   }
+  }
+ },
+ "project_workflows": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "deleted_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "favorite": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "folder": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revision": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "template_provenance": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "project_workflows_pkey": {
+    "definition": "CREATE UNIQUE INDEX project_workflows_pkey ON public.project_workflows USING btree (org_id, id)",
+    "unique": true
+   },
+   "project_workflows_project": {
+    "definition": "CREATE INDEX project_workflows_project ON public.project_workflows USING btree (org_id, project_id, updated)",
+    "unique": false
+   }
+  }
+ },
+ "projects": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "deleted_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "projects_org": {
+    "definition": "CREATE INDEX projects_org ON public.projects USING btree (org_id, updated)",
+    "unique": false
+   },
+   "projects_pkey": {
+    "definition": "CREATE UNIQUE INDEX projects_pkey ON public.projects USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "provenance": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "manifest": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "manifest_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "signed": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "provenance_pkey": {
+    "definition": "CREATE UNIQUE INDEX provenance_pkey ON public.provenance USING btree (run_id)",
+    "unique": true
+   }
+  }
+ },
+ "purged_accounts": {
+  "columns": {
+   "auth_deleted": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "auth_deleted_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "auth_subject": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "purged": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "purged_accounts_pkey": {
+    "definition": "CREATE UNIQUE INDEX purged_accounts_pkey ON public.purged_accounts USING btree (user_id)",
+    "unique": true
+   }
+  }
+ },
+ "qstudio_schema": {
+  "columns": {
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {}
+ },
+ "result_cache": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "result_cache_pkey": {
+    "definition": "CREATE UNIQUE INDEX result_cache_pkey ON public.result_cache USING btree (org_id, key)",
+    "unique": true
+   }
+  }
+ },
+ "retention_policies": {
+  "columns": {
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "policy": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "retention_policies_pkey": {
+    "definition": "CREATE UNIQUE INDEX retention_policies_pkey ON public.retention_policies USING btree (org_id, workflow_id)",
+    "unique": true
+   }
+  }
+ },
+ "run_requests": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "request_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "run_requests_pkey": {
+    "definition": "CREATE UNIQUE INDEX run_requests_pkey ON public.run_requests USING btree (org_id, user_id, key)",
+    "unique": true
+   }
+  }
+ },
+ "runs": {
+  "columns": {
+   "backends": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "cache_key": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "cached_from": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "checkpoint": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "checks": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "compare_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "config": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "error": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "events": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "finished": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "graph": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "graph_hash": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "ir": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "ir_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "middleware": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "middleware_post": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "rerun_of": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "result": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "result_bytes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "result_ref": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "started": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "status": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "versions": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "workflow_name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "runs_compare": {
+    "definition": "CREATE INDEX runs_compare ON public.runs USING btree (compare_id)",
+    "unique": false
+   },
+   "runs_ir": {
+    "definition": "CREATE INDEX runs_ir ON public.runs USING btree (ir_hash)",
+    "unique": false
+   },
+   "runs_org": {
+    "definition": "CREATE INDEX runs_org ON public.runs USING btree (org_id, created)",
+    "unique": false
+   },
+   "runs_pkey": {
+    "definition": "CREATE UNIQUE INDEX runs_pkey ON public.runs USING btree (id)",
+    "unique": true
+   },
+   "runs_project": {
+    "definition": "CREATE INDEX runs_project ON public.runs USING btree (project_id, created)",
+    "unique": false
+   },
+   "runs_user": {
+    "definition": "CREATE INDEX runs_user ON public.runs USING btree (user_id, created)",
+    "unique": false
+   },
+   "runs_workflow": {
+    "definition": "CREATE INDEX runs_workflow ON public.runs USING btree (workflow_id, created)",
+    "unique": false
+   }
+  }
+ },
+ "secrets": {
+  "columns": {
+   "ciphertext": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "secrets_pkey": {
+    "definition": "CREATE UNIQUE INDEX secrets_pkey ON public.secrets USING btree (org_id, name)",
+    "unique": true
+   }
+  }
+ },
+ "shares": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "owner_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "revoked": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "run_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "token": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "shares_pkey": {
+    "definition": "CREATE UNIQUE INDEX shares_pkey ON public.shares USING btree (token)",
+    "unique": true
+   }
+  }
+ },
+ "snippets": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "description": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "fragment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tags": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "title": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "snippets_org": {
+    "definition": "CREATE INDEX snippets_org ON public.snippets USING btree (org_id, updated)",
+    "unique": false
+   },
+   "snippets_pkey": {
+    "definition": "CREATE UNIQUE INDEX snippets_pkey ON public.snippets USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "spec_versions": {
+  "columns": {
+   "actor": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "approved_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "locked_changes": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "spec_versions_pkey": {
+    "definition": "CREATE UNIQUE INDEX spec_versions_pkey ON public.spec_versions USING btree (spec_id, version)",
+    "unique": true
+   }
+  }
+ },
+ "specs": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "current_version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "pack": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "workflow_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "specs_pkey": {
+    "definition": "CREATE UNIQUE INDEX specs_pkey ON public.specs USING btree (id)",
+    "unique": true
+   },
+   "specs_workflow": {
+    "definition": "CREATE UNIQUE INDEX specs_workflow ON public.specs USING btree (org_id, workflow_id)",
+    "unique": true
+   }
+  }
+ },
+ "stage_cache": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "stage_cache_pkey": {
+    "definition": "CREATE UNIQUE INDEX stage_cache_pkey ON public.stage_cache USING btree (org_id, key)",
+    "unique": true
+   }
+  }
+ },
+ "stale_marks": {
+  "columns": {
+   "cause": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "cleared": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "detail": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "entity": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "entity_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "node": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "reason": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stage": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "stale_marks_entity": {
+    "definition": "CREATE INDEX stale_marks_entity ON public.stale_marks USING btree (org_id, entity, entity_id)",
+    "unique": false
+   },
+   "stale_marks_pkey": {
+    "definition": "CREATE UNIQUE INDEX stale_marks_pkey ON public.stale_marks USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "storage_attachments": {
+  "columns": {
+   "bucket_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "input_prefix": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "instance_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "output_prefix": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "storage_attachments_bucket": {
+    "definition": "CREATE INDEX storage_attachments_bucket ON public.storage_attachments USING btree (bucket_id)",
+    "unique": false
+   },
+   "storage_attachments_pkey": {
+    "definition": "CREATE UNIQUE INDEX storage_attachments_pkey ON public.storage_attachments USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "storage_buckets": {
+  "columns": {
+   "access_key_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "backing": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "charged_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "force_delete": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "key_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "objects": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "sampled_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "scope": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "secret_output": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "stored_bytes": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "swept_at": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "storage_buckets_backing_key": {
+    "definition": "CREATE UNIQUE INDEX storage_buckets_backing_key ON public.storage_buckets USING btree (backing)",
+    "unique": true
+   },
+   "storage_buckets_org_id_project_environment_name_key": {
+    "definition": "CREATE UNIQUE INDEX storage_buckets_org_id_project_environment_name_key ON public.storage_buckets USING btree (org_id, project, environment, name)",
+    "unique": true
+   },
+   "storage_buckets_pkey": {
+    "definition": "CREATE UNIQUE INDEX storage_buckets_pkey ON public.storage_buckets USING btree (resource_id)",
+    "unique": true
+   },
+   "storage_buckets_scope": {
+    "definition": "CREATE INDEX storage_buckets_scope ON public.storage_buckets USING btree (scope, name)",
+    "unique": false
+   }
+  }
+ },
+ "storage_event_keys": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "dedupe": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "event_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "storage_event_keys_pkey": {
+    "definition": "CREATE UNIQUE INDEX storage_event_keys_pkey ON public.storage_event_keys USING btree (dedupe)",
+    "unique": true
+   }
+  }
+ },
+ "storage_scopes": {
+  "columns": {
+   "environment": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "project": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "scope": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "storage_scopes_pkey": {
+    "definition": "CREATE UNIQUE INDEX storage_scopes_pkey ON public.storage_scopes USING btree (scope)",
+    "unique": true
+   }
+  }
+ },
+ "storage_usage": {
+  "columns": {
+   "bytes_in": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "bytes_out": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "requests": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "resource_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "total_in": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "total_out": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "total_requests": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "storage_usage_pkey": {
+    "definition": "CREATE UNIQUE INDEX storage_usage_pkey ON public.storage_usage USING btree (resource_id)",
+    "unique": true
+   }
+  }
+ },
+ "sweep_points": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "sweep_points_pkey": {
+    "definition": "CREATE UNIQUE INDEX sweep_points_pkey ON public.sweep_points USING btree (org_id, key)",
+    "unique": true
+   }
+  }
+ },
+ "uploads": {
+  "columns": {
+   "chunk": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "filename": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "parts": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "sha256": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "size": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "BIGINT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "uploads_pkey": {
+    "definition": "CREATE UNIQUE INDEX uploads_pkey ON public.uploads USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "user_settings": {
+  "columns": {
+   "key": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "value": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "user_settings_pkey": {
+    "definition": "CREATE UNIQUE INDEX user_settings_pkey ON public.user_settings USING btree (user_id, key)",
+    "unique": true
+   }
+  }
+ },
+ "users": {
+  "columns": {
+   "auth_checked": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "email": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "mfa_enabled": {
+    "default": "0",
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "name": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "subject": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "tokens_valid_after": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   }
+  },
+  "indexes": {
+   "users_pkey": {
+    "definition": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)",
+    "unique": true
+   },
+   "users_subject_key": {
+    "definition": "CREATE UNIQUE INDEX users_subject_key ON public.users USING btree (subject)",
+    "unique": true
+   }
+  }
+ },
+ "verifications": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "node_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "node_type": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "passed": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "INTEGER"
+   },
+   "result": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "spec_hash": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "verifications_node": {
+    "definition": "CREATE INDEX verifications_node ON public.verifications USING btree (org_id, node_hash, created)",
+    "unique": false
+   },
+   "verifications_pkey": {
+    "definition": "CREATE UNIQUE INDEX verifications_pkey ON public.verifications USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "workflows": {
+  "columns": {
+   "created": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "doc": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "id": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "name": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "source": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "updated": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "updated_by": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "version": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "INTEGER"
+   }
+  },
+  "indexes": {
+   "workflows_org": {
+    "definition": "CREATE INDEX workflows_org ON public.workflows USING btree (org_id, updated)",
+    "unique": false
+   },
+   "workflows_pkey": {
+    "definition": "CREATE UNIQUE INDEX workflows_pkey ON public.workflows USING btree (id)",
+    "unique": true
+   }
+  }
+ },
+ "ws_tickets": {
+  "columns": {
+   "expires": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "DOUBLE PRECISION"
+   },
+   "hash": {
+    "default": null,
+    "notnull": true,
+    "pk": true,
+    "type": "TEXT"
+   },
+   "org_id": {
+    "default": null,
+    "notnull": false,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "path": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   },
+   "user_id": {
+    "default": null,
+    "notnull": true,
+    "pk": false,
+    "type": "TEXT"
+   }
+  },
+  "indexes": {
+   "ws_tickets_pkey": {
+    "definition": "CREATE UNIQUE INDEX ws_tickets_pkey ON public.ws_tickets USING btree (hash)",
+    "unique": true
+   }
+  }
+ }
+}

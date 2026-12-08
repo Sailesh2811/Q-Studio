@@ -1,0 +1,90 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "QML · QAOA agent → Grover",
+  "description": "A QAOA model is trained to find the maximum cut of a 4-node ring. Its two best cuts (0101 and 1010) become Grover's oracle, and Grover amplifies them from a uniform start: about 95% of the shots land on the two cuts.",
+  "id": "qml-qaoa-grover",
+  "version": "1.0.0",
+  "demonstrates": "QAOA proposes good cuts; Grover amplifies the best ones.",
+  "tags": ["qml", "qaoa", "grover", "optimisation"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-23T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "QML · QAOA agent → Grover",
+    "nodes": [
+      {
+        "id": "agent",
+        "type": "qaoa",
+        "params": {
+          "n": 4,
+          "p": 2
+        }
+      },
+      {
+        "id": "mark",
+        "type": "bitstrings_to_oracle",
+        "params": {
+          "n": 4,
+          "top_k": 2
+        }
+      },
+      {
+        "id": "search",
+        "type": "grover",
+        "params": {
+          "n": 4,
+          "num_solutions": 2
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure"
+      }
+    ],
+    "edges": [
+      {
+        "id": "agent.best->mark.bits",
+        "source": "agent",
+        "sourcePort": "best",
+        "target": "mark",
+        "targetPort": "bits",
+        "kind": "dataflow"
+      },
+      {
+        "id": "mark.oracle->search.oracle",
+        "source": "mark",
+        "sourcePort": "oracle",
+        "target": "search",
+        "targetPort": "oracle",
+        "kind": "invoke"
+      },
+      {
+        "id": "search.out->m.in",
+        "source": "search",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "agent": {
+      "x": 0,
+      "y": 40
+    },
+    "mark": {
+      "x": 290,
+      "y": 40
+    },
+    "search": {
+      "x": 580,
+      "y": 40
+    },
+    "m": {
+      "x": 870,
+      "y": 60
+    }
+  }
+}

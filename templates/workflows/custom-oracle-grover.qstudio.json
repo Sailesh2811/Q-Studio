@@ -1,0 +1,85 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Custom Oracle → Grover",
+  "description": "An oracle built in the circuit composer (right-click → Edit circuit) marks 1011; Grover finds it.",
+  "id": "custom-oracle-grover",
+  "version": "1.0.0",
+  "demonstrates": "A hand-built oracle block plugged into Grover's slot.",
+  "tags": ["grover", "oracle", "composite"],
+  "qubits": 4,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Custom Oracle → Grover",
+    "nodes": [
+      {
+        "id": "oracle",
+        "type": "circuit_block",
+        "params": {
+          "num_qubits": 4,
+          "source": "composer",
+          "ops": [
+            {
+              "op": "x",
+              "q": [2]
+            },
+            {
+              "op": "mcz",
+              "q": [0, 1, 2, 3]
+            },
+            {
+              "op": "x",
+              "q": [2]
+            }
+          ]
+        }
+      },
+      {
+        "id": "search",
+        "type": "grover",
+        "params": {
+          "n": 4,
+          "num_solutions": 1
+        }
+      },
+      {
+        "id": "m",
+        "type": "measure",
+        "params": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "oracle.unitary->search.oracle",
+        "source": "oracle",
+        "sourcePort": "unitary",
+        "target": "search",
+        "targetPort": "oracle",
+        "kind": "invoke"
+      },
+      {
+        "id": "search.out->m.in",
+        "source": "search",
+        "sourcePort": "out",
+        "target": "m",
+        "targetPort": "in",
+        "kind": "measure"
+      }
+    ]
+  },
+  "layout": {
+    "oracle": {
+      "x": 0,
+      "y": 160
+    },
+    "search": {
+      "x": 290,
+      "y": 40
+    },
+    "m": {
+      "x": 580,
+      "y": 60
+    }
+  }
+}

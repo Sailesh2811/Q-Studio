@@ -1,0 +1,18 @@
+schema: qstudio-graph/v0.2
+name: Bernstein–Vazirani
+description: Finds the hidden bit string 1011 with a single oracle query; every shot reads the secret.
+nodes:
+  bv:
+    type: bernstein_vazirani
+    params:
+      n: 4
+      secret: '1011'
+  readout:
+    type: measure
+    params: {}
+edges:
+  measure:
+  - bv.out -> readout.in
+layout:
+  bv: [0, 60]
+  readout: [290, 80]

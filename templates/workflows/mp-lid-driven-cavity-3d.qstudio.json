@@ -1,0 +1,58 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Physics · Lid-driven cube (3D)",
+  "description": "Fluid fills a closed cube. The top face slides sideways at a constant speed; the other five faces are fixed. A main vortex fills the cube, with secondary vortices near the front and back faces. We compute the steady flow at Re = 100 on three grids (16, 24 and 36 cells per side, D3Q19 lattice Boltzmann) and compare the centre of the main vortex in the mid-plane with Ku, Hirsh and Taylor (1987), as an open paper tabulates it. The finest grid has 38³ cells, more than the Free plan allows.",
+  "id": "mp-lid-driven-cavity-3d",
+  "version": "1.0.0",
+  "demonstrates": "A 3D lattice Boltzmann flow solver (D3Q19) checked against a published 3D benchmark, with a three-grid uncertainty.",
+  "tags": ["physics", "cfd", "benchmark", "3d"],
+  "experimental": "at Re = 100 on n = 16, 24, 36 the main vortex centre converges (p = 2.18 in x, 1.53 in y; Richardson 0.618, 0.759), and y lies within U + e_ref of Ku et al. (1987) as Rahmati and Ashrafizaadeh (2009) tabulate it, but x = 0.616 is 0.016 from their 0.6, beyond U + e_ref = 0.0073; the reference gives the centre to one or two digits (VERIFICATION.md, 3D benchmarks).",
+  "qubits": null,
+  "backends": [],
+  "savedAt": "2026-11-02T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Physics · Lid-driven cube (3D)",
+    "nodes": [
+      {
+        "id": "metrics",
+        "type": "field_metrics",
+        "params": {
+          "case": {
+            "case": "lid_driven_cavity_3d",
+            "n": 36,
+            "Re": 100,
+            "estimate": "gci-3grid"
+          }
+        }
+      },
+      {
+        "id": "compare",
+        "type": "benchmark_compare",
+        "params": {
+          "reference": "ku1987"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "metrics.metrics->compare.metrics",
+        "source": "metrics",
+        "sourcePort": "metrics",
+        "target": "compare",
+        "targetPort": "metrics",
+        "kind": "dataflow"
+      }
+    ]
+  },
+  "layout": {
+    "metrics": {
+      "x": 0,
+      "y": 60
+    },
+    "compare": {
+      "x": 320,
+      "y": 60
+    }
+  }
+}

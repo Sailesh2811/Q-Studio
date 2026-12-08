@@ -1,0 +1,78 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Shor (N=15)",
+  "description": "Order finding for 15 with an inverse-QFT composite in Shor's slot; continued fractions recover 3 × 5.",
+  "id": "shor-15",
+  "version": "1.0.0",
+  "demonstrates": "Shor's period finding factoring 15.",
+  "tags": ["shor", "factoring", "qft"],
+  "qubits": 12,
+  "backends": ["aer_shots", "pennylane_default"],
+  "savedAt": "2026-10-22T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Shor (N=15)",
+    "nodes": [
+      {
+        "id": "iqft8",
+        "type": "composite",
+        "params": {
+          "label": "IQFT (8)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "inv",
+                "type": "iqft",
+                "params": {
+                  "n": 8
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            ],
+            "edges": [],
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "unitary",
+                "kind": "Unitary",
+                "arity": 8,
+                "from": ["inv", "unitary"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "shor",
+        "type": "shor",
+        "params": {
+          "a": 7,
+          "t": 8
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "iqft8.unitary->shor.iqft",
+        "source": "iqft8",
+        "sourcePort": "unitary",
+        "target": "shor",
+        "targetPort": "iqft",
+        "kind": "invoke"
+      }
+    ]
+  },
+  "layout": {
+    "iqft8": {
+      "x": 0,
+      "y": 120
+    },
+    "shor": {
+      "x": 290,
+      "y": 40
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "angle_encoder",
+  "label": "Angle encoder",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "engine": "quantum",
+  "category": "operator",
+  "description": "Feature map: one rotation per feature, R(scale\u00b7x_i) on qubit i. Scale the features to angles first (Scale to angles). Uses symbol x.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits (one per feature)"
+      },
+      "rotation": {
+        "enum": [
+          "ry",
+          "rx",
+          "rz"
+        ],
+        "default": "ry",
+        "description": "rz is preceded by H (on |0\u27e9 it would only add a phase)"
+      },
+      "scale": {
+        "type": "number",
+        "default": 1.0
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:AngleEncoder"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/qml#angle-encoder",
+    "tags": [
+      "qml",
+      "subroutine",
+      "feature-map"
+    ]
+  }
+}

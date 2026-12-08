@@ -1,0 +1,16 @@
+# Server-wide caps on simulation size (PLAN.md §18), read by backend/qstudio_physics/qstudio_physics/limits.py.
+# Per-plan perks in config/plans.yaml narrow them: the limit in force is min(perk, cap).
+multiphysics:
+  max_grid_cells: 262144
+  max_steps: 5000000
+  # 3D runs (Phase 2.1): cells x max_steps at most this (refused above). Chosen from the measured 3D throughput
+  # (2.3-3.4 MLUPS flow, 1.3-1.8 thermal on the reference laptop): about 1.6-4 hours of one CPU.
+  max_cell_steps_3d: 20000000000
+  # Frames and stored fields (Phase 2.0 M4, PLAN.md §12-§13). Chosen; revisited with M9.
+  frames:
+    default: 100                      # frames kept when a scenario does not say
+    max: 1000                         # the most a scenario may ask for (refused above): the largest proposed sim_frames_stored
+    every: 100                        # starting interval in steps (it doubles whenever the frame budget is full)
+    raw_every: 10                     # every 10th kept frame (and the last) is also stored as float32
+    max_response_bytes: 16777216      # frame ranges and exports from the API (413 above)
+    max_cell_frames_3d: 26214400      # 3D runs (Phase 2.1): frames x cells kept (100 frames of 262,144 cells); a 3D run's default is reduced to fit

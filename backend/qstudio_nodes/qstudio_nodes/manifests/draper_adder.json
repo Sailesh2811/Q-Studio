@@ -1,0 +1,83 @@
+{
+  "id": "draper_adder",
+  "label": "Draper QFT adder",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "arithmetic",
+  "description": "In-place addition in the Fourier basis: b <- a + b mod 2^n, a unchanged, no ancilla.",
+  "inputs": [
+    {
+      "name": "a",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    },
+    {
+      "name": "b",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "a_out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "a"
+    },
+    {
+      "name": "b_out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "b"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 3,
+        "description": "Bits per register"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.textbook:DraperAdder"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/draper_adder",
+    "tags": [
+      "phase-2.2",
+      "subroutine",
+      "arithmetic"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "T. G. Draper, Addition on a Quantum Computer (2000)",
+        "arxiv": "quant-ph/0008033",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "qiskit 2.5.2 ModularAdderGate",
+    "check": "draper_adder.truth_table",
+    "tolerance": "exact for every (a, b) up to n = 3",
+    "limits": "Modular (the carry out is dropped); O(n^2) controlled phases.",
+    "docs": "/components/draper_adder"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "qdrift_evolution",
+  "label": "qDRIFT evolution",
+  "kind": "algorithm",
+  "node_type": "subroutine",
+  "unitary": true,
+  "category": "operator",
+  "description": "One random product formula for exp(-iHt): terms drawn with probability |c_k| / lambda, each applied for lambda t / N (fix the seed to fix the circuit).",
+  "inputs": [
+    {
+      "name": "in",
+      "kind": "QReg",
+      "arity": "n",
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "out",
+      "kind": "QReg",
+      "arity": "n",
+      "passthrough": "in"
+    },
+    {
+      "name": "unitary",
+      "kind": "Unitary",
+      "arity": "n"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n",
+      "hamiltonian"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits"
+      },
+      "hamiltonian": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Terms [coefficient, Pauli label]; label character n-1-q acts on qubit q (Qiskit order).",
+        "default": [
+          [
+            1.0,
+            "ZZ"
+          ],
+          [
+            0.5,
+            "XI"
+          ],
+          [
+            0.5,
+            "IX"
+          ]
+        ]
+      },
+      "time": {
+        "type": "number",
+        "default": 1.0,
+        "description": "Evolution time t"
+      },
+      "samples": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 50,
+        "description": "Number of sampled exponentials N"
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "default": 0,
+        "description": "Random seed of the sample"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.advanced:QDrift"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/qdrift_evolution",
+    "tags": [
+      "phase-2.2",
+      "tier-2",
+      "subroutine",
+      "hamiltonian",
+      "randomized"
+    ]
+  },
+  "provenance": {
+    "tier": 2,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "E. Campbell, Random Compiler for Fast Hamiltonian Simulation, Phys. Rev. Lett. 123, 070503 (2019)",
+        "doi": "10.1103/PhysRevLett.123.070503",
+        "arxiv": "1811.08017",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "scipy.linalg.expm; the exact qDRIFT channel",
+    "check": "qdrift.channel_within_bound",
+    "tolerance": "each sampled circuit equals its product of exponentials (1e-9); term frequencies match |c_k| / lambda (chi-square, p > 1e-4); the averaged channel's trace distance to exp(-iHt) on test states is at most 2 lambda^2 t^2 / N for N = 25..400, and falls as 1/N",
+    "limits": "One sample is not the channel: the bound holds for the average over seeds, so run several seeds and average the observables. The cost depends on lambda = sum |c_k|, not on the number of terms; for small lambda t it beats Trotter, for high precision it does not (error 1/N).",
+    "docs": "/components/qdrift_evolution"
+  }
+}

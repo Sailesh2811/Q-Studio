@@ -1,0 +1,41 @@
+{
+  "id": "composite",
+  "label": "Composite",
+  "kind": "composite",
+  "node_type": "subroutine",
+  "unitary": null,
+  "category": "circuit",
+  "description": "A subgraph acting as one node. Create one by selecting blocks → right-click → Group as composite; right-click → Open to edit it.",
+  "inputs": [],
+  "outputs": [],
+  "params": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string",
+        "default": "Composite",
+        "description": "Display name"
+      },
+      "ref": {
+        "type": "string"
+      },
+      "graph": {
+        "type": "object"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.composite:Composite"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/reference/nodes#composite",
+    "tags": [
+      "subroutine",
+      "circuit"
+    ]
+  }
+}

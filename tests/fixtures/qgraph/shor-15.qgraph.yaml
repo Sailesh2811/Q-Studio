@@ -1,0 +1,36 @@
+schema: qstudio-graph/v0.2
+name: Shor (N=15)
+description: Order finding for 15 with an inverse-QFT composite in Shor's slot; continued fractions recover
+  3 × 5.
+nodes:
+  iqft8:
+    type: composite
+    params:
+      graph:
+        edges: []
+        inputs: []
+        nodes:
+        - id: inv
+          params:
+            n: 8
+          position:
+            x: 0
+            y: 0
+          type: iqft
+        outputs:
+        - arity: 8
+          from: [inv, unitary]
+          kind: Unitary
+          name: unitary
+      label: IQFT (8)
+  shor:
+    type: shor
+    params:
+      a: 7
+      t: 8
+edges:
+  invoke:
+  - iqft8.unitary -> shor.iqft
+layout:
+  iqft8: [0, 120]
+  shor: [290, 40]

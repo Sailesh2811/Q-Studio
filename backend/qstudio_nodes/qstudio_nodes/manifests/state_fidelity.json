@@ -1,0 +1,87 @@
+{
+  "id": "state_fidelity",
+  "label": "State fidelity (compute-uncompute)",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "Estimates |<b|a>|^2 of the states A|0> and B|0>: apply A, then B^dagger, and read P(0...0).",
+  "inputs": [
+    {
+      "name": "a",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true
+    },
+    {
+      "name": "b",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "fidelity",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 1,
+        "description": "Qubits"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.circuits:StateFidelity"
+  },
+  "version": "0.1.0",
+  "engine": "quantum",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/state_fidelity",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "utility"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "V. Havlíček, A. D. Córcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, J. M. Gambetta, Supervised learning with quantum-enhanced feature spaces, Nature 567, 209–212 (2019)",
+        "arxiv": "1804.11326",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "H. Buhrman, R. Cleve, J. Watrous, R. de Wolf, Quantum fingerprinting, Phys. Rev. Lett. 87, 167902 (2001)",
+        "arxiv": "quant-ph/0102001",
+        "verified_on": "2026-11-03"
+      }
+    ],
+    "reference": "qiskit 2.5.2 unitary_overlap (same circuit)",
+    "check": "state_fidelity.matches_analytic",
+    "tolerance": "within 4 standard errors of |<b|a>|^2 (20000 shots) for random 1-, 2- and 3-qubit states",
+    "limits": "Needs B as a circuit (it is inverted); the swap test (swap_test) needs only copies of the states. Up to 20 qubits.",
+    "docs": "/components/state_fidelity"
+  },
+  "registers": {
+    "work": "n"
+  }
+}

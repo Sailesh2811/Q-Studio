@@ -1,0 +1,30 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Entanglement swapping",
+  "description": "Entangles two qubits that never interact, by a Bell measurement on their partners.",
+  "id": "entanglement-swapping",
+  "version": "1.0.0",
+  "demonstrates": "Entangling two qubits that never interact (a dynamic circuit).",
+  "tags": ["protocol", "dynamic", "phase-2.2"],
+  "qubits": 4,
+  "backends": ["aer_shots"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Entanglement swapping",
+    "nodes": [
+      {
+        "id": "swap",
+        "type": "entanglement_swapping",
+        "params": {}
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "swap": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

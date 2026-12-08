@@ -1,0 +1,102 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "hosted",
+  "version": "1",
+  "id": "wine",
+  "title": "Wine",
+  "publisher": "UCI Machine Learning Repository",
+  "task": "classification",
+  "domain": "chemistry",
+  "label": "cultivar",
+  "summary": "Chemical analysis (13 constituents) of 178 wines grown in the same region of Italy, from three cultivars.",
+  "intended_use": "Multi-class classification with correlated chemical features; dimensionality reduction (PCA) before a quantum model.",
+  "limitations": "Small; the original source had more variables of which only 13 remain; features have very different scales (standardize first).",
+  "biases": "One region of Italy and three cultivars only.",
+  "provenance": "Forina et al., via the UCI Machine Learning Repository (dataset 109, wine.data). The class column (1, 2, 3) is moved last as 'cultivar'.",
+  "source_url": "https://archive.ics.uci.edu/dataset/109/wine",
+  "license_spdx": "CC-BY-4.0",
+  "citation_bibtex": "@misc{wine_109,\n  author       = {Aeberhard, Stefan and Forina, M.},\n  title        = {{Wine}},\n  year         = {1992},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C5PC7J}\n}",
+  "sha256": "333613b11fba46b8fe42a45c2ba499e2af5c43778965316553b811bdea27d8ef",
+  "authors": [
+    "Stefan Aeberhard",
+    "M. Forina"
+  ],
+  "doi": "10.24432/C5PC7J",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_checked": {
+    "url": "https://archive.ics.uci.edu/dataset/109/wine",
+    "date": "2026-11-04",
+    "statement": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "format": "csv",
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "data",
+      "sha256": "333613b11fba46b8fe42a45c2ba499e2af5c43778965316553b811bdea27d8ef",
+      "bytes": 10944
+    }
+  ],
+  "schema": {
+    "rows": 178,
+    "columns": [
+      {
+        "name": "alcohol",
+        "type": "double"
+      },
+      {
+        "name": "malic_acid",
+        "type": "double"
+      },
+      {
+        "name": "ash",
+        "type": "double"
+      },
+      {
+        "name": "alcalinity_of_ash",
+        "type": "double"
+      },
+      {
+        "name": "magnesium",
+        "type": "int64"
+      },
+      {
+        "name": "total_phenols",
+        "type": "double"
+      },
+      {
+        "name": "flavanoids",
+        "type": "double"
+      },
+      {
+        "name": "nonflavanoid_phenols",
+        "type": "double"
+      },
+      {
+        "name": "proanthocyanins",
+        "type": "double"
+      },
+      {
+        "name": "color_intensity",
+        "type": "double"
+      },
+      {
+        "name": "hue",
+        "type": "double"
+      },
+      {
+        "name": "od280_od315",
+        "type": "double"
+      },
+      {
+        "name": "proline",
+        "type": "int64"
+      },
+      {
+        "name": "cultivar",
+        "type": "int64"
+      }
+    ]
+  },
+  "qubits": 13
+}

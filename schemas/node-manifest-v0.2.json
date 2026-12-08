@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qauliumai.com/schemas/node-manifest-v0.2.json",
+  "title": "qstudio node manifest v0.2",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "kind",
+    "node_type",
+    "label",
+    "inputs",
+    "outputs",
+    "params",
+    "implementations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "kind": {
+      "enum": [
+        "algorithm",
+        "circuit_block",
+        "composite",
+        "measure",
+        "state_prep",
+        "loop",
+        "bridge",
+        "sink"
+      ],
+      "description": "UI/implementation category. The formal type is node_type."
+    },
+    "node_type": {
+      "enum": [
+        "algorithm",
+        "subroutine",
+        "circuit_block",
+        "measurement",
+        "classical"
+      ],
+      "description": "Formal node type: algorithm (complete, with slots; never modified), subroutine (reusable part; ctrl/inv/power only if unitary), circuit_block (user circuit; unitarity auto-detected), plus the measurement and classical endpoint types of the edge model."
+    },
+    "unitary": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the node is a pure gate. null = decided per instance (circuit blocks, composites)."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "docs": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "engine": {
+      "enum": [
+        "quantum",
+        "hybrid",
+        "classical"
+      ],
+      "default": "quantum"
+    },
+    "label": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "description": "Canvas category (input, circuit, operator, compute, classical, output)."
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/port"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/port"
+      }
+    },
+    "params": {
+      "type": "object",
+      "description": "JSON Schema of the node's parameters."
+    },
+    "registers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      }
+    },
+    "dynamic": {
+      "enum": [
+        "source",
+        "sink"
+      ],
+      "description": "Dynamic circuits: a source's Bitstrings output may feed a sink inside the same circuit."
+    },
+    "implementations": {
+      "type": "object",
+      "required": [
+        "python"
+      ],
+      "properties": {
+        "python": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w.]*:[A-Za-z_]\\w*$"
+        }
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "port": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "QReg",
+            "Oracle",
+            "Unitary",
+            "Params",
+            "Bitstrings",
+            "Counts",
+            "Expectation",
+            "Values",
+            "Any"
+          ]
+        },
+        "arity": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "slot": {
+          "type": "boolean"
+        },
+        "passthrough": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

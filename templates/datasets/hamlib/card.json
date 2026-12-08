@@ -1,0 +1,42 @@
+{
+  "card_format": "qstudio-datacard/v2",
+  "kind": "link_out",
+  "id": "hamlib",
+  "version": "source",
+  "title": "HamLib: Hamiltonians for benchmarking quantum algorithms",
+  "publisher": "Sawaya et al. (NERSC)",
+  "task": "hamiltonian",
+  "domain": "physics",
+  "summary": "A library of qubit Hamiltonians (binary and discrete optimization, chemistry, condensed matter) from 2 to 1000 qubits, as HDF5 files.",
+  "intended_use": "Benchmark Hamiltonians for VQE, QAOA, time evolution and compilers; import into your own workspace from the source.",
+  "limitations": "Not hosted here: the data states no licence (only a request to cite the paper; the paper itself is CC BY 4.0). Use is at your own judgement, citing the paper.",
+  "provenance": "NERSC portal listing and readme.txt (release history v1.0 June 2023, v1.1 August 2024).",
+  "source_url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/",
+  "authors": [
+    "Nicolas P. D. Sawaya",
+    "Daniel Marti-Dafcik",
+    "Yang Ho",
+    "Daniel P. Tabor",
+    "David E. Bernal Neira",
+    "Alicia B. Magann",
+    "Shavindra Premaratne",
+    "Pradeep Dubey",
+    "Anne Matsuura",
+    "Nathan Bishop",
+    "Wibe A. de Jong",
+    "Simon Benjamin",
+    "Ojas Parekh",
+    "Norm Tubman",
+    "Katherine Klymko",
+    "Daan Camps"
+  ],
+  "license_spdx": "LicenseRef-None-Stated",
+  "license_url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/readme.txt",
+  "license_checked": {
+    "url": "https://portal.nersc.gov/cfs/m888/dcamps/hamlib/readme.txt",
+    "date": "2026-11-03",
+    "statement": "No licence stated for the data; the readme asks users to cite arXiv:2306.13126. The paper (Quantum 8, 1559) is CC BY 4.0."
+  },
+  "size_note": "Many HDF5 files across five categories; too large to mirror.",
+  "citation_bibtex": "@article{sawaya2024hamlib,\n  author  = {Sawaya, Nicolas P. D. and Marti-Dafcik, Daniel and Ho, Yang and Tabor, Daniel P. and Bernal Neira, David E. and Magann, Alicia B. and Premaratne, Shavindra and Dubey, Pradeep and Matsuura, Anne and Bishop, Nathan and de Jong, Wibe A. and Benjamin, Simon and Parekh, Ojas and Tubman, Norm and Klymko, Katherine and Camps, Daan},\n  title   = {{HamLib}: A library of Hamiltonians for benchmarking quantum algorithms and hardware},\n  journal = {Quantum},\n  volume  = {8},\n  pages   = {1559},\n  year    = {2024},\n  doi     = {10.22331/q-2024-12-11-1559}\n}"
+}

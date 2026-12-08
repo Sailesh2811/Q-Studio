@@ -1,0 +1,33 @@
+{
+  "format": "qstudio-workflow/v1",
+  "name": "Teleportation",
+  "description": "Sends a qubit state with a Bell pair and two bits of feed-forward; every shot confirms the state arrived.",
+  "id": "teleportation",
+  "version": "1.0.0",
+  "demonstrates": "Teleporting a qubit with real feed-forward corrections (a dynamic circuit).",
+  "tags": ["protocol", "dynamic", "phase-2.2"],
+  "qubits": 3,
+  "backends": ["aer_shots"],
+  "savedAt": "2026-11-04T00:00:00.000Z",
+  "graph": {
+    "schema": "qstudio-graph/v0.2",
+    "name": "Teleportation",
+    "nodes": [
+      {
+        "id": "tele",
+        "type": "teleportation",
+        "params": {
+          "theta": 1.1,
+          "phi": 0.7
+        }
+      }
+    ],
+    "edges": []
+  },
+  "layout": {
+    "tele": {
+      "x": 0,
+      "y": 60
+    }
+  }
+}

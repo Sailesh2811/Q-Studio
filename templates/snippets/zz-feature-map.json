@@ -1,0 +1,28 @@
+{
+  "format": "qstudio-snippet/v1",
+  "id": "zz-feature-map",
+  "title": "ZZ feature map",
+  "description": "A ZZ feature map on 4 qubits, 2 repetitions, full entanglement.",
+  "tags": [
+    "qml",
+    "encoding"
+  ],
+  "nodes": [
+    {
+      "id": "zz",
+      "type": "zz_feature_map",
+      "params": {
+        "n": 4,
+        "reps": 2
+      }
+    }
+  ],
+  "edges": [],
+  "attach": {
+    "output": {
+      "node": "zz",
+      "port": "unitary"
+    }
+  },
+  "version": "1.0.0"
+}

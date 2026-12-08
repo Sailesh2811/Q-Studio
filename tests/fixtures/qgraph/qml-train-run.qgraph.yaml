@@ -1,0 +1,111 @@
+schema: qstudio-graph/v0.2
+name: QML · train a circuit, then run it
+description: 'A small parameterised circuit (the policy) is trained by a variational loop to output the
+  pattern 101 (it minimises the energy of +Z₀ − Z₁ + Z₂). The trained angles θ flow into a copy of the
+  same circuit, which runs and is measured: 101 every shot.'
+nodes:
+  policy:
+    type: circuit_block
+    params:
+      num_qubits: 3
+      ops:
+      - op: ry
+        p:
+        - i: 0
+          sym: theta
+        q: [0]
+      - op: ry
+        p:
+        - i: 1
+          sym: theta
+        q: [1]
+      - op: ry
+        p:
+        - i: 2
+          sym: theta
+        q: [2]
+      - op: cx
+        q: [0, 1]
+      - op: cx
+        q: [1, 2]
+      - op: ry
+        p:
+        - i: 3
+          sym: theta
+        q: [0]
+      - op: ry
+        p:
+        - i: 4
+          sym: theta
+        q: [1]
+      - op: ry
+        p:
+        - i: 5
+          sym: theta
+        q: [2]
+      symbols:
+        theta: 6
+  train:
+    type: loop
+    params:
+      hamiltonian:
+      - [1, IIZ]
+      - [-1, IZI]
+      - [1, ZII]
+      max_iters: 150
+      n: 3
+  act:
+    type: circuit_block
+    params:
+      num_qubits: 3
+      ops:
+      - op: ry
+        p:
+        - i: 0
+          sym: theta
+        q: [0]
+      - op: ry
+        p:
+        - i: 1
+          sym: theta
+        q: [1]
+      - op: ry
+        p:
+        - i: 2
+          sym: theta
+        q: [2]
+      - op: cx
+        q: [0, 1]
+      - op: cx
+        q: [1, 2]
+      - op: ry
+        p:
+        - i: 3
+          sym: theta
+        q: [0]
+      - op: ry
+        p:
+        - i: 4
+          sym: theta
+        q: [1]
+      - op: ry
+        p:
+        - i: 5
+          sym: theta
+        q: [2]
+      symbols:
+        theta: 6
+  m:
+    type: measure
+edges:
+  dataflow:
+  - train.params -> act.theta
+  invoke:
+  - policy.unitary -> train.body
+  measure:
+  - act.out -> m.in
+layout:
+  policy: [0, 40]
+  train: [290, 40]
+  act: [580, 40]
+  m: [870, 60]

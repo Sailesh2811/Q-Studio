@@ -1,0 +1,63 @@
+{
+  "id": "load_model",
+  "label": "Load model",
+  "kind": "bridge",
+  "node_type": "classical",
+  "unitary": false,
+  "engine": "classical",
+  "category": "input",
+  "description": "A trained Model saved as an artifact, pinned by its checksum when the graph is built, for Predict, Evaluate or a deployed predictor.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "model",
+      "kind": "Model"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "properties": {
+      "artifact_id": {
+        "type": "string",
+        "default": "",
+        "description": "A model artifact (Artifacts \u2192 a run's model)."
+      },
+      "resolved": {
+        "type": "object",
+        "description": "Set by the server when the graph is built: the model and its checksum."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:LoadModel"
+  },
+  "version": "0.1.0",
+  "classical": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "model",
+        "dtype": "record",
+        "unit": null,
+        "format": "json"
+      }
+    ],
+    "resources": {
+      "cpu": 0.1,
+      "gpu": 0,
+      "memory_mb": 128
+    },
+    "image": "in-process",
+    "deterministic": true,
+    "loop_safe": false
+  },
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/guide/qml#load-model",
+    "tags": [
+      "qml",
+      "model"
+    ]
+  }
+}

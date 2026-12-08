@@ -1,0 +1,97 @@
+{
+  "id": "quantum_kernel",
+  "label": "Quantum kernel",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "engine": "hybrid",
+  "category": "compute",
+  "description": "The fidelity kernel |<φ(x_j)|φ(x_i)>|² of the training split, each entry the P(0…0) of a compute-uncompute circuit on the stage's backend. Default feature map: ZZ.",
+  "inputs": [
+    {
+      "name": "data",
+      "kind": "Table"
+    },
+    {
+      "name": "feature_map",
+      "kind": "Unitary",
+      "arity": "n",
+      "slot": true,
+      "optional": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "kernel",
+      "kind": "Values"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "properties": {
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Qubits (one per feature)"
+      },
+      "shots": {
+        "type": "integer",
+        "minimum": 64,
+        "maximum": 100000,
+        "default": 2048,
+        "description": "Shots per kernel entry (each entry is a sampled fidelity)"
+      },
+      "max_train": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 400,
+        "default": 120,
+        "description": "Most training rows (circuits grow with the square)"
+      },
+      "enforce_psd": {
+        "type": "boolean",
+        "description": "Project the estimated kernel onto the nearest positive semidefinite matrix (clip negative eigenvalues) Unset: off."
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.qml:QuantumKernel"
+  },
+  "version": "0.1.0",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/quantum_kernel",
+    "tags": [
+      "qml",
+      "hybrid",
+      "kernel"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "V. Havlíček, A. D. Córcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, J. M. Gambetta, Supervised learning with quantum-enhanced feature spaces, Nature 567, 209–212 (2019)",
+        "arxiv": "1804.11326",
+        "verified_on": "2026-11-03"
+      },
+      {
+        "text": "M. Schuld, N. Killoran, Quantum machine learning in feature Hilbert spaces, Phys. Rev. Lett. 122, 040504 (2019)",
+        "doi": "10.1103/PhysRevLett.122.040504",
+        "arxiv": "1803.07128",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "check": "quantum_kernel.symmetric_psd_and_exact",
+    "tolerance": "on the hosted breast-cancer sample (30 rows, 2 PCA components, ZZ feature map): symmetric, unit diagonal, every entry within 5 standard errors (shots) of the exact fidelity, and PSD to 1e-9 with enforce_psd",
+    "limits": "Entries are estimated from shots, so the raw matrix can have small negative eigenvalues; enforce_psd clips them. One circuit per pair of rows (max_train <= 400).",
+    "docs": "/components/quantum_kernel"
+  }
+}

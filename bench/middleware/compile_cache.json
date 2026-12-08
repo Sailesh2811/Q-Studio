@@ -1,0 +1,65 @@
+{
+ "measured": "2026-11-04",
+ "templates": {
+  "vqe-h2": {
+   "backend": "aer_shots",
+   "cold": {
+    "compile_ms": 0.0,
+    "run_s": 4.53,
+    "misses": 1,
+    "hits": 0
+   },
+   "warm": {
+    "compile_ms": 0.0,
+    "run_s": 3.54,
+    "misses": 0,
+    "hits": 1
+   }
+  },
+  "vqe-h2-uccsd": {
+   "backend": "aer_shots",
+   "cold": {
+    "compile_ms": 0.0,
+    "run_s": 7.48,
+    "misses": 1,
+    "hits": 0
+   },
+   "warm": {
+    "compile_ms": 0.0,
+    "run_s": 7.49,
+    "misses": 0,
+    "hits": 1
+   }
+  },
+  "qaoa-maxcut": {
+   "backend": "aer_shots",
+   "cold": {
+    "compile_ms": 0.0,
+    "run_s": 3.13,
+    "misses": 2,
+    "hits": 0
+   },
+   "warm": {
+    "compile_ms": 0.0,
+    "run_s": 2.98,
+    "misses": 0,
+    "hits": 2
+   }
+  },
+  "vqd-excited-states": {
+   "backend": "aer_shots",
+   "cold": {
+    "compile_ms": 0.0,
+    "run_s": 11.54,
+    "misses": 2,
+    "hits": 0
+   },
+   "warm": {
+    "compile_ms": 0.0,
+    "run_s": 9.15,
+    "misses": 0,
+    "hits": 2
+   }
+  }
+ }
+}

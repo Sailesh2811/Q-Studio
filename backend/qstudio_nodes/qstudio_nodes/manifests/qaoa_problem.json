@@ -1,0 +1,282 @@
+{
+  "id": "qaoa_problem",
+  "label": "QAOA problem builder (custom mixer)",
+  "kind": "algorithm",
+  "node_type": "algorithm",
+  "unitary": false,
+  "category": "compute",
+  "description": "QAOA on a built cost (MaxCut, Max-k-SAT, small TSP, QUBO) or a given diagonal Hamiltonian, with the X, XY or a custom Pauli mixer.",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "result",
+      "kind": "Values"
+    },
+    {
+      "name": "counts",
+      "kind": "Counts"
+    },
+    {
+      "name": "params",
+      "kind": "Params"
+    },
+    {
+      "name": "energy",
+      "kind": "Expectation"
+    }
+  ],
+  "params": {
+    "type": "object",
+    "required": [
+      "problem"
+    ],
+    "properties": {
+      "problem": {
+        "enum": [
+          "maxcut",
+          "maxsat",
+          "tsp",
+          "qubo",
+          "custom"
+        ],
+        "default": "maxcut",
+        "description": "Which cost to build"
+      },
+      "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "default": 4,
+        "description": "Qubits (maxcut, maxsat, custom); tsp uses (cities - 1)^2, qubo its size"
+      },
+      "edges": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 3
+        },
+        "default": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "description": "maxcut: [i, j] or [i, j, weight]"
+      },
+      "clauses": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "description": "maxsat: clauses of literals +v / -v (variables 1..n)"
+      },
+      "distances": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "description": "tsp: distance matrix of 3 or 4 cities"
+      },
+      "penalty": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "tsp: one-hot penalty (default: the sum of all distances)"
+      },
+      "qubo": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "description": "qubo: Q, minimising x^T Q x + offset"
+      },
+      "offset": {
+        "type": "number",
+        "default": 0,
+        "description": "qubo: constant"
+      },
+      "cost": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "custom: the diagonal cost, [coefficient, label of I and Z]"
+      },
+      "mixer": {
+        "enum": [
+          "x",
+          "xy",
+          "custom"
+        ],
+        "default": "x",
+        "description": "x: sum X; xy: ring XY (keeps the number of 1s); custom: mixer_terms"
+      },
+      "mixer_terms": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[IXYZ]+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "custom mixer: [coefficient, Pauli label]; applied in order (exact when they commute)"
+      },
+      "initial_state": {
+        "type": "string",
+        "default": "plus",
+        "description": "plus, zero or an n-bit string (for a number-keeping mixer)"
+      },
+      "p": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 2,
+        "description": "Layers"
+      },
+      "shots": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000,
+        "default": 2048
+      },
+      "optimizer": {
+        "enum": [
+          "cobyla",
+          "lbfgsb",
+          "spsa",
+          "adam"
+        ],
+        "default": "cobyla",
+        "description": "COBYLA and L-BFGS-B (SciPy), SPSA, or Adam."
+      },
+      "max_iters": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 150,
+        "description": "Bound on optimizer iterations (the loop's stage bound)."
+      },
+      "tol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1e-06,
+        "description": "Convergence tolerance."
+      },
+      "time_cap_s": {
+        "type": "number",
+        "minimum": 0.1,
+        "description": "Optional: stop the loop after this many seconds (the best parameters so far are kept)."
+      },
+      "gradient": {
+        "enum": [
+          "finite_difference",
+          "parameter_shift"
+        ],
+        "default": "finite_difference",
+        "description": "Gradient for L-BFGS-B and Adam."
+      },
+      "learning_rate": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 0.1,
+        "description": "Adam's step size."
+      },
+      "initial_params": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 16,
+        "description": "Warm start [gamma_1..gamma_p, beta_1..beta_p]"
+      }
+    }
+  },
+  "implementations": {
+    "python": "qstudio_nodes.library.variational_ext:QAOAProblem"
+  },
+  "version": "0.1.0",
+  "engine": "hybrid",
+  "metadata": {
+    "author": "Qaulium AI",
+    "license": "LicenseRef-Proprietary",
+    "docs": "/components/qaoa_problem",
+    "tags": [
+      "phase-2.2",
+      "algorithm",
+      "optimisation"
+    ]
+  },
+  "provenance": {
+    "tier": 1,
+    "status": "verified",
+    "citations": [
+      {
+        "text": "E. Farhi, J. Goldstone, S. Gutmann, A Quantum Approximate Optimization Algorithm (2014)",
+        "arxiv": "1411.4028",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "S. Hadfield, Z. Wang, B. O'Gorman, E. G. Rieffel, D. Venturelli, R. Biswas, From the Quantum Approximate Optimization Algorithm to a Quantum Alternating Operator Ansatz, Algorithms 12(2), 34 (2019)",
+        "doi": "10.3390/a12020034",
+        "arxiv": "1709.03489",
+        "verified_on": "2026-11-04"
+      },
+      {
+        "text": "A. Lucas, Ising formulations of many NP problems, Frontiers in Physics 2, 5 (2014)",
+        "doi": "10.3389/fphy.2014.00005",
+        "arxiv": "1302.5843",
+        "verified_on": "2026-11-04"
+      }
+    ],
+    "reference": "qiskit 2.5.2 qaoa_ansatz (same layer structure)",
+    "check": "qaoa_problem.approximation_ratio",
+    "tolerance": "every builder's cost equals its classical objective on every bitstring (exact); on aer_statevector the normalised ratio (C_worst - <C>)/(C_worst - C_opt) is at least 0.75 and the best sampled bitstring is a brute-force optimum, for MaxCut (6 nodes), Max-3-SAT (5 variables), TSP (4 cities, 9 qubits) and a 5-variable QUBO; a custom XY mixer keeps the Hamming weight of every sample",
+    "limits": "Brute-force references up to 10 qubits; QAOA itself up to 16 (statevector cost doubles per qubit). TSP is limited to 3 or 4 cities. The angles act on the cost scaled by its largest coefficient.",
+    "docs": "/components/qaoa_problem"
+  }
+}
