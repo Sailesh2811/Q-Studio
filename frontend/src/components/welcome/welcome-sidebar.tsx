@@ -288,23 +288,20 @@ function ThemeSwitch({ theme }: { theme: ThemeControl }) {
             key={value}
             type="button"
             aria-pressed={on}
+            aria-label={label}
+            title={label}
             onClick={() => {
               clearExtensionTheme();
               theme.choose(value);
             }}
             className={cn(
-              "flex h-7 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-caption transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+              "flex h-7 w-7 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
               on
                 ? "bg-panel-raised text-foreground"
                 : "text-muted-foreground hover:bg-panel-raised/60 hover:text-foreground",
             )}
           >
-            <Icon
-              className="h-3.5 w-3.5"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <span>{label}</span>
+            <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </button>
         );
       })}
