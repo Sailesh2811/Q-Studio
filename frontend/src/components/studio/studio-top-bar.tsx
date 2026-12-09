@@ -715,7 +715,7 @@ export function AccountMenu({
             }
             className={
               rail
-                ? "flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] text-faint transition-colors hover:bg-panel-raised hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:bg-panel-raised data-[state=open]:text-foreground"
+                ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] text-faint transition-colors hover:bg-panel-raised hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:bg-panel-raised data-[state=open]:text-foreground"
                 : "flex h-7 max-w-[14rem] items-center gap-1.5 rounded-md px-1.5 text-[12px] text-muted-foreground transition-colors hover:bg-panel hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             }
           >
@@ -727,11 +727,11 @@ export function AccountMenu({
                 color={me.plan?.color ?? "#3FC1C9"}
                 ring={me.profile.ring}
                 badge={me.profile.badge}
-                size={rail ? 24 : 16}
+                size={rail ? 17 : 16}
               />
             ) : (
               <UserRound
-                className={rail ? "h-6 w-6 shrink-0" : "h-3.5 w-3.5 shrink-0"}
+                className={rail ? "h-[17px] w-[17px] shrink-0" : "h-3.5 w-3.5 shrink-0"}
                 strokeWidth={rail ? 1.5 : 1.5}
                 aria-hidden={rail ? "true" : undefined}
               />

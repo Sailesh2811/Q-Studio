@@ -87,7 +87,7 @@ every item below was checked locally only (`scripts/release_check.sh`).
   pages, the other projects, the theme, the documentation and the layout toggles. **View → Appearance**
   shows or hides the left rail, the left panel (Ctrl/⌘+B), the right panel (Ctrl/⌘+Alt+B) and the right
   rail; each rail also folds to a thin edge with the chevron at its foot, and the status bar has a toggle
-  for the right panel beside the one for the left. The rail icons are half again as large.
+  for the right panel beside the one for the left. The rail buttons are 32 px with 17 px icons (from 30 and 16).
 - **Workspace: seven areas (2026-12-09).** Everything in the workspace now has one place, by what it is for.
   The far-left rail holds what is used at any step: the left panel's views (Project, Components, Files,
   Datasets, and Extensions, which lists what is installed in the panel and opens an extension's details or

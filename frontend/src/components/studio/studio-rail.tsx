@@ -166,14 +166,14 @@ function RailButton({
           data-control={control}
           onClick={onClick}
           className={cn(
-            "flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] transition-colors",
+            "flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors",
             "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
             active
               ? "bg-rail-active text-rail-active-foreground"
               : "text-faint hover:bg-panel-raised hover:text-foreground",
           )}
         >
-          <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
+          <Icon className="h-[17px] w-[17px]" strokeWidth={1.5} aria-hidden="true" />
         </button>
       </TooltipTrigger>
       <TooltipContent side="right">{label}</TooltipContent>
