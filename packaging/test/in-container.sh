@@ -49,7 +49,7 @@ step "extensions: an unsigned package is refused outside developer mode; nothing
 curl -sf -X POST --data-binary @/hello.qext "http://127.0.0.1:$port/api/v1/extensions/packages" > /tmp/received.json
 "$PY" -I -c 'import json,sys; d=json.load(open("/tmp/received.json")); b=d["plan"]["blockers"]; assert any("unsigned" in x for x in b), d["plan"]; print("plan:", b[0])'
 handle=$("$PY" -I -c 'import json; print(json.load(open("/tmp/received.json"))["handle"])')
-code=$(curl -s -o /tmp/install.json -w '%{http_code}' -X POST -H 'content-type: application/json' -d '{"granted":["workflow.read","compiler.compile"]}' "http://127.0.0.1:$port/api/v1/extensions/packages/$handle/install")
+code=$(curl -s -o /tmp/install.json -w '%{http_code}' -X POST -H 'content-type: application/json' -d '{"granted":["workflow.read","compiler.compile","runs.read","engine.run"]}' "http://127.0.0.1:$port/api/v1/extensions/packages/$handle/install")
 echo "install unsigned -> $code"; [ "$code" = 409 ]
 curl -sf "http://127.0.0.1:$port/api/v1/extensions/contributions" | "$PY" -I -c 'import json,sys; d=json.load(sys.stdin); assert d["items"]==[] and d["active"]==[], d; print("contributions: none active")'
 step "bundled extensions: listed, installed without a download, and each one answers"
@@ -62,13 +62,13 @@ def call(path, body=None):
         return json.load(r)
 doc = call("/v1/extensions/bundled")
 rows = doc["extensions"]
-assert len(rows) == 7 and all(r["present"] for r in rows), doc
-assert [r["id"] for r in rows if r["preselected"]] == ["qaulium.quantum-architect"]
+assert len(rows) == 5 and all(r["present"] for r in rows), doc
+assert [r["id"] for r in rows if r["preselected"]] == ["qaulium.architect"]
 print("bundled:", ", ".join(f"{r['id']} {r['size']:,} B" for r in rows))
 graph = json.load(open(sys.argv[2]))["graph"]
 wf = {"workflow": {"id": "w1", "name": "GHZ state", "graph": graph}, "target": "sdk:fake_manila"}
-first = {"qaulium.quantum-architect": "verdict", "qaulium.compiler-observatory": "pipeline", "qaulium.quantum-profiler": "measure", "qaulium.quantum-debugger": "state",
-         "qaulium.reliability-analyzer": "noise", "qaulium.openqasm": "export", "qaulium.tket": "optimise"}
+first = {"qaulium.architect": "verdict", "qaulium.observatory": "pipeline", "qaulium.profiler": "measure", "qaulium.debugger": "state",
+         "qaulium.reliability": "noise"}
 for r in rows:
     call(f"/v1/extensions/bundled/{r['id']}/install", {"granted": [p["name"] for p in r["permissions"]]})
     t = time.time()
@@ -77,7 +77,7 @@ for r in rows:
     assert v["title"] and v["sections"], out
     print(f"{r['id']}.{first[r['id']]}: {v['title']!r} in {int((time.time() - t) * 1000)} ms")
 c = call("/v1/extensions/contributions")
-assert len(c["active"]) == 7 and c["unsigned"] == [], c["unsigned"]
+assert len(c["active"]) == 5 and c["unsigned"] == [], c["unsigned"]
 print("active:", len(c["active"]), "unsigned:", c["unsigned"])
 PYEOF
 "$PY" -I /tmp/bundled.py "$port" "/opt/Qaulium Studio/resources/studio/templates/workflows/ghz-state.qstudio.json"

@@ -1,1 +1,0 @@
-"""Qaulium SDK Manager (.NET)."""

@@ -1,0 +1,188 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.observatory",
+  "version": "2.0.0",
+  "engines": {
+    "qaulium-studio": ">=0.9.0-beta.1 <1",
+    "qaulium-sdk": ">=0.2 <1"
+  },
+  "displayName": "Qaulium Quantum Compiler Observatory",
+  "description": "Inspect every stage and pass of Studio's compiler on your workflow: input against output at each stage, qubit mapping and SWAPs, source-to-target instruction mapping, dependencies, time and memory, routing strategies, your own passes, and recommendations with measured evidence.",
+  "publisher": "Qaulium AI",
+  "categories": [
+    "Compiler Engineering",
+    "Quantum Development"
+  ],
+  "activationEvents": [
+    "onCommand:qaulium.observatory.open",
+    "onView:qaulium.observatory.main"
+  ],
+  "permissions": [
+    "workflow.read",
+    "compiler.compile"
+  ],
+  "python": {
+    "path": "python"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "qaulium.observatory.open",
+        "title": "Open Compiler Observatory",
+        "category": "Compiler Observatory",
+        "run": {
+          "kind": "openView",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.pipeline",
+        "title": "Inspect the compile pipeline",
+        "category": "Compiler Observatory",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:pipeline",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.performance",
+        "title": "Measure compiler performance",
+        "category": "Compiler Observatory",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:performance",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.lab",
+        "title": "Compare compile configurations",
+        "category": "Compiler Observatory",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:lab",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.recommend",
+        "title": "Recommend compile changes",
+        "category": "Compiler Observatory",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:recommend",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.pass-harness",
+        "title": "Run passes (Qiskit, bundled or yours)",
+        "category": "Compiler Observatory",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:pass_harness",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.mapping",
+        "title": "Show qubit mapping and instruction provenance",
+        "category": "Compiler Observatory",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:mapping",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.dependency",
+        "title": "Analyse dependencies",
+        "category": "Compiler Observatory",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:dependency",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.routing",
+        "title": "Compare routing strategies",
+        "category": "Compiler Observatory",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:routing",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.register-pass",
+        "title": "Register an optimisation pass",
+        "category": "Compiler Observatory",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:register_pass",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.remove-pass",
+        "title": "Remove a registered pass",
+        "category": "Compiler Observatory",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:remove_pass",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      },
+      {
+        "id": "qaulium.observatory.list-passes",
+        "title": "List optimisation algorithms",
+        "category": "Compiler Observatory",
+        "run": {
+          "kind": "service",
+          "function": "observatory.main:list_passes",
+          "showIn": "view",
+          "view": "qaulium.observatory.main"
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "qaulium.observatory.main",
+        "title": "Compiler Observatory",
+        "entry": "ui/index.html"
+      }
+    ],
+    "menus": {
+      "view": [
+        {
+          "command": "qaulium.observatory.open"
+        }
+      ],
+      "sendTo": [
+        {
+          "command": "qaulium.observatory.pipeline"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "keywords": ["noise model", "error budget", "fault tolerance", "surface code", "T-count", "magic state", "verification", "equivalence checking", "regression testing", "reproducibility", "Wilson interval", "calibration", "crosstalk", "readout error", "thermal relaxation"],
+  "languages": ["OpenQASM", "Python", "JSON"],
+  "functionality": [
+    "Simulate noise models exactly on MENOS",
+    "Design noise models gate by gate and qubit by qubit",
+    "Import a target's calibration as a noise model",
+    "Compare noise configurations",
+    "Export noise models as JSON and as Qiskit code",
+    "Error budget with idle exposure, crosstalk analysis and error-sensitive regions",
+    "Fault-tolerant resource model with cited formulas",
+    "Equivalence, state, operator and randomised verification",
+    "Regression baselines",
+    "Run-to-run reliability: intervals, drift, dispersion, reproducibility verdict"
+  ],
+  "features": [
+    {"title": "Noise Model Designer", "body": "An interactive view: place depolarising, bit and phase flip, amplitude and phase damping, thermal relaxation, Pauli, coherent over-rotation, correlated two-qubit Pauli, spectator crosstalk, a labelled leakage proxy, custom Kraus operators and readout errors on chosen gates and qubits. Validate, preview on the open workflow, compare configurations, import a target's calibration, export and keep models."},
+    {"title": "Labelled numbers", "body": "Every figure is marked computed (exact), simulated (a model run on MENOS), measured (counts of runs) or estimated (a model under stated assumptions). Estimates carry an estimate badge and their assumptions."},
+    {"title": "Error Budget Analyzer", "body": "Single- and two-qubit gate error, readout, decoherence, idle-period exposure, routing overhead, a computed crosstalk structure, error-sensitive regions and an estimated fidelity under listed assumptions."},
+    {"title": "Resource Estimator", "body": "Near-term counts, T-count and T-depth where an exact Clifford+T form exists, and a fault-tolerant model: surface-code distance, physical qubits, runtime, 15-to-1 magic-state distillation and rotation synthesis, with the formulas cited and every constant yours or a named preset."},
+    {"title": "Circuit verification", "body": "Exact unitary and state comparison, Pauli-observable checks, randomised testing on random inputs, measured-distribution comparison with a bootstrap interval and a Monte Carlo test, compiler validation across levels, and regression baselines."},
+    {"title": "Experiment reliability", "body": "Wilson intervals, pairwise run comparison, shot-noise dispersion, drift detection from five runs, calibration-aware grouping when run records carry a calibration, shot-count analysis and a reproducibility verdict from stated rules."}
+  ],
+  "specs": [
+    ["Extension id", "qaulium.reliability"],
+    ["Version", "2.0.0"],
+    ["Noise channels", "14, plus readout"],
+    ["Noise model schema", "qaulium-noise-model/v1"],
+    ["Simulation engine", "MENOS exact noisy engine (density matrix)"],
+    ["Exact verification limit", "12 qubits (unitary), 20 (state), 16 (randomised)"],
+    ["Drift detection minimum", "5 runs"],
+    ["Permissions", "workflow.read, compiler.compile, engine.run, runs.read"],
+    ["Qiskit export", "code always; Aer NoiseModel dictionary when qiskit-aer is installed"]
+  ],
+  "previews": [
+    {"title": "Noise designer", "description": "The rule editor with a channel, parameters, gates and qubits per rule, calibration import, configuration chips and the comparison table."},
+    {"title": "Error budget", "description": "Contribution bars, estimated fidelity with its assumptions, crosstalk analysis and the most error-sensitive regions of the compiled circuit."},
+    {"title": "Resources", "description": "Near-term counts next to the fault-tolerant model: distance, physical qubits, runtime and the magic-state factory."},
+    {"title": "Across runs", "description": "Per-run Wilson intervals, pairwise comparison, dispersion, drift and the reproducibility verdict."}
+  ],
+  "interop": [
+    "OpenQASM 2 and 3 circuits for verification",
+    "Qiskit: generated code for a qiskit_aer NoiseModel; Aer dictionary when installed",
+    "Qaulium Studio target descriptions (QTD) for calibration import",
+    "Noise models as plain JSON (qaulium-noise-model/v1)",
+    "Studio runs: reads counts from run execution graphs"
+  ],
+  "limitations": [
+    "MENOS qubits have two levels: leakage to a third level cannot be simulated; the leakage proxy is a labelled stand-in",
+    "A target description has no crosstalk, leakage or control-error data; crosstalk strength is yours",
+    "Calibration-derived noise uses recorded snapshots, not live device data",
+    "Error budgets and fault-tolerant figures are estimates under assumptions, not measurements",
+    "Exact checks are limited to 12 qubits (unitary), 20 (state), 16 (randomised)",
+    "Spectator crosstalk cannot be exported to an Aer NoiseModel",
+    "The magic-state factory model ignores the factory's own Clifford errors and gives no footprint unless you supply one",
+    "Drift detection needs at least 5 runs and has little power with few"
+  ]
+}

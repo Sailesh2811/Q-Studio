@@ -76,7 +76,7 @@ afterEach(cleanup);
 
 describe("VS Code extensions live in the Extensions page itself, not only under Marketplace", () => {
   it("the Installed list shows the Qaulium and the VS Code extensions together", async () => {
-    render(<ExtensionsPage projectId={null} />);
+    render(<ExtensionsPage projectId={null} initialTab="installed" />);
     const list = await screen.findByRole("list", { name: "Installed extensions" });
     expect(await within(list).findByText("Qaulium Git")).toBeTruthy();
     expect(await within(list).findByText("VS acme.todo")).toBeTruthy();
@@ -86,12 +86,12 @@ describe("VS Code extensions live in the Extensions page itself, not only under 
   });
 
   it("the Installed tab count adds both kinds", async () => {
-    render(<ExtensionsPage projectId={null} />);
+    render(<ExtensionsPage projectId={null} initialTab="installed" />);
     expect(await screen.findByRole("tab", { name: "Installed (3)" })).toBeTruthy();
   });
 
   it("selecting a VS Code extension opens its details with the real controls", async () => {
-    render(<ExtensionsPage projectId={null} />);
+    render(<ExtensionsPage projectId={null} initialTab="installed" />);
     fireEvent.click(await screen.findByRole("button", { name: /VS acme\.todo/ }));
     expect(await screen.findByRole("heading", { name: /VS acme\.todo/ })).toBeTruthy();
     await waitFor(() => expect(vsxApi.details).toHaveBeenCalledWith("acme.todo", undefined, expect.anything()));
@@ -99,7 +99,7 @@ describe("VS Code extensions live in the Extensions page itself, not only under 
 
   it("with none installed the group says so, and the page offers 'Install all recommended'", async () => {
     vsxApi.installed.mockResolvedValue({ extensions: [] });
-    render(<ExtensionsPage projectId={null} />);
+    render(<ExtensionsPage projectId={null} initialTab="installed" />);
     expect(await screen.findByText("None installed yet.")).toBeTruthy();
     const prompt = screen.getByRole("region", { name: "Recommended extensions" });
     expect(within(prompt).getByRole("button", { name: "Install all recommended…" })).toBeTruthy();
@@ -107,7 +107,7 @@ describe("VS Code extensions live in the Extensions page itself, not only under 
 
   it("the prompt opens the install dialog, which reads the curated list", async () => {
     vsxApi.installed.mockResolvedValue({ extensions: [] });
-    render(<ExtensionsPage projectId={null} />);
+    render(<ExtensionsPage projectId={null} initialTab="installed" />);
     fireEvent.click(await screen.findByRole("button", { name: "Install all recommended…" }));
     expect(await screen.findByRole("dialog")).toBeTruthy();
     await waitFor(() => expect(vsxApi.recommended).toHaveBeenCalledWith(undefined, expect.anything()));
@@ -115,7 +115,7 @@ describe("VS Code extensions live in the Extensions page itself, not only under 
 
   it("an unreadable VS Code list is reported, and the Qaulium list still works", async () => {
     vsxApi.installed.mockRejectedValue(new Error("vsx offline"));
-    render(<ExtensionsPage projectId={null} />);
+    render(<ExtensionsPage projectId={null} initialTab="installed" />);
     const list = await screen.findByRole("list", { name: "Installed extensions" });
     expect(await within(list).findByText("Qaulium Git")).toBeTruthy();
     expect((await within(list).findByRole("alert")).textContent).toContain("vsx offline");

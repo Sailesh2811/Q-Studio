@@ -1,0 +1,27 @@
+/* Profiler-specific views (the shared kit's style.css is copied in by scripts/sync_extension_ui.py and is not edited here). */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 10px 0; }
+.card { background: var(--panel); border-radius: 8px; padding: 8px 10px; }
+.card .k { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.card .v { font-size: 18px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.card .s { color: var(--muted); font-size: 11px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 8px 0; color: var(--muted); font-size: 12px; }
+.toolbar label { display: inline-flex; gap: 5px; align-items: center; }
+.toolbar input[type=range] { min-width: 120px; padding: 0; }
+.scroll { overflow-x: auto; background: var(--panel); border-radius: 8px; }
+.info { background: var(--panel); border-radius: 8px; padding: 8px 12px; margin-top: 8px; min-height: 52px; font-size: 12px; }
+.chip { display: inline-block; font-size: 11px; border-radius: 4px; padding: 0 6px; border: 1px solid var(--line); color: var(--muted); }
+.chip.triggered { color: var(--error); border-color: var(--error); } .chip.ok { color: var(--ok); border-color: var(--ok); } .chip.na { color: var(--faint); }
+.rule { background: var(--panel); border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
+.rule h3 { font-size: 13px; margin: 0 0 4px; display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.rule p { margin: 3px 0; color: var(--muted); }
+.meter { position: relative; height: 8px; background: var(--bg); border-radius: 4px; margin: 6px 0; }
+.meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--accent); }
+.meter i.triggered { background: var(--error); }
+.meter b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); }
+.best { color: var(--ok); font-weight: 600; }
+.sel { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin: 8px 0; }
+details > summary { cursor: default; color: var(--muted); margin: 10px 0 4px; }
+svg .op { cursor: pointer; stroke: none; } svg .op:focus-visible { outline: 2px solid var(--ring); }
+svg .dim { opacity: .18; } svg .anc { stroke: var(--ok); stroke-width: 2; } svg .desc { stroke: var(--warn); stroke-width: 2; } svg .chosen { stroke: var(--fg); stroke-width: 2.5; }
+svg .crit { stroke: var(--fg); stroke-width: 1.2; } svg .idle { fill: url(#hatch); opacity: .9; } svg .ff { stroke: var(--error); stroke-dasharray: 4 3; fill: none; }
+svg .k1q { fill: var(--accent); } svg .k2q { fill: var(--warn); } svg .k3q { fill: var(--error); } svg .kmeasure { fill: var(--ok); } svg .kreset, svg .kdelay, svg .kcontrol { fill: var(--faint); }

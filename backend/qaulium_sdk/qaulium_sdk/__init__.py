@@ -19,6 +19,6 @@ from __future__ import annotations
 VERSION = "0.2.0"
 API_VERSION = "0.2"
 
-from . import circuit, compiler, engine, interop, ir, noise, qeg, qtd, report, verify, workload  # noqa: E402
+from . import circuit, compiler, debugging, design, engine, interop, ir, noise, passes, profiling, qeg, qtd, reliability, report, verify, workload  # noqa: E402
 
-__all__ = ["API_VERSION", "VERSION", "circuit", "compiler", "engine", "interop", "ir", "noise", "qeg", "qtd", "report", "verify", "workload"]
+__all__ = ["API_VERSION", "VERSION", "circuit", "compiler", "debugging", "design", "engine", "interop", "ir", "noise", "passes", "profiling", "qeg", "qtd", "reliability", "report", "verify", "workload"]

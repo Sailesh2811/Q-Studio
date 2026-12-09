@@ -1,7 +1,9 @@
 # Building an extension
 
-Start from `examples/hello-extension/`. It uses every part of an extension and has its own test
-(`tests/unit/test_hello_extension.py`).
+Start from one of the five flagship extensions under `extensions/` (`extensions/profiler/` is the smallest
+complete one: manifest, service code, a view, README, CHANGELOG and `catalog.json`). Each has its own test
+(`tests/unit/test_ext_<name>.py`). The Marketplace reads `catalog.json` (keywords, languages, features,
+technical specifications, previews); see "Marketplace metadata" below.
 
 ## The folder
 
@@ -36,7 +38,7 @@ is in. That needs `workflow.read`.
 ## Views
 
 A view is an HTML file in a sandboxed frame. It talks to Studio with messages, using the
-`@qaulium/ext-sdk` client or the same protocol (`examples/hello-extension/ui/client.js`):
+`@qaulium/ext-sdk` client or the same protocol (`extensions/_shared/ui/client.js`):
 
 ```text
 studio.call("workflow.active")                     needs workflow.read
@@ -59,8 +61,25 @@ Compiling a circuit and running MENOS from a view go through a service command i
    mode**. It reloads when its files change and runs under a banner, unsigned.
 2. Build a package: `uv run python scripts/build_qext.py my-extension` (unsigned) or `--key publisher.pem`
    (signed). The build checks the manifest exactly as installing does, and prints what it refused.
-3. Test the service code the way `tests/unit/test_hello_extension.py` does: build the package, sign it with
+3. Test the service code the way `tests/unit/test_ext_profiler.py` does: build the package, sign it with
    a throwaway key made in the test's temporary folder, install it into a temporary store, and call the
    command through the supervisor.
 
 Signing with the publisher key, the registry and publishing are in [../REGISTRY.md](../REGISTRY.md) (M4).
+
+## Marketplace metadata (`catalog.json`)
+
+The Extensions tab lists an extension from its own files, so nothing is typed twice:
+
+- from `extension.json`: name, publisher, version, `categories` (use names from
+  `backend/qstudio_ext/qstudio_ext/categories.py`), permissions, dependencies, `engines`;
+- from `catalog.json` (optional): `keywords`, `languages`, `functionality`, `features[{title, body}]`,
+  `specs[[label, value]]`, `previews[{title, description}]`, `interop`, `limitations`. Claim only what exists;
+- from `CHANGELOG.md`: release notes. Start each release with `## <version> (<YYYY-MM-DD>)`; the date is what
+  "Recently updated" sorts by;
+- downloads and ratings are shown only when a real source reports them; there is none yet, so the interface
+  says "not available".
+
+Dependencies (`dependencies.extensions` in the manifest) are installed first, in order; a version conflict, a
+cycle or a missing dependency is refused before anything is installed
+(`qstudio_ext.catalog.plan_install`).

@@ -55,7 +55,7 @@ FILE_SUFFIXES = {
 }  # fmt: skip
 #: First-party extension identifiers (``qaulium.<name>``, and their commands, views and settings
 #: ``qaulium.<name>.…``): the ids the extension specification fixes, not domains.
-EXTENSION_IDS = re.compile(r"^qaulium\.(quantum-architect|compiler-observatory|quantum-profiler|quantum-debugger|reliability-analyzer|openqasm|tket|cirq|qir|themes|editor-tools|git|cpp-tools|cpp-pack|sdk-manager)(\.[A-Za-z0-9-]+)*$")
+EXTENSION_IDS = re.compile(r"^qaulium\.(architect|observatory|profiler|debugger|reliability|quantum-architect|compiler-observatory|quantum-profiler|quantum-debugger|reliability-analyzer|openqasm|tket|themes|editor-tools|git|cpp-tools|cpp-pack|sdk-manager)(\.[A-Za-z0-9-]+)*$")
 
 
 @dataclass(frozen=True)

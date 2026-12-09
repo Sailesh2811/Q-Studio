@@ -36,7 +36,7 @@ for V in "$N" "$N1"; do
 done
 printf '## %s\n- The update-cycle test release.\n' "$N1" > "$W/notes.md"
 uv run python scripts/publish.py --key "$W/throwaway-test-key.pem" --out "$W/registry" --version "$N1" --notes "$W/notes.md" \
-  --installer "$(ls "$W/deb-$N1"/*.deb)" --extension examples/hello-extension
+  --installer "$(ls "$W/deb-$N1"/*.deb)" --extension extensions/profiler
 rm -f "$W/throwaway-test-key.pem"   # the private half is not needed any more
 mkdir -p "$W/result"
 podman run --rm --network none -v "$PWD/$(ls "$W/deb-$N"/*.deb):/n.deb:ro" -v "$PWD/$W/registry:/registry:ro" \

@@ -20,7 +20,7 @@ from qstudio_ext import bundled
 from qstudio_ext.store import Store, StoreError
 
 ROOT = Path(__file__).resolve().parents[2]
-FIVE = ["quantum-architect", "compiler-observatory", "quantum-profiler", "quantum-debugger", "reliability-analyzer"]
+FIVE = ["architect", "observatory", "profiler", "debugger", "reliability"]
 
 
 @pytest.fixture(scope="module")
@@ -53,10 +53,10 @@ def test_the_listing_has_real_sizes_hashes_and_the_architect_preselected(built: 
         data = (built / r["file"]).read_bytes()
         assert r["size"] == len(data) and r["sha256"] == hashlib.sha256(data).hexdigest() and r["present"]
         assert r["adds"] and r["permissions"]
-    assert [r["id"] for r in rows if r["preselected"]] == ["qaulium.quantum-architect"]
+    assert [r["id"] for r in rows if r["preselected"]] == ["qaulium.architect"]
 
 
-def test_a_checkout_without_a_bundle_lists_nothing_and_says_why(tmp_path: Path) -> None:
+def test_an_explicit_empty_folder_lists_nothing_and_says_why(tmp_path: Path) -> None:
     doc = bundled.listing(tmp_path / "nothing")
     assert doc["extensions"] == [] and "no bundled extensions" in doc["reason"]
 
