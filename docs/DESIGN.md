@@ -17,7 +17,7 @@ exposed to Tailwind in `frontend/tailwind.config.mjs`. Never write a raw colour 
 | `--tab-active` | `#484848` | 86 % grey | the active tab or tab-like pill |
 | `--divider` | `#333333` | 86 % grey | the few hairlines |
 | `--foreground` / `--muted-foreground` / `--faint-foreground` | 87 / 70 / 61 % | 11 / 35 / 39 % | text, secondary text, hints |
-| `--accent-run` | green | darker green | the Run button only |
+| `--accent-run` | = `--accent` | = `--accent` | the Run button (was its own green; now the accent, so the workspace has one colour that means "go") |
 | `--status-ok` / `-warn` / `-error` | green / amber / red | darker | results, problems, refusals |
 | `--ring` | blue | blue | the keyboard focus ring |
 | `--accent` | teal `183.5 56% 52%` | teal `183.5 70% 30%` | **new**: see below |
@@ -32,7 +32,7 @@ and dialogs float with `--shadow-overlay`, nothing else has a shadow.
 
 1. **One accent.** `--accent` (the teal of qubit ports and the orb) marks what is on, selected, in progress
    or focused on the new surfaces: a switch that is on, the update progress bar, the splash bar, the
-   installed badge. The green stays the Run button's alone; red, amber and green stay status colours.
+   installed badge, and the Run button. Red, amber and green stay status colours.
 2. **Colour never carries meaning alone.** A switch also says On/Off to screen readers; a refusal says
    "Not saved:" in words; a status has a word next to its colour.
 3. **Every number has its source.** A value comes from the running app or the user's data. When it is

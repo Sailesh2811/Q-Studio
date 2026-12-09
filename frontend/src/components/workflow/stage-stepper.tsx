@@ -245,8 +245,10 @@ function Row({ id, label, row }: { id: string; label: string; row: StageRow }) {
     >
       <div className="flex items-center gap-2">
         <StageIcon state={row.state === "unrecorded" ? "skipped" : row.state} />
-        <span className="w-36 shrink-0 text-foreground">{label}</span>
-        <span className="text-muted-foreground">{word(row)}</span>
+        <span className="w-32 shrink-0 text-foreground">{label}</span>
+        <span className="whitespace-nowrap text-muted-foreground">
+          {word(row)}
+        </span>
         {OBSERVE_ONLY[id] ? (
           <span
             className="rounded bg-foreground/[0.06] px-1.5 text-[10.5px] text-muted-foreground"

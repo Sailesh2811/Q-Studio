@@ -104,7 +104,7 @@ export function SettingsPage() {
           >
             <h2
               id={`settings-${section}`}
-              className="mb-1 text-[12px] font-medium uppercase tracking-wide text-faint"
+              className="mb-1 text-[12px] font-medium text-faint"
             >
               {SECTION_TITLES[section] ?? section}
             </h2>
@@ -168,7 +168,7 @@ function NetworkSummary({ state, url }: { state: SettingsState; url: string }) {
     <section aria-labelledby="settings-network-uses">
       <h2
         id="settings-network-uses"
-        className="mb-1 text-[12px] font-medium uppercase tracking-wide text-faint"
+        className="mb-1 text-[12px] font-medium text-faint"
       >
         What goes over the network
       </h2>

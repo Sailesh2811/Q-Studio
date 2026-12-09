@@ -178,7 +178,7 @@ export function UpdatesPanel() {
   const last = status?.last;
   return (
     <section aria-labelledby="settings-update-check" className="flex flex-col gap-2">
-      <h2 id="settings-update-check" className="text-[12px] font-medium uppercase tracking-wide text-faint">
+      <h2 id="settings-update-check" className="text-[12px] font-medium text-faint">
         Updates
       </h2>
       <div className="flex flex-col gap-2 rounded-lg bg-panel px-4 py-3 text-[13px]">

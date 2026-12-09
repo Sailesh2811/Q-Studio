@@ -28,7 +28,6 @@ const ALLOWED = [
   /artifact-preview\.tsx: .*bg-white p-2/,
   /artifact-browser\.tsx: .*bg-white object-contain/,
   /bg-\[#[0-9A-Fa-f]{6}\][^"]*text-white/,
-  /text-white hover:bg-\[#E44B37\]/,
   // The Batteries banner is the plan's colour in either theme: its text and stars stay white.
   /battery-hero\.tsx: .*(?:text-white|bg-white\/70)/,
 ];

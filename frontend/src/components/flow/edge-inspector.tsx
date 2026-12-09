@@ -25,8 +25,11 @@ export function EdgeInspector({
   onChange,
   onDelete,
   onClose,
+  docked = false,
 }: {
   edge: Edge;
+  /** In the right panel (full width, no floating chrome) rather than over the canvas. */
+  docked?: boolean;
   nodes: Node[];
   onChange: (next: Edge) => void;
   onDelete: () => void;
@@ -41,7 +44,13 @@ export function EdgeInspector({
   const unitary = srcDef ? isUnitary(srcDef, srcData?.params ?? {}) : false;
 
   return (
-    <div className="flex w-[300px] flex-col gap-3 rounded-xl bg-panel p-3 text-[12.5px] shadow-overlay ring-1 ring-ink/[0.08]">
+    <div
+      className={
+        docked
+          ? "flex w-full flex-col gap-3 p-3 text-[12.5px]"
+          : "flex w-[300px] flex-col gap-3 rounded-xl bg-panel p-3 text-[12.5px] shadow-overlay ring-1 ring-ink/[0.08]"
+      }
+    >
       <div className="flex items-start gap-2">
         <span
           className="mt-1 h-2 w-6 shrink-0 rounded-full"
@@ -115,7 +124,7 @@ function Modifiers({
     widths.source + ctrl !== widths.target;
   return (
     <fieldset disabled={!enabled} className="flex flex-col gap-2">
-      <legend className="mb-1 text-[11px] font-medium uppercase tracking-wide text-faint">
+      <legend className="mb-1 text-[11px] font-medium text-faint">
         Modifiers
       </legend>
       {!enabled ? (
@@ -248,7 +257,7 @@ function QubitMapper({
   const unused = qubits.filter((q) => !map.includes(q));
   return (
     <fieldset className="flex flex-col gap-1.5">
-      <legend className="mb-1 text-[11px] font-medium uppercase tracking-wide text-faint">
+      <legend className="mb-1 text-[11px] font-medium text-faint">
         Qubit map · {source} → {target}
       </legend>
       {map.map((value, i) => (

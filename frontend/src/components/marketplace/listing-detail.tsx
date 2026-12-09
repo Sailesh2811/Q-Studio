@@ -489,7 +489,7 @@ function Field({
 }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-1">
-      <h2 className="text-caption font-medium uppercase tracking-wide text-faint">
+      <h2 className="text-caption font-medium text-faint">
         {title}
       </h2>
       <div className="whitespace-pre-line text-body-sm text-foreground">

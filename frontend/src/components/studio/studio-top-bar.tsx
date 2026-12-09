@@ -128,7 +128,7 @@ export function StudioTopBar({
             title={projectName}
             className="flex h-7 min-w-0 max-w-[17rem] shrink items-center gap-1.5 rounded-lg bg-panel px-2.5 text-[13px] text-foreground transition-colors hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
-            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-[#6A4AF0] text-[8px] font-bold text-white">
+            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-accent text-[8px] font-bold text-accent-foreground">
               QS
             </span>
             <span className="truncate">{projectName}</span>
@@ -222,7 +222,6 @@ export function StudioTopBar({
       </Capsule>
 
       <div className="ml-auto flex shrink-0 items-center gap-1">
-        <SaveState savedAt={file.savedAt} failed={file.saveFailed} />
         <BatteryWidget batteries={batteries} onOpen={onOpenBatteries} />
       </div>
     </header>
@@ -572,38 +571,12 @@ function DialogButton({
         "h-7 rounded-md px-3 text-[12px] transition-colors disabled:opacity-50",
         "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
         danger
-          ? "bg-[#E44B37]/90 text-white hover:bg-[#E44B37]"
+          ? "bg-status-error/90 text-status-error-foreground hover:bg-status-error"
           : "bg-panel-raised text-foreground hover:bg-ink/10",
       )}
     >
       {children}
     </button>
-  );
-}
-
-/** "Saved · 12:04", or why autosave is not reaching the platform. */
-function SaveState({
-  savedAt,
-  failed,
-}: { savedAt: Date | null; failed: string | false }) {
-  if (failed)
-    return (
-      <output
-        className="mr-1 font-mono text-[11px] text-status-warn"
-        title={`Not saved: ${failed}. Edits are kept here and retried every few seconds.`}
-      >
-        not saved · retrying
-      </output>
-    );
-  if (!savedAt) return null;
-  return (
-    <span
-      className="mr-1 font-mono text-[11px] text-faint"
-      title="Workflows autosave to your account."
-    >
-      saved ·{" "}
-      {savedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-    </span>
   );
 }
 

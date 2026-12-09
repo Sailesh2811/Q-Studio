@@ -91,6 +91,7 @@ import {
   Ungroup,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ScenarioRecord } from "@/lib/scenario/model";
 import { moduleOfNode, openScenarioBuilder } from "@/lib/scenario/window";
 import { SIMULATION_NODE_TYPES } from "@/lib/simulation-auto-open";
@@ -134,6 +135,14 @@ type CanvasProps = {
   reveal?: { node?: string; edge?: string; n: number } | null;
   /** A simulation node's stored frames: the opener, or null when its last run stored none (Phase 2.0 M5). */
   simulationFor?: (nodeId: string) => (() => void) | null;
+  /**
+   * Where the node and connection inspectors render: an element in the right
+   * panel; null while that panel shows something else (they are not drawn);
+   * undefined to float over the canvas (a shared, read-only view).
+   */
+  inspectorHost?: HTMLElement | null;
+  /** What is inspected now (a node, a connection, nothing), for the panel hosting the inspector. */
+  onInspect?: (what: "node" | "edge" | null) => void;
 };
 
 /** Solver nodes with a scenario to edit (qstudio_nodes/library/physics.py). */
@@ -168,6 +177,8 @@ function Canvas({
   readOnly = false,
   reveal,
   simulationFor,
+  inspectorHost,
+  onInspect,
 }: CanvasProps) {
   const wrapper = useRef<HTMLDivElement>(null);
   const { screenToFlowPosition, zoomIn, zoomOut, fitView } = useReactFlow();
@@ -419,6 +430,11 @@ function Canvas({
   const inspected = settingsFor
     ? (state.nodes.find((n) => n.id === settingsFor) ?? null)
     : null;
+  const inspectedId = inspected?.id ?? null;
+  const inspectedEdgeId = inspectedEdge?.id ?? null;
+  useEffect(() => {
+    onInspect?.(inspectedId ? "node" : inspectedEdgeId ? "edge" : null);
+  }, [inspectedId, inspectedEdgeId, onInspect]);
 
   const [menu, setMenu] = useState<{ id: string; x: number; y: number } | null>(
     null,
@@ -882,6 +898,34 @@ function Canvas({
     [],
   );
 
+  // The inspectors: over the canvas, or in the right panel (the editor's host element).
+  const docked = inspectorHost != null;
+  const edgeInspectorEl =
+    inspectedEdge && !inspected ? (
+      <EdgeInspector
+        docked={docked}
+        edge={inspectedEdge}
+        nodes={state.nodes}
+        onChange={replaceEdge}
+        onDelete={() => removeEdge(inspectedEdge.id)}
+        onClose={() => setEdgeFor(null)}
+      />
+    ) : null;
+  const nodeInspectorEl = inspected ? (
+    <NodeInspector
+      docked={docked}
+      node={inspected}
+      onChange={(params) => setParams(inspected.id, params)}
+      onClose={() => setSettingsFor(null)}
+      onOpenComposer={
+        onOpenComposer ? () => onOpenComposer(inspected.id) : undefined
+      }
+      estimate={estimateNode ? () => estimateNode(inspected.id) : undefined}
+      downstreamQubits={downstreamQubits(state, inspected.id)}
+      downstreamTask={downstreamTask(state, inspected.id)}
+    />
+  ) : null;
+
   return (
     <div ref={wrapper} className="relative h-full w-full bg-background">
       <ReactFlow
@@ -951,9 +995,7 @@ function Canvas({
         selectionOnDrag
         selectNodesOnDrag={false}
         deleteKeyCode={readOnly ? null : ["Backspace", "Delete"]}
-        // The legend sits bottom-right, so the attribution moves left rather
-        // than being covered: it stays visible either way.
-        attributionPosition="bottom-left"
+        proOptions={{ hideAttribution: true }}
         className="qaulium-flow"
       >
         {/* Fine dots for orientation, plus a sparse rule every 6 cells so the
@@ -1025,15 +1067,9 @@ function Canvas({
           </Panel>
         ) : null}
 
-        {inspectedEdge && !inspected ? (
+        {inspectorHost === undefined && edgeInspectorEl ? (
           <Panel position="top-right" className="!mr-3 !mt-3">
-            <EdgeInspector
-              edge={inspectedEdge}
-              nodes={state.nodes}
-              onChange={replaceEdge}
-              onDelete={() => removeEdge(inspectedEdge.id)}
-              onClose={() => setEdgeFor(null)}
-            />
+            {edgeInspectorEl}
           </Panel>
         ) : null}
 
@@ -1090,21 +1126,9 @@ function Canvas({
           </Panel>
         ) : null}
 
-        {inspected ? (
+        {inspectorHost === undefined && nodeInspectorEl ? (
           <Panel position="top-right" className="!mr-3 !mt-3">
-            <NodeInspector
-              node={inspected}
-              onChange={(params) => setParams(inspected.id, params)}
-              onClose={() => setSettingsFor(null)}
-              onOpenComposer={
-                onOpenComposer ? () => onOpenComposer(inspected.id) : undefined
-              }
-              estimate={
-                estimateNode ? () => estimateNode(inspected.id) : undefined
-              }
-              downstreamQubits={downstreamQubits(state, inspected.id)}
-              downstreamTask={downstreamTask(state, inspected.id)}
-            />
+            {nodeInspectorEl}
           </Panel>
         ) : null}
 
@@ -1144,6 +1168,16 @@ function Canvas({
           </div>
         </Panel>
       </ReactFlow>
+
+      {inspectorHost
+        ? createPortal(
+            <>
+              {edgeInspectorEl}
+              {nodeInspectorEl}
+            </>,
+            inspectorHost,
+          )
+        : null}
 
       {menu ? (
         <NodeMenu

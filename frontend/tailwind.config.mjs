@@ -53,6 +53,7 @@ export default {
           ok: "hsl(var(--status-ok) / <alpha-value>)",
           warn: "hsl(var(--status-warn) / <alpha-value>)",
           error: "hsl(var(--status-error) / <alpha-value>)",
+          "error-foreground": "hsl(var(--status-error-foreground) / <alpha-value>)",
         },
         // The one accent of the desktop surfaces (Settings, Extensions, updates, splash): docs/DESIGN.md.
         accent: {

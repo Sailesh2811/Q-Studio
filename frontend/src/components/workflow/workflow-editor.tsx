@@ -25,12 +25,13 @@ import {
   RunBar,
   type RunOptionTarget,
   type SaveState,
+  onCheckOption,
 } from "@/components/workflow/run-bar";
-import { ArtifactBrowser } from "@/components/artifacts/artifact-browser";
 import { DebugView } from "@/components/workflow/debug-view";
 import { RunHistoryView } from "@/components/workflow/run-history-view";
 import { VerifyDialog } from "@/components/workflow/verify-dialog";
 import { ViewSwitch } from "@/components/workflow/view-switch";
+import { WorkflowRightPanel } from "@/components/workflow/right-panel";
 import { WorkflowLiveResultsView } from "@/components/workflow/workflow-live-results-view";
 import { WorkflowLiveRunView } from "@/components/workflow/workflow-live-run-view";
 import { nodeDefinition } from "@/data/node-catalog";
@@ -59,6 +60,7 @@ import type {
   CompileChoice,
   FlowNodeData,
   NotebookText,
+  RightPanelId,
   Workflow,
   WorkflowView,
 } from "@/types";
@@ -72,6 +74,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { PaneLoading } from "@/components/ui/loading";
 
 // The Code view (and its editor, CodeMirror) loads the first time it opens: most sessions start in Flow.
@@ -119,8 +122,18 @@ export function WorkflowEditor({
   files,
   saveState = "saved",
   onEditorViewChange,
+  rightPanel = null,
+  onRightPanel,
+  rightHost = null,
+  onOpenAllArtifacts,
 }: {
   workflow: Workflow;
+  /** The shell's right panel: which one is open, and the element to render it into. */
+  rightPanel?: RightPanelId | null;
+  onRightPanel?: (id: RightPanelId | null) => void;
+  rightHost?: HTMLElement | null;
+  /** The project's Artifacts page (from the right panel's Artifacts). */
+  onOpenAllArtifacts?: () => void;
   /** Whether the platform has this workflow's latest edit. */
   saveState?: SaveState;
   /** The project's files, for the Code view's Files panel. */
@@ -157,8 +170,19 @@ export function WorkflowEditor({
   useEffect(() => {
     onEditorViewChange?.(view);
   }, [view, onEditorViewChange]);
-  // The Artifacts drawer beside the canvas (below the run bar, never over it).
-  const [drawer, setDrawer] = useState(false);
+  // The right panel's Inspector: the canvas renders the selected node's or
+  // connection's settings into this element, and says what is selected.
+  const [inspectorHost, setInspectorHost] = useState<HTMLDivElement | null>(
+    null,
+  );
+  const [inspecting, setInspecting] = useState<"node" | "edge" | null>(null);
+  const onInspect = useCallback(
+    (what: "node" | "edge" | null) => {
+      setInspecting(what);
+      if (what) onRightPanel?.("inspector");
+    },
+    [onRightPanel],
+  );
   // Where the Artifacts view opens: one run's (from Run), one node's (from a notebook cell).
   const [artifactFocus, setArtifactFocus] = useState<{
     runId?: string;
@@ -708,14 +732,15 @@ export function WorkflowEditor({
         onCompareCompilers={() => setView("Compilers")}
         view={view}
         onView={(v) => setView(v)}
-        onShowNode={(node) => {
-          setView("Build");
-          showInFlow(node);
-        }}
-        onInspectState={() => setView("Debug")}
+        onOpenChecks={() => onRightPanel?.("checks")}
         onRunOption={openRunOption}
         runRequest={runRequest}
-        drawer={{ open: drawer, onToggle: () => setDrawer((v) => !v) }}
+        leading={
+          view === "Build" ? (
+            <ViewSwitch value={mode} onChange={switchView} />
+          ) : null
+        }
+        mode={mode}
         onRunHere={
           view === "Build" && mode === "code"
             ? () => nb.start(null, "all")
@@ -732,7 +757,7 @@ export function WorkflowEditor({
         >
           <div
             ref={canvasArea}
-            className="qs-view-switch-on relative h-full min-w-0 flex-1"
+            className="relative h-full min-w-0 flex-1"
             style={showCode ? { width: `${split * 100}%` } : undefined}
           >
             {/* The canvas stays mounted (and sized) under the notebook, so
@@ -763,6 +788,14 @@ export function WorkflowEditor({
                     isVerified={(id) => verified[id]?.status === "verified"}
                     reveal={reveal}
                     simulationFor={simulationFor}
+                    inspectorHost={
+                      onRightPanel
+                        ? rightPanel === "inspector"
+                          ? inspectorHost
+                          : null
+                        : undefined
+                    }
+                    onInspect={onInspect}
                   />
                 </NodeActivityContext.Provider>
               </VerificationContext.Provider>
@@ -799,28 +832,7 @@ export function WorkflowEditor({
                 />
               </Suspense>
             ) : null}
-            <ViewSwitch
-              value={mode}
-              onChange={switchView}
-              container={canvasArea}
-            />
           </div>
-          {drawer ? (
-            <aside
-              aria-label="Artifacts of this workflow"
-              className="flex h-full w-80 shrink-0 flex-col border-l border-divider bg-background"
-              data-drawer="artifacts"
-            >
-              <ArtifactBrowser
-                compact
-                workflowId={workflow.id}
-                onOpen={(a) =>
-                  showArtifacts(a.run_id ?? undefined, a.node ?? undefined)
-                }
-                onCompare={() => setView("Artifacts")}
-              />
-            </aside>
-          ) : null}
           {showCode ? (
             <>
               <div
@@ -841,6 +853,40 @@ export function WorkflowEditor({
             </>
           ) : null}
         </div>
+
+        {rightHost && rightPanel
+          ? createPortal(
+              <WorkflowRightPanel
+                id={rightPanel}
+                onClose={() => onRightPanel?.(null)}
+                workflowId={workflow.id}
+                run={run}
+                mode={mode}
+                inspecting={inspecting}
+                inspectorHostRef={setInspectorHost}
+                onOpenArtifact={(runId, node) => showArtifacts(runId, node)}
+                onCompareArtifacts={() => setView("Artifacts")}
+                onOpenAllArtifacts={onOpenAllArtifacts}
+                onView={setView}
+                onFix={(i) => {
+                  if (!i.node) return;
+                  setView("Build");
+                  showInFlow(i.node);
+                }}
+                onOption={(o) =>
+                  onCheckOption(o, run, {
+                    onRunOption: openRunOption,
+                    onShowNode: (node) => {
+                      setView("Build");
+                      showInFlow(node);
+                    },
+                  })
+                }
+                onInspectState={() => setView("Debug")}
+              />,
+              rightHost,
+            )
+          : null}
 
         <CircuitComposer
           open={!!composerNode}

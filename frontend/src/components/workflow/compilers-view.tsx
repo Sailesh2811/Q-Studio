@@ -259,7 +259,7 @@ function StageTable({
       </h3>
       <div className="overflow-x-auto rounded-lg bg-panel">
         <table className="w-full text-left text-[12px]">
-          <thead className="text-xxs uppercase tracking-wide text-faint">
+          <thead className="text-xxs text-faint">
             <tr>
               <th className="px-3 py-2 font-medium">Compiler</th>
               <th className="px-2 py-2 text-right font-medium">Depth</th>

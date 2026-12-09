@@ -1,4 +1,5 @@
 import { DatasetsPanel } from "@/components/datasets/datasets-panel";
+import { ExtensionsPanel } from "@/components/extensions/extensions-panel";
 import { ComponentPalette } from "@/components/studio/component-palette";
 import { ProjectNavigator } from "@/components/studio/project-navigator";
 import { RecentRunsFooter, recentRuns } from "@/components/studio/recent-runs";
@@ -30,6 +31,7 @@ const TITLES: Record<PanelId, string> = {
   components: "Components",
   files: "Files",
   datasets: "Datasets",
+  extensions: "Extensions",
 };
 
 /**
@@ -60,6 +62,7 @@ export function StudioSidebar({
   codeWide,
   codePanelHostRef,
   onShowCodeTools,
+  extensions,
 }: {
   /** The Project panel's workflow list (see WorkflowList). */
   workflowList?: React.ComponentProps<typeof ProjectNavigator>["list"];
@@ -92,6 +95,8 @@ export function StudioSidebar({
   codePanelHostRef?: (el: HTMLDivElement | null) => void;
   /** Shown in the header when Code view is open while viewing a StudioRail panel. */
   onShowCodeTools?: () => void;
+  /** The Extensions view: what is installed; details and browsing open in the middle. */
+  extensions?: React.ComponentProps<typeof ExtensionsPanel>;
 }) {
   const [width, setWidth] = useState(DEFAULT_WIDTH);
   // The width is a per-user setting: loaded once, saved a moment after a change.
@@ -214,7 +219,7 @@ export function StudioSidebar({
                 </button>
               ) : null}
               {/* "Collapse all" folds the Files tree, so it is offered there only (elsewhere it did nothing). */}
-              {(panelId === "datasets"
+              {(panelId === "datasets" || panelId === "extensions"
                 ? []
                 : HEADER_ACTIONS.filter(
                     (a) => a.id !== "collapse" || panelId === "files",
@@ -268,6 +273,10 @@ export function StudioSidebar({
             <div className="custom-scroll min-h-0 flex-1 overflow-y-auto">
               <DatasetsPanel onOpenDataset={onOpenDataset} />
             </div>
+          ) : panelId === "extensions" ? (
+            extensions ? (
+              <ExtensionsPanel {...extensions} />
+            ) : null
           ) : (
             <div className="custom-scroll min-h-0 flex-1 overflow-y-auto">
               {panelId === "files" ? (

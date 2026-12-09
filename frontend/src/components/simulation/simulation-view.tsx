@@ -1659,7 +1659,7 @@ const chip =
 const select =
   "min-w-0 flex-1 rounded-md bg-panel-raised px-1.5 py-1 text-[11.5px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const heading =
-  "pb-1 text-[11px] font-semibold uppercase tracking-wide text-faint";
+  "pb-1 text-[11px] font-semibold  text-faint";
 
 function EmptyState({ children }: { children: React.ReactNode }) {
   return (

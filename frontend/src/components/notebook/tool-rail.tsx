@@ -177,7 +177,7 @@ export function ToolRail({
           : cn("shrink border-r border-divider", wide ? "w-[30rem]" : "w-72"),
       )}
     >
-      <h2 className="shrink-0 px-3 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wider text-faint">
+      <h2 className="shrink-0 px-3 pb-1 pt-2 text-[11px] font-medium text-faint">
         {RAIL.find((r) => r.id === open)?.label}
       </h2>
       <div className="custom-scroll min-h-0 flex-1 overflow-y-auto px-3 pb-4">

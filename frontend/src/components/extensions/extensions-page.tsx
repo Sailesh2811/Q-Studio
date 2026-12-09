@@ -50,12 +50,25 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
  */
 
 type Tab = "installed" | "included" | "updates" | "registry" | "marketplace";
+/** The browsing views the left panel can open in the middle. */
+export type ExtensionsTab = Tab;
 
-export function ExtensionsPage({ projectId }: { projectId: string | null }) {
+export function ExtensionsPage({
+  projectId,
+  initialTab = "installed",
+  selected: preselected = null,
+}: {
+  projectId: string | null;
+  /** The view to start on (the left panel opens Included, Updates, Registry and Marketplace this way). */
+  initialTab?: Tab;
+  /** One extension's details only (an id, or `vsx:` + id): no tabs and no list, the left panel has them. */
+  selected?: string | null;
+}) {
   const [listing, setListing] = useState<Listing | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>("installed");
+  const [selected, setSelected] = useState<string | null>(preselected);
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const detailsOnly = preselected !== null;
   const vscodeInstalled = useInstalled();
   const vscodeList = vscodeInstalled.data ?? [];
   const [received, setReceived] = useState<Received | null>(null);
@@ -131,6 +144,7 @@ export function ExtensionsPage({ projectId }: { projectId: string | null }) {
     <div className="flex h-full min-h-0 flex-col">
       <header className="flex flex-wrap items-center gap-3 border-b border-divider px-6 py-3">
         <h1 className="text-[16px] font-semibold text-foreground">Extensions</h1>
+        {detailsOnly ? null : (
         <div role="tablist" className="flex items-center gap-1">
           {(["installed", "included", "updates", "registry", "marketplace"] as const).map((t) => (
             <button
@@ -156,6 +170,8 @@ export function ExtensionsPage({ projectId }: { projectId: string | null }) {
             </button>
           ))}
         </div>
+        )}
+        {detailsOnly ? null : (
         <div className="ml-auto flex items-center gap-2">
           <input
             ref={file}
@@ -179,6 +195,7 @@ export function ExtensionsPage({ projectId }: { projectId: string | null }) {
             Install from file…
           </button>
         </div>
+        )}
       </header>
 
       {listing?.safe_mode ? (
@@ -213,6 +230,7 @@ export function ExtensionsPage({ projectId }: { projectId: string | null }) {
         <UpdatesTab rows={extUpdates} busy={busy} onUpdate={(id, v) => void fromRegistry(id, v)} />
       ) : (
         <div className="flex min-h-0 flex-1">
+          {detailsOnly ? null : (
           <ul aria-label="Installed extensions" className="w-[300px] shrink-0 overflow-y-auto border-r border-divider py-2">
             {items.length === 0 && listing ? (
               <li className="px-6 py-4 text-[13px] text-muted-foreground">
@@ -249,6 +267,7 @@ export function ExtensionsPage({ projectId }: { projectId: string | null }) {
               onSelect={setSelected}
             />
           </ul>
+          )}
           <div className="min-w-0 flex-1 overflow-y-auto">
             {isVsxKey(selected) ? (
               <VscodeInstalledPane
@@ -513,7 +532,7 @@ function UpdatesTab({ rows, busy, onUpdate }: { rows: ExtensionUpdate[]; busy: s
   );
 }
 
-function Badge({ state, safeMode, project }: { state: Details["state"]; safeMode: boolean; project: string | null }) {
+export function Badge({ state, safeMode, project }: { state: Details["state"]; safeMode: boolean; project: string | null }) {
   if (state.status === "crashed") return <span className="text-status-error">stopped after repeated failures</span>;
   if (!state.enabled) return <span className="text-faint">disabled</span>;
   if (project && state.disabled_in.includes(project)) return <span className="text-faint">off in this project</span>;
@@ -557,7 +576,7 @@ function Tools({
   return (
     <div className="flex max-w-[680px] flex-col gap-6 px-6 py-6 text-[13px]">
       <section className="flex flex-col gap-2">
-        <h2 className="text-[12px] font-medium uppercase tracking-wide text-faint">When something goes wrong</h2>
+        <h2 className="text-[12px] font-medium text-faint">When something goes wrong</h2>
         <p className="text-muted-foreground">
           Safe Mode starts Qaulium Studio with every extension off, without changing anything installed.
         </p>
@@ -627,7 +646,7 @@ function Tools({
         )}
       </section>
       <section className="flex flex-col gap-2">
-        <h2 className="text-[12px] font-medium uppercase tracking-wide text-faint">Developer mode</h2>
+        <h2 className="text-[12px] font-medium text-faint">Developer mode</h2>
         {listing?.developer_mode ? (
           <>
             <label htmlFor={pathId} className="text-muted-foreground">
@@ -913,7 +932,7 @@ function RemoveDialog({ open, name, onClose, onRemove }: { open: boolean; name: 
   );
 }
 
-function InstallDialog({
+export function InstallDialog({
   received,
   onClose,
   onInstall,
@@ -951,7 +970,7 @@ function InstallDialog({
               </div>
             ) : null}
             <div className="flex flex-col gap-1">
-              <h3 className="text-[12px] font-medium uppercase tracking-wide text-faint">It will be able to</h3>
+              <h3 className="text-[12px] font-medium text-faint">It will be able to</h3>
               {p.permissions.length ? (
                 <ul className="flex flex-col gap-0.5 text-[13px]">
                   {p.permissions.map((perm) => (

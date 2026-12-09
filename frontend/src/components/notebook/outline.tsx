@@ -52,7 +52,7 @@ export function Outline({
   const entries = outlineEntries(cells);
   return (
     <nav aria-label="Notebook outline" className="flex flex-col gap-0.5 p-2">
-      <h2 className="px-2 pb-1 text-[11px] font-medium uppercase tracking-wide text-faint">
+      <h2 className="px-2 pb-1 text-[11px] font-medium text-faint">
         Outline
       </h2>
       {entries.length === 0 ? (

@@ -237,7 +237,7 @@ export function CodeCell({
                 {cell.path}
               </span>
               {run.stale ? (
-                <span className="rounded-full bg-panel-raised px-2 py-px text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground">
+                <span className="rounded-full bg-panel-raised px-2 py-px text-[10.5px] font-medium text-muted-foreground">
                   stale
                 </span>
               ) : null}

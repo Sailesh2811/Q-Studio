@@ -898,7 +898,11 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
       0,
     );
   }
-  const body = await res.json().catch(() => ({}));
+  const body = await res.json().catch((e: Error) => {
+    // Cancelled while the body was still arriving: a cancellation, not an empty answer.
+    if (e?.name === "AbortError" || init?.signal?.aborted) throw e;
+    return {};
+  });
   if (!res.ok) {
     const detail = (body as { detail?: unknown }).detail;
     const diags =

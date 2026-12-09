@@ -47,18 +47,18 @@ type View = {
   slots: NodePort[];
   outputs: NodePort[];
   summary: string;
-  /** Formal type, shown small in the header ("algorithm", "block · not unitary"). */
+  /** Formal type, shown small in the header ("Algorithm", "Block · not unitary"). */
   typeTag: string;
   accent: string;
   selected: boolean;
 };
 
 const TYPE_TAG: Record<NodeType, string> = {
-  algorithm: "algorithm",
-  subroutine: "subroutine",
-  circuit_block: "block",
-  measurement: "measure",
-  classical: "classical",
+  algorithm: "Algorithm",
+  subroutine: "Subroutine",
+  circuit_block: "Block",
+  measurement: "Measure",
+  classical: "Classical",
 };
 
 function typeTag(def: NodeDefinition, params: Record<string, unknown>): string {
@@ -277,7 +277,7 @@ function CompactNode({ v }: { v: View }) {
               {v.title}
             </span>
             <span
-              className="ml-auto shrink-0 text-[9px] uppercase tracking-[0.08em] text-faint"
+              className="ml-auto shrink-0 text-[9.5px] text-faint"
               title="Formal node type"
             >
               {v.typeTag}
@@ -455,10 +455,10 @@ function CircuitNode({ v }: { v: View }) {
           <span style={{ color: v.accent }}>
             <NodeGlyph def={v.def} className="h-5 w-5" />
           </span>
-          <span className="w-full truncate text-[10.5px] font-semibold uppercase tracking-[0.08em]">
+          <span className="w-full truncate text-[11px] font-semibold">
             {v.title}
           </span>
-          <span className="w-full truncate text-[8.5px] uppercase tracking-[0.08em] text-faint">
+          <span className="w-full truncate text-[9px] text-faint">
             {v.typeTag}
           </span>
           {v.summary ? (
