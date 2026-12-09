@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const account = {
@@ -23,7 +24,13 @@ const account = {
 
 describe("the home screen", () => {
   it("opens on working examples and offers no layout choice", () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("[]", { status: 200 })),
+    );
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
+      (() => null) as never,
+    );
     localStorage.setItem("qstudio.home-layout", "classic"); // an old stored choice changes nothing
     render(
       <WelcomeScreen
@@ -35,6 +42,7 @@ describe("the home screen", () => {
         onRetry={() => {}}
         onRestored={() => {}}
         onUseTemplate={async () => {}}
+        theme={{ choice: "system", choose: () => {} }}
         leaving={false}
       />,
     );

@@ -11,10 +11,18 @@ type Doc = WorkflowDoc & {
 
 const W = 210;
 const H = 64;
+/** The viewBox is never shorter than this, so a one-row graph draws its nodes about 26px tall. */
+const MIN_VIEW_H = 212;
+/** The viewBox is at least this many times wider than tall, so one node stays small. */
+const MIN_ASPECT = 2.8;
+const PAD_X = 24;
+const PAD_Y = 32;
 
 /**
  * A template's own graph, drawn small: its nodes where the template places them and its
- * edges (a measurement dashed). It shows what you get before you open it.
+ * edges (a measurement dashed). It shows what you get before you open it. The scale is fixed by
+ * height, so labels stay legible; a wide graph continues past the right edge (the tile fades it)
+ * rather than shrinking every graph to its widest case.
  */
 export function TemplatePreview({ doc }: { doc: WorkflowDoc }) {
   const d = doc as Doc;
@@ -24,18 +32,23 @@ export function TemplatePreview({ doc }: { doc: WorkflowDoc }) {
   const pos = new Map(nodes.map((n, i) => [n.id, at(n.id, i)]));
   const xs = [...pos.values()].map((p) => p.x);
   const ys = [...pos.values()].map((p) => p.y);
-  const pad = 40;
-  const minX = Math.min(...xs, 0) - pad;
-  const minY = Math.min(...ys, 0) - pad;
-  const width = Math.max(...xs, 0) + W + pad - minX;
-  const height = Math.max(Math.max(...ys, 0) + H + pad - minY, width / 3.2);
+  const left = Math.min(...xs, 0);
+  const top = Math.min(...ys, 0);
+  const graphW = Math.max(...xs, 0) + W - left;
+  const graphH = Math.max(...ys, 0) + H - top;
+  const height = Math.max(graphH + 2 * PAD_Y, MIN_VIEW_H);
+  const width = Math.max(graphW + 2 * PAD_X, height * MIN_ASPECT);
+  // A graph narrower than the box sits centred; a wider one starts at the left and runs off.
+  const minX =
+    width > graphW + 2 * PAD_X ? left + graphW / 2 - width / 2 : left - PAD_X;
+  const minY = top + graphH / 2 - height / 2;
   const label = (type: string) =>
     nodeDefinition(type)?.label ?? type.replace(/_/g, " ");
 
   return (
     <svg
       viewBox={`${minX} ${minY} ${width} ${height}`}
-      preserveAspectRatio="xMidYMid meet"
+      preserveAspectRatio="xMinYMid slice"
       className="h-full w-full"
       aria-hidden="true"
     >
@@ -78,10 +91,10 @@ export function TemplatePreview({ doc }: { doc: WorkflowDoc }) {
               x={p.x + 18}
               y={p.y + H / 2 + 9}
               className="fill-foreground"
-              fontSize={26}
+              fontSize={30}
               fontWeight={500}
             >
-              {label(n.type).slice(0, 15)}
+              {label(n.type).slice(0, 14)}
             </text>
           </g>
         );

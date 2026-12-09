@@ -12,12 +12,12 @@ const EMAIL = "matrix@test.invalid";
 const PROJECT = "Matrix";
 export async function signIn(page: Page) {
   await page.goto("/");
-  const email = page.getByLabel("Email");
-  const home = page.getByRole("button", { name: /create new project/i });
-  await expect(email.or(home).first()).toBeVisible({ timeout: 20_000 });
-  if (await email.isVisible()) {
-    await email.fill(EMAIL);
-    await page.getByRole("button", { name: "Sign in" }).click();
+  // The start screen asks once whose projects the window shows; the local choice is kept in the browser.
+  const choice = page.getByRole("button", { name: /^Continue on this computer/ });
+  const home = page.getByRole("button", { name: /^New project/ });
+  await expect(choice.or(home).first()).toBeVisible({ timeout: 20_000 });
+  if (await choice.isVisible()) {
+    await choice.click();
     await expect(home).toBeVisible({ timeout: 20_000 });
   }
 }
@@ -67,7 +67,7 @@ export async function workspace(page: Page) {
 }
 
 async function makeProject(page: Page) {
-  await page.getByRole("button", { name: /create new project/i }).click();
+  await page.getByRole("button", { name: /^New project/ }).click();
   await page.getByLabel("Project name").fill(PROJECT);
   await page.getByRole("button", { name: "Create project" }).click();
   await expect(shell(page)).toBeVisible();
@@ -122,7 +122,7 @@ export const SCREENS: Screen[] = [
     name: "Create project",
     setup: async (page) => {
       await signIn(page);
-      await page.getByRole("button", { name: /create new project/i }).click();
+      await page.getByRole("button", { name: /^New project/ }).click();
       await expect(page.getByLabel("Project name")).toBeVisible();
     },
     ready: async (page) => visible(page.getByLabel("Project name")),

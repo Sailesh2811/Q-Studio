@@ -84,6 +84,18 @@ export default {
           result: "#C77DBB",
           any: "#8A8A8A",
         },
+        // Template categories on the start screen: one hue per category, always beside the
+        // category's name (never colour alone). Five are the port hues; the last two are this
+        // palette's own (components/welcome/start-templates.tsx, CATEGORY_HUE).
+        category: {
+          algorithms: "#3FC1C9",
+          states: "#4B9FE1",
+          arithmetic: "#B5B6E3",
+          ml: "#C77DBB",
+          chemistry: "#8BD17C",
+          optimisation: "#E0A33B",
+          physics: "#E8866B",
+        },
         // File-type glyph colours, mirroring the target's coloured icons.
         filetype: {
           qasm: "#3FC1C9",

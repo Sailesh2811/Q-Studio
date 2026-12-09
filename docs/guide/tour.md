@@ -6,10 +6,11 @@
 
 ![Welcome screen](/img/welcome.png)
 
-- **Create a Project** asks for a name, then opens the workspace. A new project starts with the runnable examples.
-- **Templates** lists the examples (each labelled *Example*). Picking one opens it in your most recent project, or in a new "My project" if you have none.
-- **Documentation** opens this site.
-- **Recent** lists the projects kept in this browser, with their real last-edit time. Projects and their workflows live in this browser's storage: see [Save, open and autosave](/guide/canvas#save-open).
+The start screen has three panes, like the workspace ([Sign in](/guide/sign-in) describes the choice it opens with).
+
+- **Left, the side bar:** who is signed in (with the battery level when the server meters runs, and **Sign out**), **Documentation** (this site), **Deleted projects** when the Trash holds any; **In a project**: **Datasets**, **Marketplace**, **Artifacts** and **Run history**, each opening its guide here, since they live inside a project; **Tools**: **Command-line tool** copies `uv run qstudio --help`, and **Keyboard shortcuts** lists the notebook's keys; **Learn**: the tour, getting started and the concepts page; and the theme. At the foot, this copy's version and whether its server answers.
+- **Middle:** a greeting from the clock, then the sign-in choice. Once made, **Start** (**New project** asks for a name, then opens the workspace; **Resume** opens your latest project; **Open a workflow file…** adds a saved `.qstudio.json` to your latest project, or to a new one) and **Recent projects** with their real last-edit times.
+- **Right, the panel:** the shipped examples as tiles, two to a row, each drawn as its own graph and marked with its category's colour. **Featured** first; **All** or a category shows every one. Picking one creates a new project holding it (named after the example).
 
 ## The workspace
 

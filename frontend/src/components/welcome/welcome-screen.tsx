@@ -1,38 +1,53 @@
-import { QauliumLogo } from "@/components/ui/qaulium-logo";
 import type { Account } from "@/hooks/use-account";
 import type { ProjectsStatus } from "@/hooks/use-studio-session";
 import { cn } from "@/lib/cn";
+import { greeting } from "@/lib/greeting";
 import { exactTime, timeLabel } from "@/lib/time-label";
+import {
+  type WorkflowDoc,
+  WorkflowFileError,
+  parseWorkflowFile,
+} from "@/lib/workflow-file";
 import type { ProjectEntry } from "@/types";
-import { ProjectTrashDialog } from "@/components/studio/project-trash-dialog";
-import { projectsApi } from "@/lib/api/projects";
-import type { WorkflowDoc } from "@/lib/workflow-file";
-import { BookOpen, Plus, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { FolderOpen, Play, Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChoiceList, ChoiceRow } from "./choice-row";
+import { InterferenceField } from "./interference-field";
+import { SignInPanel } from "./sign-in-panel";
 import { StartTemplates } from "./start-templates";
+import {
+  DOCS_URL,
+  type ThemeControl,
+  WelcomeSidebar,
+  whoIs,
+} from "./welcome-sidebar";
 
-
-/** The docs site: the copy the web server serves at /docs/. */
-export const DOCS_URL = "/docs/";
+export { DOCS_URL };
 
 /**
- * The front door: the wordmark and Create new project and, only
- * when the account really has projects, a short list of the recent ones.
+ * The front door, in three panes like the workspace itself: the side bar at the left (who you are,
+ * where to go, the theme, the server); the middle for a greeting from the clock and the screen's one
+ * decision, whose projects this window shows, as two blocks, which once made become Start, your
+ * recent projects; the panel at the right for the shipped examples as a sheet of their own
+ * graphs. An example picked before the choice opens as soon as the choice is made.
  */
 export function WelcomeScreen({
   projects,
   status,
   account,
+  theme,
   onCreateProject,
   onOpenProject,
   onRetry,
   onRestored,
   onUseTemplate,
+  onOpenFile,
   leaving,
 }: {
   projects: ProjectEntry[];
   status: ProjectsStatus;
   account: Account;
+  theme?: ThemeControl;
   onCreateProject: () => void;
   onOpenProject: (id: string) => void;
   onRetry: () => void;
@@ -40,52 +55,88 @@ export function WelcomeScreen({
   onRestored: () => void;
   /** Make a new project holding this template's workflow, and open it. */
   onUseTemplate?: (doc: WorkflowDoc) => Promise<unknown>;
+  /** Add a workflow read from a file to the latest project (or a new one), and open it. */
+  onOpenFile?: (doc: WorkflowDoc) => void;
   leaving: boolean;
 }) {
   const [opening, setOpening] = useState<string | null>(null);
   const [openError, setOpenError] = useState<string | null>(null);
-  const signedOut = account.status === "signed-out";
-  const recent = projects.slice(0, 5);
-  // Deleted projects, only to offer the Trash when it holds something.
-  const [trashed, setTrashed] = useState(0);
-  const [trashOpen, setTrashOpen] = useState(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: re-read when the list changes
-  useEffect(() => {
-    if (signedOut) return;
-    let live = true;
-    projectsApi
-      .list(true)
-      .then((rows) => live && setTrashed(rows.length))
-      .catch(() => live && setTrashed(0));
-    return () => {
-      live = false;
-    };
-  }, [signedOut, projects]);
-  const openTemplate = (doc: WorkflowDoc) => {
-    if (!onUseTemplate || opening) return;
-    setOpening((doc as { id?: string }).id ?? doc.name);
+  const [fileError, setFileError] = useState<string | null>(null);
+  // An example picked before the sign-in choice: it opens right after.
+  const [pending, setPending] = useState<{
+    title: string;
+    doc: WorkflowDoc;
+    id: string;
+  } | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const signedIn = account.status === "signed-in";
+  const asking =
+    account.status === "signed-out" || account.status === "offline";
+  const who = whoIs(account);
+  const recent = projects.slice(0, 8);
+  const latest = projects[0];
+
+  // The project list is needed first: the new project's name must be free among them.
+  const ready = status.state !== "loading";
+
+  const run = (doc: WorkflowDoc, id: string) => {
+    setOpening(id);
     setOpenError(null);
-    onUseTemplate(doc).catch((e: Error) => {
+    onUseTemplate?.(doc).catch((e: Error) => {
       setOpening(null);
       setOpenError(`Could not create the project: ${e.message}`);
     });
   };
+  const openTemplate = (doc: WorkflowDoc, id: string) => {
+    if (!onUseTemplate || opening) return;
+    if (!signedIn || !ready) {
+      // Before the choice, or while the projects are still being read: it opens right after.
+      setPending({ title: doc.name, doc, id });
+      if (signedIn) setOpening(id);
+      return;
+    }
+    run(doc, id);
+  };
 
-  const actions = signedOut ? null : (
-    <div className="flex flex-wrap gap-2">
-      <button
-        type="button"
-        onClick={onCreateProject}
-        className="flex h-10 items-center gap-2 rounded-lg bg-foreground px-4 text-body font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-      >
-        <Plus className="h-4 w-4" aria-hidden="true" />
-        Create new project
-      </button>
-    </div>
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the choice is made or the list arrives
+  useEffect(() => {
+    if (!signedIn || !ready || !pending) return;
+    const { doc, id } = pending;
+    setPending(null);
+    run(doc, id);
+  }, [signedIn, ready, pending]);
+
+  const openFile = async (file: File) => {
+    setFileError(null);
+    try {
+      const text = await file.text();
+      const parsed = parseWorkflowFile(text);
+      const raw = JSON.parse(text) as WorkflowDoc;
+      const name = parsed.name || file.name.replace(/(\.qstudio)?\.json$/i, "");
+      onOpenFile?.({ ...raw, name });
+    } catch (e) {
+      setFileError(
+        e instanceof WorkflowFileError
+          ? `Could not open ${file.name}: ${e.message}`
+          : `Could not open ${file.name}: ${(e as Error).message}`,
+      );
+    }
+  };
+
+  const title = (
+    <header className="flex max-w-[640px] flex-col gap-3">
+      <h1 className="m-0 font-chivo text-[40px] font-light leading-[1.05] tracking-[-0.025em] text-foreground sm:text-[52px]">
+        {greeting(new Date(), who?.github ? who.name : null)}
+      </h1>
+      <p className="m-0 max-w-[46ch] text-body text-muted-foreground">
+        Build, run and compare quantum and AI workflows, from simulators to real
+        devices.
+      </p>
+    </header>
   );
 
   const loadError =
-    !signedOut && status.state === "error" ? (
+    signedIn && status.state === "error" ? (
       <p
         role="alert"
         className="m-0 max-w-sm text-body-sm text-muted-foreground"
@@ -94,129 +145,176 @@ export function WelcomeScreen({
         <button
           type="button"
           onClick={onRetry}
-          className="underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="rounded-sm underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
           Retry
         </button>
       </p>
     ) : null;
 
-  const recentList =
-    !signedOut && recent.length > 0 ? (
-      <nav
-        aria-labelledby="recent-heading"
-        className="w-full max-w-[440px] rounded-xl bg-panel/50 p-2"
+  const start = (
+    <section aria-labelledby="start-heading" className="flex flex-col gap-3">
+      <h2
+        id="start-heading"
+        className="m-0 text-title font-semibold text-foreground"
       >
+        Start
+      </h2>
+      <ChoiceList>
+        <ChoiceRow
+          icon={Plus}
+          label="New project"
+          title="Name it, then build on the canvas or from an example."
+          onClick={onCreateProject}
+        />
+        {latest ? (
+          <ChoiceRow
+            icon={Play}
+            label={`Resume ${latest.name}`}
+            trailing={timeLabel(latest.updatedAt)}
+            title={`Last edited ${exactTime(latest.updatedAt)}`}
+            onClick={() => onOpenProject(latest.id)}
+          />
+        ) : null}
+        {onOpenFile ? (
+          <ChoiceRow
+            icon={FolderOpen}
+            label="Open a workflow file…"
+            title="A .qstudio.json file that Save wrote. It joins your latest project, or a new one."
+            onClick={() => fileInput.current?.click()}
+          />
+        ) : null}
+      </ChoiceList>
+      {onOpenFile ? (
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".json,application/json"
+          className="hidden"
+          aria-label="Workflow file"
+          onChange={(event) => {
+            const chosen = event.target.files?.[0];
+            event.target.value = "";
+            if (chosen) void openFile(chosen);
+          }}
+        />
+      ) : null}
+      {fileError ? (
+        <p role="alert" className="m-0 text-body-sm text-status-error">
+          {fileError}
+        </p>
+      ) : null}
+      {openError ? (
+        <p role="alert" className="m-0 text-body-sm text-status-error">
+          {openError}
+        </p>
+      ) : null}
+      {loadError}
+    </section>
+  );
+
+  const recentList =
+    recent.length > 0 ? (
+      <nav aria-labelledby="recent-heading" className="flex flex-col gap-2">
         <h2
           id="recent-heading"
-          className="m-0 px-2 pb-1 pt-1.5 text-body-sm font-medium text-muted-foreground"
+          className="m-0 text-title font-semibold text-foreground"
         >
           Recent projects
         </h2>
-        <ul className="flex flex-col">
+        <ul className="m-0 flex list-none flex-col p-0">
           {recent.map((project) => (
             <li key={project.id}>
               <button
                 type="button"
                 onClick={() => onOpenProject(project.id)}
-                className="flex w-full items-center justify-between gap-4 rounded-md px-2 py-2 text-left text-body-sm text-foreground transition-colors hover:bg-panel focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="flex w-full items-center justify-between gap-4 rounded-md px-2 py-1.5 text-left text-body-sm text-foreground transition-colors hover:bg-panel focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               >
                 <span className="min-w-0 truncate" title={project.name}>
                   {project.name}
                 </span>
-                <span
-                  className="shrink-0 text-caption text-faint"
-                  title={exactTime(project.updatedAt)}
-                >
-                  {timeLabel(project.updatedAt)}
+                <span className="flex shrink-0 items-center gap-3 text-caption text-faint">
+                  {project.workflows !== undefined ? (
+                    <span>
+                      {project.workflows}{" "}
+                      {project.workflows === 1 ? "workflow" : "workflows"}
+                    </span>
+                  ) : null}
+                  <span
+                    className="font-mono tabular-nums"
+                    title={exactTime(project.updatedAt)}
+                  >
+                    {timeLabel(project.updatedAt)}
+                  </span>
                 </span>
               </button>
             </li>
           ))}
         </ul>
       </nav>
-    ) : null;
-
-  const footer = (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-caption text-faint">
-      {!signedOut && trashed > 0 ? (
-        <button
-          type="button"
-          data-control="welcome-trash"
-          onClick={() => setTrashOpen(true)}
-          className="flex items-center gap-1.5 underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+    ) : (
+      <section aria-labelledby="recent-heading" className="flex flex-col gap-2">
+        <h2
+          id="recent-heading"
+          className="m-0 text-title font-semibold text-foreground"
         >
-          <Trash2 className="h-3 w-3" aria-hidden="true" />
-          Deleted projects ({trashed})
-        </button>
-      ) : null}
-      <a
-        href={DOCS_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-1.5 underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-      >
-        <BookOpen className="h-3 w-3" aria-hidden="true" />
-        Documentation
-      </a>
-    </div>
-  );
-
-  const title = (
-    <div>
-      <h1 className="m-0">
-        <QauliumLogo className="font-chivo text-[40px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[48px]" />
-      </h1>
-      <p className="mt-3 max-w-[40ch] text-body text-muted-foreground">
-        Build, run and compare quantum and AI workflows, from simulators to real
-        devices.
-      </p>
-    </div>
-  );
-
-  // One home layout (Phase 2.5, answer Q4): working examples first. The plain layout below remains only
-  // for a screen without templates to open (signed out); there is no setting to choose between them.
-  const start = !signedOut && !!onUseTemplate;
+          Recent projects
+        </h2>
+        <p className="m-0 px-2 text-body-sm text-muted-foreground">
+          {status.state === "loading"
+            ? "Reading your projects…"
+            : "None yet. New project, or an example below, starts one."}
+        </p>
+      </section>
+    );
 
   return (
     <main
       className={cn(
-        "custom-scroll flex h-full w-full overflow-y-auto bg-background transition-opacity duration-300 ease-shell",
+        "custom-scroll h-full w-full overflow-y-auto bg-background transition-opacity duration-300 ease-shell xl:overflow-hidden",
         leaving ? "opacity-0" : "opacity-100",
       )}
     >
-      {start ? (
-        <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-10 px-4 py-10 sm:px-6 md:px-10">
-          <header className="flex flex-col gap-6">
-            {title}
-            {actions}
-            {loadError}
-          </header>
-          {openError ? (
-            <p role="alert" className="m-0 text-body-sm text-status-error">
-              {openError}
-            </p>
-          ) : null}
-          <StartTemplates onUse={openTemplate} busy={opening} />
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            {recentList}
-            {footer}
+      <div className="grid min-h-full w-full grid-cols-1 xl:h-full xl:grid-cols-[232px_minmax(0,1fr)_minmax(400px,520px)] 2xl:grid-cols-[248px_minmax(0,1fr)_minmax(0,600px)]">
+        <WelcomeSidebar
+          account={account}
+          theme={theme}
+          projects={projects}
+          onRestored={onRestored}
+          className="xl:h-full xl:overflow-y-auto"
+        />
+
+        <section
+          aria-label="Sign in, start and recent projects"
+          className="custom-scroll relative flex flex-col px-6 pb-12 pt-10 md:px-10 xl:h-full xl:overflow-y-auto xl:pt-[8vh]"
+        >
+          <InterferenceField className="absolute inset-x-0 top-0 h-[440px] w-full" />
+          <div className="relative flex w-full max-w-[640px] flex-col gap-12 2xl:max-w-[720px]">
+            <div className="animate-rise-in">{title}</div>
+            <div className="animate-rise-in [animation-delay:90ms]">
+              {asking ? (
+                <SignInPanel
+                  account={account}
+                  pending={pending?.title ?? null}
+                  onRetry={account.refresh}
+                />
+              ) : signedIn ? (
+                <div className="flex animate-rise-in flex-col gap-10">
+                  {start}
+                  {recentList}
+                </div>
+              ) : null}
+            </div>
           </div>
-        </div>
-      ) : (
-        <div className="m-auto flex w-full max-w-[440px] flex-col gap-8 px-6 py-12 md:px-0">
-          {title}
-          {actions}
-          {loadError}
-          {recentList}
-          {footer}
-        </div>
-      )}
-      <ProjectTrashDialog
-        open={trashOpen}
-        onOpenChange={setTrashOpen}
-        onRestored={onRestored}
-      />
+        </section>
+
+        <aside
+          aria-label="Working examples"
+          className="custom-scroll animate-rise-in bg-panel/40 px-6 pb-12 pt-8 [animation-delay:180ms] md:px-8 xl:h-full xl:overflow-y-auto xl:pt-[8vh]"
+        >
+          <StartTemplates onUse={openTemplate} busy={opening} />
+        </aside>
+      </div>
     </main>
   );
 }

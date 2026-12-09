@@ -138,12 +138,13 @@ function Studio({
 
   return (
     <>
-      <FirstRunExtensions />
+      {account.status === "signed-in" ? <FirstRunExtensions /> : null}
       {session.state === "welcome" ? (
         <WelcomeScreen
           projects={session.projects}
           status={session.status}
           account={account}
+          theme={theme}
           onCreateProject={session.startProject}
           onOpenProject={session.openProject}
           onRetry={() => void session.reload()}
@@ -157,6 +158,7 @@ function Studio({
               doc,
             )
           }
+          onOpenFile={session.openForked}
           leaving={session.leaving}
         />
       ) : null}

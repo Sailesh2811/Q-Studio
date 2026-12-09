@@ -11,6 +11,10 @@ import type { Page, Route } from "@playwright/test";
  */
 export async function fakeProjectApi(page: Page, templates: string[]) {
   const now = Date.now() / 1000;
+  // The start screen asks who is working; these tests always continue as the local user.
+  await page.addInitScript(() => {
+    window.localStorage.setItem("qstudio.signin.local", "1");
+  });
   const docs = new Map<
     string,
     { doc: unknown; name: string; revision: number }

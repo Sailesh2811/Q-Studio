@@ -385,7 +385,11 @@ function FileMenu({
               <DropdownMenuSeparator />
               <DropdownMenuLabel>Send workflow to</DropdownMenuLabel>
               {sendTo.map((c) => (
-                <DropdownMenuItem key={c.id} disabled={!id} onSelect={() => c.run?.()}>
+                <DropdownMenuItem
+                  key={c.id}
+                  disabled={!id}
+                  onSelect={() => c.run?.()}
+                >
                   {c.label}
                 </DropdownMenuItem>
               ))}
@@ -667,7 +671,9 @@ export function AccountMenu({
   const github = me.provider === "github";
   const local = me.auth === "off" && !github;
   const rail = placement === "rail";
-  const who = local ? "local user" : (me.user.email ?? me.user.name ?? "account");
+  const who = local
+    ? "local user"
+    : (me.user.email ?? me.user.name ?? "account");
   return (
     <>
       <NewTeamDialog
@@ -686,7 +692,7 @@ export function AccountMenu({
             data-control={rail ? "rail-account" : undefined}
             title={
               local
-                ? "Single local user (authentication is off)"
+                ? "Signed in on this computer (local user)"
                 : (me.user.email ?? "")
             }
             className={
@@ -732,7 +738,7 @@ export function AccountMenu({
         >
           <DropdownMenuLabel>
             {local
-              ? "Authentication is off: one local user"
+              ? "Signed in on this computer (local user)"
               : github
                 ? `Signed in with GitHub as ${me.user.name ?? me.user.email}`
                 : `Signed in as ${me.user.email ?? me.user.name}`}
@@ -748,12 +754,10 @@ export function AccountMenu({
               Sign in with GitHub
             </DropdownMenuItem>
           ) : null}
-          {github ? (
-            <DropdownMenuItem onSelect={() => void account.signOut()}>
-              <LogOut className="mr-2 h-3.5 w-3.5" strokeWidth={1.5} />
-              Sign out
-            </DropdownMenuItem>
-          ) : null}
+          <DropdownMenuItem onSelect={() => void account.signOut()}>
+            <LogOut className="mr-2 h-3.5 w-3.5" strokeWidth={1.5} />
+            Sign out
+          </DropdownMenuItem>
           {me.orgs.length > 1
             ? me.orgs.map((o) => (
                 <DropdownMenuItem

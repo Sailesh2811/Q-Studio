@@ -1,53 +1,45 @@
 # Sign in
 
-> **Status: Shipped.** Sign in at [studio.qauliumai.com](https://studio.qauliumai.com) with your email and a
-> password, or Google when it is offered on the sign-in page. Two-step sign-in (an authenticator app) is available.
+> **Status: Shipped.** Qaulium Studio runs on your computer. Its start screen asks once whose projects the
+> window shows: this computer's single local user, or a person signed in with GitHub when the server offers it.
 
-## Create an account
+## The start screen
 
-1. Open Qaulium Studio and choose **Create an account**.
-2. Enter your email address and a password, or choose **Continue with Google** when it is shown.
-3. Tick the box that accepts the **Terms of Service** and the **Privacy Policy**. The links open the documents in
-   force. Without the tick, no account is created.
-4. Open the link in the email you receive. Your account is created the first time you sign in with a verified
-   address.
+The first screen has three panes.
 
-What Studio checks, in this order, on your first sign-in:
+- **Left, the side bar:** who is signed in (with **Sign out**), **Documentation**, **Deleted projects** when the
+  Trash holds any, what lives in a project, tools, the first guide pages, and the theme. At the foot, this copy's version and whether its server answers.
+- **Middle:** a greeting, then the choice: **Continue on this computer** or **Sign in with GitHub**.
+  Once made, **Start** (**New project**, **Resume** your latest project, **Open a workflow file…**) and **Recent
+  projects** with their real last-edit times take its place.
+- **Right, the panel:** the shipped examples as tiles, two to a row, each drawn as its own graph and marked
+  with its category's colour. **Featured** first; **All** or a category shows every one.
 
-| Check | If it fails you see | Code |
-|---|---|---|
-| Your email address is verified | "verify your email first" | `email_unverified` |
-| Sign-ups are open | **Sign-ups are closed** | `signups_closed` |
-| You accepted the current Terms of Service and Privacy Policy | **Accept the terms to continue** | `consent_required` |
-| Your access is approved (when sign-ups need approval) | **Your access is waiting for approval** | — |
+Until you choose, the middle offers only the choice. An example picked before choosing opens as soon as you do.
 
-With Google, the provider cannot carry your consent, so the consent screen appears after Google returns you
-to Qaulium Studio. Your consent is stored with your account together with the two document addresses and the
-time.
+## Continue on this computer
 
-## Sign in
+Studio is its one local user: every project lives in this install's data folder (**About** shows where). The
+choice is kept in this browser, so the screen does not ask again. **Sign out**, in the side bar or in the
+workspace's account menu, forgets it and shows the choice again; nothing else changes.
 
-Choose **Welcome back**, then your email and password, or Google. **Forgot password** sends a reset link. For
-privacy, sign-up, "forgot password" and "resend" always answer "check your email", whether or not the address
-has an account.
+## Sign in with GitHub
 
-## Two-step sign-in
+Offered only when the server is set up for it: `QSTUDIO_GITHUB_CLIENT_ID`, `QSTUDIO_GITHUB_CLIENT_SECRET` and
+`QSTUDIO_GITHUB_REDIRECT_URI` (the address GitHub returns to: Studio's `/auth/github/callback` route) all set
+in the settings file, `~/.config/qaulium-studio/settings.toml` on Linux (Studio reads no environment variables).
+Without them the start screen says so in place of the GitHub block, and offers no other way in.
 
-**Account → Security…** adds an authenticator app (a time-based code). Once it is on, the server accepts only
-sessions that passed the second step; a session without it gets `mfa_required` and asks for the code.
+What happens: the browser goes to GitHub, you approve the app, and GitHub sends you back signed in. Studio
+reads your GitHub id, login, name and verified primary email, keeps **no GitHub token**, and never calls GitHub
+on your behalf. Your projects are kept under your GitHub identity, apart from the local user's. The session is
+Studio's own token, kept in this browser until it expires or you sign out.
 
-**Sign out** (account menu) ends every session of your account, on every device, not only in this browser.
+If the GitHub sign-in fails, the start screen says why (cancelled, could not be verified, or not completed) and
+offers it again. A session the server no longer accepts returns you to the choice with the same note.
 
-## Other states
+## Server not reachable
 
-| You see | Meaning | What to do |
-|---|---|---|
-| **Your account is suspended** | An administrator suspended it | Contact support |
-| **Your account is scheduled for deletion** | Deletion was requested | Contact support if this is a mistake |
-
-## Organizations
-
-Every account has a personal organization. A team or class is an organization with several members: use
-**New team or class…** in the account menu, then add members by email. Runs, projects, the library, datasets
-and shares belong to an organization; nothing in one is visible from another. The account menu switches
-between your organizations.
+When Studio's server does not answer, the start screen says so with **Retry** and takes no choice: nothing can
+be opened without it. In the desktop app the server starts with the app; in a browser, start it with
+`uv run qstudio serve` and press **Retry**.

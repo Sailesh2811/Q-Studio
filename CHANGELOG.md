@@ -67,6 +67,22 @@ every item below was checked locally only (`scripts/release_check.sh`).
 
 ### Added
 
+- **Start screen (2026-12-09):** the first screen has three panes, like the workspace. Left, the side bar: the
+  account (with the battery level when runs are metered, and Sign out), the documentation, the Trash, what
+  lives in a project (datasets, marketplace, artifacts, run history; each opens its guide), tools (copy the CLI
+  command, keyboard shortcuts), three guide pages, the theme, and at the foot the server's state and the
+  version. Middle: a greeting from the clock (by first name after a GitHub sign-in) over a slow interference
+  pattern in the accent colour (one still frame under reduced motion, paused in a hidden tab), then the sign-in
+  choice, **Continue on this computer** (the local user; kept in the browser until Sign out) or
+  **Sign in with GitHub** when the server offers it; once made, **Start** (new project, resume the latest project,
+  open a workflow file) and recent projects. Right, the panel: the shipped examples as tiles,
+  two to a row, each drawn as its own graph and marked with its category's colour. The browser tab shows the emblem. An
+  example picked before the choice opens right after it, and when the server does not answer the screen says so
+  with Retry. The workspace's account menu offers Sign out to the local user too (`docs/guide/sign-in.md`).
+- **Opening a project no longer bounces back to the start screen (2026-12-09).** When the workspace learned the
+  plan from the batteries status it re-read `/me`, and the account briefly counted as "loading", which unmounted
+  the studio and showed the start screen again; a template opened from there usually lost its workflow to that
+  bounce. The account now keeps its state while `/me` is re-read.
 - **Admin contract 2.1.0 (2026-11-10, additive):** `admin_contract.recharge_now` starts a new billing period for one
   org now with its plan's recharge (the effect of assigning the same plan again: the rollover cap applies, then the
   recharge; new ledger rows only), and `admin_contract.set_plan_recharge` changes a plan's monthly recharge and
