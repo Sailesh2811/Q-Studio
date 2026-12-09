@@ -23,7 +23,10 @@ const account = {
 
 describe("the home screen", () => {
   it("opens on working examples and offers no layout choice", () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("[]", { status: 200 })),
+    );
     localStorage.setItem("qstudio.home-layout", "classic"); // an old stored choice changes nothing
     render(
       <WelcomeScreen
@@ -35,6 +38,7 @@ describe("the home screen", () => {
         onRetry={() => {}}
         onRestored={() => {}}
         onUseTemplate={async () => {}}
+        theme={{ choice: "system", choose: () => {} }}
         leaving={false}
       />,
     );

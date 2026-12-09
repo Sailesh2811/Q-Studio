@@ -5,19 +5,19 @@ install: sign in, create a project and run your first workflow in about two minu
 
 ## Sign in
 
-1. Open [studio.qauliumai.com](https://studio.qauliumai.com).
-2. Sign in with your email and a password (or another sign-in option shown on the page). A new account confirms
-   its email address first.
-3. Accept the Terms and the Privacy Policy the first time.
+The start screen asks once whose projects the window shows:
 
-[Sign in](/guide/sign-in) has the details (passwords, two-step verification, signing out everywhere).
+1. **Continue on this computer**: Studio's one local user. Projects live in this install's data folder.
+2. **Sign in with GitHub**, when the server offers it: your projects follow your GitHub account.
+
+[Sign in](/guide/sign-in) has the details (what is kept, signing out, setting up GitHub).
 
 Every account starts on the **Free** plan with **Batteries**, the units runs are metered in: simulator runs cost very
 little, and a run tells you its cost before it starts. See [Batteries](/guide/batteries).
 
 ## Your first workflow
 
-1. On the welcome screen click **Create new project**.
+1. On the start screen, under **Start**, choose **New project**.
 2. Give the project a name and press **Enter**. It opens on **Grover Search**, one of the bundled examples.
 3. (Any example can be opened later from **Workflows** in the sidebar.)
 4. Open the **Run** tab, keep the default simulator, and click **Run workflow**.

@@ -67,6 +67,13 @@ every item below was checked locally only (`scripts/release_check.sh`).
 
 ### Added
 
+- **Start screen (2026-12-09):** the first screen is three columns: account, documentation, deleted projects and
+  theme on the left; the sign-in choice, then **Start** (new project, resume the latest project, open a workflow
+  file), recent projects and three guide pages in the middle; the shipped examples two to a row on the right, each
+  marked with its category's colour and drawn as its own graph at a readable size. The browser tab shows the emblem. The choice is **Continue on this computer** (the local user; kept in the browser until Sign
+  out) or **Sign in with GitHub** when the server offers it; an example picked before the choice opens right
+  after it, and when the server does not answer the screen says so with Retry. The workspace's account menu
+  offers Sign out to the local user too (`docs/guide/sign-in.md`).
 - **Admin contract 2.1.0 (2026-11-10, additive):** `admin_contract.recharge_now` starts a new billing period for one
   org now with its plan's recharge (the effect of assigning the same plan again: the rollover cap applies, then the
   recharge; new ledger rows only), and `admin_contract.set_plan_recharge` changes a plan's monthly recharge and

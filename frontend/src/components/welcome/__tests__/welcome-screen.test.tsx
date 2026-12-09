@@ -1,0 +1,188 @@
+// @vitest-environment jsdom
+import { WelcomeScreen } from "@/components/welcome/welcome-screen";
+import type { Account } from "@/hooks/use-account";
+import { appSettings } from "@/lib/api/app-settings";
+import { projectsApi } from "@/lib/api/projects";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const local = {
+  user: { id: "local", email: null, name: null },
+  org_id: "o",
+  orgs: [],
+  auth: "off",
+  provider: "local",
+} as never;
+
+function account(over: Partial<Account> = {}): Account {
+  return {
+    status: "signed-in",
+    mode: "off",
+    config: { mode: "off", github: true },
+    blocked: null,
+    blockedDetail: null,
+    me: local,
+    error: null,
+    signInDev: async () => {},
+    signInWithToken: async () => {},
+    signInLocal: vi.fn(async () => {}),
+    signInWithGitHub: vi.fn(),
+    signOut: vi.fn(async () => {}),
+    switchOrg: () => {},
+    refresh: vi.fn(),
+    ...over,
+  };
+}
+
+function props() {
+  return {
+    projects: [],
+    status: { state: "ready" as const },
+    theme: { choice: "system" as const, choose: vi.fn() },
+    onCreateProject: vi.fn(),
+    onOpenProject: vi.fn(),
+    onRetry: vi.fn(),
+    onRestored: vi.fn(),
+    onUseTemplate: vi.fn(async () => {}),
+    onOpenFile: vi.fn(),
+    leaving: false,
+  };
+}
+
+beforeEach(() => {
+  vi.spyOn(projectsApi, "list").mockResolvedValue([]);
+  vi.spyOn(appSettings, "about").mockResolvedValue({
+    product: "Qaulium Studio",
+    version: "0.9.0-beta.1",
+    python: "",
+    os: "",
+    components: {},
+    settings_file: "",
+    data_folder: "",
+    licence: null,
+    notice: null,
+  });
+});
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+describe("the start screen", () => {
+  it("asks who is working before it offers Start, and opens an example picked first after the choice", async () => {
+    const p = props();
+    const acc = account({ status: "signed-out" });
+    const { rerender } = render(<WelcomeScreen {...p} account={acc} />);
+    expect(screen.getByRole("heading", { name: "Sign in" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Start" })).toBeNull();
+    expect(
+      screen.getByRole("button", { name: /^Sign in with GitHub/ }),
+    ).toBeTruthy();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /^Open Grover Search/ }),
+    );
+    expect(p.onUseTemplate).not.toHaveBeenCalled();
+    expect(
+      screen.getByText(/Grover Search opens as soon as you choose/),
+    ).toBeTruthy();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /^Continue on this computer/ }),
+    );
+    expect(acc.signInLocal).toHaveBeenCalledOnce();
+
+    rerender(<WelcomeScreen {...p} account={account()} />);
+    await act(async () => {});
+    expect(p.onUseTemplate).toHaveBeenCalledOnce();
+    expect(screen.getByRole("heading", { name: "Start" })).toBeTruthy();
+  });
+
+  it("offers a new project, Resume for the latest project and the recent list", async () => {
+    const p = props();
+    const now = new Date().toISOString();
+    render(
+      <WelcomeScreen
+        {...p}
+        account={account()}
+        projects={[
+          { id: "p1", name: "Flux", updatedAt: now, workflows: 2 },
+          { id: "p2", name: "Older", updatedAt: new Date(0).toISOString() },
+        ]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^Resume Flux/ }));
+    expect(p.onOpenProject).toHaveBeenCalledWith("p1");
+    fireEvent.click(screen.getByRole("button", { name: /^New project/ }));
+    expect(p.onCreateProject).toHaveBeenCalledOnce();
+    const recent = screen.getByRole("navigation", { name: "Recent projects" });
+    expect(recent.textContent).toContain("Older");
+    expect(recent.textContent).toContain("2 workflows");
+    expect(await screen.findByText("Version 0.9.0-beta.1")).toBeTruthy();
+    expect(screen.getByText("Server reachable")).toBeTruthy();
+  });
+
+  it("says when the server cannot be reached, offers Retry, and takes no choice", () => {
+    const p = props();
+    const acc = account({
+      status: "offline",
+      me: null,
+      config: { mode: "off" },
+    });
+    render(<WelcomeScreen {...p} account={acc} />);
+    expect(screen.getByRole("alert").textContent).toMatch(/did not answer/);
+    const local = screen.getByRole("button", {
+      name: /^Continue on this computer/,
+    }) as HTMLButtonElement;
+    expect(local.disabled).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(acc.refresh).toHaveBeenCalledOnce();
+    expect(screen.getAllByText("Server not reachable").length).toBeGreaterThan(
+      0,
+    );
+  });
+
+  it("says when GitHub sign-in is not set up instead of offering it", () => {
+    const p = props();
+    render(
+      <WelcomeScreen
+        {...p}
+        account={account({ status: "signed-out", config: { mode: "off" } })}
+      />,
+    );
+    expect(
+      screen.queryByRole("button", { name: /^Sign in with GitHub/ }),
+    ).toBeNull();
+    expect(screen.getByText(/not set up on this server/)).toBeTruthy();
+  });
+
+  it("refuses a file that is not a workflow, in words", async () => {
+    const p = props();
+    render(<WelcomeScreen {...p} account={account()} />);
+    const input = screen.getByLabelText("Workflow file") as HTMLInputElement;
+    const file = new File(["not json"], "x.qstudio.json", {
+      type: "application/json",
+    });
+    await act(async () => {
+      fireEvent.change(input, { target: { files: [file] } });
+    });
+    expect((await screen.findByRole("alert")).textContent).toMatch(
+      /Could not open x\.qstudio\.json: The file is not valid JSON/,
+    );
+    expect(p.onOpenFile).not.toHaveBeenCalled();
+  });
+
+  it("signs out from the sidebar", () => {
+    const p = props();
+    const acc = account();
+    render(<WelcomeScreen {...p} account={acc} />);
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(acc.signOut).toHaveBeenCalledOnce();
+  });
+});
