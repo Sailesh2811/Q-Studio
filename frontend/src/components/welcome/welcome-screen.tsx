@@ -9,14 +9,7 @@ import {
   parseWorkflowFile,
 } from "@/lib/workflow-file";
 import type { ProjectEntry } from "@/types";
-import {
-  BookOpen,
-  Compass,
-  FolderOpen,
-  Lightbulb,
-  Play,
-  Plus,
-} from "lucide-react";
+import { FolderOpen, Play, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ChoiceList, ChoiceRow } from "./choice-row";
 import { InterferenceField } from "./interference-field";
@@ -31,33 +24,11 @@ import {
 
 export { DOCS_URL };
 
-/** The guide pages worth a first visit, in the order a newcomer reads them. */
-const LEARN = [
-  {
-    icon: Compass,
-    label: "Take the tour",
-    detail: "Every screen, in the order you meet it.",
-    page: "tour",
-  },
-  {
-    icon: Lightbulb,
-    label: "Getting started",
-    detail: "A project, an example, a first run.",
-    page: "getting-started",
-  },
-  {
-    icon: BookOpen,
-    label: "Concepts",
-    detail: "Ports, blocks, stages and backends, defined.",
-    page: "concepts",
-  },
-] as const;
-
 /**
  * The front door, in three panes like the workspace itself: the side bar at the left (who you are,
  * where to go, the theme, the server); the middle for a greeting from the clock and the screen's one
  * decision, whose projects this window shows, as two blocks, which once made become Start, your
- * recent projects and Learn; the panel at the right for the shipped examples as a sheet of their own
+ * recent projects; the panel at the right for the shipped examples as a sheet of their own
  * graphs. An example picked before the choice opens as soon as the choice is made.
  */
 export function WelcomeScreen({
@@ -297,39 +268,6 @@ export function WelcomeScreen({
       </section>
     );
 
-  const learn = (
-    <nav aria-labelledby="learn-heading" className="flex flex-col gap-2">
-      <h2
-        id="learn-heading"
-        className="m-0 text-title font-semibold text-foreground"
-      >
-        Learn
-      </h2>
-      <ul className="m-0 flex list-none flex-col p-0">
-        {LEARN.map(({ icon: Icon, label, detail, page }) => (
-          <li key={page}>
-            <a
-              href={`${DOCS_URL}guide/${page}`}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 rounded-md px-2 py-1.5 text-body-sm text-foreground no-underline transition-colors hover:bg-panel focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            >
-              <Icon
-                className="h-4 w-4 shrink-0 text-muted-foreground"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-              <span className="min-w-0 truncate">{label}</span>
-              <span className="min-w-0 flex-1 truncate text-caption text-faint">
-                {detail}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-
   return (
     <main
       className={cn(
@@ -364,7 +302,6 @@ export function WelcomeScreen({
                 <div className="flex animate-rise-in flex-col gap-10">
                   {start}
                   {recentList}
-                  {learn}
                 </div>
               ) : null}
             </div>

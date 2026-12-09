@@ -1,7 +1,9 @@
 import emblem from "@/assets/brand/qaulium-q-256.png";
+import { ShortcutsDialog } from "@/components/notebook/shortcuts-dialog";
 import { ProjectTrashDialog } from "@/components/studio/project-trash-dialog";
 import { QauliumLogo } from "@/components/ui/qaulium-logo";
 import type { Account } from "@/hooks/use-account";
+import { useBatteries } from "@/hooks/use-batteries";
 import { appSettings } from "@/lib/api/app-settings";
 import { projectsApi } from "@/lib/api/projects";
 import { cn } from "@/lib/cn";
@@ -11,13 +13,21 @@ import {
 } from "@/lib/extension-themes";
 import type { ThemeChoice } from "@/lib/theme";
 import {
+  Archive,
   BookOpen,
+  Compass,
+  Database,
   Github,
+  History,
+  Keyboard,
+  Lightbulb,
   type LucideIcon,
   LogOut,
   Monitor,
   Moon,
+  Store,
   Sun,
+  Terminal,
   Trash2,
 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
@@ -29,6 +39,62 @@ export type ThemeControl = {
   choice: ThemeChoice;
   choose: (c: ThemeChoice) => void;
 };
+
+/**
+ * What lives inside a project. The start screen has no project open, so each opens its guide; inside
+ * a project the same things sit on the workspace's activity rail.
+ */
+const IN_A_PROJECT = [
+  {
+    icon: Database,
+    label: "Datasets",
+    page: "datasets",
+    what: "Upload, preview and version the data a workflow reads.",
+  },
+  {
+    icon: Store,
+    label: "Marketplace",
+    page: "marketplace",
+    what: "Components and workflows other people shared.",
+  },
+  {
+    icon: Archive,
+    label: "Artifacts",
+    page: "artifacts",
+    what: "Results, models and files your runs kept.",
+  },
+  {
+    icon: History,
+    label: "Run history",
+    page: "history",
+    what: "Every run, its preview, a compare view and the debugger.",
+  },
+] as const;
+
+/** The guide pages worth a first visit, in the order a newcomer reads them. */
+const LEARN = [
+  {
+    icon: Compass,
+    label: "Take the tour",
+    page: "tour",
+    what: "Every screen, in the order you meet it.",
+  },
+  {
+    icon: Lightbulb,
+    label: "Getting started",
+    page: "getting-started",
+    what: "A project, an example, a first run.",
+  },
+  {
+    icon: BookOpen,
+    label: "Concepts",
+    page: "concepts",
+    what: "Ports, blocks, stages and backends, defined.",
+  },
+] as const;
+
+/** The command that lists every `qstudio` command; the CLI comes with the workspace. */
+export const CLI_COMMAND = "uv run qstudio --help";
 
 /** Who this window shows, once the choice is made: the name, how they signed in. */
 export function whoIs(
@@ -47,8 +113,10 @@ export function whoIs(
 
 /**
  * The start screen's left column, the shell's own side bar: the emblem and the name, who is signed
- * in (with Sign out, and Sign in with GitHub when the server offers it to the local user), where to
- * go (the documentation, the Trash), the theme, and at the foot what this copy is and whether its
+ * in (the battery level when metering is on, Sign out, and Sign in with GitHub when the server
+ * offers it to the local user), where to go (the documentation, the Trash), what lives in a project
+ * (each opens its guide), tools (the CLI command, the keyboard shortcuts), the guide pages to read
+ * first, the theme, and at the foot what this copy is and whether its
  * server answers. Every value comes from the running server; one it cannot give says so. On a
  * narrow screen the same things sit in one row across the top.
  */
@@ -73,6 +141,19 @@ export function WelcomeSidebar({
   const [trashed, setTrashed] = useState(0);
   const [trashOpen, setTrashOpen] = useState(false);
   const [version, setVersion] = useState<string | null>(null);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const me = account.me;
+  const metered = useBatteries(
+    signedIn && me?.batteries ? `${me.org_id}` : null,
+  );
+  const battery = metered.status?.enabled ? metered.status : null;
+
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 1600);
+    return () => window.clearTimeout(t);
+  }, [copied]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-read when the project list changes
   useEffect(() => {
@@ -109,7 +190,7 @@ export function WelcomeSidebar({
       aria-label="Account and settings"
       className={cn(
         "flex flex-row flex-wrap items-center gap-x-6 gap-y-3 bg-panel px-4 py-3",
-        "xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-7 xl:px-3 xl:py-5",
+        "xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-5 xl:px-3 xl:py-5",
         className,
       )}
     >
@@ -133,6 +214,43 @@ export function WelcomeSidebar({
               </span>
               <span className="text-caption text-faint">{who.via}</span>
             </div>
+            {battery ? (
+              <a
+                href={`${DOCS_URL}guide/batteries`}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="What batteries pay for, and how they recharge"
+                className="flex flex-col gap-1 rounded-md px-2 py-1.5 no-underline transition-colors hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring xl:w-full"
+              >
+                <span className="flex items-baseline justify-between gap-3 text-caption">
+                  <span className="text-muted-foreground">Batteries</span>
+                  <span className="font-mono text-foreground">
+                    {Math.floor(battery.level)}
+                  </span>
+                </span>
+                <span
+                  role="meter"
+                  aria-label="Battery level"
+                  aria-valuemin={0}
+                  aria-valuemax={battery.plan.recharge}
+                  aria-valuenow={Math.floor(battery.level)}
+                  className="block h-1 w-full overflow-hidden rounded-full bg-panel-raised"
+                >
+                  <span
+                    className={cn(
+                      "block h-full rounded-full",
+                      battery.low ? "bg-status-error" : "bg-accent",
+                    )}
+                    style={{
+                      width: `${Math.min(100, (100 * battery.level) / Math.max(1, battery.plan.recharge))}%`,
+                    }}
+                  />
+                </span>
+                <span className="text-caption text-faint">
+                  {battery.plan.name} plan, {battery.plan.recharge} a period
+                </span>
+              </a>
+            ) : null}
             {!who.github && account.config?.github ? (
               <SideLink icon={Github} onClick={account.signInWithGitHub}>
                 Sign in with GitHub
@@ -162,6 +280,54 @@ export function WelcomeSidebar({
             Deleted projects ({trashed})
           </SideLink>
         ) : null}
+      </Section>
+
+      <Section label="In a project">
+        {IN_A_PROJECT.map(({ icon, label, page, what }) => (
+          <SideLink
+            key={page}
+            icon={icon}
+            href={`${DOCS_URL}guide/${page}`}
+            title={`${what} Opens the guide; inside a project it is on the left rail.`}
+          >
+            {label}
+          </SideLink>
+        ))}
+      </Section>
+
+      <Section label="Tools">
+        <SideLink
+          icon={Terminal}
+          title={`Copies ${CLI_COMMAND}: every qstudio command, from a terminal in this install.`}
+          onClick={() => {
+            void navigator.clipboard
+              ?.writeText(CLI_COMMAND)
+              .then(() => setCopied(true))
+              .catch(() => undefined);
+          }}
+        >
+          {copied ? "Command copied" : "Command-line tool"}
+        </SideLink>
+        <SideLink
+          icon={Keyboard}
+          title="The notebook's keys"
+          onClick={() => setShortcutsOpen(true)}
+        >
+          Keyboard shortcuts
+        </SideLink>
+      </Section>
+
+      <Section label="Learn">
+        {LEARN.map(({ icon, label, page, what }) => (
+          <SideLink
+            key={page}
+            icon={icon}
+            href={`${DOCS_URL}guide/${page}`}
+            title={what}
+          >
+            {label}
+          </SideLink>
+        ))}
       </Section>
 
       {theme ? (
@@ -204,6 +370,10 @@ export function WelcomeSidebar({
         </div>
       </dl>
 
+      <ShortcutsDialog
+        open={shortcutsOpen}
+        onClose={() => setShortcutsOpen(false)}
+      />
       <ProjectTrashDialog
         open={trashOpen}
         onOpenChange={setTrashOpen}
@@ -237,15 +407,17 @@ function SideLink({
   icon: Icon,
   href,
   onClick,
+  title,
   children,
 }: {
   icon: LucideIcon;
   href?: string;
   onClick?: () => void;
+  title?: string;
   children: ReactNode;
 }) {
   const cls =
-    "flex h-8 items-center gap-2 rounded-md px-2 text-body-sm text-muted-foreground no-underline transition-colors hover:bg-panel-raised hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring xl:w-full";
+    "flex h-7 items-center gap-2 rounded-md px-2 text-body-sm text-muted-foreground no-underline transition-colors hover:bg-panel-raised hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring xl:w-full";
   const inner = (
     <>
       <Icon
@@ -257,11 +429,17 @@ function SideLink({
     </>
   );
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={title}
+      className={cls}
+    >
       {inner}
     </a>
   ) : (
-    <button type="button" onClick={onClick} className={cls}>
+    <button type="button" onClick={onClick} title={title} className={cls}>
       {inner}
     </button>
   );

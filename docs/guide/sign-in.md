@@ -8,10 +8,10 @@
 The first screen has three panes.
 
 - **Left, the side bar:** who is signed in (with **Sign out**), **Documentation**, **Deleted projects** when the
-  Trash holds any, and the theme. At the foot, this copy's version and whether its server answers.
+  Trash holds any, what lives in a project, tools, the first guide pages, and the theme. At the foot, this copy's version and whether its server answers.
 - **Middle:** a greeting, then the choice: **Continue on this computer** or **Sign in with GitHub**.
-  Once made, **Start** (**New project**, **Resume** your latest project, **Open a workflow file…**), **Recent
-  projects** with their real last-edit times, and **Learn** (three guide pages) take its place.
+  Once made, **Start** (**New project**, **Resume** your latest project, **Open a workflow file…**) and **Recent
+  projects** with their real last-edit times take its place.
 - **Right, the panel:** the shipped examples as tiles, two to a row, each drawn as its own graph and marked
   with its category's colour. **Featured** first; **All** or a category shows every one.
 

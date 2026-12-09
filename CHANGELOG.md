@@ -68,12 +68,14 @@ every item below was checked locally only (`scripts/release_check.sh`).
 ### Added
 
 - **Start screen (2026-12-09):** the first screen has three panes, like the workspace. Left, the side bar: the
-  account (with Sign out), the documentation, the Trash, the theme, and at the foot the server's state and the
+  account (with the battery level when runs are metered, and Sign out), the documentation, the Trash, what
+  lives in a project (datasets, marketplace, artifacts, run history; each opens its guide), tools (copy the CLI
+  command, keyboard shortcuts), three guide pages, the theme, and at the foot the server's state and the
   version. Middle: a greeting from the clock (by first name after a GitHub sign-in) over a slow interference
   pattern in the accent colour (one still frame under reduced motion, paused in a hidden tab), then the sign-in
   choice, **Continue on this computer** (the local user; kept in the browser until Sign out) or
   **Sign in with GitHub** when the server offers it; once made, **Start** (new project, resume the latest project,
-  open a workflow file), recent projects and three guide pages. Right, the panel: the shipped examples as tiles,
+  open a workflow file) and recent projects. Right, the panel: the shipped examples as tiles,
   two to a row, each drawn as its own graph and marked with its category's colour. The browser tab shows the emblem. An
   example picked before the choice opens right after it, and when the server does not answer the screen says so
   with Retry. The workspace's account menu offers Sign out to the local user too (`docs/guide/sign-in.md`).

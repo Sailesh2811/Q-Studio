@@ -2,6 +2,7 @@
 import { WelcomeScreen } from "@/components/welcome/welcome-screen";
 import type { Account } from "@/hooks/use-account";
 import { appSettings } from "@/lib/api/app-settings";
+import { api } from "@/lib/api/client";
 import { projectsApi } from "@/lib/api/projects";
 import {
   act,
@@ -9,6 +10,7 @@ import {
   fireEvent,
   render,
   screen,
+  within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -236,5 +238,68 @@ describe("the start screen", () => {
     render(<WelcomeScreen {...p} account={acc} />);
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(acc.signOut).toHaveBeenCalledOnce();
+  });
+
+  it("the side bar lists what lives in a project, the tools and the guide, each going somewhere real", async () => {
+    render(<WelcomeScreen {...props()} account={account()} />);
+    await act(async () => {});
+    const bar = screen.getByRole("complementary", {
+      name: "Account and settings",
+    });
+    const link = (name: string) =>
+      within(bar).getByRole("link", { name }).getAttribute("href");
+    expect(link("Datasets")).toBe("/docs/guide/datasets");
+    expect(link("Marketplace")).toBe("/docs/guide/marketplace");
+    expect(link("Artifacts")).toBe("/docs/guide/artifacts");
+    expect(link("Run history")).toBe("/docs/guide/history");
+    expect(link("Take the tour")).toBe("/docs/guide/tour");
+    expect(screen.queryByRole("navigation", { name: "Learn" })).toBeNull();
+    fireEvent.click(
+      within(bar).getByRole("button", { name: "Keyboard shortcuts" }),
+    );
+    expect(
+      screen.getByRole("dialog", { name: "Keyboard shortcuts" }),
+    ).toBeTruthy();
+  });
+
+  it("copies the CLI command from the side bar", async () => {
+    const writeText = vi.fn(async () => {});
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+    render(<WelcomeScreen {...props()} account={account()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Command-line tool" }));
+    await act(async () => {});
+    expect(writeText).toHaveBeenCalledWith("uv run qstudio --help");
+    expect(screen.getByRole("button", { name: "Command copied" })).toBeTruthy();
+  });
+
+  it("shows the battery level when the server meters runs", async () => {
+    vi.spyOn(api, "batteries").mockResolvedValue({
+      enabled: true,
+      level: 412.7,
+      low: false,
+      plan: {
+        key: "team",
+        name: "Team",
+        color: "",
+        recharge: 500,
+        rollover_cap: 0,
+        storage_quota_gb: 0,
+      },
+    } as never);
+    render(
+      <WelcomeScreen
+        {...props()}
+        account={account({
+          me: { ...(local as object), batteries: true } as never,
+        })}
+      />,
+    );
+    await act(async () => {});
+    const meter = screen.getByRole("meter", { name: "Battery level" });
+    expect(meter.getAttribute("aria-valuenow")).toBe("412");
+    expect(screen.getByText("Team plan, 500 a period")).toBeTruthy();
   });
 });
