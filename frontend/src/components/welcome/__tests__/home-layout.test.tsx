@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const account = {
@@ -26,6 +27,9 @@ describe("the home screen", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => new Response("[]", { status: 200 })),
+    );
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
+      (() => null) as never,
     );
     localStorage.setItem("qstudio.home-layout", "classic"); // an old stored choice changes nothing
     render(

@@ -60,6 +60,23 @@ describe("useAccount with the start screen's choice and optional GitHub sign-in"
     await waitFor(() => expect(result.current.status).toBe("signed-in"));
   });
 
+  it("re-reads /me on refresh without leaving the signed-in state, so the workspace stays mounted", async () => {
+    localStorage.setItem(LOCAL_CHOICE_KEY, "1");
+    let reads = 0;
+    vi.spyOn(api, "me").mockImplementation(async () => {
+      reads++;
+      return me("local");
+    });
+    vi.spyOn(api, "authConfig").mockResolvedValue({ mode: "off" });
+    const { result } = renderHook(() => useAccount());
+    await waitFor(() => expect(result.current.status).toBe("signed-in"));
+    act(() => result.current.refresh());
+    // The re-read is in flight: still signed in, not "loading".
+    expect(result.current.status).toBe("signed-in");
+    await waitFor(() => expect(reads).toBe(2));
+    expect(result.current.status).toBe("signed-in");
+  });
+
   it("Continue on this computer signs in and keeps the choice", async () => {
     vi.spyOn(api, "me").mockResolvedValue(me("local"));
     vi.spyOn(api, "authConfig").mockResolvedValue({ mode: "off" });

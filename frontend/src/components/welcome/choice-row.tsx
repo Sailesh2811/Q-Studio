@@ -1,12 +1,11 @@
 import { cn } from "@/lib/cn";
 import type { LucideIcon } from "lucide-react";
-import type { ButtonHTMLAttributes, HTMLAttributes } from "react";
+import type { ButtonHTMLAttributes } from "react";
 
 /**
- * One row of a choice list on the start screen (the sign-in choices, Start): an icon, what it is
- * and what happens. Rows sit on one panel surface separated by window-tone hairlines (the divider
- * tone equals the panel's in dark mode, so it would vanish there; docs/DESIGN.md, rule 4);
- * the sign-in rows and the Start rows share this surface, so one becomes the other in place.
+ * One row of a list on the start screen (the sign-in choice, Start): an icon in the accent, what it
+ * is, and when a sentence is needed, what happens. Plain rows on the window's own ground, lit on
+ * hover; the icon and the words carry the row, nothing is boxed.
  */
 export function ChoiceRow({
   icon: Icon,
@@ -27,8 +26,8 @@ export function ChoiceRow({
       type="button"
       {...rest}
       className={cn(
-        "group flex w-full items-center gap-3 px-4 py-3 text-left transition-colors",
-        "hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+        "group flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors",
+        "hover:bg-panel focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
         "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent",
         className,
       )}
@@ -39,9 +38,7 @@ export function ChoiceRow({
         aria-hidden="true"
       />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-body font-medium text-foreground">
-          {label}
-        </span>
+        <span className="truncate text-body text-foreground">{label}</span>
         {detail ? (
           <span className="text-caption text-muted-foreground">{detail}</span>
         ) : null}
@@ -53,21 +50,13 @@ export function ChoiceRow({
   );
 }
 
-/** The surface the rows sit on. */
+/** A list of rows. */
 export function ChoiceList({
   className,
   children,
-  ...rest
-}: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      {...rest}
-      className={cn(
-        "flex flex-col divide-y divide-background overflow-hidden rounded-lg bg-panel",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return <div className={cn("flex flex-col", className)}>{children}</div>;
 }

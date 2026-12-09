@@ -5,21 +5,22 @@
 
 ## The start screen
 
-The first screen has three columns.
+The first screen has three panes.
 
-- **Left:** who is signed in (with **Sign out**), **Documentation**, **Deleted projects** when the Trash holds
-  any, and the theme. At the foot, this copy's version and whether its server answers.
-- **Middle:** the sign-in choice. Once made, **Start** (**New project**, **Resume** your latest project, **Open a
-  workflow file…**), **Recent projects** with their real last-edit times, and **Learn** (three guide pages).
-- **Right:** the shipped examples, two to a row, each drawn as its own graph and marked with its category's
-  colour. **Featured** first; **All** or a category shows every one.
+- **Left, the side bar:** who is signed in (with **Sign out**), **Documentation**, **Deleted projects** when the
+  Trash holds any, and the theme. At the foot, this copy's version and whether its server answers.
+- **Middle:** a greeting, then the choice: **Continue on this computer** or **Sign in with GitHub**.
+  Once made, **Start** (**New project**, **Resume** your latest project, **Open a workflow file…**), **Recent
+  projects** with their real last-edit times, and **Learn** (three guide pages) take its place.
+- **Right, the panel:** the shipped examples as tiles, two to a row, each drawn as its own graph and marked
+  with its category's colour. **Featured** first; **All** or a category shows every one.
 
-Until you choose, the middle shows only the choice. An example picked before choosing opens as soon as you do.
+Until you choose, the middle offers only the choice. An example picked before choosing opens as soon as you do.
 
 ## Continue on this computer
 
 Studio is its one local user: every project lives in this install's data folder (**About** shows where). The
-choice is kept in this browser, so the screen does not ask again. **Sign out**, in the left column or in the
+choice is kept in this browser, so the screen does not ask again. **Sign out**, in the side bar or in the
 workspace's account menu, forgets it and shows the choice again; nothing else changes.
 
 ## Sign in with GitHub
@@ -27,7 +28,7 @@ workspace's account menu, forgets it and shows the choice again; nothing else ch
 Offered only when the server is set up for it: `QSTUDIO_GITHUB_CLIENT_ID`, `QSTUDIO_GITHUB_CLIENT_SECRET` and
 `QSTUDIO_GITHUB_REDIRECT_URI` (the address GitHub returns to: Studio's `/auth/github/callback` route) all set
 in the settings file, `~/.config/qaulium-studio/settings.toml` on Linux (Studio reads no environment variables).
-Without them the start screen says so, and the left column offers nothing else.
+Without them the start screen says so in place of the GitHub block, and offers no other way in.
 
 What happens: the browser goes to GitHub, you approve the app, and GitHub sends you back signed in. Studio
 reads your GitHub id, login, name and verified primary email, keeps **no GitHub token**, and never calls GitHub

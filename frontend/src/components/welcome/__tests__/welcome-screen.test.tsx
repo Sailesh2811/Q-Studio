@@ -56,6 +56,10 @@ function props() {
 }
 
 beforeEach(() => {
+  // jsdom draws no canvas: the interference field behind the greeting stays blank.
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
+    (() => null) as never,
+  );
   vi.spyOn(projectsApi, "list").mockResolvedValue([]);
   vi.spyOn(appSettings, "about").mockResolvedValue({
     product: "Qaulium Studio",
@@ -75,6 +79,33 @@ afterEach(() => {
 });
 
 describe("the start screen", () => {
+  it("greets from the clock, by first name once GitHub gave one", () => {
+    const p = props();
+    const { unmount } = render(<WelcomeScreen {...p} account={account()} />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(
+      /^Good (morning|afternoon|evening)\.$/,
+    );
+    unmount();
+    render(
+      <WelcomeScreen
+        {...p}
+        account={account({
+          me: {
+            user: { id: "g", email: null, name: "Ada Lovelace" },
+            org_id: "o",
+            orgs: [],
+            auth: "off",
+            provider: "github",
+          } as never,
+        })}
+      />,
+    );
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(
+      /^Good (morning|afternoon|evening), Ada\.$/,
+    );
+    expect(screen.getByText("Signed in with GitHub")).toBeTruthy();
+  });
+
   it("asks who is working before it offers Start, and opens an example picked first after the choice", async () => {
     const p = props();
     const acc = account({ status: "signed-out" });
@@ -102,6 +133,27 @@ describe("the start screen", () => {
     await act(async () => {});
     expect(p.onUseTemplate).toHaveBeenCalledOnce();
     expect(screen.getByRole("heading", { name: "Start" })).toBeTruthy();
+  });
+
+  it("opens an example picked while the projects are still being read once they are", async () => {
+    const p = props();
+    const { rerender } = render(
+      <WelcomeScreen
+        {...p}
+        account={account()}
+        status={{ state: "loading" }}
+      />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: /^Open Grover Search/ }),
+    );
+    expect(p.onUseTemplate).not.toHaveBeenCalled();
+    expect(screen.getByText("Opening…")).toBeTruthy();
+    rerender(
+      <WelcomeScreen {...p} account={account()} status={{ state: "ready" }} />,
+    );
+    await act(async () => {});
+    expect(p.onUseTemplate).toHaveBeenCalledOnce();
   });
 
   it("offers a new project, Resume for the latest project and the recent list", async () => {

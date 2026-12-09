@@ -98,7 +98,10 @@ export function useAccount(): Account {
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-read on refresh
   useEffect(() => {
     let live = true;
-    setStatus("loading");
+    // "loading" only until the first answer: a refresh (a plan change seen by the workspace, a
+    // profile edit) re-reads /me behind the screen that asked. Dropping to "loading" here unmounted
+    // the whole studio and put the person back on the start screen.
+    setStatus((s) => (s === "signed-in" || s === "signed-out" ? s : "loading"));
     api
       .me()
       .then((who) => {

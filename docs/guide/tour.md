@@ -6,11 +6,11 @@
 
 ![Welcome screen](/img/welcome.png)
 
-The start screen has three columns ([Sign in](/guide/sign-in) describes the choice it opens with).
+The start screen has three panes, like the workspace ([Sign in](/guide/sign-in) describes the choice it opens with).
 
-- **Left column:** who is signed in (with **Sign out**), **Documentation** (this site), **Deleted projects** when the Trash holds any, and the theme. At the foot, this copy's version and whether its server answers.
-- **Middle:** the sign-in choice; once made, **Start** (**New project** asks for a name, then opens the workspace; **Resume** opens your latest project; **Open a workflow file…** adds a saved `.qstudio.json` to your latest project, or to a new one), **Recent projects** with their real last-edit times, and **Learn**: the tour, getting started and the concepts page.
-- **Right column:** the shipped examples, two to a row, each drawn as its own graph and marked with its category's colour. **Featured** first; **All** or a category shows every one. Picking one creates a new project holding it (named after the example).
+- **Left, the side bar:** who is signed in (with **Sign out**), **Documentation** (this site), **Deleted projects** when the Trash holds any, and the theme. At the foot, this copy's version and whether its server answers.
+- **Middle:** a greeting from the clock, then the sign-in choice. Once made, **Start** (**New project** asks for a name, then opens the workspace; **Resume** opens your latest project; **Open a workflow file…** adds a saved `.qstudio.json` to your latest project, or to a new one), **Recent projects** with their real last-edit times, and **Learn**: the tour, getting started and the concepts page.
+- **Right, the panel:** the shipped examples as tiles, two to a row, each drawn as its own graph and marked with its category's colour. **Featured** first; **All** or a category shows every one. Picking one creates a new project holding it (named after the example).
 
 ## The workspace
 

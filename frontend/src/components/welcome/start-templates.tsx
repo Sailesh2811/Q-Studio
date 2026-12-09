@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { type TemplateInfo, templateInfo } from "@/lib/templates";
 import type { WorkflowDoc } from "@/lib/workflow-file";
 import { useMemo, useState } from "react";
+import { Heading } from "./heading";
 import { TemplatePreview } from "./template-preview";
 
 const BACKEND_NAMES: Record<string, string> = {
@@ -51,9 +52,9 @@ export const CATEGORY_HUE: Record<
 };
 
 /**
- * The start screen's right column: the shipped examples, two to a row, each drawn as its own
- * graph and marked with its category's hue. Featured first; All or a category shows every one.
- * Opening one makes a new project with that workflow in it.
+ * The start screen's right panel: the shipped examples as tiles, two to a row, each a drawing of its
+ * own graph above its name, what it shows and its category with the category's hue. Featured first;
+ * All or a category shows every one. Opening one makes a new project with that workflow in it.
  */
 export function StartTemplates({
   onUse,
@@ -76,51 +77,45 @@ export function StartTemplates({
       : filter === "featured"
         ? infos.filter((t) => featured.includes(t.info.id))
         : infos.filter((t) => t.info.category === filter);
-  const pills: { key: Filter; label: string }[] = [
+  const filters: { key: Filter; label: string }[] = [
     { key: "featured", label: "Featured" },
     { key: "all", label: `All ${infos.length}` },
     ...CATEGORIES.map((c) => ({ key: c, label: c })),
   ];
 
   return (
-    <section aria-labelledby="examples-heading" className="flex flex-col gap-4">
-      <div>
-        <h2
-          id="examples-heading"
-          className="m-0 text-title font-semibold text-foreground"
-        >
-          Working examples
-        </h2>
-        <p className="m-0 mt-1 text-body-sm text-muted-foreground">
-          Each one runs as it is and is checked against the exact answer. Open
-          it, then change anything.
-        </p>
-      </div>
+    <section aria-labelledby="examples-heading" className="flex flex-col gap-3">
+      <Heading
+        id="examples-heading"
+        detail="Each one runs as it is and is checked against the exact answer. Open it, then change anything."
+      >
+        Working examples
+      </Heading>
 
       <fieldset
         aria-label="Filter examples by category"
-        className="m-0 flex flex-wrap gap-1.5 border-0 p-0"
+        className="m-0 flex flex-wrap gap-x-1 gap-y-0.5 border-0 p-0 px-1"
       >
-        {pills.map((p) => (
+        {filters.map((f) => (
           <button
-            key={p.key}
+            key={f.key}
             type="button"
-            aria-pressed={filter === p.key}
-            onClick={() => setFilter(p.key)}
+            aria-pressed={filter === f.key}
+            onClick={() => setFilter(f.key)}
             className={cn(
-              "rounded-full px-2.5 py-1 text-caption ring-1 ring-divider transition-colors",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              filter === p.key
-                ? "bg-foreground text-background"
-                : "text-muted-foreground hover:text-foreground",
+              "rounded-sm px-1 py-0.5 text-caption transition-colors",
+              "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+              filter === f.key
+                ? "text-foreground underline decoration-accent decoration-2 underline-offset-[6px]"
+                : "text-faint hover:text-foreground",
             )}
           >
-            {p.label}
+            {f.label}
           </button>
         ))}
       </fieldset>
 
-      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
+      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 px-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2">
         {shown.map(({ info, doc }) => (
           <li key={info.id}>
             <Tile
@@ -163,20 +158,19 @@ function Tile({
       disabled={disabled}
       aria-label={`Open ${info.title} in a new project`}
       className={cn(
-        "group flex h-full w-full flex-col overflow-hidden rounded-lg border-l-[3px] bg-panel/60 text-left ring-1 ring-divider transition-colors",
-        "hover:bg-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "group flex h-full w-full flex-col overflow-hidden rounded-lg border-l-[3px] bg-panel text-left transition-colors",
+        "hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         "disabled:cursor-wait",
         hue.edge,
       )}
     >
-      <div className="relative h-[88px] w-full overflow-hidden bg-background">
+      <span
+        aria-hidden="true"
+        className="block h-[88px] w-full overflow-hidden bg-background/70 px-2 py-1.5"
+      >
         <TemplatePreview doc={doc} />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-background"
-        />
-      </div>
-      <div className="flex flex-1 flex-col gap-1 px-3 pb-3 pt-2">
+      </span>
+      <span className="flex flex-1 flex-col gap-1 px-3 pb-3 pt-2">
         <span className="flex items-center gap-1.5 text-caption text-faint">
           <span
             aria-hidden="true"
@@ -193,7 +187,7 @@ function Tile({
         <span className="mt-auto pt-1.5 text-caption text-faint">
           {busy ? "Opening…" : meta}
         </span>
-      </div>
+      </span>
     </button>
   );
 }

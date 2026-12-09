@@ -1,5 +1,6 @@
 import emblem from "@/assets/brand/qaulium-q-256.png";
 import { ProjectTrashDialog } from "@/components/studio/project-trash-dialog";
+import { QauliumLogo } from "@/components/ui/qaulium-logo";
 import type { Account } from "@/hooks/use-account";
 import { appSettings } from "@/lib/api/app-settings";
 import { projectsApi } from "@/lib/api/projects";
@@ -29,10 +30,27 @@ export type ThemeControl = {
   choose: (c: ThemeChoice) => void;
 };
 
+/** Who this window shows, once the choice is made: the name, how they signed in. */
+export function whoIs(
+  account: Account,
+): { name: string; via: string; github: boolean } | null {
+  const me = account.me;
+  if (!me || account.status !== "signed-in") return null;
+  if (me.provider === "github")
+    return {
+      name: me.user.name ?? me.user.email ?? "GitHub account",
+      via: "Signed in with GitHub",
+      github: true,
+    };
+  return { name: "Local user", via: "This computer", github: false };
+}
+
 /**
- * The start screen's left column: who is signed in, where to go (the documentation, the Trash), the
- * theme, and at the foot what this copy is and whether its server answers. Every value comes from
- * the running server; one it cannot give says so.
+ * The start screen's left column, the shell's own side bar: the emblem and the name, who is signed
+ * in (with Sign out, and Sign in with GitHub when the server offers it to the local user), where to
+ * go (the documentation, the Trash), the theme, and at the foot what this copy is and whether its
+ * server answers. Every value comes from the running server; one it cannot give says so. On a
+ * narrow screen the same things sit in one row across the top.
  */
 export function WelcomeSidebar({
   account,
@@ -48,11 +66,10 @@ export function WelcomeSidebar({
   onRestored: () => void;
   className?: string;
 }) {
-  const me = account.me;
+  const who = whoIs(account);
   const signedIn = account.status === "signed-in";
   const offline = account.status === "offline";
   const loading = account.status === "loading";
-  const github = me?.provider === "github";
   const [trashed, setTrashed] = useState(0);
   const [trashOpen, setTrashOpen] = useState(false);
   const [version, setVersion] = useState<string | null>(null);
@@ -87,39 +104,36 @@ export function WelcomeSidebar({
     };
   }, [offline, loading]);
 
-  const who =
-    !me || !signedIn
-      ? null
-      : github
-        ? {
-            name: me.user.name ?? me.user.email ?? "GitHub account",
-            via: "Signed in with GitHub",
-          }
-        : { name: "Local user", via: "This computer" };
-
   return (
     <aside
       aria-label="Account and settings"
-      className={cn("flex flex-col gap-6 bg-panel px-3 py-5", className)}
+      className={cn(
+        "flex flex-row flex-wrap items-center gap-x-6 gap-y-3 bg-panel px-4 py-3",
+        "xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-7 xl:px-3 xl:py-5",
+        className,
+      )}
     >
-      <img
-        src={emblem}
-        alt="Qaulium"
-        width={32}
-        height={32}
-        className="ml-2 h-8 w-8 rounded-[8px]"
-      />
+      <div className="flex items-center gap-2.5 xl:px-2">
+        <img
+          src={emblem}
+          alt=""
+          width={28}
+          height={28}
+          className="h-7 w-7 rounded-[7px]"
+        />
+        <QauliumLogo />
+      </div>
 
       <Section label="Account">
         {who ? (
           <>
-            <div className="flex flex-col px-2 pb-1">
-              <span className="truncate text-body-sm text-foreground">
+            <div className="flex flex-col pr-2 leading-tight xl:px-2 xl:pb-1">
+              <span className="max-w-[22ch] truncate text-body-sm text-foreground">
                 {who.name}
               </span>
               <span className="text-caption text-faint">{who.via}</span>
             </div>
-            {!github && account.config?.github ? (
+            {!who.github && account.config?.github ? (
               <SideLink icon={Github} onClick={account.signInWithGitHub}>
                 Sign in with GitHub
               </SideLink>
@@ -129,7 +143,7 @@ export function WelcomeSidebar({
             </SideLink>
           </>
         ) : (
-          <p className="m-0 px-2 text-caption text-faint">
+          <p className="m-0 text-caption text-faint xl:px-2">
             {offline
               ? "Server not reachable"
               : loading
@@ -156,7 +170,7 @@ export function WelcomeSidebar({
         </Section>
       ) : null}
 
-      <dl className="m-0 mt-auto flex flex-col gap-1 px-2 text-caption text-faint">
+      <dl className="m-0 flex flex-row items-center gap-x-4 gap-y-1 text-caption text-faint xl:mt-auto xl:flex-col xl:items-start xl:px-2">
         <div className="flex items-center gap-1.5">
           <dt className="sr-only">Server</dt>
           <span
@@ -207,8 +221,11 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section aria-label={label} className="flex flex-col gap-0.5">
-      <h2 className="m-0 mb-1 px-2 text-[11px] font-medium uppercase tracking-[0.08em] text-faint">
+    <section
+      aria-label={label}
+      className="flex flex-row flex-wrap items-center gap-1 xl:flex-col xl:items-stretch xl:gap-0.5"
+    >
+      <h2 className="m-0 hidden text-caption font-medium text-faint xl:mb-1 xl:block xl:px-2">
         {label}
       </h2>
       {children}
@@ -228,7 +245,7 @@ function SideLink({
   children: ReactNode;
 }) {
   const cls =
-    "flex h-8 w-full items-center gap-2 rounded-md px-2 text-body-sm text-muted-foreground transition-colors hover:bg-panel-raised hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+    "flex h-8 items-center gap-2 rounded-md px-2 text-body-sm text-muted-foreground no-underline transition-colors hover:bg-panel-raised hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring xl:w-full";
   const inner = (
     <>
       <Icon
@@ -260,7 +277,10 @@ const THEMES: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
 function ThemeSwitch({ theme }: { theme: ThemeControl }) {
   const extension = activeExtensionTheme() !== null;
   return (
-    <fieldset aria-label="Theme" className="m-0 flex gap-1 border-0 p-0 px-2">
+    <fieldset
+      aria-label="Theme"
+      className="m-0 flex gap-0.5 border-0 p-0 xl:px-2"
+    >
       {THEMES.map(({ value, label, icon: Icon }) => {
         const on = theme.choice === value && !extension;
         return (
@@ -273,10 +293,10 @@ function ThemeSwitch({ theme }: { theme: ThemeControl }) {
               theme.choose(value);
             }}
             className={cn(
-              "flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md text-caption transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+              "flex h-7 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-caption transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
               on
-                ? "bg-tab-active text-foreground"
-                : "text-muted-foreground hover:bg-panel-raised hover:text-foreground",
+                ? "bg-panel-raised text-foreground"
+                : "text-muted-foreground hover:bg-panel-raised/60 hover:text-foreground",
             )}
           >
             <Icon
