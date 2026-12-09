@@ -24,6 +24,7 @@ import logging
 import mimetypes
 import threading
 import time
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -95,9 +96,42 @@ class Extensions:
         self.recovered = self.store.recover()
         for line in self.recovered:
             log.info("extensions: %s", line)
+        # An installation from before the current line-up: retired extensions are removed once, and nothing else is touched.
+        from qstudio_ext import migrate
+
+        self.migrated = migrate.retire_legacy(self.store, purge_settings=lambda names: app_settings.purge_sections("qaulium", names))
+        self._logs: dict[str, deque[dict[str, Any]]] = {}
+        # The default catalog is registered and loaded at start; a failure is kept and reported by the catalog routes.
+        from qstudio_ext.catalogs import CatalogRegistry, CatalogUnavailable
+
+        self.catalogs = CatalogRegistry(self.store.root, bundled_root)
+        try:
+            self.catalogs.load()
+        except CatalogUnavailable as exc:
+            log.warning("extensions: %s", exc)
         self._settings_owners: set[str] = set()
         self._lock = threading.Lock()
         self._cache: tuple[str, dict[str, Any]] | None = None
+
+    # -- per-extension log (lifecycle events and the lines a service wrote with ctx.log) -------------------------
+
+    def note(self, ext_id: str, text: str, level: str = "info", *, t: float | None = None) -> None:
+        with self._lock:
+            self._logs.setdefault(ext_id, deque(maxlen=500)).append({"t": t if t is not None else time.time(), "level": level, "text": text})
+
+    def logs(self, ext_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            return list(self._logs.get(ext_id, ()))
+
+    def catalog(self) -> tuple[list[dict[str, Any]], str | None]:
+        """The default catalog's entries with this installation's state. Raises CatalogUnavailable naming the step that failed."""
+        doc = self.catalogs.load(refresh=True)
+        installed = self.store.installed()
+        out = []
+        for e in doc["extensions"]:
+            info = installed.get(e["id"])
+            out.append({**e, "installed": None if info is None else {"version": info["version"], "enabled": info.get("enabled", True), "status": info.get("status"), "problem": info.get("problem"), "update_available": _newer(e.get("version"), info["version"])}})
+        return out, doc["reason"]
 
     # -- what is active ---------------------------------------------------------------------------------
 
@@ -243,6 +277,27 @@ class Extensions:
         return {"done": True, "culprit": None}
 
 
+def _newer(candidate: str | None, installed: str) -> bool:
+    from qstudio_ext.semver import Version
+
+    try:
+        return candidate is not None and Version(candidate) > Version(installed)
+    except Exception:  # noqa: BLE001 - an unreadable version is not an update
+        return False
+
+
+_LIST_OMIT = ("readme", "changelog", "features", "specs", "previews", "interop", "limitations")
+
+
+def _catalog_or_503(ext: Extensions) -> tuple[list[dict[str, Any]], str | None]:
+    from qstudio_ext.catalogs import CatalogUnavailable
+
+    try:
+        return ext.catalog()
+    except CatalogUnavailable as exc:
+        raise HTTPException(503, {"code": "catalog_unavailable", "message": str(exc), "catalog": exc.status}) from exc
+
+
 def make_router(ext: Extensions, current: Any) -> APIRouter:
     r = APIRouter(tags=["extensions"], dependencies=[Depends(current)])
 
@@ -314,6 +369,102 @@ def make_router(ext: Extensions, current: Any) -> APIRouter:
             raise _fail(exc) from exc
         return {"state": entry}
 
+    # -- the marketplace catalog (extension packages that can be installed here) -----------------------------
+
+    @r.get("/v1/extensions/catalog")
+    def catalog_list(q: str = "", category: str | None = None, language: str | None = None, publisher: str | None = None, sort: str = "relevance", section: str = "all") -> dict[str, Any]:
+        from qstudio_ext import catalog
+
+        items, reason = _catalog_or_503(ext)
+        installed = ext.store.installed()
+        try:
+            found = catalog.search(items, query=q, category=category, language=language, publisher=publisher, sort=sort, section=section, installed=installed)
+        except catalog.CatalogError as exc:
+            raise HTTPException(422, {"code": exc.code, "message": str(exc)}) from exc
+        # Counts come from the whole catalog and from the current search: a chip says how many it would show.
+        searched = catalog.search(items, query=q, installed=installed)
+        return {
+            "entries": [{k: v for k, v in e.items() if k not in _LIST_OMIT} for e in found],
+            "total": len(items),
+            "reason": reason,
+            "source": items[0]["source"] if items and "source" in items[0] else None,
+            "facets": catalog.facets(searched),
+            "sections": {
+                "all": len(searched),
+                "recommended": len(catalog.search(searched, section="recommended", installed=installed)),
+                "installed": len(catalog.search(searched, section="installed", installed=installed)),
+                "disabled": len(catalog.search(searched, section="disabled", installed=installed)),
+                "builtin": len(catalog.search(searched, section="builtin", installed=installed)),
+            },
+            "catalog": ext.catalogs.status(),
+            "downloads_available": any(e.get("downloads") is not None for e in items),
+            "ratings_available": any(e.get("rating") is not None for e in items),
+        }
+
+    @r.post("/v1/extensions/catalog/refresh")
+    def catalog_refresh() -> dict[str, Any]:
+        """Register the default catalog if missing, rebuild and validate it, and say what each step did."""
+        from qstudio_ext.catalogs import CatalogUnavailable
+
+        try:
+            doc = ext.catalogs.load(refresh=True)
+        except CatalogUnavailable as exc:
+            raise HTTPException(503, {"code": "catalog_unavailable", "message": str(exc), "catalog": exc.status}) from exc
+        return {**ext.catalogs.status(), "extensions": len(doc["extensions"])}
+
+    @r.get("/v1/extensions/catalog/status")
+    def catalog_status() -> dict[str, Any]:
+        return ext.catalogs.status()
+
+    @r.get("/v1/extensions/catalog/plan")
+    def catalog_plan(ids: str) -> dict[str, Any]:
+        from qstudio_ext import catalog
+
+        items, _ = _catalog_or_503(ext)
+        return catalog.plan_install([i for i in ids.split(",") if i], items, ext.store.installed())
+
+    @r.get("/v1/extensions/catalog/{ext_id}")
+    def catalog_details(ext_id: str) -> dict[str, Any]:
+        items, _ = _catalog_or_503(ext)
+        e = next((x for x in items if x["id"] == ext_id), None)
+        if e is None:
+            raise HTTPException(404, {"code": "not_in_catalog", "message": f"{ext_id} is not in this catalog"})
+        dependents = [i for i, info in ext.store.installed().items() if ext_id in ext.store._deps(i)]
+        return {**e, "dependents": dependents, "running": ext_id in ext.supervisor.running()}
+
+    @r.get("/v1/extensions/{ext_id}/logs")
+    def extension_logs(ext_id: str) -> dict[str, Any]:
+        return {"id": ext_id, "lines": ext.logs(ext_id), "note": "Kept in memory since Studio started; the last 500 lines."}
+
+    @r.post("/v1/extensions/{ext_id}/reinstall")
+    def reinstall(ext_id: str) -> dict[str, Any]:
+        """Remove the installed copy (keeping its data and settings) and install the catalog's package again."""
+        from qstudio_ext import bundled
+
+        info = ext.store.installed().get(ext_id)
+        if info is None:
+            raise HTTPException(404, {"code": "not_installed", "message": f"{ext_id} is not installed"})
+        try:
+            pkg = bundled.read(ext_id, ext.bundled_root)  # checked before anything is removed
+            granted = info.get("granted", [])
+            was_enabled = info.get("enabled", True)
+            ext.supervisor.stop(ext_id)
+            ext.store.uninstall(ext_id, remove_data=False)
+            try:
+                entry = ext.store.install(pkg, granted=[p for p in pkg.manifest.permissions if p in granted] or pkg.manifest.permissions, source="bundled", developer_mode=ext.developer_mode(), activation=ext.activation())
+            except Exception:
+                ext.note(ext_id, "reinstall failed after removal; install it again from the catalog", "error")
+                raise
+            if not was_enabled:
+                ext.store.set_enabled(ext_id, False)
+        except bundled.BundledError as exc:
+            raise HTTPException(409, {"code": "bundled", "message": str(exc)}) from exc
+        except Exception as exc:
+            raise _fail(exc) from exc
+        ext.supervisor.reset_failures(ext_id)
+        ext.note(ext_id, f"reinstalled {pkg.manifest.version}")
+        return {"id": ext_id, "state": entry}
+
     # -- extensions included with this installation (the first-run Extensions step) ---------------------------
 
     @r.get("/v1/extensions/bundled")
@@ -347,6 +498,7 @@ def make_router(ext: Extensions, current: Any) -> APIRouter:
         ext.supervisor.stop(pkg.manifest.id)
         ext.supervisor.reset_failures(pkg.manifest.id)
         log.info("extensions: %s %s installed from this installation's bundled packages", pkg.manifest.id, pkg.manifest.version)
+        ext.note(pkg.manifest.id, f"installed {pkg.manifest.version}; permissions granted: {', '.join(entry.get('granted', [])) or 'none'}")
         return {"id": pkg.manifest.id, "state": entry}
 
     @r.get("/v1/extensions/{ext_id}")
@@ -374,6 +526,7 @@ def make_router(ext: Extensions, current: Any) -> APIRouter:
                 ext.supervisor.reset_failures(ext_id)
         except Exception as exc:
             raise _fail(exc) from exc
+        ext.note(ext_id, "enabled" + (f" in project {body.project}" if body.project else ""))
         return ext.store.installed()[ext_id]
 
     @r.post("/v1/extensions/{ext_id}/disable")
@@ -384,6 +537,7 @@ def make_router(ext: Extensions, current: Any) -> APIRouter:
             raise _fail(exc) from exc
         if body.project is None:
             ext.supervisor.stop(ext_id)
+        ext.note(ext_id, "disabled" + (f" in project {body.project}" if body.project else ""))
         return info
 
     @r.post("/v1/extensions/{ext_id}/auto-update")
@@ -413,6 +567,7 @@ def make_router(ext: Extensions, current: Any) -> APIRouter:
         except Exception as exc:
             raise _fail(exc) from exc
         app_settings.unregister(ext_id)
+        ext.note(ext_id, "uninstalled" + (" (its data removed)" if remove_data else " (its data kept)"))
         return {"removed": ext_id, "data_removed": remove_data}
 
     @r.post("/v1/extensions/{ext_id}/commands/{command}")
@@ -436,6 +591,7 @@ def make_router(ext: Extensions, current: Any) -> APIRouter:
             raise HTTPException(413, {"code": "too_large", "message": f"{command} returned more than {MAX_TEXT_OUT:,} bytes"})
         for line in out["logs"]:
             log.info("%s: %s", ext_id, line["text"])
+            ext.note(ext_id, line["text"], line.get("level", "info"), t=line.get("t"))
         return {**out, "command": command, "showIn": cmd["run"].get("showIn", "output"), "view": cmd["run"].get("view")}
 
     @r.get("/v1/extensions/{ext_id}/files/{path:path}")

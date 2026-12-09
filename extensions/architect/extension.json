@@ -1,0 +1,247 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.architect",
+  "version": "2.0.0",
+  "engines": {
+    "qaulium-studio": ">=0.9.0-beta.1 <1",
+    "qaulium-sdk": ">=0.2 <1"
+  },
+  "displayName": "Qaulium Quantum Architect",
+  "description": "Design quantum circuits by drag and drop, explore instruction sets and hardware topologies, simulate instructions, compare technology profiles and check a circuit's or workflow's compatibility with a target.",
+  "publisher": "Qaulium AI",
+  "categories": [
+    "Quantum Development",
+    "Quantum Architecture"
+  ],
+  "activationEvents": [
+    "onCommand:qaulium.architect.open",
+    "onView:qaulium.architect.main"
+  ],
+  "permissions": [
+    "workflow.read",
+    "compiler.compile",
+    "engine.run"
+  ],
+  "python": {
+    "path": "python"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "qaulium.architect.open",
+        "title": "Open Quantum Architect",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "openView",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.verdict",
+        "title": "Check compatibility with a target",
+        "category": "Quantum Architect",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:verdict",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.explore",
+        "title": "Explore an instruction set",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:explore",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.architecture",
+        "title": "Show a target's architecture",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:architecture",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.simulate-gate",
+        "title": "Simulate one instruction",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:simulate_gate",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.validate-circuit",
+        "title": "Check a circuit",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:validate_circuit",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.templates",
+        "title": "List technology profiles",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:templates",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.instruction",
+        "title": "Show an instruction's definition",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:instruction",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.topology",
+        "title": "Show a target's topology",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:topology",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.palette",
+        "title": "Load the designer palette",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:palette",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.design-export",
+        "title": "Export the designed circuit",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:design_export",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.design-import",
+        "title": "Import a circuit",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:design_import",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.design-import-workflow",
+        "title": "Import the open workflow's circuits into the designer",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:design_import_workflow",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        },
+        "input": "workflow"
+      },
+      {
+        "id": "qaulium.architect.design-transform",
+        "title": "Compose, decompose or group circuit operations",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:design_transform",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.design-blocks",
+        "title": "Manage reusable circuit blocks",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:design_blocks",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.design-simulate",
+        "title": "Simulate the designed circuit",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:design_simulate",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      },
+      {
+        "id": "qaulium.architect.check-circuit",
+        "title": "Check the designed circuit against a target",
+        "category": "Quantum Architect",
+        "run": {
+          "kind": "service",
+          "function": "architect.main:verdict",
+          "showIn": "view",
+          "view": "qaulium.architect.main"
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "qaulium.architect.main",
+        "title": "Quantum Architect",
+        "entry": "ui/index.html"
+      }
+    ],
+    "menus": {
+      "view": [
+        {
+          "command": "qaulium.architect.open"
+        }
+      ],
+      "sendTo": [
+        {
+          "command": "qaulium.architect.verdict"
+        }
+      ]
+    },
+    "settings": [
+      {
+        "key": "qaulium.architect.default-target",
+        "type": "string",
+        "default": "backend:menos",
+        "title": "Default target",
+        "description": "The target the commands use when none is chosen (a target id: backend:menos, sdk:fake_manila, …)."
+      }
+    ]
+  }
+}

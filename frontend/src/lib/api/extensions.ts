@@ -167,6 +167,22 @@ export const extensions = {
     ),
   loadUnpacked: (path: string, granted: string[]) =>
     request<{ state: ExtensionState }>("/v1/extensions/dev/load", json({ path, granted })),
+  catalog: (f: CatalogQuery) => {
+    const q = new URLSearchParams();
+    if (f.q) q.set("q", f.q);
+    if (f.category) q.set("category", f.category);
+    if (f.language) q.set("language", f.language);
+    if (f.publisher) q.set("publisher", f.publisher);
+    q.set("sort", f.sort);
+    q.set("section", f.section);
+    return request<CatalogListing>(`/v1/extensions/catalog?${q}`);
+  },
+  refreshCatalog: () => request<CatalogStatus & { extensions: number }>("/v1/extensions/catalog/refresh", json({})),
+  catalogEntry: (id: string) => request<CatalogDetails>(`/v1/extensions/catalog/${encodeURIComponent(id)}`),
+  catalogPlan: (ids: string[]) => request<InstallPlan>(`/v1/extensions/catalog/plan?ids=${encodeURIComponent(ids.join(","))}`),
+  reinstall: (id: string) =>
+    request<{ id: string; state: ExtensionState }>(`/v1/extensions/${encodeURIComponent(id)}/reinstall`, json({})),
+  logs: (id: string) => request<{ id: string; lines: LogLine[]; note: string }>(`/v1/extensions/${encodeURIComponent(id)}/logs`),
   bundled: () => request<BundledListing>("/v1/extensions/bundled"),
   installBundled: (id: string, granted: string[]) =>
     request<{ id: string; state: ExtensionState }>(`/v1/extensions/bundled/${encodeURIComponent(id)}/install`, json({ granted })),
@@ -202,3 +218,77 @@ export type BisectStatus =
 /** The URL of a view's entry file (served under its own content policy). */
 export const viewUrl = (ext: string, entry: string) =>
   `/api/v1/extensions/${encodeURIComponent(ext)}/files/${entry.split("/").map(encodeURIComponent).join("/")}`;
+
+export type LogLine = { t: number; level: "info" | "warn" | "error"; text: string };
+
+export type CatalogSort = "relevance" | "downloads" | "rating" | "updated" | "name";
+export type CatalogSection = "all" | "recommended" | "popular" | "recent" | "installed" | "disabled" | "builtin";
+export type CatalogQuery = { q: string; category: string | null; language: string | null; publisher: string | null; sort: CatalogSort; section: CatalogSection };
+
+/** One extension of the marketplace catalog (backend: qstudio_ext/catalog.py). */
+export type CatalogEntry = {
+  id: string;
+  name: string;
+  version: string;
+  description: string;
+  publisher: string | null;
+  categories: string[];
+  keywords: string[];
+  languages: string[];
+  functionality: string[];
+  permissions: Permission[];
+  dependencies: Record<string, string>;
+  engines: Record<string, string> | null;
+  commands: { id: string; title: string }[];
+  updated: string | null;
+  size: number | null;
+  source: string;
+  builtin: boolean;
+  preselected: boolean;
+  /** Only present when a real source reports them; this catalog has none, so null. */
+  downloads: number | null;
+  rating: number | null;
+  reviews: number | null;
+  problem?: string;
+  installed: { version: string; enabled: boolean; status: string | null; problem: string | null; update_available: boolean } | null;
+};
+
+export type CatalogListing = {
+  entries: CatalogEntry[];
+  total: number;
+  reason: string | null;
+  source: string | null;
+  facets: { categories: { name: string; count: number }[]; languages: { name: string; count: number }[]; publishers: { name: string; count: number }[] };
+  sections: Record<"all" | "recommended" | "installed" | "disabled" | "builtin", number>;
+  catalog?: CatalogStatus;
+  downloads_available: boolean;
+  ratings_available: boolean;
+};
+
+/** The default catalog's lifecycle (backend: qstudio_ext/catalogs.py): register → discover → validate → load. */
+export type CatalogStatus = {
+  id: string;
+  registered: boolean;
+  loaded: boolean;
+  revision: string | null;
+  catalogVersion: number;
+  steps: { step: string; ok: boolean; detail: string }[];
+};
+
+export type CatalogDetails = CatalogEntry & {
+  features: { title: string; body: string }[];
+  specs: [string, string][];
+  previews: { title: string; description: string }[];
+  interop: string[];
+  limitations: string[];
+  readme: string | null;
+  changelog: { version: string; date: string | null; notes: string }[];
+  dependents: string[];
+  running: boolean;
+};
+
+export type InstallPlan = {
+  order: string[];
+  blockers: { code: string; id: string; message: string }[];
+  steps: { id: string; name: string; version: string; permissions: string[] }[];
+};

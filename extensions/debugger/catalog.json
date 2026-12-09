@@ -1,0 +1,61 @@
+{
+  "keywords": ["debugger", "quantum debugging", "breakpoints", "step through", "statevector", "density matrix", "Bloch sphere", "entanglement", "fidelity", "tomography", "replay", "MENOS", "simulator"],
+  "languages": ["OpenQASM", "Python", "JavaScript"],
+  "functionality": [
+    "Step, step over, step into and step out of a circuit",
+    "Instruction, name and conditional breakpoints",
+    "Checkpoints, restore and seeded replay",
+    "Pause and cancel at instruction boundaries",
+    "Invalid-instruction detection",
+    "Instruction dependency tracking",
+    "Statevector, density matrix, amplitudes and phases (simulator-only)",
+    "Interactive Bloch sphere and reduced states (simulator-only)",
+    "Entanglement analysis and fidelity to a reference (simulator-only)",
+    "Hardware-observable view from counts, with tomography estimates",
+    "Classical register and measurement inspection",
+    "Shot-level and measurement-distribution analysis",
+    "MENOS against exact linear algebra and Aer",
+    "Failure reproduction bundles"
+  ],
+  "features": [
+    {"title": "Stepping with a call stack", "body": "Walk a circuit one instruction at a time. Step over runs a composite or custom gate as one step; step into enters its definition; step out finishes it. The stack and the current instruction are always shown."},
+    {"title": "Breakpoints that look at the state", "body": "Stop before an instruction or an instruction name, or when a condition holds: p(011) > 0.4, entropy(q2) > 0.5, purity(q1) < 0.9, bloch(q0).z > 0.5, bit(c0) == 1, fidelity() < 0.99. A condition alone is checked after every step."},
+    {"title": "Simulator state, labelled as such", "body": "Amplitudes, phases, the density matrix, per-qubit Bloch vectors, reduced states, entropy and concurrence, and fidelity to a reference. Every one of these views carries a simulator-only label, because a device never exposes them."},
+    {"title": "A hardware-observable view", "body": "Re-prepares the circuit up to the current step and measures it many times on MENOS. Only counts are used: outcome frequencies, per-qubit and pairwise estimates with error bars, and a one or two qubit tomography estimate with its statistical error."},
+    {"title": "Cross-checks against other engines", "body": "The state at a step is recomputed by MENOS, Qiskit's exact Statevector and Aer (when installed). A circuit MENOS cannot run is refused with its reason."},
+    {"title": "Checkpoints, replay and reproduction", "body": "Checkpoints return to an earlier point by replaying from the seed, so mid-circuit measurement outcomes repeat exactly. A bundle carries the circuit, seed, steps, breakpoints and expected state or failure for another machine to reproduce."},
+    {"title": "Execution trace", "body": "Every step, entry, exit, measurement, breakpoint, checkpoint and pause is an event with its classical bits and most likely state. Inspect returns the session to the state after that event."}
+  ],
+  "specs": [
+    ["Extension id", "qaulium.debugger"],
+    ["Version", "2.0.0"],
+    ["Primary engine", "MENOS (through the SDK's engine module)"],
+    ["Stepping engine", "Exact statevector linear algebra"],
+    ["Largest circuit stepped", "16 qubits"],
+    ["Full density matrix shown", "up to 6 qubits (reduced states up to 4 qubits kept)"],
+    ["Pairwise concurrence", "up to 8 qubits"],
+    ["Tomography", "1 or 2 qubits, linear inversion, 3 or 9 Pauli settings"],
+    ["Inputs", "Open workflow stage, OpenQASM 3 or OpenQASM 2 text"],
+    ["Bit order", "Qiskit order: rightmost character is qubit 0 / bit 0"],
+    ["Permissions", "workflow.read, compiler.compile, engine.run, runs.read"]
+  ],
+  "previews": [
+    {"title": "Debug session", "description": "The instruction list with breakpoint gutters and dependency columns, the call stack, the breakpoint table, the classical registers and the inspector tabs, all drawn from the open circuit."},
+    {"title": "State inspector", "description": "A bar chart of basis-state probabilities coloured by phase, with the amplitude table. Labelled simulator-only."},
+    {"title": "Bloch sphere", "description": "A draggable SVG Bloch sphere of one qubit's reduced state, with its length, entropy and purity. Labelled simulator-only."},
+    {"title": "Density matrix and entanglement", "description": "The density matrix as a phase-coloured grid, reduced states, per-qubit entropy, entropy across cuts and a pairwise concurrence matrix. Labelled simulator-only."},
+    {"title": "Hardware view", "description": "Outcome frequencies, per-qubit and pairwise estimates with error bars and a tomography estimate, built from counts only, next to a list of what hardware cannot show."},
+    {"title": "Engines and trace", "description": "Fidelities of the same state from MENOS, Qiskit and Aer, and the event trace with an Inspect button per event."}
+  ],
+  "interop": ["OpenQASM 3 and OpenQASM 2 text in", "Qaulium workflow stages (Build Factory output before compiling)", "MENOS through the SDK engine module", "Qiskit quantum_info for the exact reference", "Aer when installed, run in a child process", "Bundles as JSON, reproducible with the Reproduce command", "Stored run traces (QEG events)"],
+  "limitations": [
+    "Statevector, density matrix, amplitudes, phases, Bloch vectors, entanglement measures and fidelity exist only on simulators. They cannot be read from a real device; on hardware only counts and shot-based estimates are available.",
+    "Pause and cancel act at instruction boundaries of a stepped session. One MENOS call cannot be interrupted in the middle of a gate; its time budget makes it refuse, not pause.",
+    "Stepping uses exact statevector linear algebra, not MENOS gate by gate: MENOS has no per-gate API. MENOS cross-checks the state at a step and runs every shot-based analysis.",
+    "Circuits up to 16 qubits are stepped. Classical control flow (if, while, for, switch) is refused with a reason.",
+    "A mid-circuit measurement collapses the simulated state to one seeded sample. Other engines are not compared at that point, and the hardware view is refused.",
+    "MENOS returns counts, not each shot in order. The ordered shot sequence is drawn by the SDK from the exact distribution and labelled as simulator-generated.",
+    "Tomography is linear inversion for one or two qubits; it can return an unphysical matrix at low shot counts, and says so.",
+    "A stored hardware run can be reconstructed from its program and records. It cannot be replayed through the device's physics."
+  ]
+}

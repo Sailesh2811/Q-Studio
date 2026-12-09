@@ -1,0 +1,168 @@
+{
+  "apiVersion": 1,
+  "id": "qaulium.reliability",
+  "version": "2.0.0",
+  "engines": {
+    "qaulium-studio": ">=0.9.0-beta.1 <1",
+    "qaulium-sdk": ">=0.2 <1"
+  },
+  "displayName": "Qaulium Quantum Reliability Analyzer",
+  "description": "Noise analysis and a noise model designer, error budgets, fault-tolerant resource estimates, circuit verification and regression testing, and reliability across runs. Every number is labelled computed, simulated, measured or estimated.",
+  "publisher": "Qaulium AI",
+  "categories": [
+    "Testing Tools",
+    "Quantum Computing"
+  ],
+  "activationEvents": [
+    "onCommand:qaulium.reliability.open",
+    "onView:qaulium.reliability.main"
+  ],
+  "permissions": [
+    "workflow.read",
+    "compiler.compile",
+    "engine.run",
+    "runs.read"
+  ],
+  "python": {
+    "path": "python"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "qaulium.reliability.open",
+        "title": "Open Reliability Analyzer",
+        "category": "Reliability Analyzer",
+        "run": {
+          "kind": "openView",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.noise",
+        "title": "Simulate with noise",
+        "category": "Reliability Analyzer",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:noise",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.designer",
+        "title": "Noise model designer",
+        "category": "Reliability Analyzer",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:designer",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.budget",
+        "title": "Error budget",
+        "category": "Reliability Analyzer",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:budget",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.resources",
+        "title": "Resource estimate",
+        "category": "Reliability Analyzer",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:resources",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.verify",
+        "title": "Verify",
+        "category": "Reliability Analyzer",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:verify",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.regression",
+        "title": "Regression baseline",
+        "category": "Reliability Analyzer",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:regression",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.recommend",
+        "title": "Recommendations",
+        "category": "Reliability Analyzer",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:recommend",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.report",
+        "title": "Save a reliability report",
+        "category": "Reliability Analyzer",
+        "input": "workflow",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:report",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      },
+      {
+        "id": "qaulium.reliability.experiment",
+        "title": "Reliability across runs",
+        "category": "Reliability Analyzer",
+        "run": {
+          "kind": "service",
+          "function": "reliability.main:experiment",
+          "showIn": "view",
+          "view": "qaulium.reliability.main"
+        }
+      }
+    ],
+    "views": [
+      {
+        "id": "qaulium.reliability.main",
+        "title": "Reliability Analyzer",
+        "entry": "ui/index.html"
+      }
+    ],
+    "menus": {
+      "view": [
+        {
+          "command": "qaulium.reliability.open"
+        }
+      ],
+      "sendTo": [
+        {
+          "command": "qaulium.reliability.budget"
+        }
+      ]
+    }
+  }
+}

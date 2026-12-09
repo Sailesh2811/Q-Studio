@@ -1,0 +1,471 @@
+{
+  "superconducting": {
+    "qtd": "qaulium-qtd/v1",
+    "id": "template:superconducting",
+    "name": "Superconducting circuits",
+    "kind": "template",
+    "technology": "superconducting",
+    "source": {
+      "kind": "user-authored-template",
+      "detail": "A labelled template shipped with Quantum Architect: a description of a computational model in words, with no measured values; not any real device.",
+      "calibration_ref": null,
+      "calibration_date": null,
+      "fetched_at": null
+    },
+    "qubits": {
+      "count": null,
+      "max": null,
+      "properties": null
+    },
+    "connectivity": {
+      "all_to_all": false,
+      "directed_edges": null
+    },
+    "instructions": null,
+    "measurement_groups": null,
+    "simultaneity": null,
+    "dt_s": null,
+    "timing_constraints": null,
+    "capabilities": {
+      "statevector": null,
+      "mid_circuit_measure": null,
+      "available": false,
+      "unavailable_reason": "a template, not a device"
+    },
+    "unavailable": [
+      "every measured value: a template has none",
+      "the instruction set: varies by device",
+      "the coupling graph: varies by device"
+    ],
+    "model": "Gate model. Qubits are circuits on a chip; which pairs can interact is fixed by the chip's coupling graph, so circuits are routed onto it.",
+    "connectivity_text": "fixed coupling graph: two-qubit gates only between coupled neighbours",
+    "interaction_text": "two-qubit gates between coupled neighbours",
+    "programming_model": "Gate model: single-qubit rotations and a native entangling gate (a CZ, CX or ECR family gate, depending on the device) between coupled qubits.",
+    "native_operations": [
+      "microwave-driven single-qubit rotations",
+      "a fixed two-qubit entangler between neighbours",
+      "dispersive measurement"
+    ],
+    "strengths": [
+      "fast gates relative to coherence times",
+      "mature fabrication",
+      "a gate-model target Studio can compile for (recorded IBM snapshots are in the target list)"
+    ],
+    "constraints": [
+      "limited connectivity: routing adds SWAPs",
+      "qubit-to-qubit variation in quality: the layout matters",
+      "measurement and reset are slow relative to gates"
+    ],
+    "in_studio": "Studio compiles and runs gate-model circuits: a target description (QTD) lists native gates and a coupling map; the Circuit designer, compiler and MENOS apply. Recorded device snapshots (sdk:*) are real calibration data of that technology; this template itself has no values."
+  },
+  "trapped_ion": {
+    "qtd": "qaulium-qtd/v1",
+    "id": "template:trapped_ion",
+    "name": "Trapped ions",
+    "kind": "template",
+    "technology": "trapped_ion",
+    "source": {
+      "kind": "user-authored-template",
+      "detail": "A labelled template shipped with Quantum Architect: a description of a computational model in words, with no measured values; not any real device.",
+      "calibration_ref": null,
+      "calibration_date": null,
+      "fetched_at": null
+    },
+    "qubits": {
+      "count": null,
+      "max": null,
+      "properties": null
+    },
+    "connectivity": {
+      "all_to_all": false,
+      "directed_edges": null
+    },
+    "instructions": null,
+    "measurement_groups": null,
+    "simultaneity": null,
+    "dt_s": null,
+    "timing_constraints": null,
+    "capabilities": {
+      "statevector": null,
+      "mid_circuit_measure": null,
+      "available": false,
+      "unavailable_reason": "a template, not a device"
+    },
+    "unavailable": [
+      "every measured value: a template has none",
+      "the instruction set: varies by device",
+      "the coupling graph: varies by device"
+    ],
+    "model": "Gate model. Ions held in a trap; entangling gates use their shared motional modes, so pairs within a register can usually interact directly.",
+    "connectivity_text": "within one register, typically any pair",
+    "interaction_text": "gates mediated by the ions' shared motion",
+    "programming_model": "Gate model on a register of ions: single-qubit rotations and entangling gates mediated by shared motion, in some architectures between any pair.",
+    "native_operations": [
+      "laser or microwave single-qubit rotations",
+      "Molmer-Sorensen or controlled-phase style entangling gates",
+      "fluorescence readout"
+    ],
+    "strengths": [
+      "connectivity that is often all-to-all within a trap",
+      "long coherence",
+      "high-fidelity gates reported for the technology"
+    ],
+    "constraints": [
+      "gates are slow relative to superconducting devices",
+      "register size grows by trap engineering (shuttling, modules)",
+      "gate time can depend on the pair"
+    ],
+    "in_studio": "Studio compiles and runs gate-model circuits: a target description (QTD) lists native gates and a coupling map; the Circuit designer, compiler and MENOS apply. Studio ships no trapped-ion device snapshot; an all-to-all target can be described with a user-imported QTD."
+  },
+  "neutral_atom": {
+    "qtd": "qaulium-qtd/v1",
+    "id": "template:neutral_atom",
+    "name": "Neutral atoms",
+    "kind": "template",
+    "technology": "neutral_atom",
+    "source": {
+      "kind": "user-authored-template",
+      "detail": "A labelled template shipped with Quantum Architect: a description of a computational model in words, with no measured values; not any real device.",
+      "calibration_ref": null,
+      "calibration_date": null,
+      "fetched_at": null
+    },
+    "qubits": {
+      "count": null,
+      "max": null,
+      "properties": null
+    },
+    "connectivity": {
+      "all_to_all": false,
+      "directed_edges": null
+    },
+    "instructions": null,
+    "measurement_groups": null,
+    "simultaneity": null,
+    "dt_s": null,
+    "timing_constraints": null,
+    "capabilities": {
+      "statevector": null,
+      "mid_circuit_measure": null,
+      "available": false,
+      "unavailable_reason": "a template, not a device"
+    },
+    "unavailable": [
+      "every measured value: a template has none",
+      "the instruction set: varies by device",
+      "the coupling graph: varies by device"
+    ],
+    "model": "Gate model and analogue modes. Atoms held in optical tweezers; entangling operations use Rydberg interactions between atoms close enough to interact.",
+    "connectivity_text": "atoms within interaction range; some platforms rearrange atoms",
+    "interaction_text": "Rydberg interactions between nearby atoms",
+    "programming_model": "Gate model with reconfigurable geometry: atoms held in optical tweezers, entangled through Rydberg interactions between atoms that are close.",
+    "native_operations": [
+      "single-qubit rotations",
+      "Rydberg-mediated CZ-type gates between nearby atoms",
+      "atom movement to change who is near whom",
+      "fluorescence imaging readout"
+    ],
+    "strengths": [
+      "large arrays",
+      "geometry that can be changed between layers",
+      "parallel gates on many pairs"
+    ],
+    "constraints": [
+      "atom loss",
+      "connectivity is a schedule of movements, not a fixed graph",
+      "a compiler must also plan the movement"
+    ],
+    "in_studio": "Studio compiles and runs gate-model circuits: a target description (QTD) lists native gates and a coupling map; the Circuit designer, compiler and MENOS apply. Movement-aware compilation is not part of Studio: a neutral-atom machine would appear to Studio only as a QTD with a fixed coupling map."
+  },
+  "photonic": {
+    "qtd": "qaulium-qtd/v1",
+    "id": "template:photonic",
+    "name": "Photonic",
+    "kind": "template",
+    "technology": "photonic",
+    "source": {
+      "kind": "user-authored-template",
+      "detail": "A labelled template shipped with Quantum Architect: a description of a computational model in words, with no measured values; not any real device.",
+      "calibration_ref": null,
+      "calibration_date": null,
+      "fetched_at": null
+    },
+    "qubits": {
+      "count": null,
+      "max": null,
+      "properties": null
+    },
+    "connectivity": {
+      "all_to_all": false,
+      "directed_edges": null
+    },
+    "instructions": null,
+    "measurement_groups": null,
+    "simultaneity": null,
+    "dt_s": null,
+    "timing_constraints": null,
+    "capabilities": {
+      "statevector": null,
+      "mid_circuit_measure": null,
+      "available": false,
+      "unavailable_reason": "a template, not a device"
+    },
+    "unavailable": [
+      "every measured value: a template has none",
+      "the instruction set: varies by device",
+      "the coupling graph: varies by device"
+    ],
+    "model": "Qubits or modes carried by light; entangling operations are often probabilistic or done through measurement, so measurement-based and sampling models are common.",
+    "connectivity_text": "set by the optical network",
+    "interaction_text": "probabilistic or measurement-based entangling operations",
+    "programming_model": "Photons in optical modes: linear optics, squeezing and photon detection. Computation is often measurement-based or sampling-based, with entanglement made probabilistically or by detection.",
+    "native_operations": [
+      "beam splitters and phase shifters",
+      "squeezed or single-photon sources",
+      "photon-number or homodyne detection"
+    ],
+    "strengths": [
+      "room-temperature propagation of the carriers",
+      "natural networking",
+      "sampling tasks map directly"
+    ],
+    "constraints": [
+      "photon loss",
+      "entangling operations are probabilistic or measurement-induced",
+      "the gate-model abstraction is an encoding, not the hardware's native model"
+    ],
+    "in_studio": "Studio compiles and runs gate-model circuits: a target description (QTD) lists native gates and a coupling map; the Circuit designer, compiler and MENOS apply. Studio has no photonic-mode simulator or target: it does not model modes, loss or detectors."
+  },
+  "spin": {
+    "qtd": "qaulium-qtd/v1",
+    "id": "template:spin",
+    "name": "Spin qubits",
+    "kind": "template",
+    "technology": "spin",
+    "source": {
+      "kind": "user-authored-template",
+      "detail": "A labelled template shipped with Quantum Architect: a description of a computational model in words, with no measured values; not any real device.",
+      "calibration_ref": null,
+      "calibration_date": null,
+      "fetched_at": null
+    },
+    "qubits": {
+      "count": null,
+      "max": null,
+      "properties": null
+    },
+    "connectivity": {
+      "all_to_all": false,
+      "directed_edges": null
+    },
+    "instructions": null,
+    "measurement_groups": null,
+    "simultaneity": null,
+    "dt_s": null,
+    "timing_constraints": null,
+    "capabilities": {
+      "statevector": null,
+      "mid_circuit_measure": null,
+      "available": false,
+      "unavailable_reason": "a template, not a device"
+    },
+    "unavailable": [
+      "every measured value: a template has none",
+      "the instruction set: varies by device",
+      "the coupling graph: varies by device"
+    ],
+    "model": "Gate model. Electron or nuclear spins in semiconductor devices; neighbouring spins interact through exchange.",
+    "connectivity_text": "neighbours in a semiconductor array",
+    "interaction_text": "exchange interaction between neighbouring spins",
+    "programming_model": "Gate model on spin qubits in semiconductors: single-qubit rotations by magnetic or electric driving and exchange-based two-qubit gates between neighbours.",
+    "native_operations": [
+      "spin rotations by electron-spin or electric-dipole resonance",
+      "exchange-based two-qubit gates",
+      "spin-to-charge readout"
+    ],
+    "strengths": [
+      "small footprint",
+      "compatibility with semiconductor manufacturing"
+    ],
+    "constraints": [
+      "short-range connectivity",
+      "device-to-device variability",
+      "control wiring density"
+    ],
+    "in_studio": "Studio compiles and runs gate-model circuits: a target description (QTD) lists native gates and a coupling map; the Circuit designer, compiler and MENOS apply. Studio ships no spin-qubit target."
+  },
+  "annealing": {
+    "qtd": "qaulium-qtd/v1",
+    "id": "template:annealing",
+    "name": "Quantum annealing",
+    "kind": "template",
+    "technology": "annealing",
+    "source": {
+      "kind": "user-authored-template",
+      "detail": "A labelled template shipped with Quantum Architect: a description of a computational model in words, with no measured values; not any real device.",
+      "calibration_ref": null,
+      "calibration_date": null,
+      "fetched_at": null
+    },
+    "qubits": {
+      "count": null,
+      "max": null,
+      "properties": null
+    },
+    "connectivity": {
+      "all_to_all": false,
+      "directed_edges": null
+    },
+    "instructions": null,
+    "measurement_groups": null,
+    "simultaneity": null,
+    "dt_s": null,
+    "timing_constraints": null,
+    "capabilities": {
+      "statevector": null,
+      "mid_circuit_measure": null,
+      "available": false,
+      "unavailable_reason": "a template, not a device"
+    },
+    "unavailable": [
+      "every measured value: a template has none",
+      "the instruction set: varies by device",
+      "the coupling graph: varies by device"
+    ],
+    "model": "Not the gate model: a problem Hamiltonian is programmed and the system is evolved toward its ground state. Programs are Hamiltonians, not circuits; Studio's circuits do not run on it.",
+    "connectivity_text": "set by the device's coupler graph",
+    "interaction_text": "programmable couplings of a problem Hamiltonian",
+    "programming_model": "Not a gate model. A problem is posed as an energy function over binary variables (an Ising or QUBO model) and the hardware is driven from an easy ground state toward it.",
+    "native_operations": [
+      "problem Hamiltonian couplings and fields",
+      "an annealing schedule",
+      "readout of one bit string per run"
+    ],
+    "strengths": [
+      "optimisation-shaped problems map directly",
+      "many variables per device"
+    ],
+    "constraints": [
+      "no gate circuits, no arbitrary algorithms",
+      "the problem graph must be embedded in the hardware graph",
+      "results are samples, not amplitudes"
+    ],
+    "in_studio": " This model is outside Studio's gate-model pipeline: the Circuit designer, compiler and MENOS do not target an annealer. The Compatibility check will report a gate-model circuit as not runnable here."
+  },
+  "analogue": {
+    "qtd": "qaulium-qtd/v1",
+    "id": "template:analogue",
+    "name": "Analogue simulation",
+    "kind": "template",
+    "technology": "analogue",
+    "source": {
+      "kind": "user-authored-template",
+      "detail": "A labelled template shipped with Quantum Architect: a description of a computational model in words, with no measured values; not any real device.",
+      "calibration_ref": null,
+      "calibration_date": null,
+      "fetched_at": null
+    },
+    "qubits": {
+      "count": null,
+      "max": null,
+      "properties": null
+    },
+    "connectivity": {
+      "all_to_all": false,
+      "directed_edges": null
+    },
+    "instructions": null,
+    "measurement_groups": null,
+    "simultaneity": null,
+    "dt_s": null,
+    "timing_constraints": null,
+    "capabilities": {
+      "statevector": null,
+      "mid_circuit_measure": null,
+      "available": false,
+      "unavailable_reason": "a template, not a device"
+    },
+    "unavailable": [
+      "every measured value: a template has none",
+      "the instruction set: varies by device",
+      "the coupling graph: varies by device"
+    ],
+    "model": "Not the gate model: the device's own Hamiltonian is programmed and evolved. Programs are Hamiltonian or pulse schedules, not circuits.",
+    "connectivity_text": "set by the device's native interactions",
+    "interaction_text": "the device's native Hamiltonian",
+    "programming_model": "Analog quantum computing or simulation: the device's own Hamiltonian is programmed and evolved for a time, and observables are measured.",
+    "native_operations": [
+      "programmable interaction strengths and fields",
+      "continuous-time evolution",
+      "global or site-resolved readout"
+    ],
+    "strengths": [
+      "natural for simulating many-body dynamics",
+      "no gate-by-gate compilation overhead"
+    ],
+    "constraints": [
+      "no universal gate set in general",
+      "errors are hard to correct",
+      "verification relies on classical benchmarks that exist only for small systems"
+    ],
+    "in_studio": " This model is outside Studio's gate-model pipeline. A time evolution can be approximated in the designer by a gate sequence (for example Trotter steps built from rzz and rx), but that is a gate-model circuit, not the analog device."
+  },
+  "mbqc": {
+    "qtd": "qaulium-qtd/v1",
+    "id": "template:mbqc",
+    "name": "Measurement-based",
+    "kind": "template",
+    "technology": "mbqc",
+    "source": {
+      "kind": "user-authored-template",
+      "detail": "A labelled template shipped with Quantum Architect: a description of a computational model in words, with no measured values; not any real device.",
+      "calibration_ref": null,
+      "calibration_date": null,
+      "fetched_at": null
+    },
+    "qubits": {
+      "count": null,
+      "max": null,
+      "properties": null
+    },
+    "connectivity": {
+      "all_to_all": false,
+      "directed_edges": null
+    },
+    "instructions": null,
+    "measurement_groups": null,
+    "simultaneity": null,
+    "dt_s": null,
+    "timing_constraints": null,
+    "capabilities": {
+      "statevector": null,
+      "mid_circuit_measure": null,
+      "available": false,
+      "unavailable_reason": "a template, not a device"
+    },
+    "unavailable": [
+      "every measured value: a template has none",
+      "the instruction set: varies by device",
+      "the coupling graph: varies by device"
+    ],
+    "model": "A large entangled resource state is prepared, then the computation is a sequence of single-qubit measurements with feed-forward of their results.",
+    "connectivity_text": "the graph of the entangled resource state",
+    "interaction_text": "measurements on a prepared resource state",
+    "programming_model": "Measurement-based quantum computing: prepare a large entangled resource state (a cluster or graph state), then compute by single-qubit measurements whose bases depend on earlier outcomes.",
+    "native_operations": [
+      "graph-state preparation",
+      "adaptive single-qubit measurements",
+      "classical feed-forward"
+    ],
+    "strengths": [
+      "computation reduces to measurements and classical control",
+      "a natural fit for photonic hardware"
+    ],
+    "constraints": [
+      "resource states are large",
+      "feed-forward latency",
+      "a circuit must be translated into a measurement pattern"
+    ],
+    "in_studio": " Studio does not translate circuits to measurement patterns. The designer can express the building blocks (H, CZ, measurement, if-blocks on outcomes), but MENOS runs static circuits only and refuses mid-circuit measurement with feed-forward."
+  }
+}

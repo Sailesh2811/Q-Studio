@@ -1,0 +1,44 @@
+/* Quantum Debugger additions (the shared style.css is overwritten by the sync script; everything here is extra). */
+main.wide { max-width: none; }
+.scopebar { background: var(--panel); border-radius: 8px; padding: 8px 12px; margin: 0 0 10px; color: var(--muted); font-size: 12px; max-width: 980px; }
+.tag { display: inline-block; font-size: 11px; border-radius: 4px; padding: 0 6px; margin: 0 4px; border: 1px solid var(--line); color: var(--fg); }
+.tag.sim { border-color: var(--warn); color: var(--warn); }
+.tag.hw { border-color: var(--accent); color: var(--accent); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 4px; }
+.toolbar .sep { width: 12px; }
+.toolbar button:disabled { opacity: .45; }
+.dbg-layout { display: grid; grid-template-columns: minmax(340px, 5fr) minmax(380px, 6fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .dbg-layout { grid-template-columns: 1fr; } }
+.scroll { overflow: auto; max-height: 340px; }
+.dim { color: var(--faint); }
+.mono { font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 12px; }
+table.ins tr.current td { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+table.ins tr.done td { color: var(--muted); }
+table tr.current td { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+button.gutter { background: none; border: none; color: var(--faint); font-size: 13px; padding: 0 4px; }
+button.gutter.on { color: var(--error); }
+ul.issues { margin: 6px 0; padding-left: 18px; font-size: 12px; }
+ul.issues li.error { color: var(--error); } ul.issues li.warning { color: var(--warn); }
+.vtabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.vtabs button { font: inherit; background: none; border: none; color: var(--muted); padding: 5px 8px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.vtabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.scope { font-size: 10px; margin-left: 4px; padding: 0 4px; border-radius: 3px; border: 1px solid var(--line); }
+.scope.sim { color: var(--warn); border-color: var(--warn); } .scope.hw { color: var(--accent); border-color: var(--accent); }
+h2.vh { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--faint); font-weight: 500; margin: 14px 0 6px; display: flex; align-items: center; gap: 6px; }
+.simbox { background: var(--panel); border-left: 3px solid var(--warn); padding: 6px 10px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+label.inl { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; }
+.sliders { display: flex; gap: 12px; font-size: 12px; color: var(--muted); }
+.sliders label { display: flex; gap: 6px; align-items: center; }
+.bloch-box svg { cursor: grab; touch-action: none; }
+svg .bloch-ball { fill: var(--panel); stroke: var(--line); }
+svg path.bloch-front { stroke: var(--muted); stroke-width: 1; }
+svg path.bloch-back, svg line.bloch-back { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; opacity: .8; }
+svg text.bloch-back { opacity: .5; }
+svg .axis { stroke: var(--faint); stroke-width: .8; }
+svg .bloch-vec { stroke: var(--accent); stroke-width: 2.5; }
+svg .bloch-tip { fill: var(--accent); stroke: var(--bg); }
+svg text.mono { font-family: ui-monospace, monospace; }
+svg .dnode { fill: var(--panel); stroke: var(--line); }
+svg .dnode.current { stroke: var(--accent); stroke-width: 2; } svg .dnode.done { stroke: var(--ok); }
+tr.ev.breakpoint td, tr.ev.error td { color: var(--error); } tr.ev.checkpoint td, tr.ev.restore td { color: var(--accent); }
+textarea { max-width: 100%; }

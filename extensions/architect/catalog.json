@@ -1,0 +1,65 @@
+{
+  "keywords": ["circuit designer", "drag and drop", "quantum circuit editor", "OpenQASM", "Qiskit", "Cirq", "TKET", "instruction set", "topology", "coupling map", "Bloch sphere", "unitary", "custom gates", "architecture profiles", "compatibility", "MENOS"],
+  "languages": ["OpenQASM", "Python", "JavaScript"],
+  "functionality": [
+    "Drag-and-drop circuit designer on qubit wires",
+    "Controlled and multi-controlled gates, open controls",
+    "Parameterised gates with expressions",
+    "Custom gates as sub-circuits",
+    "Reusable circuit blocks",
+    "Classical registers, measurement and if-blocks",
+    "Compose and decompose with an equivalence check",
+    "Undo and redo",
+    "Validation by the SDK",
+    "Import and export OpenQASM 2 and 3",
+    "Export Qiskit and Cirq Python text",
+    "TKET JSON import and export",
+    "Instruction set explorer with exact matrices",
+    "Native-gate compatibility and target comparison",
+    "Hardware topology with calibration overlays",
+    "Logical-to-physical qubit mapping",
+    "Exact step-by-step state evolution",
+    "Bloch spheres, probabilities and unitaries",
+    "Technology architecture profiles",
+    "Workflow and circuit compatibility verdict"
+  ],
+  "features": [
+    {"title": "Design by dragging", "body": "Drag gates from the palette onto qubit wires, move them, select several, and edit qubits, parameters, controls and conditions in the inspector. Every change is checked by the SDK and problems point at the operation."},
+    {"title": "Controls, parameters and conditions", "body": "Any gate can take controls, closed or open, so a Toffoli or a many-controlled X is one operation. Parameters are numbers or expressions such as pi/2 or 2*theta. A gate can be conditioned on a classical register or bit, and operations can be wrapped in an if-block with an else branch."},
+    {"title": "Custom gates and blocks", "body": "Group operations into a custom gate that is a sub-circuit with named parameters, edit its definition, and expand it again. Save circuits as reusable blocks and insert them inline or as a gate on chosen qubits."},
+    {"title": "Decompose, checked", "body": "Decompose custom gates, one level of Qiskit's definition, fully to one- and two-qubit gates, or into a basis you name. For unitary circuits up to 12 qubits the result is compared with the original exactly, up to global phase."},
+    {"title": "Instruction definitions", "body": "Click an instruction for its matrix with closed forms where the entries are recognised, and whether it is unitary, Hermitian, Clifford, diagonal, with its eigenphases. Durations and errors appear only where the target description gives them."},
+    {"title": "Topology and placement", "body": "See a target's coupling graph with overlays for readout error, T1, T2, frequency and link error. For your circuit, see where the compiler placed each logical qubit, where it ends after routing, and which links the compiled circuit uses."},
+    {"title": "Simulate step by step", "body": "Scrub through the circuit and watch probabilities, amplitudes, a Bloch sphere per qubit, entanglement entropy and the unitary so far, computed by exact linear algebra and cross-checked against MENOS."},
+    {"title": "Technology profiles", "body": "Eight labelled models in words (superconducting, trapped ion, neutral atom, photonic, spin, annealing, analog, measurement-based): what each is, its strengths and constraints, and what Studio can do with it. No invented numbers."}
+  ],
+  "specs": [
+    ["Designer size", "up to 24 qubits"],
+    ["Exact state evolution", "up to 10 qubits, until the first measurement, reset or classical control"],
+    ["Per-step unitary", "up to 4 qubits"],
+    ["Custom gate size", "1 to 8 qubits"],
+    ["Decomposition check", "exact, up to 12 qubits, unitary circuits"],
+    ["Gate set", "Qiskit standard gates plus custom gates"],
+    ["Permissions", "workflow.read, compiler.compile, engine.run"],
+    ["Network", "none"]
+  ],
+  "previews": [
+    {"title": "Circuit designer", "description": "A palette of gates on the left, qubit and classical wires in the middle, an inspector and the custom gate and block lists on the right, with a validation line under the circuit."},
+    {"title": "Instruction set", "description": "A table of a target's instructions with duration and error ranges; selecting one shows its matrix as a heat map with exact entries and its properties."},
+    {"title": "Hardware topology", "description": "A connectivity graph of a target with a choice of calibration overlay, labels for where each logical qubit was placed, and a detail panel for the selected physical qubit."},
+    {"title": "Simulator", "description": "A step slider over the circuit with the probability distribution, a Bloch sphere per qubit, an amplitude table and the unitary so far as a heat map."},
+    {"title": "Architecture profiles", "description": "A table comparing two technology models in words, each with what Qaulium Studio can do with it."},
+    {"title": "Compatibility", "description": "A verdict for the open workflow or the designed circuit on a target, with the gates that are not native, the qubit mapping and the reasons it does not fit."}
+  ],
+  "interop": ["OpenQASM 2 (import, export)", "OpenQASM 3 (import, export)", "Qiskit Python text (export)", "Cirq Python text (export)", "pytket JSON (import, export; needs pytket)", "QIR (adapter; needs qiskit-qir)", "Qaulium IR (workflow stages import)"],
+  "limitations": [
+    "MENOS runs static circuits: circuits with mid-circuit measurement or if-blocks are designed and validated but not run by MENOS.",
+    "The designer edits its own circuit and cannot change the open workflow.",
+    "Cirq text is generated but not executed in Studio; gates with no exact Cirq form are listed and left out.",
+    "QIR needs qiskit-qir and was not exercised in this build.",
+    "Python source is never imported, because that would run code.",
+    "Annealing, analog and measurement-based profiles describe models outside Studio's gate-model pipeline.",
+    "The topology drawing is a computed layout, not chip geometry.",
+    "Global phase is not part of a design."
+  ]
+}

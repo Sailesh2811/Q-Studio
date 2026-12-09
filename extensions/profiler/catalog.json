@@ -1,0 +1,54 @@
+{
+  "keywords": ["profiler", "performance", "critical path", "timeline", "roofline", "bottleneck", "idle time", "parallelism", "scheduling", "transpilation", "calibration", "MENOS"],
+  "languages": ["OpenQASM", "Python", "Qiskit", "JavaScript"],
+  "functionality": [
+    "Gate counts by arity, depth, parallel depth, critical path, SWAPs, native ratio, decomposition overhead",
+    "Dependency graph with start, end, slack and critical path per instruction",
+    "Per-qubit and per-instruction interactive timelines",
+    "Idle intervals with the instruction each waited for, and latest-start (ALAP) opportunity",
+    "Concurrency over time, dependency layers, independent qubit blocks",
+    "Measurement timing and feed-forward intervals",
+    "Hardware-aware figures from the target's durations, errors and calibration",
+    "Bottleneck rules with evidence and thresholds",
+    "Quantum resource roofline",
+    "Comparison of levels, compilers, targets, routing and layout, calibration snapshots, stored runs",
+    "HTML and JSON reports with reproducibility metadata"
+  ],
+  "features": [
+    {"title": "Timeline with dependencies", "body": "Every instruction is a node of a dependency graph over qubit and classical-bit wires. The timeline shows start, end, duration and slack; clicking an instruction highlights everything it depends on and everything that depends on it, and the critical path is outlined."},
+    {"title": "Idle time with causes", "body": "Each idle interval between two instructions of a qubit names the instruction it waited for. A latest-start schedule is computed on the same graph to state how much idle time rescheduling could remove."},
+    {"title": "Bottlenecks with evidence", "body": "Excess depth, two-qubit bottleneck, poor mapping, excessive routing, limited parallelism, inefficient scheduling, expensive decomposition, idle time, measurement weight, error exposure and calibration age: each rule shows its value, its threshold and the numbers behind it, or says why it cannot be judged."},
+    {"title": "Quantum roofline", "body": "A model specific to quantum circuits: the workload is a point (critical-path duration, native two-qubit gates) bounded by a parallel-capacity roof, a coherence wall and an error wall. The model and its assumptions are printed beside the chart, and every figure is labelled an estimate."},
+    {"title": "Comparisons", "body": "Optimisation levels, as-authored against compiled, compiler A against B, target A against B, routing and layout strategies, and recorded calibration snapshots, side by side with differences and the better side marked; two stored runs against each other."},
+    {"title": "Reproducible reports", "body": "Each profile is saved as HTML (with the roofline and timeline as inline SVG) and JSON, with SDK, Qiskit, NumPy and Python versions, compile seed, hashes of the circuit and the target, thresholds and a UTC timestamp."}
+  ],
+  "specs": [
+    ["Analyses", "Timeline, idle, parallelism, measurement, hardware, bottlenecks, roofline, comparison"],
+    ["Time unit", "Seconds when the target gives durations, otherwise layers (stated)"],
+    ["Timeline size", "Up to 4000 instructions drawn; statistics use all"],
+    ["Compilers", "Those installed with Qaulium Studio (Qiskit; others as available)"],
+    ["Reports", "HTML and JSON, saved in the extension's data folder"],
+    ["Runs on", "The open workflow (compiled, not run), stored runs, or MENOS now"],
+    ["Permissions", "workflow.read, compiler.compile, runs.read, engine.run"]
+  ],
+  "previews": [
+    {"title": "Overview", "description": "Cards for gate counts, depth, critical path, native ratio, concurrency, idle share, estimated success, roofline limit and the triggered bottlenecks, with compile and schedule timings beside each other."},
+    {"title": "Timeline", "description": "Interactive SVG: per-qubit lanes or one row per instruction, colour by kind, duration or slack, hatched idle gaps, dashed feed-forward arrows, readout window, zoom; click an instruction for its predecessors and successors."},
+    {"title": "Parallelism and idle", "description": "Concurrency step chart, time at each concurrency, instructions per layer, idle per qubit with the ALAP figure, the longest idle intervals and what they waited for."},
+    {"title": "Bottlenecks", "description": "One card per rule with a meter of the value against its threshold, the evidence, why it matters and what to try; compiler-pass effects below."},
+    {"title": "Roofline", "description": "Log-log chart of critical-path duration against native two-qubit gates with the shaded feasible region, the workload point and its capacity floor, plus headroom figures and the model text."},
+    {"title": "Hardware", "description": "Gate durations as scheduled, couplings used, calibration of the qubits used, measurement constraints and what the target does not describe."},
+    {"title": "Compare", "description": "A table of figures per configuration with differences and the better side highlighted, the roofline of all configurations on one chart, and the bottlenecks that triggered on each."}
+  ],
+  "interop": ["Reads the open workflow, compiled through Qaulium Studio's compilers", "Reads stored runs (MENOS's engine report and stage timings)", "Targets: Qaulium target descriptions, including recorded device snapshots", "Reports: HTML and JSON files"],
+  "limitations": [
+    "Durations and error rates exist only where the target description gives them; otherwise the schedule is in layers and error figures are not available.",
+    "Error exposure and the roofline are estimates from calibration data with independent errors assumed; no measured error rate enters, and this extension does not run on hardware.",
+    "The roofline's coherence fraction and success target are assumptions you can change, not properties of a device.",
+    "Classical processing latency and shared-control contention are not described by current targets: feed-forward intervals are schedule waits, and contention is reported as not available.",
+    "Recorded device snapshots are not today's device; their calibration age is shown.",
+    "The timeline draws at most 4000 instructions; the per-instruction view shows the first 400.",
+    "Compiling for a target does not run the circuit; MENOS counters exist only for the MENOS run tab and stored runs.",
+    "No GPU, noise-simulation or hardware-queue profiling exists in this release."
+  ]
+}

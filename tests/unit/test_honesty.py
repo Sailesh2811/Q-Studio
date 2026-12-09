@@ -67,8 +67,8 @@ def ctx(tmp_path_factory: pytest.TempPathFactory) -> Any:
 def test_every_estimate_is_marked_as_one(ctx: Any) -> None:
     """Error budgets, recommendations from them, fault-tolerant estimates, the Profiler's hardware-aware
     error figures and its resource-efficiency model are estimates; exact counts and simulations are not."""
-    rel = _load("reliability-analyzer", "reliability.main")
-    prof = _load("quantum-profiler", "profiler.main")
+    rel = _load("reliability", "reliability.main")
+    prof = _load("profiler", "profiler.main")
     consts = {"p": 1e-3, "p_th": 1e-2, "A": 0.1, "eps_L": 1e-9, "cycle_s": 1e-6}
     budget = rel.budget(ctx, WF)
     assert budget["sections"] and all(s.get("estimate") is True for s in budget["sections"]), [s["title"] for s in budget["sections"] if not s.get("estimate")]
@@ -107,7 +107,7 @@ def test_no_demo_data_in_the_shipped_extensions() -> None:
 
 def test_technology_templates_carry_no_values() -> None:
     """The computational-model profiles are words only, labelled templates (spec §7.1)."""
-    doc = json.loads((ROOT / "extensions" / "quantum-architect" / "python" / "architect" / "templates.json").read_text(encoding="utf-8"))
+    doc = json.loads((ROOT / "extensions" / "architect" / "python" / "architect" / "templates.json").read_text(encoding="utf-8"))
     items = list(doc.values()) if isinstance(doc, dict) else doc
     assert len(items) == 8
     for t in items:

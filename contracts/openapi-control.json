@@ -7117,6 +7117,254 @@
     ]
    }
   },
+  "/v1/extensions/catalog": {
+   "get": {
+    "operationId": "catalog_list_v1_extensions_catalog_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Q",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     },
+     {
+      "in": "query",
+      "name": "language",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Language"
+      }
+     },
+     {
+      "in": "query",
+      "name": "publisher",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Publisher"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "relevance",
+       "title": "Sort",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "section",
+      "required": false,
+      "schema": {
+       "default": "all",
+       "title": "Section",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Catalog List V1 Extensions Catalog Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Catalog List",
+    "tags": [
+     "extensions"
+    ]
+   }
+  },
+  "/v1/extensions/catalog/plan": {
+   "get": {
+    "operationId": "catalog_plan_v1_extensions_catalog_plan_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "ids",
+      "required": true,
+      "schema": {
+       "title": "Ids",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Catalog Plan V1 Extensions Catalog Plan Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Catalog Plan",
+    "tags": [
+     "extensions"
+    ]
+   }
+  },
+  "/v1/extensions/catalog/refresh": {
+   "post": {
+    "description": "Register the default catalog if missing, rebuild and validate it, and say what each step did.",
+    "operationId": "catalog_refresh_v1_extensions_catalog_refresh_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Catalog Refresh V1 Extensions Catalog Refresh Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Catalog Refresh",
+    "tags": [
+     "extensions"
+    ]
+   }
+  },
+  "/v1/extensions/catalog/status": {
+   "get": {
+    "operationId": "catalog_status_v1_extensions_catalog_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Catalog Status V1 Extensions Catalog Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Catalog Status",
+    "tags": [
+     "extensions"
+    ]
+   }
+  },
+  "/v1/extensions/catalog/{ext_id}": {
+   "get": {
+    "operationId": "catalog_details_v1_extensions_catalog__ext_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ext_id",
+      "required": true,
+      "schema": {
+       "title": "Ext Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Catalog Details V1 Extensions Catalog  Ext Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Catalog Details",
+    "tags": [
+     "extensions"
+    ]
+   }
+  },
   "/v1/extensions/contributions": {
    "get": {
     "operationId": "contributions_v1_extensions_contributions_get",
@@ -7685,6 +7933,95 @@
      }
     },
     "summary": "Files",
+    "tags": [
+     "extensions"
+    ]
+   }
+  },
+  "/v1/extensions/{ext_id}/logs": {
+   "get": {
+    "operationId": "extension_logs_v1_extensions__ext_id__logs_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ext_id",
+      "required": true,
+      "schema": {
+       "title": "Ext Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Extension Logs V1 Extensions  Ext Id  Logs Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Extension Logs",
+    "tags": [
+     "extensions"
+    ]
+   }
+  },
+  "/v1/extensions/{ext_id}/reinstall": {
+   "post": {
+    "description": "Remove the installed copy (keeping its data and settings) and install the catalog's package again.",
+    "operationId": "reinstall_v1_extensions__ext_id__reinstall_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ext_id",
+      "required": true,
+      "schema": {
+       "title": "Ext Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Reinstall V1 Extensions  Ext Id  Reinstall Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reinstall",
     "tags": [
      "extensions"
     ]
