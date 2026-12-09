@@ -297,7 +297,9 @@ Undo and redo (**Ctrl/⌘+Z**, **Ctrl/⌘+Shift+Z**) are shared: they step throu
 | Ctrl/⌘+F8 | run the cells before this one |
 | Ctrl/⌘+F10 | run this cell and the ones after |
 | Ctrl/⌘+M I | interrupt the run |
-| Ctrl/⌘+K, Ctrl/⌘+Shift+P | command palette |
+| Ctrl/⌘+K, Ctrl/⌘+Shift+P | command palette (also the search box in the top bar) |
+| Ctrl/⌘+P | open a workflow by name |
+| Ctrl/⌘+B, Ctrl/⌘+Alt+B | show or hide the left panel, the right panel |
 | Ctrl/⌘+P | open a workflow by name |
 | ↑ ↓ (or K J) | previous / next cell (when not typing) |
 | Enter / Esc | start / stop editing the cell |

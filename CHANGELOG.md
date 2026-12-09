@@ -79,6 +79,15 @@ every item below was checked locally only (`scripts/release_check.sh`).
   two to a row, each drawn as its own graph and marked with its category's colour. The browser tab shows the emblem. An
   example picked before the choice opens right after it, and when the server does not answer the screen says so
   with Retry. The workspace's account menu offers Sign out to the local user too (`docs/guide/sign-in.md`).
+- **Top bar menus, search and folding rails (2026-12-10).** Beside File and View: **Edit** (undo, redo, add a
+  node, rename, duplicate), **Go** (a workflow by name, the left panel's views, the pages, the open workflow's
+  views), **Run** (run, run settings, results, runs, the checks report, the workflow's artifacts, compare,
+  compilers) and **Help** (the documentation and its guides, the palette, About, which moved here from View).
+  A search box in the middle of the bar opens the command palette, which now also lists the panels, the
+  pages, the other projects, the theme, the documentation and the layout toggles. **View → Appearance**
+  shows or hides the left rail, the left panel (Ctrl/⌘+B), the right panel (Ctrl/⌘+Alt+B) and the right
+  rail; each rail also folds to a thin edge with the chevron at its foot, and the status bar has a toggle
+  for the right panel beside the one for the left. The rail icons are half again as large.
 - **Workspace: seven areas (2026-12-09).** Everything in the workspace now has one place, by what it is for.
   The far-left rail holds what is used at any step: the left panel's views (Project, Components, Files,
   Datasets, and Extensions, which lists what is installed in the panel and opens an extension's details or

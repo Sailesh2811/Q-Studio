@@ -5,10 +5,13 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/cn";
 import type { PanelId } from "@/types";
+import { RailEdge } from "@/components/studio/studio-right-rail";
 import {
   Archive,
   Blocks,
   Boxes,
+  ChevronsLeft,
+  ChevronsRight,
   Database,
   FolderClosed,
   type LucideIcon,
@@ -39,7 +42,8 @@ const ENTRIES: {
  * step you are on. Top, the left panel's views (Project, Components, Files,
  * Datasets, Extensions); then the pages (Marketplace, Artifacts); at the foot
  * Aiden, the account (with the theme) and Settings. The active view is the
- * filled square, the only inverted surface in the workspace.
+ * filled square, the only inverted surface in the workspace. The chevron at
+ * the foot folds the rail to a thin edge; the edge's chevron unfolds it.
  */
 export function StudioRail({
   activePanelId,
@@ -49,6 +53,8 @@ export function StudioRail({
   onOpenAiden,
   onOpenSettings,
   accountMenu,
+  collapsed = false,
+  onToggleCollapsed,
 }: {
   activePanelId: PanelId;
   onSelectPanel: (id: PanelId) => void;
@@ -62,7 +68,24 @@ export function StudioRail({
   onOpenSettings?: () => void;
   /** The account button (icon only, menu opens to the right). */
   accountMenu?: ReactNode;
+  /** Folded to a thin edge with one chevron that unfolds it. */
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
 }) {
+  if (collapsed)
+    return (
+      <nav
+        aria-label="Studio sections"
+        className="flex w-4 shrink-0 flex-col items-center justify-end bg-background pb-2"
+      >
+        <RailEdge
+          label="Show the left rail"
+          icon={ChevronsRight}
+          side="right"
+          onClick={onToggleCollapsed}
+        />
+      </nav>
+    );
   return (
     <nav
       aria-label="Studio sections"
@@ -105,6 +128,14 @@ export function StudioRail({
       {onOpenSettings ? (
         <RailButton label="Settings" icon={Settings} onClick={onOpenSettings} />
       ) : null}
+      {onToggleCollapsed ? (
+        <RailEdge
+          label="Hide the left rail"
+          icon={ChevronsLeft}
+          side="right"
+          onClick={onToggleCollapsed}
+        />
+      ) : null}
     </nav>
   );
 }
@@ -135,14 +166,14 @@ function RailButton({
           data-control={control}
           onClick={onClick}
           className={cn(
-            "flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[9px] transition-colors",
+            "flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] transition-colors",
             "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
             active
               ? "bg-rail-active text-rail-active-foreground"
               : "text-faint hover:bg-panel-raised hover:text-foreground",
           )}
         >
-          <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+          <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
         </button>
       </TooltipTrigger>
       <TooltipContent side="right">{label}</TooltipContent>

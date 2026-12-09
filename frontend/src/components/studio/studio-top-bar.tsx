@@ -12,7 +12,18 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { QauliumLogo } from "@/components/ui/qaulium-logo";
+import {
+  type EditActions,
+  EditMenu,
+  type GoActions,
+  GoMenu,
+  type HelpActions,
+  HelpMenu,
+  type RunActions,
+  RunMenu,
+} from "@/components/studio/top-menus";
 import { ViewMenu, type ViewActions } from "@/components/studio/view-menu";
+import { MOD } from "@/lib/commands";
 import { useContributions } from "@/lib/contributions";
 import { useExtensionThemes } from "@/lib/extension-themes";
 import type { ThemeChoice } from "@/lib/theme";
@@ -21,7 +32,7 @@ import type { ProjectEntry } from "@/types";
 import type { Batteries } from "@/hooks/use-batteries";
 import { api } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
-import { ChevronDown, Github, LogOut, UserRound } from "lucide-react";
+import { ChevronDown, Github, LogOut, Search, UserRound } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 /** What the File menu acts on. Workflow actions need an open workflow. */
@@ -92,7 +103,19 @@ export function StudioTopBar({
   onOpenBatteries,
   fileSignal,
   view,
+  edit: editActions,
+  go,
+  run,
+  help,
+  onSearch,
 }: {
+  /** Edit, Go, Run and Help beside File and View; absent, the bar shows File and View only. */
+  edit?: EditActions;
+  go?: GoActions;
+  run?: RunActions;
+  help?: HelpActions;
+  /** The search box in the middle: opens the command palette. */
+  onSearch?: () => void;
   /** The View menu's actions (Settings, the bottom panel, About). */
   view: ViewActions;
   projectName: string;
@@ -217,9 +240,31 @@ export function StudioTopBar({
       <Capsule>
         <nav aria-label="Menu" className="flex items-center gap-3.5">
           <FileMenu {...file} signal={fileSignal ?? null} />
+          {editActions ? <EditMenu {...editActions} /> : null}
           <ViewMenu {...view} />
+          {go ? <GoMenu {...go} /> : null}
+          {run ? <RunMenu {...run} /> : null}
+          {help ? <HelpMenu {...help} /> : null}
         </nav>
       </Capsule>
+
+      {onSearch ? (
+        <button
+          type="button"
+          onClick={onSearch}
+          aria-label="Search Qaulium Studio: commands, workflows, nodes, settings"
+          aria-keyshortcuts="Control+Shift+P Meta+Shift+P"
+          className="absolute left-1/2 hidden h-7 w-[22rem] -translate-x-1/2 items-center gap-2 rounded-lg bg-panel px-2.5 text-[12.5px] text-faint transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring md:flex"
+        >
+          <Search className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          <span className="min-w-0 flex-1 truncate text-left">
+            Search Qaulium Studio
+          </span>
+          <kbd className="shrink-0 font-mono text-[10.5px] text-faint">
+            {MOD}+Shift+P
+          </kbd>
+        </button>
+      ) : null}
 
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <BatteryWidget batteries={batteries} onOpen={onOpenBatteries} />
@@ -670,7 +715,7 @@ export function AccountMenu({
             }
             className={
               rail
-                ? "flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[9px] text-faint transition-colors hover:bg-panel-raised hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:bg-panel-raised data-[state=open]:text-foreground"
+                ? "flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] text-faint transition-colors hover:bg-panel-raised hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:bg-panel-raised data-[state=open]:text-foreground"
                 : "flex h-7 max-w-[14rem] items-center gap-1.5 rounded-md px-1.5 text-[12px] text-muted-foreground transition-colors hover:bg-panel hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             }
           >
@@ -682,12 +727,12 @@ export function AccountMenu({
                 color={me.plan?.color ?? "#3FC1C9"}
                 ring={me.profile.ring}
                 badge={me.profile.badge}
-                size={rail ? 18 : 16}
+                size={rail ? 24 : 16}
               />
             ) : (
               <UserRound
-                className={rail ? "h-4 w-4 shrink-0" : "h-3.5 w-3.5 shrink-0"}
-                strokeWidth={rail ? 1.6 : 1.5}
+                className={rail ? "h-6 w-6 shrink-0" : "h-3.5 w-3.5 shrink-0"}
+                strokeWidth={rail ? 1.5 : 1.5}
                 aria-hidden={rail ? "true" : undefined}
               />
             )}

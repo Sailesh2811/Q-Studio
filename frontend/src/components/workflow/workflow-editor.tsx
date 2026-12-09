@@ -86,7 +86,8 @@ const NotebookView = lazy(() =>
 
 export type EditorCommand =
   | { type: "view"; view: View; n: number }
-  | { type: "add"; definition: string; n: number };
+  | { type: "add"; definition: string; n: number }
+  | { type: "run"; n: number };
 
 export const VIEWS = [
   "Build",
@@ -155,7 +156,7 @@ export function WorkflowEditor({
   onTextChange?: (id: string, text: NotebookText[]) => void;
   /** Save the workflow's compile choice (the Compilers view); null resets it. */
   onCompileChange?: (id: string, choice: CompileChoice | null) => void;
-  /** From the command palette: switch view, or add a node. */
+  /** From the command palette or the menus: switch view, add a node, or run. */
   command?: EditorCommand | null;
   /** Recorded with each run, so History can be filtered by project. */
   projectId?: string;
@@ -522,9 +523,12 @@ export function WorkflowEditor({
   useEffect(() => {
     if (!command || command.n === handledCommand.current) return;
     handledCommand.current = command.n;
+    if (command.type === "run") {
+      requestRun();
+      return;
+    }
     if (command.type === "view") {
-      if (command.view === "Run") requestRun();
-      else setView(command.view);
+      setView(command.view);
       return;
     }
     const def = nodeDefinition(command.definition);
