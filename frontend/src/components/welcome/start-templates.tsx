@@ -115,7 +115,7 @@ export function StartTemplates({
         ))}
       </fieldset>
 
-      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 px-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2">
+      <ul className="qs-stagger m-0 grid list-none grid-cols-1 gap-3 p-0 px-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2">
         {shown.map(({ info, doc }) => (
           <li key={info.id}>
             <Tile
@@ -158,8 +158,8 @@ function Tile({
       disabled={disabled}
       aria-label={`Open ${info.title} in a new project`}
       className={cn(
-        "group flex h-full w-full flex-col overflow-hidden rounded-lg border-l-[3px] bg-panel text-left transition-colors",
-        "hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "group flex h-full w-full flex-col overflow-hidden rounded-lg border-l-[3px] bg-panel text-left transition-[background-color,transform] duration-200 ease-shell",
+        "hover:-translate-y-0.5 hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         "disabled:cursor-wait",
         hue.edge,
       )}

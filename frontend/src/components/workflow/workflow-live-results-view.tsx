@@ -3,6 +3,8 @@ import { storedFieldRefs } from "@/lib/simulation";
 import { EnginePlans } from "@/components/workflow/engine-plan";
 import { SweepResults } from "@/components/workflow/sweep-results";
 import type { RunRecord, StageResult, Terminal } from "@/lib/api/client";
+import { cn } from "@/lib/cn";
+import type { ReactNode } from "react";
 
 /**
  * Results of the last real run: terminal outputs (counts as distributions,
@@ -16,11 +18,21 @@ export function WorkflowLiveResultsView({ record }: { record: RunRecord }) {
 
   const shots = result.stages.find((s) => s.conditions)?.conditions?.shots;
 
+  // The view's parts, in reading order. Each rises in a beat after the one before it; on a wide
+  // editor they flow in two columns, the summary, tables and sweeps across both.
+  const parts: { key: string; span?: boolean; node: ReactNode }[] = [];
+  const fields = storedFieldRefs(record);
+  const sweeps = result.stages.filter((s) => s.sweep);
+  const terminals = result.results.filter(
+    (t) => !result.stages.some((s) => s.sweep && s.id === t.stage),
+  );
+  const probabilities = result.stages.filter((s) => s.probabilities);
+
   return (
-    <div className="custom-scroll h-full w-full overflow-y-auto bg-background">
-      <div className="mx-auto flex max-w-3xl flex-col gap-8 px-8 py-10">
+    <div className="qs-view custom-scroll h-full w-full overflow-y-auto bg-background motion-safe:animate-fade-in">
+      <div className="qs-view-grid px-6 py-6">
         {record.cached_from ? (
-          <p className="-mb-4 text-caption text-muted-foreground">
+          <p className="qs-span -mb-2 text-caption text-muted-foreground motion-safe:animate-fade-in">
             Served from cache: the result of run{" "}
             <span className="font-mono" title={record.cached_from}>
               {record.cached_from.slice(-8)}
@@ -29,7 +41,7 @@ export function WorkflowLiveResultsView({ record }: { record: RunRecord }) {
             versions. Timings below are from that run.
           </p>
         ) : null}
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ink/[0.06] sm:grid-cols-4">
+        <div className="qs-span grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-px overflow-hidden rounded-lg bg-ink/[0.06] motion-safe:animate-rise-in">
           {[
             { label: "stages", value: String(result.stages.length) },
             { label: "shots / stage", value: shots ? String(shots) : "—" },
@@ -51,80 +63,108 @@ export function WorkflowLiveResultsView({ record }: { record: RunRecord }) {
           ))}
         </div>
 
-        {storedFieldRefs(record).map((f) => (
-          <SimulationLaunch
-            key={`sim-${f.node}.${f.port}`}
-            runId={record.id}
-            node={f.node}
-            summary={f.ref}
-          />
-        ))}
-
-        {result.stages.map((s) =>
-          s.sweep ? (
-            <SweepResults
-              key={`sweep-${s.id}`}
-              runId={record.id}
-              stage={{ ...s, sweep: s.sweep }}
-            />
-          ) : null,
-        )}
-
-        {result.results
-          .filter(
-            (t) => !result.stages.some((s) => s.sweep && s.id === t.stage),
-          )
-          .map((t) => (
-            <TerminalView key={`${t.stage}:${t.node}.${t.port}`} t={t} />
-          ))}
-
-        {result.stages
-          .filter((s) => s.probabilities)
-          .map((s) => (
-            <section key={`p-${s.id}`} className="flex flex-col gap-3">
-              <SectionTitle
-                title="Final-state probabilities"
-                meta={`${s.id} · unmeasured · ${s.backend}`}
-              />
-              <Distribution
-                entries={Object.entries(s.probabilities ?? {}).map(
-                  ([bits, p]) => [bits, p] as const,
-                )}
-                total={1}
-              />
-            </section>
-          ))}
-
-        <section className="flex flex-col gap-3">
-          <SectionTitle title="Stages" meta="compile + execute" />
-          <div className="overflow-hidden rounded-lg bg-panel">
-            <table className="w-full text-left text-caption">
-              <thead className="text-[11px] text-faint">
-                <tr>
-                  {[
-                    "stage",
-                    "engine",
-                    "backend",
-                    "qubits",
-                    "depth",
-                    "compile",
-                    "run",
-                  ].map((h) => (
-                    <th key={h} className="px-3 py-2 font-normal">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="font-mono text-foreground">
-                {result.stages.map((s) => (
-                  <StageRow key={s.id} s={s} />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <EnginePlans stages={result.stages} />
+        {(() => {
+          for (const f of fields)
+            parts.push({
+              key: `sim-${f.node}.${f.port}`,
+              node: (
+                <SimulationLaunch
+                  runId={record.id}
+                  node={f.node}
+                  summary={f.ref}
+                />
+              ),
+            });
+          for (const s of sweeps)
+            parts.push({
+              key: `sweep-${s.id}`,
+              span: true,
+              node: (
+                <SweepResults
+                  runId={record.id}
+                  stage={{
+                    ...s,
+                    sweep: s.sweep as NonNullable<typeof s.sweep>,
+                  }}
+                />
+              ),
+            });
+          for (const t of terminals)
+            parts.push({
+              key: `${t.stage}:${t.node}.${t.port}`,
+              node: <TerminalView t={t} />,
+            });
+          for (const s of probabilities)
+            parts.push({
+              key: `p-${s.id}`,
+              node: (
+                <section className="flex flex-col gap-3">
+                  <SectionTitle
+                    title="Final-state probabilities"
+                    meta={`${s.id} · unmeasured · ${s.backend}`}
+                  />
+                  <Distribution
+                    entries={Object.entries(s.probabilities ?? {}).map(
+                      ([bits, p]) => [bits, p] as const,
+                    )}
+                    total={1}
+                  />
+                </section>
+              ),
+            });
+          parts.push({
+            key: "stages",
+            span: true,
+            node: (
+              <section className="flex flex-col gap-3">
+                <SectionTitle title="Stages" meta="compile + execute" />
+                <div className="overflow-hidden rounded-lg bg-panel">
+                  <table className="w-full text-left text-caption">
+                    <thead className="text-[11px] text-faint">
+                      <tr>
+                        {[
+                          "stage",
+                          "engine",
+                          "backend",
+                          "qubits",
+                          "depth",
+                          "compile",
+                          "run",
+                        ].map((h) => (
+                          <th key={h} className="px-3 py-2 font-normal">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="font-mono text-foreground">
+                      {result.stages.map((s) => (
+                        <StageRow key={s.id} s={s} />
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ),
+          });
+          // One result alone takes the whole row rather than half of it.
+          const single = parts.filter((p) => !p.span).length === 1;
+          return parts.map((part, i) => (
+            <div
+              key={part.key}
+              className={cn(
+                "min-w-0 motion-safe:animate-rise-in",
+                (part.span || single) && "qs-span",
+              )}
+              style={{ animationDelay: `${Math.min(i, 10) * 45 + 60}ms` }}
+            >
+              {part.node}
+            </div>
+          ));
+        })()}
+        <div className="qs-span min-w-0 motion-safe:animate-fade-in">
+          <EnginePlans stages={result.stages} />
+        </div>
       </div>
     </div>
   );
@@ -201,7 +241,7 @@ export function TerminalView({ t }: { t: Terminal }) {
     <section className="flex flex-col gap-3">
       <SectionTitle title={titleFor(t)} meta={meta} />
       {scalars.length ? (
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ink/[0.06] sm:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-px overflow-hidden rounded-lg bg-ink/[0.06]">
           {scalars.map(([k, v]) => (
             <div key={k} className="min-w-0 bg-panel px-3 py-2.5">
               <div className="text-[11px] text-faint">{k}</div>
@@ -315,15 +355,18 @@ export function Distribution({
   const peak = Math.max(...shown.map(([, v]) => v), 1e-12);
   return (
     <div className="flex flex-col gap-1.5">
-      {shown.map(([bits, v]) => (
+      {shown.map(([bits, v], i) => (
         <div key={bits} className="flex items-center gap-3">
           <span className="w-20 shrink-0 truncate font-mono text-[12px] text-muted-foreground">
             {bits}
           </span>
           <div className="h-4 min-w-0 flex-1 overflow-hidden rounded-sm bg-ink/[0.05]">
             <div
-              className="h-full rounded-sm bg-port-result/70"
-              style={{ width: `${(v / peak) * 100}%` }}
+              className="h-full origin-left rounded-sm bg-port-result/70 motion-safe:animate-grow-x"
+              style={{
+                width: `${(v / peak) * 100}%`,
+                animationDelay: `${Math.min(i, 12) * 30}ms`,
+              }}
             />
           </div>
           <span className="w-14 shrink-0 text-right font-mono text-[11px] text-faint">

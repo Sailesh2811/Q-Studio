@@ -1,5 +1,6 @@
 import {
   NodeActivityBadge,
+  NodeActivityContext,
   VerificationBadge,
 } from "@/components/flow/node-activity";
 import { NodeGlyph } from "@/components/flow/node-glyphs";
@@ -26,7 +27,7 @@ import {
   Position,
   useUpdateNodeInternals,
 } from "@xyflow/react";
-import { memo, useEffect } from "react";
+import { memo, useContext, useEffect } from "react";
 
 /** Port colour per data type. Mirrors the `port-*` Tailwind group. */
 export const PORT_COLOR: Record<PortType, string> = {
@@ -42,6 +43,8 @@ type View = {
   id: string;
   def: NodeDefinition;
   title: string;
+  /** Its stage is running right now. */
+  live: boolean;
   params: Record<string, unknown>;
   pins: NodePort[];
   slots: NodePort[];
@@ -80,6 +83,8 @@ export const FlowNode = memo(function FlowNode({
   selected,
 }: NodeProps & { data: FlowNodeData }) {
   const { style } = useNodeStyle();
+  const activity = useContext(NodeActivityContext);
+  const live = !!activity && !activity.orb.outcome && activity.nodes.has(id);
   const updateNodeInternals = useUpdateNodeInternals();
   const def = nodeDefinition(data.definition);
   const params = data.params ?? {};
@@ -95,6 +100,7 @@ export const FlowNode = memo(function FlowNode({
   const view: View = {
     id,
     def,
+    live,
     title:
       def.backendType === "composite" && typeof params.label === "string"
         ? params.label
@@ -249,7 +255,10 @@ function Shell({
   return (
     <div
       style={{ width, boxShadow: frame(v.accent, v.selected) }}
-      className="qs-node-card relative rounded-xl bg-panel text-foreground transition-shadow duration-150"
+      className={cn(
+        "qs-node-card relative rounded-xl bg-panel text-foreground transition-shadow duration-150",
+        v.live && "qs-node-live",
+      )}
     >
       {children}
     </div>
@@ -449,7 +458,10 @@ function CircuitNode({ v }: { v: View }) {
         </div>
 
         <div
-          className="qs-node-card relative z-10 flex flex-1 flex-col items-center justify-center gap-1 rounded-lg bg-panel px-2 text-center"
+          className={cn(
+            "qs-node-card relative z-10 flex flex-1 flex-col items-center justify-center gap-1 rounded-lg bg-panel px-2 text-center",
+            v.live && "qs-node-live",
+          )}
           style={{ boxShadow: frame(v.accent, v.selected) }}
         >
           <span style={{ color: v.accent }}>

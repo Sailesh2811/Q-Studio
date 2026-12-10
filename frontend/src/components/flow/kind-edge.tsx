@@ -1,3 +1,4 @@
+import { NodeActivityContext } from "@/components/flow/node-activity";
 import { cn } from "@/lib/cn";
 import type { EdgeKind } from "@/types";
 import {
@@ -8,6 +9,7 @@ import {
   getSmoothStepPath,
 } from "@xyflow/react";
 import { Database, Gauge } from "lucide-react";
+import { useContext } from "react";
 
 /** What the canvas computes for each edge before drawing it. */
 export type KindEdgeData = {
@@ -57,7 +59,15 @@ export function KindEdge({
   targetPosition,
   data,
   selected,
+  source,
+  target,
 }: EdgeProps<KindEdgeType>) {
+  // An edge into or out of the stage running now carries travelling dashes.
+  const activity = useContext(NodeActivityContext);
+  const live =
+    !!activity &&
+    !activity.orb.outcome &&
+    (activity.nodes.has(source) || activity.nodes.has(target));
   const [path, labelX, labelY] = getSmoothStepPath({
     sourceX,
     sourceY,
@@ -89,6 +99,9 @@ export function KindEdge({
   return (
     <>
       <BaseEdge id={id} path={path} style={style} />
+      {live ? (
+        <path d={path} className="qs-edge-live" />
+      ) : null}
       {chip || data?.error ? (
         <EdgeLabelRenderer>
           <button

@@ -237,7 +237,6 @@ export function RunBar({
     return () => window.removeEventListener("keydown", onKey);
   }, [active, startRun]);
 
-
   const chips: { key: keyof typeof FOLD; node: ReactNode; menu: ReactNode }[] =
     [
       {
@@ -404,7 +403,7 @@ export function RunBar({
         aria-label={active ? "Stop the run" : `Run (${MOD}+Enter)`}
         title={active ? "Stop" : `Run (${MOD}+Enter)`}
         className={cn(
-          "flex h-7 shrink-0 items-center gap-1.5 rounded-md px-3 text-[12.5px] font-semibold transition-colors",
+          "qs-press flex h-7 shrink-0 items-center gap-1.5 rounded-md px-3 text-[12.5px] font-semibold transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           active
             ? "bg-panel-raised text-foreground hover:bg-tab-active"
@@ -431,7 +430,6 @@ export function RunBar({
           "Run"
         )}
       </button>
-
     </div>
   );
 }
@@ -504,7 +502,11 @@ function ViewMenu({
           className="flex min-w-0 max-w-[16rem] items-center gap-1 rounded-md px-1.5 py-1 text-[13px] font-medium text-foreground hover:bg-panel focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
           <span className="truncate">
-            {view === "Build" ? (mode === "code" ? "Notebook" : "Canvas") : view}
+            {view === "Build"
+              ? mode === "code"
+                ? "Notebook"
+                : "Canvas"
+              : view}
           </span>
           <ChevronDown
             className="h-3 w-3 shrink-0 text-faint"
@@ -659,11 +661,13 @@ function ChecksChip({
       type="button"
       data-control="runbar.checks"
       onClick={onOpen}
-      className={CHIP}
+      className={cn(CHIP, running && "qs-live")}
       title="Open the checks report"
     >
       <StageIcon state={icon} />
-      Checks: {word}
+      <span key={word} className="motion-safe:animate-fade-in">
+        Checks: {word}
+      </span>
     </button>
   );
 }

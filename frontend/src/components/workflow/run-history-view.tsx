@@ -6,8 +6,9 @@ import {
   type RunSummary,
   api,
 } from "@/lib/api/client";
+import { SkeletonRows } from "@/components/ui/skeleton-rows";
 import { cn } from "@/lib/cn";
-import { GitCompare, History, Loader2, RotateCw } from "lucide-react";
+import { GitCompare, History, RotateCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 /**
@@ -86,8 +87,8 @@ export function RunHistoryView({
   };
 
   return (
-    <div className="custom-scroll h-full w-full overflow-y-auto bg-background">
-      <div className="mx-auto flex max-w-3xl flex-col gap-5 px-8 py-10">
+    <div className="custom-scroll h-full w-full overflow-y-auto bg-background motion-safe:animate-fade-in">
+      <div className="flex w-full flex-col gap-5 px-6 py-6">
         <header className="flex items-center gap-2">
           <History className="h-4 w-4 text-muted-foreground" />
           <h2 className="text-[13px] font-semibold text-foreground">
@@ -108,9 +109,7 @@ export function RunHistoryView({
         ) : null}
 
         {rows === null && !error ? (
-          <p className="flex items-center gap-2 text-caption text-faint">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
-          </p>
+          <SkeletonRows label="Loading run history" rows={5} height={36} />
         ) : rows?.length === 0 ? (
           <p className="text-caption text-faint">
             No runs yet. Run this workflow from the Run tab.

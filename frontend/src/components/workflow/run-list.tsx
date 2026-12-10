@@ -1,3 +1,4 @@
+import { SkeletonRows } from "@/components/ui/skeleton-rows";
 import { StageIcon } from "@/components/workflow/checks-report";
 import { fmtBatteries } from "@/hooks/use-batteries";
 import type { QStudioRun } from "@/hooks/use-qstudio-run";
@@ -33,7 +34,9 @@ export function RunRow({
       data-run={r.id}
     >
       <StageIcon state={runIconState(r.status)} />
-      <span className="min-w-0 flex-1 truncate text-foreground">{r.status}</span>
+      <span className="min-w-0 flex-1 truncate text-foreground">
+        {r.status}
+      </span>
       <span
         className="shrink-0 text-faint"
         title={r.created ? exactTime(r.created * 1000) : undefined}
@@ -103,7 +106,9 @@ export function RunList({
           </p>
         ) : null}
         {rows === null && !error ? (
-          <p className="m-0 px-3 py-1 text-caption text-faint">Loading…</p>
+          <div className="px-2 py-1">
+            <SkeletonRows label="Loading runs" rows={4} />
+          </div>
         ) : null}
         {rows?.length === 0 ? (
           <p className="m-0 px-3 py-1 text-caption text-faint">

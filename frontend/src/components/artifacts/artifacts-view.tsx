@@ -261,7 +261,7 @@ function Detail({
   };
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-6 px-8 py-8">
+    <div className="flex w-full flex-col gap-6 px-6 py-6">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <EditableName artifact={artifact} onChanged={onChanged} />
@@ -634,7 +634,7 @@ function CompareDetail({
       .catch((e: Error) => setError(e.message));
   }, [a, b]);
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4 px-8 py-8">
+    <div className="flex w-full flex-col gap-4 px-6 py-6">
       <header className="flex items-center gap-2">
         <GitCompare className="h-4 w-4 text-faint" aria-hidden="true" />
         <h2 className="text-[16px] font-semibold text-foreground">Compare</h2>

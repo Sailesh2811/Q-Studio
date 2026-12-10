@@ -15,6 +15,9 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 
+/** A rail button's height plus the gap below it (h-8 + gap-1), in px. */
+const RAIL_PITCH = 36;
+
 const ENTRIES: { id: RightPanelId; label: string; icon: LucideIcon }[] = [
   { id: "inspector", label: "Inspector", icon: SlidersHorizontal },
   { id: "artifacts", label: "Artifacts of this workflow", icon: Archive },
@@ -56,11 +59,23 @@ export function StudioRightRail({
         />
       </nav>
     );
+  const activeIndex = ENTRIES.findIndex((e) => e.id === active);
   return (
     <nav
       aria-label="Workflow panels"
-      className="flex w-rail shrink-0 flex-col items-center gap-1 bg-background pb-2 pt-1"
+      className="relative flex w-rail shrink-0 flex-col items-center gap-1 bg-background pb-2 pt-1"
     >
+      {/* The active square, one for the group: it slides to the open panel and fades when none is. */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute left-1/2 top-1 h-8 w-8 rounded-[9px] bg-rail-active transition-[transform,opacity] duration-200 ease-shell",
+          activeIndex < 0 && "opacity-0",
+        )}
+        style={{
+          transform: `translate(-50%, ${Math.max(0, activeIndex) * RAIL_PITCH}px)`,
+        }}
+      />
       {ENTRIES.map(({ id, label, icon: Icon }) => {
         const on = active === id;
         return (
@@ -73,15 +88,19 @@ export function StudioRightRail({
                 disabled={!enabled}
                 onClick={() => onSelect(on ? null : id)}
                 className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors",
+                  "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors duration-200",
                   "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
                   "disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent",
                   on
-                    ? "bg-rail-active text-rail-active-foreground"
+                    ? "text-rail-active-foreground"
                     : "text-faint hover:bg-panel-raised hover:text-foreground",
                 )}
               >
-                <Icon className="h-[17px] w-[17px]" strokeWidth={1.5} aria-hidden="true" />
+                <Icon
+                  className="h-[17px] w-[17px]"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
               </button>
             </TooltipTrigger>
             <TooltipContent side="left">

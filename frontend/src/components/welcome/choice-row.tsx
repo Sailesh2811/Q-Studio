@@ -58,5 +58,7 @@ export function ChoiceList({
   className?: string;
   children: React.ReactNode;
 }) {
-  return <div className={cn("flex flex-col", className)}>{children}</div>;
+  return (
+    <div className={cn("qs-stagger flex flex-col", className)}>{children}</div>
+  );
 }

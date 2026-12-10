@@ -416,3 +416,300 @@ html[data-node-tint] .qs-node-card {
     opacity: 0.35;
   }
 }
+
+/*
+ * Views that fill the editor (Run, Results, History…). The view is a container, so its columns
+ * follow the editor's own width (what the panels beside it leave), not the window's: two columns
+ * when the editor is wide, one when a panel has narrowed it. `.qs-span` takes the whole row.
+ */
+.qs-view {
+  container-type: inline-size;
+}
+.qs-view-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 1.5rem;
+  align-items: start;
+}
+.qs-view-grid > .qs-span {
+  grid-column: 1 / -1;
+}
+@container (min-width: 62rem) {
+  .qs-view-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .qs-view-grid.qs-view-grid-wide {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+/*
+ * A run that is happening: a soft band of light crosses its status card. A transform on a
+ * pseudo-element, so the compositor draws it and the CPU stays idle; gone under reduced motion.
+ */
+.qs-live {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.qs-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(var(--accent) / 0.08),
+    transparent
+  );
+  transform: translateX(-120%);
+  animation: qs-sheen 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
+}
+@keyframes qs-sheen {
+  to {
+    transform: translateX(340%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs-live::after {
+    display: none;
+  }
+}
+
+/*
+ * Aiden's mark (studio/aiden-panel.tsx): three rings turning at their own pace around a core that
+ * breathes, in the accent. Transforms and opacity only (composited, no CPU work); still under
+ * reduced motion.
+ */
+.qs-aiden-mark {
+  position: relative;
+  display: inline-block;
+  color: hsl(var(--accent));
+}
+.qs-aiden-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  opacity: 0.45;
+  animation: qs-turn 16s linear infinite;
+}
+.qs-aiden-ring:nth-child(2) {
+  inset: 15%;
+  opacity: 0.65;
+  animation-duration: 10s;
+  animation-direction: reverse;
+}
+.qs-aiden-ring:nth-child(3) {
+  inset: 30%;
+  opacity: 0.85;
+  animation-duration: 6.5s;
+}
+.qs-aiden-core {
+  position: absolute;
+  inset: 43%;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: qs-breathe 3.4s ease-in-out infinite;
+}
+@keyframes qs-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes qs-breathe {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs-aiden-ring,
+  .qs-aiden-core {
+    animation: none;
+  }
+}
+
+/*
+ * The Run view's grid: the run row across the top; then, on a wide editor, the controls (conditions,
+ * sweeps, backends) at the left and the run's status, stages and log at the right; on a narrow one,
+ * the status card right under the run row, the controls, then the stages and log.
+ */
+.qs-run-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "run" "head" "controls" "tail";
+  gap: 1.25rem 1.5rem;
+  align-items: start;
+}
+.qs-run-grid > [data-area="run"] {
+  grid-area: run;
+}
+.qs-run-grid > [data-area="head"] {
+  grid-area: head;
+}
+.qs-run-grid > [data-area="controls"] {
+  grid-area: controls;
+}
+.qs-run-grid > [data-area="tail"] {
+  grid-area: tail;
+}
+@container (min-width: 62rem) {
+  .qs-run-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: "run run" "controls head" "controls tail";
+  }
+}
+
+/*
+ * Motion layer: the few moves the workspace makes, all transforms and opacity (composited, no
+ * CPU work), one-shot unless something is really running, and still under reduced motion.
+ */
+/* A panel arriving beside the editor: a short slide from its own side. */
+@keyframes qs-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes qs-panel-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.qs-panel-in {
+  animation: qs-panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.qs-panel-in-left {
+  animation: qs-panel-in-left 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* A pressed control gives a little. */
+.qs-press {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.qs-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+/* A list arriving: each row a beat after the one before (the first twelve). */
+.qs-stagger > * {
+  animation: rise-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.qs-stagger > :nth-child(2) { animation-delay: 35ms; }
+.qs-stagger > :nth-child(3) { animation-delay: 70ms; }
+.qs-stagger > :nth-child(4) { animation-delay: 105ms; }
+.qs-stagger > :nth-child(5) { animation-delay: 140ms; }
+.qs-stagger > :nth-child(6) { animation-delay: 175ms; }
+.qs-stagger > :nth-child(7) { animation-delay: 210ms; }
+.qs-stagger > :nth-child(8) { animation-delay: 245ms; }
+.qs-stagger > :nth-child(9) { animation-delay: 280ms; }
+.qs-stagger > :nth-child(10) { animation-delay: 315ms; }
+.qs-stagger > :nth-child(11) { animation-delay: 350ms; }
+.qs-stagger > :nth-child(12) { animation-delay: 385ms; }
+/* A row still loading: the panel tone with the same band of light as a live run. */
+.qs-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: hsl(var(--panel));
+}
+.qs-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--ink) / 0.05),
+    transparent
+  );
+  transform: translateX(-120%);
+  animation: qs-sheen 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+/* Canvas nodes draw themselves in (the card, never the node: React Flow positions the node with
+   its transform), and a node whose stage is running breathes a ring in the accent. */
+@keyframes qs-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.qaulium-flow .qs-node-card {
+  animation: qs-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.qs-node-live::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1.5px solid hsl(var(--accent));
+  pointer-events: none;
+  animation: qs-breathe-ring 1.6s ease-in-out infinite;
+}
+@keyframes qs-breathe-ring {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.015);
+  }
+}
+/* An edge into or out of a running stage: dashes travel along it. */
+.qs-edge-live {
+  fill: none;
+  stroke: hsl(var(--accent));
+  stroke-width: 2;
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: qs-dash 900ms linear infinite;
+}
+@keyframes qs-dash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs-panel-in,
+  .qs-panel-in-left,
+  .qs-stagger > *,
+  .qaulium-flow .qs-node-card {
+    animation: none;
+  }
+  .qs-skeleton::after,
+  .qs-node-live::after {
+    display: none;
+  }
+  .qs-edge-live {
+    animation: none;
+  }
+  .qs-press:active:not(:disabled) {
+    transform: none;
+  }
+}

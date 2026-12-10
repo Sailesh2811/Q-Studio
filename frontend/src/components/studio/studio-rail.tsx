@@ -22,6 +22,9 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+/** A rail button's height plus the gap below it (h-8 + gap-1), in px. */
+export const RAIL_PITCH = 36;
+
 const ENTRIES: {
   id: PanelId;
   label: string;
@@ -34,7 +37,12 @@ const ENTRIES: {
   { id: "files", label: "Files", icon: FolderClosed },
   { id: "datasets", label: "Datasets", icon: Database },
   // Installed extensions; their details and the registry open in the middle.
-  { id: "extensions", label: "Extensions", icon: Puzzle, control: "rail-extensions" },
+  {
+    id: "extensions",
+    label: "Extensions",
+    icon: Puzzle,
+    control: "rail-extensions",
+  },
 ];
 
 /**
@@ -51,6 +59,7 @@ export function StudioRail({
   onOpenArtifacts,
   onOpenMarketplace,
   onOpenAiden,
+  aidenOpen = false,
   onOpenSettings,
   accountMenu,
   collapsed = false,
@@ -62,8 +71,10 @@ export function StudioRail({
   onOpenArtifacts?: () => void;
   /** The Marketplace (a page). */
   onOpenMarketplace?: () => void;
-  /** Aiden, Studio's assistant (a page). */
+  /** Aiden, Studio's assistant: opens (or closes) its panel at the right. */
   onOpenAiden?: () => void;
+  /** Whether Aiden's panel is open (the button shows as pressed). */
+  aidenOpen?: boolean;
   /** Settings (a page). */
   onOpenSettings?: () => void;
   /** The account button (icon only, menu opens to the right). */
@@ -86,11 +97,20 @@ export function StudioRail({
         />
       </nav>
     );
+  const activeIndex = ENTRIES.findIndex((e) => e.id === activePanelId);
   return (
     <nav
       aria-label="Studio sections"
-      className="flex w-rail shrink-0 flex-col items-center gap-1 bg-background pb-2 pt-1"
+      className="relative flex w-rail shrink-0 flex-col items-center gap-1 bg-background pb-2 pt-1"
     >
+      {/* The active square, one for the whole group: it slides to the chosen view. */}
+      <span
+        aria-hidden="true"
+        className="absolute left-1/2 top-1 h-8 w-8 rounded-[9px] bg-rail-active transition-transform duration-200 ease-shell"
+        style={{
+          transform: `translate(-50%, ${Math.max(0, activeIndex) * RAIL_PITCH}px)`,
+        }}
+      />
       {ENTRIES.map((entry) => (
         <RailButton
           key={entry.id}
@@ -98,6 +118,7 @@ export function StudioRail({
           icon={entry.icon}
           active={entry.id === activePanelId}
           current
+          floating
           control={entry.control}
           onClick={() => onSelectPanel(entry.id)}
         />
@@ -113,12 +134,22 @@ export function StudioRail({
         />
       ) : null}
       {onOpenArtifacts ? (
-        <RailButton label="Artifacts" icon={Archive} onClick={onOpenArtifacts} />
+        <RailButton
+          label="Artifacts"
+          icon={Archive}
+          onClick={onOpenArtifacts}
+        />
       ) : null}
 
       <span className="mt-auto" />
       {onOpenAiden ? (
-        <RailButton label="Aiden" icon={Sparkles} onClick={onOpenAiden} />
+        <RailButton
+          label="Aiden"
+          icon={Sparkles}
+          pressed={aidenOpen}
+          control="rail-aiden"
+          onClick={onOpenAiden}
+        />
       ) : null}
       {accountMenu ? (
         <div className="flex shrink-0 items-center justify-center">
@@ -145,6 +176,8 @@ function RailButton({
   icon: Icon,
   active = false,
   current = false,
+  pressed,
+  floating = false,
   control,
   onClick,
 }: {
@@ -153,9 +186,14 @@ function RailButton({
   active?: boolean;
   /** A view of the left panel: the active one is `aria-current`. */
   current?: boolean;
+  /** A toggle (Aiden's panel): drawn as the active square while on. */
+  pressed?: boolean;
+  /** The rail draws the active square itself (it slides); the button only recolours. */
+  floating?: boolean;
   control?: string;
   onClick: () => void;
 }) {
+  const on = active || pressed === true;
   return (
     <Tooltip delayDuration={400}>
       <TooltipTrigger asChild>
@@ -163,17 +201,24 @@ function RailButton({
           type="button"
           aria-label={label}
           aria-current={current && active ? "page" : undefined}
+          aria-pressed={pressed}
           data-control={control}
           onClick={onClick}
           className={cn(
-            "flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors",
+            "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors duration-200",
             "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-            active
-              ? "bg-rail-active text-rail-active-foreground"
+            on
+              ? floating
+                ? "text-rail-active-foreground"
+                : "bg-rail-active text-rail-active-foreground"
               : "text-faint hover:bg-panel-raised hover:text-foreground",
           )}
         >
-          <Icon className="h-[17px] w-[17px]" strokeWidth={1.5} aria-hidden="true" />
+          <Icon
+            className="h-[17px] w-[17px]"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
         </button>
       </TooltipTrigger>
       <TooltipContent side="right">{label}</TooltipContent>
