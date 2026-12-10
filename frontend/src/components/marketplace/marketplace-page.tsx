@@ -241,7 +241,7 @@ function Browse({
     <div className="flex h-full min-h-0 flex-col">
       <header className="flex flex-wrap items-center gap-2 px-5 pb-2 pt-4">
         <Store className="h-4 w-4 text-faint" aria-hidden="true" />
-        <h1 className="text-heading-3 text-foreground">Dataset Marketplace</h1>
+        <h1 className="text-heading-3 text-foreground">Marketplace</h1>
         <div className="ml-auto flex items-center gap-1.5">
           {meta?.admin ? (
             <button

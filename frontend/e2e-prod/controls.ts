@@ -79,7 +79,6 @@ export const CONTROLS: string[] = [
   "runbar.compiler.choice",
   "runbar.compiler.compare",
   "runbar.cost",
-  "runbar.drawer",
   "runbar.overflow",
   "runbar.overflow.*",
   "runbar.run",

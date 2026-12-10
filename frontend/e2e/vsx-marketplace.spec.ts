@@ -16,7 +16,10 @@ async function openMarketplace(page: Page) {
   await page.reload();
   await page.getByText("E2E", { exact: true }).first().click();
   await page.getByRole("button", { name: "Extensions", exact: true }).click();
-  await page.getByRole("tab", { name: "Marketplace" }).click();
+  await page
+    .locator('[data-studio-area="sidebar"]')
+    .getByRole("button", { name: "Marketplace (VS Code)" })
+    .click();
   await expect(
     page.getByRole("region", { name: "VS Code extension marketplace" }),
   ).toBeVisible();

@@ -238,7 +238,7 @@ export function useWorkspace(
         id: component.id,
         label: component.label,
         kind: "component",
-        group: 1,
+        group: 0,
       });
     },
     [openTab],
@@ -247,7 +247,7 @@ export function useWorkspace(
   /** An app page (Batteries, Plans) in a tab of its own. */
   const openPage = useCallback(
     (id: string, label: string) =>
-      openTab({ id: `page:${id}`, label, kind: "page", group: 1 }),
+      openTab({ id: `page:${id}`, label, kind: "page", group: 0 }),
     [openTab],
   );
 
@@ -1151,7 +1151,7 @@ export function useWorkspace(
 
   const openFile = useCallback(
     (node: TreeNode) =>
-      openTab({ id: node.id, label: node.name, kind: "file", group: 1 }),
+      openTab({ id: node.id, label: node.name, kind: "file", group: 0 }),
     [openTab],
   );
 

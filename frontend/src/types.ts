@@ -7,7 +7,15 @@ export type StudioState = "welcome" | "name" | "workspace";
  * What the left panel is showing: the workflow-first project navigator (the
  * front door), the node library, the project's files, or the workspace's datasets.
  */
-export type PanelId = "explorer" | "components" | "files" | "datasets";
+export type PanelId =
+  | "explorer"
+  | "components"
+  | "files"
+  | "datasets"
+  | "extensions";
+
+/** The right panel's views: about the open workflow, whatever step it is on. */
+export type RightPanelId = "inspector" | "artifacts" | "runs" | "checks";
 
 /** A project on the platform (`/v1/projects`). */
 export type ProjectEntry = {
@@ -39,7 +47,7 @@ export type StudioTab = {
   id: string;
   label: string;
   kind: TabKind;
-  /** Tabs live in one of two groups, as in the target. */
+  /** One strip: every tab is group 0 (a second group was tried and dropped). */
   group: 0 | 1;
   /** Preview tabs render italic and are replaced by the next preview open. */
   preview?: boolean;

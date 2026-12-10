@@ -1094,7 +1094,7 @@ export function NotebookView({
                 <h3 className="text-[15px] font-semibold text-foreground">
                   {cell.label}
                 </h3>
-                <span className="rounded bg-panel px-1.5 py-px text-[10.5px] uppercase tracking-wide text-faint">
+                <span className="rounded bg-panel px-1.5 py-px text-[10.5px] text-faint">
                   composite
                 </span>
                 <span className="text-[11.5px] text-faint">
@@ -1155,7 +1155,7 @@ export function NotebookView({
       className="absolute inset-0 flex flex-col bg-background"
       onKeyDown={onKeyDown}
     >
-      <header className="grid h-12 shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-3">
+      <header className="grid h-12 shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3">
         <NotebookToolbar
           onCommands={openPalette}
           onAddCode={addCodeOf}
@@ -1167,8 +1167,6 @@ export function NotebookView({
           onDuplicate={onDuplicate}
           onExport={onExport}
         />
-        {/* The Flow | Code switch floats here (mounted by the editor). */}
-        <div className="w-40" aria-hidden="true" />
         <StatusBar nb={nb} onHelp={() => setHelp(true)} />
       </header>
 

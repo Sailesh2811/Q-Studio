@@ -909,7 +909,7 @@ export function ScenarioBuilder({
           className={cn("flex flex-col gap-3", compact ? "w-full" : "w-64")}
         >
           <section className="flex flex-col gap-2">
-            <h2 className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-faint">
+            <h2 className="text-[10.5px] font-medium text-faint">
               {active
                 ? `${BLOCK_LABEL[active.type]} · block ${brush.key}`
                 : "Block"}
@@ -988,7 +988,7 @@ export function ScenarioBuilder({
             )}
           </section>
           <section className="flex flex-col gap-2">
-            <h2 className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-faint">
+            <h2 className="text-[10.5px] font-medium text-faint">
               Parameters · {module}
             </h2>
             <div className="flex flex-wrap gap-2">

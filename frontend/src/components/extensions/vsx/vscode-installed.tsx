@@ -12,7 +12,7 @@ export const VSX_KEY = "vsx:";
 export const isVsxKey = (k: string | null): k is string => k?.startsWith(VSX_KEY) === true;
 export const vsxIdOf = (k: string) => k.slice(VSX_KEY.length);
 
-const STATE_LABEL = { available: "Not installed", installed: "Enabled", disabled: "Disabled", update: "Update available", builtin: "Built in" } as const;
+export const STATE_LABEL = { available: "Not installed", installed: "Enabled", disabled: "Disabled", update: "Update available", builtin: "Built in" } as const;
 
 /**
  * The "VS Code extensions" group of the Installed list: the extensions installed from Open VSX or a .vsix file,
@@ -33,7 +33,7 @@ export function VscodeInstalledGroup({
 }) {
   return (
     <>
-      <li role="presentation" className="px-4 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wide text-faint">
+      <li role="presentation" className="px-4 pb-1 pt-3 text-[11px] font-medium text-faint">
         VS Code extensions{items.length ? ` (${items.length})` : ""}
       </li>
       {error ? (

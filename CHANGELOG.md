@@ -79,6 +79,36 @@ every item below was checked locally only (`scripts/release_check.sh`).
   two to a row, each drawn as its own graph and marked with its category's colour. The browser tab shows the emblem. An
   example picked before the choice opens right after it, and when the server does not answer the screen says so
   with Retry. The workspace's account menu offers Sign out to the local user too (`docs/guide/sign-in.md`).
+- **Top bar menus, search and folding rails (2026-12-10).** Beside File and View: **Edit** (undo, redo, add a
+  node, rename, duplicate), **Go** (a workflow by name, the left panel's views, the pages, the open workflow's
+  views), **Run** (run, run settings, results, runs, the checks report, the workflow's artifacts, compare,
+  compilers) and **Help** (the documentation and its guides, the palette, About, which moved here from View).
+  A search box in the middle of the bar opens the command palette, which now also lists the panels, the
+  pages, the other projects, the theme, the documentation and the layout toggles. **View → Appearance**
+  shows or hides the left rail, the left panel (Ctrl/⌘+B), the right panel (Ctrl/⌘+Alt+B) and the right
+  rail; each rail also folds to a thin edge with the chevron at its foot, and the status bar has a toggle
+  for the right panel beside the one for the left. The rail buttons are 32 px with 17 px icons (from 30 and 16).
+- **Workspace: seven areas (2026-12-09).** Everything in the workspace now has one place, by what it is for.
+  The far-left rail holds what is used at any step: the left panel's views (Project, Components, Files,
+  Datasets, and Extensions, which lists what is installed in the panel and opens an extension's details or
+  the registry in the middle, as in VS Code), the Marketplace and Artifacts pages, and at the foot Aiden (Studio's assistant; the
+  page says it is not in this release), the account menu (with the theme) and Settings. The left panel shows
+  the chosen view. The middle is one tab strip (pages no longer open a second group) and the editor. A new
+  right panel, opened from a new far-right rail, is about the open workflow whatever view it is on: the
+  **Inspector** (a selected node's or connection's settings, which used to float over the canvas and cover
+  it), the workflow's **Artifacts** (was a drawer button on the run bar), its **Runs** (with Re-run exactly)
+  and the **Checks** report (was a dialog behind the Checks chip). The run bar keeps the run-time controls,
+  with the **Flow | Code** switch fixed at its left (it used to float over the canvas and cover the notebook's
+  toolbar) and the view's name instead of the workflow's. The canvas keeps zoom, fit, the node style, the
+  edge legend and the build problems. Also: the Run button is the accent colour (the one colour that means
+  "go"), labels are no longer all-caps, node type tags read Algorithm / Block / Measure instead of codes,
+  the Build chip says "Build ok" or "Build: N problems", the cost chip is absent until there is an estimate,
+  the window frame and the breadcrumb are gone, "Marketplace" is one word, and the status bar shows the save
+  time. A node selected in Flow keeps its Inspector open in Code (`docs/guide/tour.md`).
+- **The Code view shows its code after a reload (2026-12-09).** A cell could show `# can't access property 0,
+  sources is undefined` instead of its SDK call, and kept it: a code request cancelled while its reply was still
+  arriving read as an empty answer, and the failure was cached by content. A cancelled read now stays a
+  cancellation, and a request the view has moved on from no longer writes to the cache.
 - **Opening a project no longer bounces back to the start screen (2026-12-09).** When the workspace learned the
   plan from the batteries status it re-read `/me`, and the account briefly counted as "loading", which unmounted
   the studio and showed the start screen again; a template opened from there usually lost its workflow to that

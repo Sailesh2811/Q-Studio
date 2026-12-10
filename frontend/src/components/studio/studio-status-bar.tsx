@@ -1,25 +1,29 @@
-import { FileIcon } from "@/components/studio/file-icon";
 import { useContributions } from "@/lib/contributions";
-import { PanelLeft } from "lucide-react";
+import { PanelLeft, PanelRight } from "lucide-react";
 
-/** 30px status bar: the sidebar toggle and a ">"-separated breadcrumb. */
+/** 30px status bar: the left panel's toggle, what extensions add, whether the project is saved, and the right panel's toggle. */
 export function StudioStatusBar({
-  projectName,
-  breadcrumb,
   onToggleSidebar,
+  savedAt,
+  saveFailed,
+  onToggleRightPanel,
+  rightPanelOpen = false,
 }: {
-  projectName: string;
-  breadcrumb: string[];
   onToggleSidebar: () => void;
+  savedAt: Date | null;
+  saveFailed: string | false;
+  /** Absent while no workflow is open (the right panel is about one). */
+  onToggleRightPanel?: () => void;
+  rightPanelOpen?: boolean;
 }) {
-  const leaf = breadcrumb[breadcrumb.length - 1];
   const items = useContributions("statusbar");
 
   return (
     <footer className="flex h-statusbar shrink-0 items-center gap-1 bg-background pl-1 pr-3 text-[12px] text-muted-foreground">
       <button
         type="button"
-        aria-label="Toggle sidebar"
+        aria-label="Toggle the left panel"
+        aria-keyshortcuts="Control+B Meta+B"
         onClick={onToggleSidebar}
         className="flex h-6 w-6 items-center justify-center rounded text-faint transition-colors hover:bg-panel hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
@@ -29,58 +33,67 @@ export function StudioStatusBar({
           aria-hidden="true"
         />
       </button>
-
-      <nav
-        aria-label="Location"
-        className="ml-2 flex min-w-0 items-center gap-1.5"
-      >
-        <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] bg-[#6A4AF0] text-[7px] font-bold text-white">
-          QS
-        </span>
-        <span className="shrink-0 text-foreground">{projectName}</span>
-        {breadcrumb.map((crumb, index) => (
-          <span key={crumb} className="flex min-w-0 items-center gap-1.5">
-            <ChevronRightGlyph />
-            {index === breadcrumb.length - 1 ? (
-              <span className="flex min-w-0 items-center gap-1">
-                <FileIcon name={leaf} kind="file" />
-                <span className="truncate text-foreground">{crumb}</span>
-              </span>
-            ) : (
-              <span className="truncate">{crumb}</span>
-            )}
-          </span>
-        ))}
-      </nav>
-      {items.length ? (
-        <div className="ml-auto flex shrink-0 items-center gap-3">
-          {items.map((item) =>
-            item.run ? (
-              <button
-                key={item.id}
-                type="button"
-                title={item.title}
-                onClick={item.run}
-                className="truncate text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              >
-                {item.label}
-              </button>
-            ) : (
-              <span key={item.id} title={item.title} className="truncate">
-                {item.label}
-              </span>
-            ),
-          )}
-        </div>
-      ) : null}
+      <div className="ml-auto flex shrink-0 items-center gap-3">
+        {items.map((item) =>
+          item.run ? (
+            <button
+              key={item.id}
+              type="button"
+              title={item.title}
+              onClick={item.run}
+              className="truncate text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            >
+              {item.label}
+            </button>
+          ) : (
+            <span key={item.id} title={item.title} className="truncate">
+              {item.label}
+            </span>
+          ),
+        )}
+        <SaveState savedAt={savedAt} failed={saveFailed} />
+        <button
+          type="button"
+          aria-label="Toggle the right panel"
+          aria-pressed={rightPanelOpen}
+          aria-keyshortcuts="Control+Alt+B Meta+Alt+B"
+          disabled={!onToggleRightPanel}
+          onClick={onToggleRightPanel}
+          className="flex h-6 w-6 items-center justify-center rounded text-faint transition-colors hover:bg-panel hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
+        >
+          <PanelRight
+            className="h-3.5 w-3.5"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
     </footer>
   );
 }
 
-function ChevronRightGlyph() {
+/** "Saved 12:04", or why autosave is not reaching the platform. */
+function SaveState({
+  savedAt,
+  failed,
+}: { savedAt: Date | null; failed: string | false }) {
+  if (failed)
+    return (
+      <output
+        className="font-mono text-[11px] text-status-warn"
+        title={`Not saved: ${failed}. Edits are kept here and retried every few seconds.`}
+      >
+        Not saved, retrying
+      </output>
+    );
+  if (!savedAt) return null;
   return (
-    <span className="shrink-0 text-faint" aria-hidden="true">
-      &gt;
+    <span
+      className="font-mono text-[11px] text-faint"
+      title="Workflows autosave to your account."
+    >
+      Saved{" "}
+      {savedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
     </span>
   );
 }

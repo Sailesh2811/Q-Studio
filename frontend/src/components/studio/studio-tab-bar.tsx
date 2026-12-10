@@ -5,8 +5,8 @@ import { Plus, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 /**
- * Pill tabs in two groups, as in the target. The active tab is a filled
- * lighter pill — there is no border or edge indicator anywhere in this strip.
+ * Pill tabs in one strip. The active tab is a filled lighter pill; there is no
+ * border or edge indicator anywhere in this strip.
  */
 export function StudioTabBar({
   tabs,

@@ -8,18 +8,18 @@ The bar above the canvas holds everything you need to start a run. It stays in e
 
 | item | shows / does |
 |---|---|
-| workflow name ▾ | the current view; the menu switches to **Canvas / notebook**, **Run settings and log**, **Results**, **History**, **Compare** or **Artifacts** |
+| **Flow \| Code** | the canvas or the notebook of the same workflow (shown on the Canvas view) |
+| view name ▾ | the current view (**Canvas** or **Notebook**, **Run**, **Results**…); the menu switches to **Canvas** / **Notebook**, **Run settings and log**, **Results**, **History**, **Compare** or **Artifacts** |
 | composite path | inside a composite: the path to it, and **top level** to go back |
 | revision | `r` and the saved revision number, or *new* before the first save |
 | save state | *saved*, *● unsaved* (edits not yet saved on the platform), or *not saved* (the platform could not be reached; your edits are kept and retried) |
 | **Build** chip | the live build check of the graph: *builds*, *N problems*, *checking…* or *offline*. Click it to open the canvas |
-| **Checks** chip | the [checks](#checks-before-every-run) of the last run: *not run yet*, *running*, *passed* or *cached* (with *· N warnings* when there are any), or *stopped the run*. Click it to open the checks report |
+| **Checks** chip | the [checks](#checks-before-every-run) of the last run: *not run yet*, *running*, *passed* or *cached* (with *· N warnings* when there are any), or *stopped the run*. Click it to open the **Checks** panel at the right: the report of every stage, with what to fix |
 | **Results** | opens the Results view |
 | **History** ▾ | the 10 most recent runs of this workflow: status, when, batteries drained (or *cached*), and **Re-run exactly** for each. Below them, **Open History (open, compare)…** and **Compare backends…** |
 | **Fidelity ≥** | the [fidelity target](#fidelity-target); empty means none |
 | **Compiler** chip | how every stage is compiled, unless a node says otherwise: **Auto** (the backend's default) or a compiler and level. Compilers that are not installed are listed, greyed out, with the reason. **Compare compilers per stage…** opens the Compilers view. The choice is saved with the workflow |
 | cost | the estimated cost of a run on the chosen backend: *~N batteries*, *0 (cached)* when an identical run is cached, or *—* when there is no estimate yet. Hover for how it was estimated. A *~* means the number is an estimate: from this circuit's earlier runs, or only part of the cost is known before running. QPU prices are exact |
-| **Artifacts** | opens or closes the Artifacts drawer beside the canvas |
 | **Run** | the green button at the far right |
 
 **Run** starts a run on the backend and settings chosen in the Run view. In the Code view it runs the notebook's **Run all** instead. While the run is live the button becomes **Stop**: it shows a small orb and, while the checks run, the stage they are at (*Building*, *Validating*, *Checking*, *Compiling*, *Cost*, *Starting*). **Ctrl/⌘+Enter** also starts a run, unless the focus is in a cell's editor or a form field (there, Ctrl/⌘+Enter runs the cell).
@@ -83,7 +83,7 @@ Checks are cached by their content: the IR, the backend and its conditions, the 
 
 ### The checks report
 
-Open it with the **Checks** chip in the run bar; the Run view shows it under the run's buttons too. It is saved with the run. It lists:
+Open it with the **Checks** chip in the run bar or the **Checks** button on the right rail; the Run view shows it under the run's buttons too. It is saved with the run. It lists:
 
 - why the run stopped, and the options above, when it was blocked;
 - each stage with its status, whether it was cached, and its time;

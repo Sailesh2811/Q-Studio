@@ -6,21 +6,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { betaPriceText } from "@/components/batteries/beta-price";
-import {
-  ChecksReportView,
-  StageIcon,
-  stageStates,
-} from "@/components/workflow/checks-report";
-import {
-  StageStepper,
-  middlewareStates,
-} from "@/components/workflow/stage-stepper";
+import { StageIcon, stageStates } from "@/components/workflow/checks-report";
+import { RunRow } from "@/components/workflow/run-list";
 import { fmtBatteries } from "@/hooks/use-batteries";
 import type { QStudioRun } from "@/hooks/use-qstudio-run";
 import {
-  type CheckItem,
   type CheckOption,
   type CompilerInfo,
   type PreviewResponse,
@@ -32,11 +23,9 @@ import { MOD } from "@/lib/commands";
 import { cn } from "@/lib/cn";
 import { runOrb } from "@/lib/orb-state";
 import type { QStudioGraph } from "@/lib/qstudio-graph";
-import { exactTime, timeLabel } from "@/lib/time-label";
-import type { CompileChoice } from "@/types";
+import type { CompileChoice, WorkflowView } from "@/types";
 import { QOrb } from "@qstudio/q-orbs/react";
 import {
-  Archive,
   ChevronDown,
   History,
   MoreHorizontal,
@@ -114,10 +103,10 @@ const FOLD_ORDER = (Object.keys(FOLD) as (keyof typeof FOLD)[]).sort(
 );
 
 /**
- * The bar above the canvas: the workflow and its save state, Build and Checks
- * chips, Results, History, the fidelity target, the compiler, the estimated
- * cost, and the green Run at the far right (Stop while running; the current
- * check stage with its Q-Orb while checking). Narrow widths fold the
+ * The bar above the canvas: Flow | Code, the view menu and the save state,
+ * Build and Checks chips, Results, History, the fidelity target, the compiler,
+ * the estimated cost, and Run at the far right (Stop while running; the
+ * current check stage with its Q-Orb while checking). Narrow widths fold the
  * secondary items into "…"; Run never moves and never folds.
  */
 export function RunBar({
@@ -134,12 +123,12 @@ export function RunBar({
   onCompareCompilers,
   view,
   onView,
-  onShowNode,
-  onInspectState,
+  onOpenChecks,
   onRunOption,
   onRunHere,
   runRequest = 0,
-  drawer,
+  leading,
+  mode,
 }: {
   name: string;
   revision?: number;
@@ -156,16 +145,18 @@ export function RunBar({
   onCompareCompilers?: () => void;
   view: BarView;
   onView: (v: BarView) => void;
-  onShowNode: (node: string) => void;
-  onInspectState: () => void;
+  /** Open the Checks panel (the last run's report). */
+  onOpenChecks: () => void;
   /** Open the Run view at one of its controls (backend, fidelity target, compiler). */
   onRunOption: (target: RunOptionTarget) => void;
   /** The view starts runs its own way (the notebook's Run all); else the bar starts one. */
   onRunHere?: () => void;
   /** Bumped by the editor: start a run (the Run command, the view switcher). */
   runRequest?: number;
-  /** The Artifacts drawer beside the canvas. */
-  drawer?: { open: boolean; onToggle: () => void };
+  /** The control at the far left (the Flow | Code switch on the canvas). */
+  leading?: ReactNode;
+  /** Flow or Code: the view menu names what the Build view shows. */
+  mode?: WorkflowView;
 }) {
   const bar = useRef<HTMLDivElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
@@ -206,7 +197,6 @@ export function RunBar({
   )?.[0];
   const orb = runOrb(state.status, state.events);
   const report = state.record?.checks ?? null;
-  const [reportOpen, setReportOpen] = useState(false);
 
   const startRun = useCallback(() => {
     if (onRunHere) return onRunHere();
@@ -247,10 +237,6 @@ export function RunBar({
     return () => window.removeEventListener("keydown", onKey);
   }, [active, startRun]);
 
-  const onOption = (o: CheckOption) => {
-    setReportOpen(false);
-    onCheckOption(o, run, { onRunOption, onShowNode });
-  };
 
   const chips: { key: keyof typeof FOLD; node: ReactNode; menu: ReactNode }[] =
     [
@@ -265,7 +251,7 @@ export function RunBar({
         ),
         menu: (
           <DropdownMenuItem onSelect={() => onView("Build")}>
-            Build: {buildWord(build)}
+            {buildText(build)}
           </DropdownMenuItem>
         ),
       },
@@ -362,7 +348,8 @@ export function RunBar({
     >
       {/* overflow-hidden (with room for focus rings): on a phone the groups are cut, never drawn over each other. */}
       <div className="flex min-w-0 items-center gap-1.5 overflow-hidden p-0.5">
-        <ViewMenu view={view} onView={onView} name={name} />
+        {leading}
+        <ViewMenu view={view} onView={onView} name={name} mode={mode} />
         {crumbs}
         <span className="hidden shrink-0 font-mono text-[11px] text-faint sm:inline">
           {revision ? `r${revision}` : "new"}
@@ -381,7 +368,7 @@ export function RunBar({
           states={states}
           status={state.status}
           report={report}
-          onOpen={() => setReportOpen(true)}
+          onOpen={onOpenChecks}
         />
         {visible.slice(1).map((c) => (
           <span key={c.key} className="shrink-0">
@@ -390,16 +377,6 @@ export function RunBar({
         ))}
       </div>
       <span className="ml-auto" />
-      {drawer ? (
-        <BarButton
-          control="runbar.drawer"
-          pressed={drawer.open}
-          onClick={drawer.onToggle}
-          icon={<Archive className="h-3.5 w-3.5" aria-hidden="true" />}
-        >
-          Artifacts
-        </BarButton>
-      ) : null}
       {hidden.length ? (
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
@@ -455,40 +432,6 @@ export function RunBar({
         )}
       </button>
 
-      <Dialog open={reportOpen} onOpenChange={setReportOpen}>
-        <DialogContent className="h-fit max-h-[85vh] w-[min(46rem,94vw)] gap-3 overflow-y-auto p-5">
-          <DialogTitle className="text-heading-3">Checks report</DialogTitle>
-          <StageStepper
-            states={middlewareStates(
-              state.events,
-              state.record?.checks,
-              state.record?.middleware,
-              state.status,
-              state.record?.middleware_post,
-            )}
-          />
-          {report ? (
-            <ChecksReportView
-              report={report}
-              onFix={(i: CheckItem) => {
-                setReportOpen(false);
-                if (i.node) onShowNode(i.node);
-              }}
-              onOption={onOption}
-              onInspectState={() => {
-                setReportOpen(false);
-                onInspectState();
-              }}
-            />
-          ) : (
-            <p className="text-caption text-muted-foreground">
-              {active
-                ? "The report is saved with the run when the checks finish."
-                : "Run the workflow: its checks report appears here and is saved with the run."}
-            </p>
-          )}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
@@ -536,7 +479,13 @@ function ViewMenu({
   view,
   onView,
   name,
-}: { view: BarView; onView: (v: BarView) => void; name: string }) {
+  mode,
+}: {
+  view: BarView;
+  onView: (v: BarView) => void;
+  name: string;
+  mode?: WorkflowView;
+}) {
   const views: BarView[] = [
     "Build",
     "Run",
@@ -554,10 +503,9 @@ function ViewMenu({
           title={name}
           className="flex min-w-0 max-w-[16rem] items-center gap-1 rounded-md px-1.5 py-1 text-[13px] font-medium text-foreground hover:bg-panel focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          <span className="truncate">{name}</span>
-          {view !== "Build" ? (
-            <span className="shrink-0 font-normal text-faint">· {view}</span>
-          ) : null}
+          <span className="truncate">
+            {view === "Build" ? (mode === "code" ? "Notebook" : "Canvas") : view}
+          </span>
           <ChevronDown
             className="h-3 w-3 shrink-0 text-faint"
             aria-hidden="true"
@@ -574,7 +522,9 @@ function ViewMenu({
             onSelect={() => onView(v)}
           >
             {v === "Build"
-              ? "Canvas / notebook"
+              ? mode === "code"
+                ? "Notebook"
+                : "Canvas"
               : v === "Run"
                 ? "Run settings and log"
                 : v}
@@ -615,16 +565,17 @@ function SaveBadge({ state }: { state: SaveState }) {
   );
 }
 
-function buildWord(build: { status: string; problems: number }) {
+/** The build chip's text: what the live check of the graph says. */
+function buildText(build: { status: string; problems: number }) {
   return build.status === "ok"
-    ? "builds"
+    ? "Build ok"
     : build.status === "problems"
-      ? `${build.problems} problem${build.problems === 1 ? "" : "s"}`
+      ? `Build: ${build.problems} problem${build.problems === 1 ? "" : "s"}`
       : build.status === "checking"
-        ? "checking…"
+        ? "Building…"
         : build.status === "offline"
-          ? "offline"
-          : "—";
+          ? "Build: no server"
+          : "Build";
 }
 
 function BuildChip({
@@ -659,7 +610,7 @@ function BuildChip({
       }
     >
       <StageIcon state={state} />
-      Build: {buildWord(build)}
+      {buildText(build)}
     </button>
   );
 }
@@ -756,47 +707,12 @@ function HistoryMenu({
           <p className="px-2 py-1 text-caption text-faint">No runs yet.</p>
         ) : null}
         {rows?.map((r) => (
-          <div
+          <RunRow
             key={r.id}
-            className="flex items-center gap-2 px-2 py-1 text-caption"
-            data-run={r.id}
-          >
-            <StageIcon
-              state={
-                r.status === "succeeded"
-                  ? "passed"
-                  : r.status === "failed" || r.status === "blocked"
-                    ? "failed"
-                    : r.status === "cancelled"
-                      ? "skipped"
-                      : "running"
-              }
-            />
-            <span className="w-16 shrink-0 text-foreground">{r.status}</span>
-            <span
-              className="w-16 shrink-0 text-faint"
-              title={r.created ? exactTime(r.created * 1000) : undefined}
-            >
-              {r.created ? timeLabel(r.created * 1000) : ""}
-            </span>
-            <span className="w-16 shrink-0 font-mono text-faint">
-              {r.drained_micro != null
-                ? fmtBatteries(r.drained_micro / 1e6)
-                : r.cached_from
-                  ? "cached"
-                  : "—"}
-            </span>
-            <span className="ml-auto flex gap-1">
-              <button
-                type="button"
-                data-control="runbar.history.rerun"
-                onClick={() => void run.rerun(r.id)}
-                className="rounded px-1 text-faint hover:text-foreground"
-              >
-                Re-run exactly
-              </button>
-            </span>
-          </div>
+            run={r}
+            control="runbar.history.rerun"
+            onRerun={() => void run.rerun(r.id)}
+          />
         ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => onView("History")}>
@@ -960,30 +876,27 @@ function CostChip({
     };
   }, [key]);
   const cost = p?.cost;
-  const text = !cost
-    ? "—"
-    : cost.cached
-      ? "0 (cached)"
-      : `${cost.estimate || !cost.complete ? "~" : ""}${fmtBatteries(cost.total)}`;
+  // No estimate (not metered, or never run): the bar says nothing rather than "—".
+  if (!cost) return null;
+  const about = cost.estimate || !cost.complete;
+  const text = cost.cached
+    ? "cached · 0 batteries"
+    : `${about && cost.total ? "~" : ""}${fmtBatteries(cost.total)} batteries`;
   return (
     <span
       className="flex h-7 shrink-0 items-center px-1 font-mono text-[11.5px] text-faint"
-      title={
-        cost
-          ? [
-              cost.note ??
-                (cost.complete
-                  ? "Estimated from this circuit's earlier runs (QPU prices are exact)"
-                  : "Part of the cost is known only after the run"),
-              betaPriceText(cost.billing),
-            ]
-              .filter(Boolean)
-              .join(". ")
-          : "No estimate: this circuit has not run yet, or batteries are not metered"
-      }
+      title={[
+        cost.note ??
+          (cost.complete
+            ? "Estimated from this circuit's earlier runs (QPU prices are exact)"
+            : "Part of the cost is known only after the run"),
+        betaPriceText(cost.billing),
+      ]
+        .filter(Boolean)
+        .join(". ")}
       data-control="runbar.cost"
     >
-      {text} {cost ? "batteries" : ""}
+      {text}
     </span>
   );
 }

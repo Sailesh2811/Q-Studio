@@ -1071,7 +1071,7 @@ function LineageGraph({
       className="flex min-w-0 flex-col rounded-md bg-panel px-2 py-1 ring-1 ring-divider"
       data-lineage={key}
     >
-      <span className="text-[10.5px] uppercase tracking-wide text-faint">
+      <span className="text-[10.5px] text-faint">
         {title}
       </span>
       <span

@@ -27,8 +27,11 @@ export function NodeInspector({
   estimate,
   downstreamQubits,
   downstreamTask,
+  docked = false,
 }: {
   node: Node;
+  /** In the right panel (full width, no floating chrome) rather than over the canvas. */
+  docked?: boolean;
   /** The first qubit count downstream of this node (a Dataset node's recommendations use it). */
   downstreamQubits?: number | null;
   /** The task of the first model downstream (regression, classification), for recommendations. */
@@ -54,7 +57,13 @@ export function NodeInspector({
   };
 
   return (
-    <div className="flex w-[260px] flex-col rounded-xl bg-panel shadow-overlay ring-1 ring-ink/[0.08]">
+    <div
+      className={
+        docked
+          ? "flex w-full flex-col"
+          : "flex w-[260px] flex-col rounded-xl bg-panel shadow-overlay ring-1 ring-ink/[0.08]"
+      }
+    >
       <div className="flex h-9 items-center gap-2 px-3">
         <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">
           {def.label}
@@ -481,7 +490,7 @@ function Resources({
     );
   return (
     <section className="flex flex-col gap-1 text-xxs leading-relaxed">
-      <h4 className="text-xxs font-medium uppercase tracking-wide text-muted-foreground">
+      <h4 className="text-xxs font-medium text-muted-foreground">
         Resources
       </h4>
       {body}

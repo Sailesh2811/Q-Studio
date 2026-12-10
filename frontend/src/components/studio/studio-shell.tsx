@@ -23,7 +23,10 @@ import {
   type RailPanel,
 } from "@/components/notebook/tool-rail";
 import { StudioEditor } from "@/components/studio/studio-editor";
+import { AidenPage } from "@/components/studio/aiden-page";
 import { StudioRail } from "@/components/studio/studio-rail";
+import { StudioRightRail } from "@/components/studio/studio-right-rail";
+import { RIGHT_PANEL_TITLES } from "@/components/workflow/right-panel";
 import { StudioSidebar } from "@/components/studio/studio-sidebar";
 import { StudioStatusBar } from "@/components/studio/studio-status-bar";
 import { StudioTabBar } from "@/components/studio/studio-tab-bar";
@@ -45,6 +48,7 @@ import { PALETTE_NODES, defaultParams, qsId } from "@/data/qstudio-catalog";
 import type { Account } from "@/hooks/use-account";
 import { useBatteries } from "@/hooks/use-batteries";
 import type { Workspace } from "@/hooks/use-workspace";
+import type { PanelId, RightPanelId } from "@/types";
 import { cn } from "@/lib/cn";
 import { applyCosmetics } from "@/lib/cosmetics";
 import { SHOW_DATASETS } from "@/lib/datasets/upload-queue";
@@ -56,7 +60,12 @@ import { AboutDialog } from "@/components/about/about-dialog";
 import { SettingsPage } from "@/components/settings/settings-page";
 import { BottomPanel, OutputView, ProblemsView } from "@/components/studio/bottom-panel";
 import { ExtensionView, setShellAccess } from "@/components/extensions/extension-frame";
-import { ExtensionsPage } from "@/components/extensions/extensions-page";
+import {
+  ExtensionsPage,
+  type ExtensionsTab,
+} from "@/components/extensions/extensions-page";
+import { DOCS_URL } from "@/components/studio/top-menus";
+import type { LayoutPart } from "@/components/studio/view-menu";
 import { useVsxBridge } from "@/hooks/use-vsx-bridge";
 import { UpdatePrompt } from "@/components/updates/update-prompt";
 import {
@@ -89,6 +98,11 @@ function narrowWindow(): boolean {
     !!window.matchMedia?.("(max-width: 767px)").matches
   );
 }
+
+/** A tab showing one extension's details: `page:extension:` + its key. */
+const EXTENSION_TAB = "page:extension:";
+/** A tab showing one of the Extensions browsing views: `page:extensions:` + the view. */
+const EXTENSIONS_VIEW_TAB = "page:extensions:";
 
 export function StudioShell({
   workspace: ws,
@@ -138,6 +152,30 @@ export function StudioShell({
   // On a narrow window (a phone) the sidebar and the editor do not fit side by side: the sidebar starts
   // hidden, a rail button shows it, and opening a workflow from it hides it again.
   const [sidebarVisible, setSidebarVisible] = useState(() => !narrowWindow());
+  // The rails fold to a thin edge (View > Appearance, or the chevron at their foot).
+  const [leftRailVisible, setLeftRailVisible] = useState(true);
+  const [rightRailVisible, setRightRailVisible] = useState(true);
+  // The right panel (the far-right rail's views) and the element the workflow editor renders it into.
+  const [rightPanel, setRightPanel] = useState<RightPanelId | null>(null);
+  // Mod+Alt+B reopens the panel that was open last.
+  const lastRightPanel = useRef<RightPanelId>("inspector");
+  useEffect(() => {
+    if (rightPanel) lastRightPanel.current = rightPanel;
+  }, [rightPanel]);
+  const toggleRightPanel = useCallback(
+    () => setRightPanel((p) => (p ? null : lastRightPanel.current)),
+    [],
+  );
+  const toggleLayout = useCallback(
+    (part: LayoutPart) => {
+      if (part === "leftRail") setLeftRailVisible((v) => !v);
+      else if (part === "leftPanel") setSidebarVisible((v) => !v);
+      else if (part === "rightPanel") toggleRightPanel();
+      else setRightRailVisible((v) => !v);
+    },
+    [toggleRightPanel],
+  );
+  const [rightHost, setRightHost] = useState<HTMLDivElement | null>(null);
   // The bottom panel (Output; extensions add tabs): hidden until asked for, remembered per window.
   const [bottomPanel, setBottomPanel] = useState(() => {
     try {
@@ -587,12 +625,38 @@ export function StudioShell({
       ? ws.workflowById(activeTab.id.replace(/^file:/, ""))
       : undefined;
 
+  const { selectPanel } = ws;
+  const showPanel = useCallback(
+    (id: PanelId) => {
+      selectPanel(id);
+      setCodeSidebarChoice({ workflowId: activeWorkflowId, show: false });
+      setSidebarVisible(true);
+    },
+    [selectPanel, activeWorkflowId],
+  );
+  const showPalette = useCallback((only: string | null) => {
+    setPaletteOnly(only);
+    setPaletteOpen(true);
+  }, []);
+  const showView = useCallback(
+    (view: View) =>
+      setEditorCommand((c) => ({ type: "view", view, n: (c?.n ?? 0) + 1 })),
+    [],
+  );
+  const runWorkflow = useCallback(
+    () => setEditorCommand((c) => ({ type: "run", n: (c?.n ?? 0) + 1 })),
+    [],
+  );
+
   const commands = useMemo((): Command[] => {
     const file = (action: FileSignal["action"], format?: ExportFormat) => () =>
       setFileSignal((s) => ({ action, format, n: (s?.n ?? 0) + 1 }));
     const editor =
       (
-        cmd: { type: "view"; view: View } | { type: "add"; definition: string },
+        cmd:
+          | { type: "view"; view: View }
+          | { type: "add"; definition: string }
+          | { type: "run" },
       ) =>
       () =>
         setEditorCommand(
@@ -643,7 +707,113 @@ export function StudioShell({
         group: "Go to",
         label: "Extensions",
         keywords: "plugins install add-ons",
-        run: () => ws.openPage("extensions", "Extensions"),
+        run: () => showPanel("extensions"),
+      },
+      ...(
+        [
+          ["explorer", "Project panel", "workflows synced files"],
+          ["components", "Components panel", "nodes palette blocks"],
+          ["files", "Files panel", "json"],
+          ["datasets", "Datasets panel", "data"],
+        ] as const
+      ).map(([id, label, keywords]) => ({
+        id: `panel-${id}`,
+        group: "Go to",
+        label,
+        keywords,
+        run: () => showPanel(id),
+      })),
+      {
+        id: "marketplace",
+        group: "Go to",
+        label: "Marketplace",
+        keywords: "datasets listings",
+        run: () => openMarketplace(),
+      },
+      {
+        id: "artifacts-page",
+        group: "Go to",
+        label: "Artifacts",
+        keywords: "results files outputs",
+        run: () => ws.openPage("artifacts", "Artifacts"),
+      },
+      ...(
+        [
+          ["inspector", "Inspector", "node settings parameters"],
+          ["artifacts", "Artifacts of this workflow", "outputs"],
+          ["runs", "Runs", "history re-run"],
+          ["checks", "Checks report", "stages problems"],
+        ] as const
+      ).map(([id, label, keywords]) => ({
+        id: `right-${id}`,
+        group: "Go to",
+        label,
+        keywords,
+        disabled: none,
+        run: () => setRightPanel(id),
+      })),
+      ...(projects?.list ?? [])
+        .filter((p) => p.id !== ws.project.id)
+        .map((p) => ({
+          id: `project-${p.id}`,
+          group: "Project",
+          label: p.name,
+          keywords: "switch open project",
+          run: () => projects?.open(p.id),
+        })),
+      ...(["system", "light", "dark"] as const).map((c) => ({
+        id: `theme-${c}`,
+        group: "Theme",
+        label: { system: "System", light: "Light", dark: "Dark" }[c],
+        keywords: "theme colour appearance",
+        hint: theme.choice === c ? "current" : undefined,
+        run: () => theme.choose(c),
+      })),
+      {
+        id: "layout-left-panel",
+        group: "View",
+        label: "Toggle the left panel",
+        keybinding: "Mod+B",
+        keywords: "sidebar hide show",
+        run: () => setSidebarVisible((v) => !v),
+      },
+      {
+        id: "layout-right-panel",
+        group: "View",
+        label: "Toggle the right panel",
+        keybinding: "Mod+Alt+B",
+        keywords: "inspector hide show",
+        disabled: none,
+        run: toggleRightPanel,
+      },
+      {
+        id: "layout-left-rail",
+        group: "View",
+        label: "Toggle the left rail",
+        keywords: "hide show",
+        run: () => setLeftRailVisible((v) => !v),
+      },
+      {
+        id: "layout-right-rail",
+        group: "View",
+        label: "Toggle the right rail",
+        keywords: "hide show",
+        run: () => setRightRailVisible((v) => !v),
+      },
+      {
+        id: "run-workflow",
+        group: "Run",
+        label: "Run workflow",
+        keywords: "start execute",
+        disabled: none,
+        run: editor({ type: "run" }),
+      },
+      {
+        id: "docs",
+        group: "Help",
+        label: "Documentation",
+        keywords: "docs guide manual help",
+        run: () => window.open(DOCS_URL, "_blank", "noopener"),
       },
       {
         id: "about",
@@ -681,8 +851,12 @@ export function StudioShell({
       ...VIEWS.map((view) => ({
         id: `view-${view}`,
         group: "View",
-        label: view,
-        hint: view === "Run" ? "run the workflow" : undefined,
+        label:
+          view === "Run"
+            ? "Run settings and log"
+            : view === "Build"
+              ? "Canvas / notebook"
+              : view,
         disabled: none,
         run: editor({ type: "view", view }),
       })),
@@ -709,34 +883,22 @@ export function StudioShell({
         run: () => setTemplatesOpen(true),
       },
     ];
-  }, [ws, activeWorkflow, toggleBottomPanel]);
+  }, [
+    ws,
+    activeWorkflow,
+    toggleBottomPanel,
+    showPanel,
+    toggleRightPanel,
+    openMarketplace,
+    projects,
+    theme,
+  ]);
   useCommands("shell", commands);
   const registered = useCommandList();
 
-  const breadcrumb = activeTab
-    ? [
-        activeTab.kind === "component"
-          ? "components"
-          : activeTab.kind === "page"
-            ? activeTab.id.startsWith("page:dataset:")
-              ? "datasets"
-              : activeTab.id === "page:settings"
-                ? "settings"
-                : activeTab.id === "page:extensions" || activeTab.id.startsWith("page:ext:")
-                  ? "extensions"
-              : activeTab.id === "page:artifacts"
-                ? "artifacts"
-                : activeTab.id === "page:marketplace"
-                  ? "marketplace"
-                  : "account"
-            : "workflows",
-        activeTab.label,
-      ]
-    : [];
 
   return (
-    // The app is a rounded window sitting on a dark ground, as in the target.
-    <div className="h-full w-full bg-[hsl(var(--window-ground))] p-2.5">
+    <div className="h-full w-full bg-background">
       <TriageDialog
         owner={me?.user.id ?? null}
         projectId={ws.project.id}
@@ -749,7 +911,7 @@ export function StudioShell({
       />
       <div
         className={cn(
-          "flex h-full w-full flex-col overflow-hidden rounded-[10px] bg-background ring-1 ring-window-rim",
+          "flex h-full w-full flex-col overflow-hidden bg-background",
           "transition-opacity duration-300 ease-shell",
           entered ? "opacity-100" : "opacity-0",
         )}
@@ -769,7 +931,45 @@ export function StudioShell({
             onToggleBottomPanel: toggleBottomPanel,
             bottomPanelOpen: bottomPanel,
             onOpenAbout: () => setAboutOpen(true),
+            layout: {
+              leftRail: leftRailVisible,
+              leftPanel: sidebarVisible,
+              rightPanel: !!rightPanel,
+              rightRail: rightRailVisible,
+              rightPanelEnabled: !!activeWorkflow,
+              toggle: toggleLayout,
+            },
           }}
+          edit={{
+            enabled: !!activeWorkflowId,
+            onUndo: () => activeWorkflowId && ws.undoFlow(activeWorkflowId),
+            onRedo: () => activeWorkflowId && ws.redoFlow(activeWorkflowId),
+            onAddNode: () => showPalette("Add node"),
+            onRename: () =>
+              setFileSignal((s) => ({ action: "rename", n: (s?.n ?? 0) + 1 })),
+            onDuplicate: () =>
+              activeWorkflowId && void ws.duplicateWorkflow(activeWorkflowId),
+          }}
+          go={{
+            onQuickOpen: () => showPalette("Workflow"),
+            onPanel: showPanel,
+            onMarketplace: () => openMarketplace(),
+            onArtifacts: () => ws.openPage("artifacts", "Artifacts"),
+            onSettings: () => ws.openPage("settings", "Settings"),
+            workflowOpen: !!activeWorkflow,
+            onView: showView,
+          }}
+          run={{
+            workflowOpen: !!activeWorkflow,
+            onRun: runWorkflow,
+            onView: showView,
+            onRightPanel: setRightPanel,
+          }}
+          help={{
+            onPalette: () => showPalette(null),
+            onAbout: () => setAboutOpen(true),
+          }}
+          onSearch={() => showPalette(null)}
           file={{
             activeWorkflow: activeWorkflow
               ? { id: activeWorkflow.id, name: activeWorkflow.name }
@@ -792,14 +992,9 @@ export function StudioShell({
         <div className="flex min-h-0 flex-1 gap-1.5 px-1 pb-1">
           <StudioRail
             activePanelId={ws.activePanelId}
-            onSelectPanel={(id) => {
-              ws.selectPanel(id);
-              setCodeSidebarChoice({
-                workflowId: activeWorkflowId,
-                show: false,
-              });
-              setSidebarVisible(true);
-            }}
+            onSelectPanel={showPanel}
+            collapsed={!leftRailVisible}
+            onToggleCollapsed={() => setLeftRailVisible((v) => !v)}
             accountMenu={
               <AccountMenu
                 placement="rail"
@@ -810,8 +1005,9 @@ export function StudioShell({
               />
             }
             onOpenArtifacts={() => ws.openPage("artifacts", "Artifacts")}
-            onOpenExtensions={() => ws.openPage("extensions", "Extensions")}
             onOpenMarketplace={() => openMarketplace()}
+            onOpenAiden={() => ws.openPage("aiden", "Aiden")}
+            onOpenSettings={() => ws.openPage("settings", "Settings")}
           />
 
           {sidebarVisible ? (
@@ -860,6 +1056,14 @@ export function StudioShell({
               onOpenFile={ws.openFile}
               onCollapseAll={ws.collapseAll}
               onOpenDataset={openDataset}
+              extensions={{
+                projectId: ws.project.id,
+                selectedKey: activeTab?.id.startsWith(EXTENSION_TAB)
+                  ? activeTab.id.slice(EXTENSION_TAB.length)
+                  : null,
+                onOpen: (key, label) => ws.openPage(`extension:${key}`, label),
+                onBrowse: (tab, label) => ws.openPage(`extensions:${tab}`, label),
+              }}
               workflowList={workflowList}
             />
           ) : null}
@@ -877,7 +1081,10 @@ export function StudioShell({
                 </output>
                 <button
                   type="button"
-                  onClick={() => ws.openPage("extensions", "Extensions")}
+                  onClick={() => {
+                    ws.selectPanel("extensions");
+                    setSidebarVisible(true);
+                  }}
                   className="ml-auto text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                 >
                   Extensions
@@ -936,6 +1143,10 @@ export function StudioShell({
                     onOpenWorkflow: ws.openWorkflow,
                     onOpenDataset: openDataset,
                   }}
+                  rightPanel={rightPanel}
+                  onRightPanel={setRightPanel}
+                  rightHost={rightHost}
+                  onOpenAllArtifacts={() => ws.openPage("artifacts", "Artifacts")}
                   onDuplicate={(id) =>
                     void Promise.resolve(ws.duplicateWorkflow(id)).catch(
                       (e: Error) =>
@@ -959,10 +1170,26 @@ export function StudioShell({
                       )
                   }
                 />
+              ) : activeTab?.id === "page:aiden" ? (
+                <AidenPage />
               ) : activeTab?.id === "page:settings" ? (
                 <SettingsPage />
               ) : activeTab?.id === "page:extensions" ? (
                 <ExtensionsPage projectId={ws.project.id} />
+              ) : activeTab?.id.startsWith(EXTENSION_TAB) ? (
+                <ExtensionsPage
+                  key={activeTab.id}
+                  projectId={ws.project.id}
+                  selected={activeTab.id.slice(EXTENSION_TAB.length)}
+                />
+              ) : activeTab?.id.startsWith(EXTENSIONS_VIEW_TAB) ? (
+                <ExtensionsPage
+                  key={activeTab.id}
+                  projectId={ws.project.id}
+                  initialTab={
+                    activeTab.id.slice(EXTENSIONS_VIEW_TAB.length) as ExtensionsTab
+                  }
+                />
               ) : activeTab?.id.startsWith("page:ext:") ? (
                 <ExtensionView key={activeTab.id} viewId={activeTab.id.slice("page:ext:".length)} />
               ) : activeTab?.id === "page:artifacts" ? (
@@ -1020,6 +1247,23 @@ export function StudioShell({
             ) : null}
           </div>
 
+          {rightPanel && activeWorkflow ? (
+            <aside
+              data-studio-area="right"
+              aria-label={RIGHT_PANEL_TITLES[rightPanel]}
+              className="flex w-[22rem] shrink-0 flex-col overflow-hidden rounded-lg bg-panel"
+            >
+              <div ref={setRightHost} className="flex min-h-0 flex-1 flex-col" />
+            </aside>
+          ) : null}
+          <StudioRightRail
+            active={activeWorkflow ? rightPanel : null}
+            enabled={!!activeWorkflow}
+            onSelect={setRightPanel}
+            collapsed={!rightRailVisible}
+            onToggleCollapsed={() => setRightRailVisible((v) => !v)}
+          />
+
         </div>
         </NotebookSidebarContext.Provider>
         <AboutDialog open={aboutOpen} onOpenChange={setAboutOpen} />
@@ -1054,9 +1298,11 @@ export function StudioShell({
           </output>
         ) : null}
         <StudioStatusBar
-          projectName={ws.project.name}
-          breadcrumb={breadcrumb}
           onToggleSidebar={() => setSidebarVisible((v) => !v)}
+          savedAt={ws.savedAt}
+          saveFailed={ws.saveFailed}
+          onToggleRightPanel={activeWorkflow ? toggleRightPanel : undefined}
+          rightPanelOpen={!!rightPanel}
         />
       </div>
     </div>

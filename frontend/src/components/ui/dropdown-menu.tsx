@@ -65,7 +65,7 @@ export const DropdownMenuLabel = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "px-2 py-1.5 text-xxs font-medium uppercase tracking-wider text-muted-foreground",
+      "px-2 py-1.5 text-xxs font-medium  text-muted-foreground",
       className,
     )}
     {...props}

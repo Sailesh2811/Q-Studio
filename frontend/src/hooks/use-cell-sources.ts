@@ -51,7 +51,10 @@ export function useCellSources(
     const controller = new AbortController();
     const missing = wanted.filter(({ key }) => !cache.current.has(key));
     if (!missing.length) return;
+    // A fetch this effect abandoned (the cells changed again) must not write: its keys may already
+    // belong to the next fetch, and an error cached here would stick, since the cache is by content.
     const settle = (key: string, value: CellSource) => {
+      if (controller.signal.aborted) return;
       cache.current.set(key, value);
     };
     for (const { key } of missing)
@@ -116,6 +119,7 @@ export function useCellSources(
       }
     }
     Promise.allSettled(jobs).then((results) => {
+      if (controller.signal.aborted) return;
       for (const r of results) {
         if (
           r.status === "rejected" &&

@@ -18,20 +18,21 @@ The start screen has three panes, like the workspace ([Sign in](/guide/sign-in) 
 
 | area | what it is |
 |---|---|
-| **Top bar** | the project menu (rename, close), the **File** menu (new, open, save, duplicate, rename, delete, restore examples), the autosave state, and **Run** (opens the Run view of the open workflow). |
-| **Left rail** | four panels: **Project**, **Components** (the node palette with search), **Files** (each workflow as the `.qstudio.json` that Save writes, read-only; not the Code view's **Files** panel for uploads) and **Datasets**; and buttons that open the **Marketplace** and **Artifacts** pages. |
-| **Project panel** | **Workflows** and their folders, **Synced files**, **Components** (drag onto the canvas, click for details) and **Recent runs** (kept on the platform). |
-| **Tab strip** | each open workflow is a tab; `+` creates a new workflow. |
-| **View switch** | **Flow \| Code** (switch between the visual canvas and the interactive Jupyter/Colab notebook), **Run**, and **Results** for the active workflow. |
-| **Canvas / Notebook** | where you build and run. In Flow: pan/zoom the node graph. In Code: edit and execute cells sequentially. |
-| **Bottom-left toolbar** | zoom out/in, fit to view, and the **Compact / Circuit** node style switch. |
-| **Status line** | `5 nodes · 4 edges` for the open graph (or the composite you are inside). |
+| **Top bar** | the project menu (rename, switch, close), the **File**, **Edit**, **View**, **Go**, **Run** and **Help** menus, a search box in the middle (it opens the command palette: commands, workflows, nodes, panels, projects, the theme, the documentation), and the battery level when runs are metered. |
+| **Left rail** (far left) | what is used at any step: the left panel's views, **Project**, **Components** (the node palette with search), **Files** (each workflow as the `.qstudio.json` that Save writes, read-only; not the Code view's **Files** panel for uploads), **Datasets** and **Extensions** (what is installed, with search and Install from file; an extension's details, the registry and the VS Code marketplace open in the middle, as in VS Code); the **Marketplace** and **Artifacts** pages; and at the foot **Aiden** (Studio's assistant; not in this release), the account menu (sign-in, batteries, the theme, Sign out) and **Settings**. |
+| **Left panel** | the view the rail chose. **Project**: **Workflows** and their folders, **Synced files**, **Components** (drag onto the canvas, click for details) and **Recent runs** (kept on the platform). In the Code view: the notebook's tools (contents, find and replace, snippets, variables, secrets, files, data). |
+| **Tab strip** | each open workflow or page is a tab, in one row; `+` creates a new workflow. |
+| **Run bar** (top of the canvas) | **Flow \| Code** (the visual canvas or the interactive notebook of the same workflow), the view menu (Canvas, Run, Results, History, Compare…), the save state, the **Build** and **Checks** chips, **Results**, **History**, the fidelity target, the compiler, the estimated cost, and **Run**. |
+| **Canvas / Notebook** | where you build and run. In Flow: pan/zoom the node graph; zoom, fit and the **Compact / Circuit** node style at the bottom left, the edge legend at the bottom right, build problems at the bottom. In Code: edit and execute cells sequentially. |
+| **Right panel** | about the open workflow, whatever view it is on: the **Inspector** (the selected node's or connection's settings; opens when you select one), its **Artifacts**, its **Runs** (with **Re-run exactly**) and the **Checks** report of the last run. |
+| **Right rail** (far right) | the four buttons that open those panels; the active one is filled, clicking it again closes the panel. Off while no workflow is open. Both rails fold to a thin edge with the chevron at their foot (or **View → Appearance**); the edge's chevron unfolds them. |
+| **Status bar** | the left panel's toggle (Ctrl/⌘+B), the save time, `5 nodes · 4 edges` for the open graph (or the composite you are inside), and the right panel's toggle (Ctrl/⌘+Alt+B). |
 
 Every block in the Studio is a backend node: everything you can drag can be built, compiled and run.
 
 ## Flow vs Code: Visual Canvas & Interactive Notebook
 
-At the top of the canvas, the **Flow | Code** toggle switches between two synchronized representations of the exact same workflow:
+At the left of the run bar, the **Flow | Code** toggle switches between two synchronized representations of the exact same workflow:
 
 - **Flow (Visual Canvas)**: Wire algorithms together with drag-and-drop ease, inspect port compatibilities, and manage multi-stage data pipelines.
 - **Code (Interactive Notebook)**: A Google Colab / Jupyter-style reactive notebook where every node is an executable code cell:

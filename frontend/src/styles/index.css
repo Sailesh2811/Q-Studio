@@ -40,8 +40,8 @@
     --ring: 210 90% 60%;
     --accent: 183.5 56% 52%; /* #3FC1C9-family teal, the qubit-port colour: selected, focused, in progress */
     --accent-foreground: 0 0% 7%;
-    --accent-run: 122 60% 48%; /* the green run triangle */
-    --accent-run-foreground: 0 0% 7%; /* text on the bright green Run (9:1) */
+    --accent-run: var(--accent); /* Run, verified marks: the one accent */
+    --accent-run-foreground: var(--accent-foreground);
     --danger: 358 75% 59%; /* #E5484D, the canvas's error red */
     /* Small error text (Phase 2.0 M9): #E5484D is 3.2:1 on --panel, under WCAG AA; this is 4.9:1 there. */
     --danger-text: 358 75% 72%; /* #ED8286 */
@@ -54,6 +54,7 @@
     --status-ok: 122 50% 52%;
     --status-warn: 38 90% 60%;
     --status-error: 358 75% 62%;
+    --status-error-foreground: 0 0% 100%; /* text on the error surface */
 
     /* Syntax, tuned for the dark ground. */
     --code-keyword: 207 142 109;
@@ -107,8 +108,8 @@
     --ring: 212 85% 45%;
     --accent: 183.5 70% 30%;
     --accent-foreground: 0 0% 100%;
-    --accent-run: 122 55% 33%;
-    --accent-run-foreground: 0 0% 100%;
+    --accent-run: var(--accent);
+    --accent-run-foreground: var(--accent-foreground);
     --danger: 358 70% 45%;
     --danger-text: 358 70% 42%; /* 5.7:1 on --panel */
 
@@ -117,6 +118,7 @@
     --status-ok: 122 55% 30%;
     --status-warn: 32 90% 33%;
     --status-error: 358 70% 42%;
+    --status-error-foreground: 0 0% 100%; /* text on the error surface */
 
     --code-keyword: 166 64 22;
     --code-string: 40 120 50;
@@ -225,12 +227,6 @@ html[data-canvas-theme="paper"] .qaulium-flow {
 }
 html[data-node-tint] .qs-node-card {
   background: color-mix(in srgb, var(--qs-node-tint) 18%, hsl(var(--panel)));
-}
-
-/* The Flow | Code switch floats at the top centre of the canvas: the
-   canvas's own top-centre notices sit just below it. */
-.qs-view-switch-on .react-flow__panel.top.center {
-  margin-top: 3.25rem !important;
 }
 
 /* Text cells in the Code view: Markdown, in the app's type scale. */

@@ -386,7 +386,7 @@ function ColumnTable({
     <div className="custom-scroll overflow-x-auto">
       <table className="w-full min-w-[720px] border-separate border-spacing-0 text-[12.5px]">
         <thead>
-          <tr className="text-left text-[10.5px] uppercase tracking-wide text-faint">
+          <tr className="text-left text-[10.5px] text-faint">
             <th className="px-2 pb-2 font-medium">Column</th>
             <th className="px-2 pb-2 font-medium">Type</th>
             <th className="px-2 pb-2 text-right font-medium">Missing</th>

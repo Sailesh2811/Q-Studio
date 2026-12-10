@@ -937,7 +937,7 @@ function ContextMenu({
             // biome-ignore lint/suspicious/noArrayIndexKey: separators are positional
             key={`sep-${i}`}
             aria-hidden={it.separator === "" ? true : undefined}
-            className="mt-1 border-t border-divider px-2 pb-0.5 pt-1 text-[10.5px] uppercase tracking-wide text-faint"
+            className="mt-1 border-t border-divider px-2 pb-0.5 pt-1 text-[10.5px] text-faint"
           >
             {it.separator}
           </div>

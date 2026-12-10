@@ -65,7 +65,7 @@ export function GatePalette({ onAdd }: { onAdd: (g: GatePayload) => void }) {
     <div className="custom-scroll flex h-full flex-col gap-4 overflow-y-auto p-3">
       {GROUPS.map((group) => (
         <section key={group.label} className="flex flex-col gap-1.5">
-          <h3 className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-faint">
+          <h3 className="text-[10.5px] font-medium text-faint">
             {group.label}
           </h3>
           <div className="grid grid-cols-3 gap-1">
@@ -76,7 +76,7 @@ export function GatePalette({ onAdd }: { onAdd: (g: GatePayload) => void }) {
         </section>
       ))}
       <section className="flex flex-col gap-1.5">
-        <h3 className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-faint">
+        <h3 className="text-[10.5px] font-medium text-faint">
           Controlled
         </h3>
         <div className="flex items-center gap-1">

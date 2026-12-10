@@ -154,7 +154,7 @@ export function ComponentPalette({ canDrop }: { canDrop: boolean }) {
                     )}
                     aria-hidden="true"
                   />
-                  <span className="text-[10px] font-medium uppercase tracking-wider">
+                  <span className="text-[10px] font-medium ">
                     {group.label}
                   </span>
                 </button>
@@ -257,7 +257,7 @@ function LibrarySection({ query }: { query: string }) {
           )}
           aria-hidden="true"
         />
-        <span className="text-[10px] font-medium uppercase tracking-wider">
+        <span className="text-[10px] font-medium ">
           My library
         </span>
       </button>

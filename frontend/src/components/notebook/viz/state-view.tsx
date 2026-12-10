@@ -97,7 +97,7 @@ function Amplitudes({ step }: { step: DebugStep }) {
       className="flex flex-col gap-[3px]"
       onMouseLeave={() => setHover(null)}
     >
-      <div className="grid grid-cols-[minmax(3.5rem,auto)_1fr_2rem_8.5rem] gap-3 pb-1 text-[10.5px] uppercase tracking-wide text-faint">
+      <div className="grid grid-cols-[minmax(3.5rem,auto)_1fr_2rem_8.5rem] gap-3 pb-1 text-[10.5px] text-faint">
         <span>state</span>
         <span>|amplitude|</span>
         <span>phase</span>
