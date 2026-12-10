@@ -10,7 +10,12 @@ import { useContributions } from "@/lib/contributions";
 import { formatChord } from "@/lib/keys";
 
 /** The workspace's areas that can be hidden (VS Code's Appearance). */
-export type LayoutPart = "leftRail" | "leftPanel" | "rightPanel" | "rightRail";
+export type LayoutPart =
+  | "leftRail"
+  | "leftPanel"
+  | "rightPanel"
+  | "aiden"
+  | "rightRail";
 
 export type ViewActions = {
   onOpenPalette: () => void;
@@ -30,6 +35,7 @@ const LAYOUT: { part: LayoutPart; label: string; chord?: string }[] = [
   { part: "leftRail", label: "Left rail" },
   { part: "leftPanel", label: "Left panel", chord: "Mod+B" },
   { part: "rightPanel", label: "Right panel", chord: "Mod+Alt+B" },
+  { part: "aiden", label: "Aiden" },
   { part: "rightRail", label: "Right rail" },
 ];
 
@@ -76,7 +82,9 @@ export function ViewMenu(view: ViewActions) {
               <DropdownMenuItem
                 key={part}
                 checked={view.layout?.[part]}
-                disabled={part === "rightPanel" && !view.layout?.rightPanelEnabled}
+                disabled={
+                  part === "rightPanel" && !view.layout?.rightPanelEnabled
+                }
                 onSelect={() => view.layout?.toggle(part)}
               >
                 {label}

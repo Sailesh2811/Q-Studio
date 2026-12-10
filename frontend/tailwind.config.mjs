@@ -148,6 +148,8 @@ export default {
         },
         "ring-spin": { to: { transform: "rotate(360deg)" } },
         "cell-fill": { from: { transform: "scaleY(0)" }, to: { transform: "scaleY(var(--fill, 1))" } },
+        // Results arriving: a bar grows to its length (a transform, composited).
+        "grow-x": { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
       },
       animation: {
         "rise-in": "rise-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both",
@@ -156,6 +158,7 @@ export default {
         "gift-in": "gift-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both",
         "ring-spin": "ring-spin 6s linear infinite",
         "cell-fill": "cell-fill 600ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "grow-x": "grow-x 520ms cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

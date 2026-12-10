@@ -143,10 +143,19 @@ export function WorkflowLiveRunView({
     .reverse()
     .find((e) => e.message && e.type !== "drain" && e.type !== "status");
 
+  const tone =
+    orb?.outcome === "success"
+      ? "bg-status-ok"
+      : orb?.outcome === "failure"
+        ? "bg-status-error"
+        : orb?.outcome === "warning"
+          ? "bg-status-warn"
+          : null;
+
   return (
-    <div className="custom-scroll h-full w-full overflow-y-auto bg-background">
-      <div className="mx-auto flex max-w-3xl flex-col gap-6 px-8 py-10">
-        <div ref={options} className="flex flex-col gap-3">
+    <div className="qs-view custom-scroll h-full w-full overflow-y-auto bg-background">
+      <div className="qs-run-grid px-6 py-6">
+        <div ref={options} data-area="run" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -267,421 +276,455 @@ export function WorkflowLiveRunView({
           </section>
         </div>
 
-        {orb ? (
-          <section
-            className="flex items-center gap-4 rounded-lg bg-panel px-4 py-3"
-            aria-label="Run status"
-          >
-            {/* A finished run's orb writes its own outcome ("Done: …") beside it: the card does not
-                repeat it, and the orb keeps its width so the text is not squeezed into a column. */}
-            <span aria-live="polite" className="shrink-0">
-              <QOrb
-                state={orb.state}
-                size={64}
-                outcome={orb.outcome}
-                progress={orb.progress}
-                label={orb.label}
-                className={
-                  orb.outcome
-                    ? "text-[13px] font-medium text-foreground"
-                    : undefined
-                }
-              />
-            </span>
-            <div className="flex min-w-0 flex-col gap-1">
-              {orb.outcome ? null : (
-                <p
-                  className="text-[13px] font-medium text-foreground"
-                  aria-live="polite"
-                >
-                  {`${orb.stage ? `${orb.stage} · ` : ""}${orb.label}`}
-                </p>
+        {/* What the run is doing and did: first on a narrow editor, at the right on a wide one. */}
+        <div data-area="head" className="flex min-w-0 flex-col gap-5">
+          {orb ? (
+            <section
+              key={state.runId ?? "idle"}
+              className={cn(
+                "relative flex items-center gap-4 rounded-lg bg-panel px-4 py-3 motion-safe:animate-rise-in",
+                busy && "qs-live",
               )}
-              {lastLine?.message ? (
-                <p className="truncate font-mono text-[11px] text-faint">
-                  {lastLine.message}
-                </p>
+              aria-label="Run status"
+              data-busy={busy || undefined}
+            >
+              {tone ? (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-y-2 left-0 w-0.5 rounded-full motion-safe:animate-fade-in",
+                    tone,
+                  )}
+                />
               ) : null}
-            </div>
-          </section>
-        ) : null}
+              {/* A finished run's orb writes its own outcome ("Done: …") beside it: the card does not
+                repeat it, and the orb keeps its width so the text is not squeezed into a column. */}
+              <span aria-live="polite" className="shrink-0">
+                <QOrb
+                  state={orb.state}
+                  size={64}
+                  outcome={orb.outcome}
+                  progress={orb.progress}
+                  label={orb.label}
+                  className={
+                    orb.outcome
+                      ? "text-[13px] font-medium text-foreground"
+                      : undefined
+                  }
+                />
+              </span>
+              <div className="flex min-w-0 flex-col gap-1">
+                {orb.outcome ? null : (
+                  <p
+                    className="text-[13px] font-medium text-foreground"
+                    aria-live="polite"
+                  >
+                    {`${orb.stage ? `${orb.stage} · ` : ""}${orb.label}`}
+                  </p>
+                )}
+                {lastLine?.message ? (
+                  <p
+                    key={lastLine.message}
+                    className="truncate font-mono text-[11px] text-faint motion-safe:animate-fade-in"
+                  >
+                    {lastLine.message}
+                  </p>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
 
-        <LoopProgress events={state.events} />
-        <SweepProgress events={state.events} />
+          <LoopProgress events={state.events} />
+          <SweepProgress events={state.events} />
 
-        {backendError ? (
-          <Notice tone="error" icon={XCircle}>
-            <span>{backendError}</span>{" "}
-            <button
-              type="button"
-              onClick={loadBackends}
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              Retry
-            </button>
-          </Notice>
-        ) : null}
+          {backendError ? (
+            <Notice tone="error" icon={XCircle}>
+              <span>{backendError}</span>{" "}
+              <button
+                type="button"
+                onClick={loadBackends}
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                Retry
+              </button>
+            </Notice>
+          ) : null}
+        </div>
 
-        {info ? (
-          <Conditions
-            info={info}
-            value={overrides}
-            onChange={setOverrides}
-            disabled={busy}
-            compile={graph.compile}
-          />
-        ) : null}
-
-        {info?.available ? (
-          <SweepPanel
-            graph={graph}
-            backend={backend}
-            conditions={overrides}
-            onChange={setSweep}
-            disabled={busy}
-          />
-        ) : null}
-
-        {info?.available ? (
-          <DataSweep
-            graph={graph}
-            backend={backend}
-            conditions={overrides}
-            workflow={workflow}
-            disabled={busy}
-            onOpenRun={onShowArtifacts}
-          />
-        ) : null}
-
-        {info?.available && !busy ? (
-          <RunPreview graph={graph} backend={backend} conditions={overrides} />
-        ) : null}
-
-        <BackendPanel
-          disabled={busy}
-          onChoose={(name) => {
-            // A real quantum computer: the run goes through the cost gate, which shows the estimate
-            // and waits for the person's confirmation before anything reaches the device.
-            setBackend(name);
-            void run.start(
-              graph,
-              name,
-              overrides,
-              workflow,
-              false,
-              undefined,
-              sweep,
-            );
-          }}
-        />
-
-        {state.status === "checking" ||
-        state.record?.checks ||
-        state.record?.middleware ? (
-          <section
-            aria-label="Run checks"
-            className="flex flex-col gap-3 rounded-lg bg-panel p-3"
-          >
-            <StageStepper
-              states={middlewareStates(
-                state.events,
-                state.record?.checks,
-                state.record?.middleware,
-                state.status,
-                state.record?.middleware_post,
-              )}
+        {/* The controls: what the next run uses. */}
+        <div data-area="controls" className="flex min-w-0 flex-col gap-5">
+          {info ? (
+            <Conditions
+              info={info}
+              value={overrides}
+              onChange={setOverrides}
+              disabled={busy}
+              compile={graph.compile}
             />
-            {state.record?.checks ? (
-              <ChecksReportView
-                report={state.record.checks}
-                onOption={(o) =>
-                  onCheckOption(o, run, {
-                    onRunOption: (target) => {
-                      const el = options.current?.querySelector<HTMLElement>(
-                        `[data-control="run.${target}"]`,
-                      );
-                      el?.scrollIntoView({ block: "nearest" });
-                      el?.focus();
-                    },
-                    onShowNode: (node) => onShowNode?.(node),
-                  })
-                }
-              />
-            ) : null}
-            {state.record?.middleware ? (
-              <StageDetails
-                record={state.record}
-                onShowNode={(node) => onShowNode?.(node)}
-              />
-            ) : null}
-            {state.runId &&
-            ["succeeded", "failed", "cancelled", "blocked"].includes(
-              state.status,
-            ) ? (
-              <ProvenancePanel key={state.runId} runId={state.runId} />
-            ) : null}
-          </section>
-        ) : null}
-        {workflow?.id ? (
-          <details className="rounded-lg bg-panel p-3" data-control="run.spec">
-            <summary className="cursor-pointer text-caption text-foreground focus-visible:outline focus-visible:outline-2">
-              Scientific spec
-            </summary>
-            <SpecPanel workflowId={workflow.id} graph={graph} />
-          </details>
-        ) : null}
-        <details
-          className="rounded-lg bg-panel p-3"
-          data-control="run.profiles"
-        >
-          <summary className="cursor-pointer text-caption text-foreground focus-visible:outline focus-visible:outline-2">
-            Device profiles
-          </summary>
-          <DeviceProfiles />
-        </details>
-        {refusal?.code === "confirm_drain" && refusal.drain ? (
-          <div className="flex flex-col gap-2 rounded-lg bg-panel px-3 py-3 text-caption text-muted-foreground ring-1 ring-[#E0A33B]/40">
-            <span className="text-[13px] text-foreground">
-              This QPU run drains {refusal.drain.exact ? "exactly" : "about"}{" "}
-              <span className="font-mono">
-                {refusal.drain.exact ? "" : "~"}
-                {fmtBatteries(refusal.drain.batteries)}
-              </span>{" "}
-              batteries.
-            </span>
-            <span className="font-mono text-[11px] text-faint">
-              {refusal.drain.backend} · {refusal.drain.basis}
-            </span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  state.refusalOnResume
-                    ? run.resume(refusal.drain?.micro)
-                    : run.start(
-                        graph,
-                        backend,
-                        overrides,
-                        workflow,
-                        false,
-                        refusal.drain?.micro,
-                        sweep,
-                      )
-                }
-                className="h-8 rounded-lg bg-foreground px-3 text-[13px] font-medium text-background hover:bg-ink/90"
-              >
-                Run and drain {fmtBatteries(refusal.drain.batteries)}
-              </button>
-              <button
-                type="button"
-                onClick={() => run.reset()}
-                className="h-8 rounded-lg bg-panel-raised px-3 text-[13px] text-foreground hover:bg-ink/10"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        ) : refusal?.unlocked_by ? (
-          <p className="-mt-3 text-caption text-muted-foreground">
-            <button
-              type="button"
-              onClick={() =>
-                window.dispatchEvent(new Event("qstudio:open-plans"))
-              }
-              className="underline underline-offset-2 hover:text-foreground"
+          ) : null}
+
+          {info?.available ? (
+            <SweepPanel
+              graph={graph}
+              backend={backend}
+              conditions={overrides}
+              onChange={setSweep}
+              disabled={busy}
+            />
+          ) : null}
+
+          {info?.available ? (
+            <DataSweep
+              graph={graph}
+              backend={backend}
+              conditions={overrides}
+              workflow={workflow}
+              disabled={busy}
+              onOpenRun={onShowArtifacts}
+            />
+          ) : null}
+
+          {info?.available && !busy ? (
+            <RunPreview
+              graph={graph}
+              backend={backend}
+              conditions={overrides}
+            />
+          ) : null}
+
+          <BackendPanel
+            disabled={busy}
+            onChoose={(name) => {
+              // A real quantum computer: the run goes through the cost gate, which shows the estimate
+              // and waits for the person's confirmation before anything reaches the device.
+              setBackend(name);
+              void run.start(
+                graph,
+                name,
+                overrides,
+                workflow,
+                false,
+                undefined,
+                sweep,
+              );
+            }}
+          />
+
+          {workflow?.id ? (
+            <details
+              className="rounded-lg bg-panel p-3"
+              data-control="run.spec"
             >
-              Compare plans
-            </button>{" "}
-            to see what each one includes.
-          </p>
-        ) : null}
+              <summary className="cursor-pointer text-caption text-foreground focus-visible:outline focus-visible:outline-2">
+                Scientific spec
+              </summary>
+              <SpecPanel workflowId={workflow.id} graph={graph} />
+            </details>
+          ) : null}
+          <details
+            className="rounded-lg bg-panel p-3"
+            data-control="run.profiles"
+          >
+            <summary className="cursor-pointer text-caption text-foreground focus-visible:outline focus-visible:outline-2">
+              Device profiles
+            </summary>
+            <DeviceProfiles />
+          </details>
+        </div>
 
-        {drainedMicro !== null && !cacheHit ? (
-          <div className="flex items-center gap-3 rounded-lg bg-panel px-3 py-2 text-caption text-muted-foreground">
-            <BatteryCells level={Math.min(1, drainedMicro / 1e6)} />
-            <span>
-              {state.status === "running" ? "Draining" : "Drained"}{" "}
-              <span className="font-mono text-foreground">
-                {fmtBatteries(drainedMicro / 1e6)}
-              </span>{" "}
-              batteries
-              {state.status === "running" ? " so far" : ""}
-            </span>
-            <span className="ml-auto font-mono text-[11px] text-faint">
-              {state.record?.drained_micro != null
-                ? "from the ledger"
-                : "per stage, as each finishes"}
-            </span>
-          </div>
-        ) : null}
-
-        {cacheHit ? (
-          <div className="flex items-start gap-2 rounded-lg bg-panel px-3 py-2 text-caption text-muted-foreground">
-            <span className="relative mt-0.5 shrink-0">
-              <Database
-                className="h-3.5 w-3.5 text-port-qubits"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#E0A33B] opacity-0 motion-safe:animate-spark"
-                aria-hidden="true"
-              />
-            </span>
-            <div className="min-w-0 flex-1">
-              <span className="text-foreground">
-                {cacheHit.drained === 0
-                  ? "0 drained · cached."
-                  : "Served from cache."}
-              </span>{" "}
-              Run{" "}
-              <span className="font-mono">
-                {cacheHit.cached_from?.slice(-8)}
-              </span>{" "}
-              already computed this exact IR with the same backend, conditions,
-              seed and SDK versions, so nothing was recomputed.{" "}
+        {/* What the run reported: its cost, cache, problems, stages, checks and log. */}
+        <div data-area="tail" className="flex min-w-0 flex-col gap-5">
+          {refusal?.code === "confirm_drain" && refusal.drain ? (
+            <div className="flex flex-col gap-2 rounded-lg bg-panel px-3 py-3 text-caption text-muted-foreground ring-1 ring-[#E0A33B]/40">
+              <span className="text-[13px] text-foreground">
+                This QPU run drains {refusal.drain.exact ? "exactly" : "about"}{" "}
+                <span className="font-mono">
+                  {refusal.drain.exact ? "" : "~"}
+                  {fmtBatteries(refusal.drain.batteries)}
+                </span>{" "}
+                batteries.
+              </span>
+              <span className="font-mono text-[11px] text-faint">
+                {refusal.drain.backend} · {refusal.drain.basis}
+              </span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    state.refusalOnResume
+                      ? run.resume(refusal.drain?.micro)
+                      : run.start(
+                          graph,
+                          backend,
+                          overrides,
+                          workflow,
+                          false,
+                          refusal.drain?.micro,
+                          sweep,
+                        )
+                  }
+                  className="h-8 rounded-lg bg-foreground px-3 text-[13px] font-medium text-background hover:bg-ink/90"
+                >
+                  Run and drain {fmtBatteries(refusal.drain.batteries)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => run.reset()}
+                  className="h-8 rounded-lg bg-panel-raised px-3 text-[13px] text-foreground hover:bg-ink/10"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          ) : refusal?.unlocked_by ? (
+            <p className="-mt-3 text-caption text-muted-foreground">
               <button
                 type="button"
                 onClick={() =>
-                  run.start(
-                    graph,
-                    backend,
-                    overrides,
-                    workflow,
-                    true,
-                    undefined,
-                    sweep,
-                  )
+                  window.dispatchEvent(new Event("qstudio:open-plans"))
                 }
                 className="underline underline-offset-2 hover:text-foreground"
               >
-                Recompute anyway
-              </button>
+                Compare plans
+              </button>{" "}
+              to see what each one includes.
+            </p>
+          ) : null}
+
+          {drainedMicro !== null && !cacheHit ? (
+            <div className="flex items-center gap-3 rounded-lg bg-panel px-3 py-2 text-caption text-muted-foreground">
+              <BatteryCells level={Math.min(1, drainedMicro / 1e6)} />
+              <span>
+                {state.status === "running" ? "Draining" : "Drained"}{" "}
+                <span className="font-mono text-foreground">
+                  {fmtBatteries(drainedMicro / 1e6)}
+                </span>{" "}
+                batteries
+                {state.status === "running" ? " so far" : ""}
+              </span>
+              <span className="ml-auto font-mono text-[11px] text-faint">
+                {state.record?.drained_micro != null
+                  ? "from the ledger"
+                  : "per stage, as each finishes"}
+              </span>
             </div>
-          </div>
-        ) : null}
+          ) : null}
 
-        {state.status === "cancelled" ? (
-          <p className="text-caption text-muted-foreground">
-            Cancelled. Stages that had finished are in the log below.
-          </p>
-        ) : state.error ? (
-          <Notice tone="error" icon={XCircle}>
-            {state.error}
-          </Notice>
-        ) : null}
-
-        {state.diagnostics.length ? (
-          <ul className="flex flex-col gap-1.5">
-            {state.diagnostics.map((d, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: diagnostics have no id
-              <DiagnosticRow key={i} d={d} />
-            ))}
-          </ul>
-        ) : null}
-
-        {stages.length ? (
-          <section className="flex flex-col gap-2">
-            <h2 className="text-[13px] font-semibold text-foreground">
-              Stages
-            </h2>
-            <ol className="flex flex-col">
-              {stages.map((row) => (
-                <li
-                  key={row.key}
-                  className={cn(
-                    "flex min-h-9 items-center gap-3 border-b border-ink/[0.04] py-1.5 text-[13px] last:border-b-0",
-                    row.kind === "boundary" && "pl-6 text-caption",
-                  )}
+          {cacheHit ? (
+            <div className="flex items-start gap-2 rounded-lg bg-panel px-3 py-2 text-caption text-muted-foreground">
+              <span className="relative mt-0.5 shrink-0">
+                <Database
+                  className="h-3.5 w-3.5 text-port-qubits"
+                  aria-hidden="true"
+                />
+                <span
+                  className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#E0A33B] opacity-0 motion-safe:animate-spark"
+                  aria-hidden="true"
+                />
+              </span>
+              <div className="min-w-0 flex-1">
+                <span className="text-foreground">
+                  {cacheHit.drained === 0
+                    ? "0 drained · cached."
+                    : "Served from cache."}
+                </span>{" "}
+                Run{" "}
+                <span className="font-mono">
+                  {cacheHit.cached_from?.slice(-8)}
+                </span>{" "}
+                already computed this exact IR with the same backend,
+                conditions, seed and SDK versions, so nothing was recomputed.{" "}
+                <button
+                  type="button"
+                  onClick={() =>
+                    run.start(
+                      graph,
+                      backend,
+                      overrides,
+                      workflow,
+                      true,
+                      undefined,
+                      sweep,
+                    )
+                  }
+                  className="underline underline-offset-2 hover:text-foreground"
                 >
-                  <RowIcon row={row} />
-                  <span
+                  Recompute anyway
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {state.status === "cancelled" ? (
+            <p className="text-caption text-muted-foreground">
+              Cancelled. Stages that had finished are in the log below.
+            </p>
+          ) : state.error ? (
+            <Notice tone="error" icon={XCircle}>
+              {state.error}
+            </Notice>
+          ) : null}
+
+          {state.diagnostics.length ? (
+            <ul className="flex flex-col gap-1.5">
+              {state.diagnostics.map((d, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: diagnostics have no id
+                <DiagnosticRow key={i} d={d} />
+              ))}
+            </ul>
+          ) : null}
+
+          {stages.length ? (
+            <section className="flex flex-col gap-2">
+              <h2 className="text-[13px] font-semibold text-foreground">
+                Stages
+              </h2>
+              <ol className="flex flex-col">
+                {stages.map((row) => (
+                  <li
+                    key={row.key}
                     className={cn(
-                      "min-w-0 flex-1",
-                      row.kind === "boundary"
-                        ? "font-mono text-port-classical"
-                        : "text-foreground",
+                      "flex min-h-9 items-center gap-3 border-b border-ink/[0.04] py-1.5 text-[13px] last:border-b-0 motion-safe:animate-rise-in",
+                      row.kind === "boundary" && "pl-6 text-caption",
                     )}
                   >
-                    {row.label}
-                    {row.detail ? (
-                      <span className="block font-mono text-xxs text-faint">
-                        {row.detail}
-                      </span>
-                    ) : null}
-                  </span>
-                  <span className="shrink-0 font-mono text-[11px] text-faint">
-                    {row.time}
-                    {row.drain !== undefined
-                      ? ` · −${fmtBatteries(row.drain)}`
-                      : ""}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ) : null}
+                    <RowIcon row={row} />
+                    <span
+                      className={cn(
+                        "min-w-0 flex-1",
+                        row.kind === "boundary"
+                          ? "font-mono text-port-classical"
+                          : "text-foreground",
+                      )}
+                    >
+                      {row.label}
+                      {row.detail ? (
+                        <span className="block font-mono text-xxs text-faint">
+                          {row.detail}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="shrink-0 font-mono text-[11px] text-faint">
+                      {row.time}
+                      {row.drain !== undefined
+                        ? ` · −${fmtBatteries(row.drain)}`
+                        : ""}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
 
-        {state.events
-          .filter((e) => e.type === "engine_fallback")
-          .map((e, i) => (
-            <Notice
-              key={`fallback-${e.stage}-${i}`}
-              tone="info"
-              icon={ArrowRightLeft}
+          {state.events
+            .filter((e) => e.type === "engine_fallback")
+            .map((e, i) => (
+              <Notice
+                key={`fallback-${e.stage}-${i}`}
+                tone="info"
+                icon={ArrowRightLeft}
+              >
+                {e.message}
+              </Notice>
+            ))}
+
+          {state.record?.result?.stages ? (
+            <EnginePlans stages={state.record.result.stages} />
+          ) : null}
+
+          {state.status === "succeeded" ? (
+            <button
+              type="button"
+              onClick={onShowResults}
+              className="flex h-8 w-fit items-center gap-2 rounded-lg bg-panel px-3 text-[13px] text-foreground transition-colors hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring motion-safe:animate-rise-in"
             >
-              {e.message}
-            </Notice>
-          ))}
+              <Check className="h-3.5 w-3.5 text-port-qubits" />
+              View results
+            </button>
+          ) : null}
 
-        {state.record?.result?.stages ? (
-          <EnginePlans stages={state.record.result.stages} />
-        ) : null}
+          {saved && state.runId && onShowArtifacts ? (
+            <button
+              type="button"
+              onClick={() => state.runId && onShowArtifacts(state.runId)}
+              className="flex h-8 w-fit items-center gap-2 rounded-lg bg-panel px-3 text-[13px] text-foreground transition-colors hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            >
+              <Archive className="h-3.5 w-3.5 text-faint" />
+              {saved.count} artifact{saved.count === 1 ? "" : "s"} saved
+              {saved.incomplete ? " (incomplete)" : ""} · open
+            </button>
+          ) : null}
 
-        {state.status === "succeeded" ? (
-          <button
-            type="button"
-            onClick={onShowResults}
-            className="flex h-8 w-fit items-center gap-2 rounded-lg bg-panel px-3 text-[13px] text-foreground transition-colors hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
-            <Check className="h-3.5 w-3.5 text-port-qubits" />
-            View results
-          </button>
-        ) : null}
+          {state.events.length ? (
+            <details className="text-caption text-muted-foreground">
+              <summary className="cursor-pointer select-none text-faint hover:text-foreground">
+                Run log ({state.events.length} events)
+              </summary>
+              <pre className="custom-scroll mt-2 max-h-64 overflow-auto rounded-lg bg-panel p-3 font-mono text-xxs leading-relaxed">
+                {state.events
+                  .map(
+                    (e) =>
+                      `${(e.t ?? 0).toFixed(3).padStart(8)}  ${e.type.padEnd(11)} ${e.message ?? ""}`,
+                  )
+                  .join("\n")}
+              </pre>
+            </details>
+          ) : null}
 
-        {saved && state.runId && onShowArtifacts ? (
-          <button
-            type="button"
-            onClick={() => state.runId && onShowArtifacts(state.runId)}
-            className="flex h-8 w-fit items-center gap-2 rounded-lg bg-panel px-3 text-[13px] text-foreground transition-colors hover:bg-panel-raised focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
-            <Archive className="h-3.5 w-3.5 text-faint" />
-            {saved.count} artifact{saved.count === 1 ? "" : "s"} saved
-            {saved.incomplete ? " (incomplete)" : ""} · open
-          </button>
-        ) : null}
-
-        {state.events.length ? (
-          <details className="text-caption text-muted-foreground">
-            <summary className="cursor-pointer select-none text-faint hover:text-foreground">
-              Run log ({state.events.length} events)
-            </summary>
-            <pre className="custom-scroll mt-2 max-h-64 overflow-auto rounded-lg bg-panel p-3 font-mono text-xxs leading-relaxed">
-              {state.events
-                .map(
-                  (e) =>
-                    `${(e.t ?? 0).toFixed(3).padStart(8)}  ${e.type.padEnd(11)} ${e.message ?? ""}`,
-                )
-                .join("\n")}
-            </pre>
-          </details>
-        ) : null}
-
-        <p className="flex items-center gap-1.5 text-[12px] leading-relaxed text-faint">
-          <RotateCw className="h-3 w-3" aria-hidden="true" />
-          Runs execute on the Qaulium Studio server. Same graph, same IR hash;
-          seeds are fixed per condition set, so results are reproducible, and an
-          identical seeded simulator run is served from cache.
-        </p>
+          {state.status === "checking" ||
+          state.record?.checks ||
+          state.record?.middleware ? (
+            <section
+              aria-label="Run checks"
+              className="flex flex-col gap-3 rounded-lg bg-panel p-3"
+            >
+              <StageStepper
+                states={middlewareStates(
+                  state.events,
+                  state.record?.checks,
+                  state.record?.middleware,
+                  state.status,
+                  state.record?.middleware_post,
+                )}
+              />
+              {state.record?.checks ? (
+                <ChecksReportView
+                  report={state.record.checks}
+                  onOption={(o) =>
+                    onCheckOption(o, run, {
+                      onRunOption: (target) => {
+                        const el = options.current?.querySelector<HTMLElement>(
+                          `[data-control="run.${target}"]`,
+                        );
+                        el?.scrollIntoView({ block: "nearest" });
+                        el?.focus();
+                      },
+                      onShowNode: (node) => onShowNode?.(node),
+                    })
+                  }
+                />
+              ) : null}
+              {state.record?.middleware ? (
+                <StageDetails
+                  record={state.record}
+                  onShowNode={(node) => onShowNode?.(node)}
+                />
+              ) : null}
+              {state.runId &&
+              ["succeeded", "failed", "cancelled", "blocked"].includes(
+                state.status,
+              ) ? (
+                <ProvenancePanel key={state.runId} runId={state.runId} />
+              ) : null}
+            </section>
+          ) : null}
+          <p className="flex items-center gap-1.5 text-[12px] leading-relaxed text-faint">
+            <RotateCw className="h-3 w-3" aria-hidden="true" />
+            Runs execute on the Qaulium Studio server. Same graph, same IR hash;
+            seeds are fixed per condition set, so results are reproducible, and
+            an identical seeded simulator run is served from cache.
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -910,7 +953,7 @@ function Conditions({
     />
   );
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ink/[0.06] sm:grid-cols-4">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-px overflow-hidden rounded-lg bg-ink/[0.06]">
       <Cell label="shots">{num("shots", 1, 1_000_000)}</Cell>
       <Cell label={compile ? "compiler" : "opt level"}>
         {compile && info.sdk === "qiskit" ? (

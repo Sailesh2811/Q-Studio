@@ -32,7 +32,14 @@ import type { ProjectEntry } from "@/types";
 import type { Batteries } from "@/hooks/use-batteries";
 import { api } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
-import { ChevronDown, Github, LogOut, Search, UserRound } from "lucide-react";
+import {
+  ChevronDown,
+  Github,
+  LogOut,
+  Search,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 /** What the File menu acts on. Workflow actions need an open workflow. */
@@ -108,7 +115,10 @@ export function StudioTopBar({
   run,
   help,
   onSearch,
+  aiden,
 }: {
+  /** Aiden's button at the right end: opens (or closes) Aiden's panel. */
+  aiden?: { open: boolean; toggle: () => void };
   /** Edit, Go, Run and Help beside File and View; absent, the bar shows File and View only. */
   edit?: EditActions;
   go?: GoActions;
@@ -256,7 +266,11 @@ export function StudioTopBar({
           aria-keyshortcuts="Control+Shift+P Meta+Shift+P"
           className="absolute left-1/2 hidden h-7 w-[22rem] -translate-x-1/2 items-center gap-2 rounded-lg bg-panel px-2.5 text-[12.5px] text-faint transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring md:flex"
         >
-          <Search className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          <Search
+            className="h-3.5 w-3.5 shrink-0"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
           <span className="min-w-0 flex-1 truncate text-left">
             Search Qaulium Studio
           </span>
@@ -266,7 +280,30 @@ export function StudioTopBar({
         </button>
       ) : null}
 
-      <div className="ml-auto flex shrink-0 items-center gap-1">
+      <div className="ml-auto flex shrink-0 items-center gap-2">
+        {aiden ? (
+          <button
+            type="button"
+            data-control="topbar-aiden"
+            aria-pressed={aiden.open}
+            onClick={aiden.toggle}
+            title={aiden.open ? "Close Aiden" : "Open Aiden"}
+            className={cn(
+              "flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium transition-colors",
+              "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+              aiden.open
+                ? "bg-tab-active text-foreground"
+                : "bg-panel text-muted-foreground hover:bg-panel-raised hover:text-foreground",
+            )}
+          >
+            <Sparkles
+              className="h-3.5 w-3.5 text-accent"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            Aiden
+          </button>
+        ) : null}
         <BatteryWidget batteries={batteries} onOpen={onOpenBatteries} />
       </div>
     </header>
@@ -731,7 +768,9 @@ export function AccountMenu({
               />
             ) : (
               <UserRound
-                className={rail ? "h-[17px] w-[17px] shrink-0" : "h-3.5 w-3.5 shrink-0"}
+                className={
+                  rail ? "h-[17px] w-[17px] shrink-0" : "h-3.5 w-3.5 shrink-0"
+                }
                 strokeWidth={rail ? 1.5 : 1.5}
                 aria-hidden={rail ? "true" : undefined}
               />

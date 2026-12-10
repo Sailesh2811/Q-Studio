@@ -31,7 +31,7 @@ export function ComponentDetail({ component }: { component: NodeDefinition }) {
 
   return (
     <div className="custom-scroll h-full w-full overflow-y-auto bg-background">
-      <div className="mx-auto flex max-w-2xl flex-col gap-8 px-8 py-10">
+      <div className="mx-auto flex max-w-4xl flex-col gap-8 px-8 py-8">
         <header className="flex items-start gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-panel text-foreground">
             <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />

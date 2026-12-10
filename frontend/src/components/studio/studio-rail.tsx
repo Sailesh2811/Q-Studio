@@ -34,7 +34,12 @@ const ENTRIES: {
   { id: "files", label: "Files", icon: FolderClosed },
   { id: "datasets", label: "Datasets", icon: Database },
   // Installed extensions; their details and the registry open in the middle.
-  { id: "extensions", label: "Extensions", icon: Puzzle, control: "rail-extensions" },
+  {
+    id: "extensions",
+    label: "Extensions",
+    icon: Puzzle,
+    control: "rail-extensions",
+  },
 ];
 
 /**
@@ -51,6 +56,7 @@ export function StudioRail({
   onOpenArtifacts,
   onOpenMarketplace,
   onOpenAiden,
+  aidenOpen = false,
   onOpenSettings,
   accountMenu,
   collapsed = false,
@@ -62,8 +68,10 @@ export function StudioRail({
   onOpenArtifacts?: () => void;
   /** The Marketplace (a page). */
   onOpenMarketplace?: () => void;
-  /** Aiden, Studio's assistant (a page). */
+  /** Aiden, Studio's assistant: opens (or closes) its panel at the right. */
   onOpenAiden?: () => void;
+  /** Whether Aiden's panel is open (the button shows as pressed). */
+  aidenOpen?: boolean;
   /** Settings (a page). */
   onOpenSettings?: () => void;
   /** The account button (icon only, menu opens to the right). */
@@ -113,12 +121,22 @@ export function StudioRail({
         />
       ) : null}
       {onOpenArtifacts ? (
-        <RailButton label="Artifacts" icon={Archive} onClick={onOpenArtifacts} />
+        <RailButton
+          label="Artifacts"
+          icon={Archive}
+          onClick={onOpenArtifacts}
+        />
       ) : null}
 
       <span className="mt-auto" />
       {onOpenAiden ? (
-        <RailButton label="Aiden" icon={Sparkles} onClick={onOpenAiden} />
+        <RailButton
+          label="Aiden"
+          icon={Sparkles}
+          pressed={aidenOpen}
+          control="rail-aiden"
+          onClick={onOpenAiden}
+        />
       ) : null}
       {accountMenu ? (
         <div className="flex shrink-0 items-center justify-center">
@@ -145,6 +163,7 @@ function RailButton({
   icon: Icon,
   active = false,
   current = false,
+  pressed,
   control,
   onClick,
 }: {
@@ -153,9 +172,12 @@ function RailButton({
   active?: boolean;
   /** A view of the left panel: the active one is `aria-current`. */
   current?: boolean;
+  /** A toggle (Aiden's panel): drawn as the active square while on. */
+  pressed?: boolean;
   control?: string;
   onClick: () => void;
 }) {
+  const on = active || pressed === true;
   return (
     <Tooltip delayDuration={400}>
       <TooltipTrigger asChild>
@@ -163,17 +185,22 @@ function RailButton({
           type="button"
           aria-label={label}
           aria-current={current && active ? "page" : undefined}
+          aria-pressed={pressed}
           data-control={control}
           onClick={onClick}
           className={cn(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors",
             "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-            active
+            on
               ? "bg-rail-active text-rail-active-foreground"
               : "text-faint hover:bg-panel-raised hover:text-foreground",
           )}
         >
-          <Icon className="h-[17px] w-[17px]" strokeWidth={1.5} aria-hidden="true" />
+          <Icon
+            className="h-[17px] w-[17px]"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
         </button>
       </TooltipTrigger>
       <TooltipContent side="right">{label}</TooltipContent>

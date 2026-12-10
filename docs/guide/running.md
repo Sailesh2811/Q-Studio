@@ -83,7 +83,7 @@ Checks are cached by their content: the IR, the backend and its conditions, the 
 
 ### The checks report
 
-Open it with the **Checks** chip in the run bar or the **Checks** button on the right rail; the Run view shows it under the run's buttons too. It is saved with the run. It lists:
+Open it with the **Checks** chip in the run bar or the **Checks** button on the right rail; the Run view shows it under the run's buttons too. It is saved with the run. The panel also lists the workflow's earlier runs (a run opens its saved report in place) and, under **What is checked**, each stage and the checks it can raise. The report lists:
 
 - why the run stopped, and the options above, when it was blocked;
 - each stage with its status, whether it was cached, and its time;

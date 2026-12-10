@@ -58,7 +58,7 @@ export function DebugView({ graph }: { graph: QStudioGraph }) {
 
   return (
     <div className="custom-scroll h-full w-full overflow-y-auto bg-background">
-      <div className="mx-auto flex max-w-4xl flex-col gap-5 px-8 py-10">
+      <div className="flex w-full flex-col gap-5 px-6 py-6">
         <header className="flex flex-wrap items-center gap-2">
           <Footprints className="h-4 w-4 text-muted-foreground" />
           <h2 className="text-[13px] font-semibold text-foreground">

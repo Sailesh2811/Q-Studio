@@ -1,10 +1,6 @@
 import { ArtifactBrowser } from "@/components/artifacts/artifact-browser";
-import { ChecksReportView } from "@/components/workflow/checks-report";
+import { ChecksPanel } from "@/components/workflow/checks-panel";
 import { RunList } from "@/components/workflow/run-list";
-import {
-  StageStepper,
-  middlewareStates,
-} from "@/components/workflow/stage-stepper";
 import type { QStudioRun } from "@/hooks/use-qstudio-run";
 import type { CheckItem, CheckOption } from "@/lib/api/client";
 import type { RightPanelId, WorkflowView } from "@/types";
@@ -21,7 +17,8 @@ export const RIGHT_PANEL_TITLES: Record<RightPanelId, string> = {
  * The right panel: about the open workflow, whatever view it is on. The
  * Inspector hosts the canvas's node or connection settings; Artifacts lists
  * what this workflow's runs kept; Runs lists the runs; Checks is the last
- * run's report. Rendered by the workflow editor into the shell's right aside.
+ * run's report, the earlier runs' reports and what the checks cover.
+ * Rendered by the workflow editor into the shell's right aside.
  */
 export function WorkflowRightPanel({
   id,
@@ -61,11 +58,6 @@ export function WorkflowRightPanel({
   /** The step debugger. */
   onInspectState: () => void;
 }) {
-  const { state } = run;
-  const active = ["checking", "queued", "running", "validating"].includes(
-    state.status,
-  );
-  const report = state.record?.checks ?? null;
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex h-[34px] shrink-0 items-center gap-1 pl-3 pr-1.5">
@@ -126,31 +118,13 @@ export function WorkflowRightPanel({
       ) : null}
 
       {id === "checks" ? (
-        <div className="custom-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 pb-3">
-          <StageStepper
-            states={middlewareStates(
-              state.events,
-              state.record?.checks,
-              state.record?.middleware,
-              state.status,
-              state.record?.middleware_post,
-            )}
-          />
-          {report ? (
-            <ChecksReportView
-              report={report}
-              onFix={onFix}
-              onOption={onOption}
-              onInspectState={onInspectState}
-            />
-          ) : (
-            <p className="m-0 text-caption text-muted-foreground">
-              {active
-                ? "The report is saved with the run when the checks finish."
-                : "Run the workflow: its checks report appears here and is saved with the run."}
-            </p>
-          )}
-        </div>
+        <ChecksPanel
+          workflowId={workflowId}
+          run={run}
+          onFix={onFix}
+          onOption={onOption}
+          onInspectState={onInspectState}
+        />
       ) : null}
     </div>
   );

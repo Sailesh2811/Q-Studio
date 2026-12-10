@@ -24,6 +24,7 @@ import {
 } from "@/components/notebook/tool-rail";
 import { StudioEditor } from "@/components/studio/studio-editor";
 import { AidenPage } from "@/components/studio/aiden-page";
+import { AidenPanel } from "@/components/studio/aiden-panel";
 import { StudioRail } from "@/components/studio/studio-rail";
 import { StudioRightRail } from "@/components/studio/studio-right-rail";
 import { RIGHT_PANEL_TITLES } from "@/components/workflow/right-panel";
@@ -90,6 +91,35 @@ import {
 } from "react";
 
 const BOTTOM_PANEL_KEY = "qstudio.bottomPanel";
+const AIDEN_KEY = "qstudio.aiden";
+/** The editor keeps at least this (px) whatever panels are open beside it. */
+const MIN_EDITOR_WIDTH = 440;
+/** The right panel's and Aiden's width (px), as their classes draw them (22rem). */
+const RIGHT_PANEL_WIDTH = 352;
+/** The left panel's usual width (studio-sidebar.tsx DEFAULT_WIDTH), until it is measured. */
+const LEFT_PANEL_WIDTH = 292;
+/** The two rails, folded or not, plus the gaps between the areas. */
+const RAILS_WIDTH = 96;
+
+/** The width (px) the editor would have with these areas open, from the window and the real sidebar. */
+function editorWidth(open: {
+  sidebar: boolean;
+  right: boolean;
+  aiden: boolean;
+}): number {
+  const sidebar = open.sidebar
+    ? (document
+        .querySelector('[data-studio-area="sidebar"]')
+        ?.getBoundingClientRect().width ?? LEFT_PANEL_WIDTH)
+    : 0;
+  return (
+    window.innerWidth -
+    RAILS_WIDTH -
+    sidebar -
+    (open.right ? RIGHT_PANEL_WIDTH : 0) -
+    (open.aiden ? RIGHT_PANEL_WIDTH : 0)
+  );
+}
 
 /** A phone-width window: the sidebar and the editor take turns. */
 function narrowWindow(): boolean {
@@ -162,18 +192,106 @@ export function StudioShell({
   useEffect(() => {
     if (rightPanel) lastRightPanel.current = rightPanel;
   }, [rightPanel]);
+  // Aiden's panel at the far right (the top bar's Aiden button), remembered per window.
+  const [aidenOpen, setAidenOpen] = useState(() => {
+    try {
+      return localStorage.getItem(AIDEN_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(AIDEN_KEY, aidenOpen ? "1" : "0");
+    } catch {
+      // remembered for this session only
+    }
+  }, [aidenOpen]);
+  // The editor keeps MIN_EDITOR_WIDTH whatever is open beside it. Opening a panel that does not
+  // fit closes the other right-hand panel, then hides the left panel; a window that shrinks with
+  // panels open gives Aiden up first, then the right panel, then the left panel. Nothing is ever
+  // drawn over anything else, and nothing is cut off.
+  const openRightPanel = useCallback(
+    (id: RightPanelId | null) => {
+      setRightPanel(id);
+      if (!id) return;
+      let aiden = aidenOpen;
+      if (
+        aiden &&
+        editorWidth({ sidebar: sidebarVisible, right: true, aiden }) <
+          MIN_EDITOR_WIDTH
+      ) {
+        aiden = false;
+        setAidenOpen(false);
+      }
+      if (
+        sidebarVisible &&
+        editorWidth({ sidebar: true, right: true, aiden }) < MIN_EDITOR_WIDTH
+      )
+        setSidebarVisible(false);
+    },
+    [aidenOpen, sidebarVisible],
+  );
+  const toggleAiden = useCallback(() => {
+    if (aidenOpen) {
+      setAidenOpen(false);
+      return;
+    }
+    setAidenOpen(true);
+    let right = !!rightPanel;
+    if (
+      right &&
+      editorWidth({ sidebar: sidebarVisible, right, aiden: true }) <
+        MIN_EDITOR_WIDTH
+    ) {
+      right = false;
+      setRightPanel(null);
+    }
+    if (
+      sidebarVisible &&
+      editorWidth({ sidebar: true, right, aiden: true }) < MIN_EDITOR_WIDTH
+    )
+      setSidebarVisible(false);
+  }, [aidenOpen, rightPanel, sidebarVisible]);
+  const fitLayout = useCallback(() => {
+    let aiden = aidenOpen;
+    let right = !!rightPanel;
+    const sidebar = sidebarVisible;
+    if (editorWidth({ sidebar, right, aiden }) >= MIN_EDITOR_WIDTH) return;
+    if (aiden) {
+      aiden = false;
+      setAidenOpen(false);
+      if (editorWidth({ sidebar, right, aiden }) >= MIN_EDITOR_WIDTH) return;
+    }
+    if (right) {
+      right = false;
+      setRightPanel(null);
+      if (editorWidth({ sidebar, right, aiden }) >= MIN_EDITOR_WIDTH) return;
+    }
+    if (sidebar) setSidebarVisible(false);
+  }, [aidenOpen, rightPanel, sidebarVisible]);
+  const [contentEl, setContentEl] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!contentEl || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width < MIN_EDITOR_WIDTH) fitLayout();
+    });
+    ro.observe(contentEl);
+    return () => ro.disconnect();
+  }, [contentEl, fitLayout]);
   const toggleRightPanel = useCallback(
-    () => setRightPanel((p) => (p ? null : lastRightPanel.current)),
-    [],
+    () => openRightPanel(rightPanel ? null : lastRightPanel.current),
+    [openRightPanel, rightPanel],
   );
   const toggleLayout = useCallback(
     (part: LayoutPart) => {
       if (part === "leftRail") setLeftRailVisible((v) => !v);
       else if (part === "leftPanel") setSidebarVisible((v) => !v);
       else if (part === "rightPanel") toggleRightPanel();
+      else if (part === "aiden") toggleAiden();
       else setRightRailVisible((v) => !v);
     },
-    [toggleRightPanel],
+    [toggleRightPanel, toggleAiden],
   );
   const [rightHost, setRightHost] = useState<HTMLDivElement | null>(null);
   // The bottom panel (Output; extensions add tabs): hidden until asked for, remembered per window.
@@ -750,7 +868,7 @@ export function StudioShell({
         label,
         keywords,
         disabled: none,
-        run: () => setRightPanel(id),
+        run: () => openRightPanel(id),
       })),
       ...(projects?.list ?? [])
         .filter((p) => p.id !== ws.project.id)
@@ -785,6 +903,13 @@ export function StudioShell({
         keywords: "inspector hide show",
         disabled: none,
         run: toggleRightPanel,
+      },
+      {
+        id: "layout-aiden",
+        group: "View",
+        label: "Toggle Aiden",
+        keywords: "assistant panel hide show",
+        run: toggleAiden,
       },
       {
         id: "layout-left-rail",
@@ -889,6 +1014,8 @@ export function StudioShell({
     toggleBottomPanel,
     showPanel,
     toggleRightPanel,
+    openRightPanel,
+    toggleAiden,
     openMarketplace,
     projects,
     theme,
@@ -935,11 +1062,13 @@ export function StudioShell({
               leftRail: leftRailVisible,
               leftPanel: sidebarVisible,
               rightPanel: !!rightPanel,
+              aiden: aidenOpen,
               rightRail: rightRailVisible,
               rightPanelEnabled: !!activeWorkflow,
               toggle: toggleLayout,
             },
           }}
+          aiden={{ open: aidenOpen, toggle: toggleAiden }}
           edit={{
             enabled: !!activeWorkflowId,
             onUndo: () => activeWorkflowId && ws.undoFlow(activeWorkflowId),
@@ -963,7 +1092,7 @@ export function StudioShell({
             workflowOpen: !!activeWorkflow,
             onRun: runWorkflow,
             onView: showView,
-            onRightPanel: setRightPanel,
+            onRightPanel: openRightPanel,
           }}
           help={{
             onPalette: () => showPalette(null),
@@ -1006,7 +1135,8 @@ export function StudioShell({
             }
             onOpenArtifacts={() => ws.openPage("artifacts", "Artifacts")}
             onOpenMarketplace={() => openMarketplace()}
-            onOpenAiden={() => ws.openPage("aiden", "Aiden")}
+            onOpenAiden={toggleAiden}
+            aidenOpen={aidenOpen}
             onOpenSettings={() => ws.openPage("settings", "Settings")}
           />
 
@@ -1069,6 +1199,7 @@ export function StudioShell({
           ) : null}
 
           <div
+            ref={setContentEl}
             data-studio-area="content"
             className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-lg bg-background"
           >
@@ -1102,7 +1233,7 @@ export function StudioShell({
             <div className="relative min-h-0 flex-1 overflow-hidden">
               {activeWorkflow && !ws.isLoaded(activeWorkflow.id) ? (
                 <output className="flex h-full items-center justify-center">
-                  <p className="text-[13px] text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground motion-safe:animate-pulse">
                     {ws.loadErrors[activeWorkflow.id]
                       ? `Could not open ${activeWorkflow.name}: ${ws.loadErrors[activeWorkflow.id]}`
                       : `Opening ${activeWorkflow.name}…`}
@@ -1144,7 +1275,7 @@ export function StudioShell({
                     onOpenDataset: openDataset,
                   }}
                   rightPanel={rightPanel}
-                  onRightPanel={setRightPanel}
+                  onRightPanel={openRightPanel}
                   rightHost={rightHost}
                   onOpenAllArtifacts={() => ws.openPage("artifacts", "Artifacts")}
                   onDuplicate={(id) =>
@@ -1256,10 +1387,11 @@ export function StudioShell({
               <div ref={setRightHost} className="flex min-h-0 flex-1 flex-col" />
             </aside>
           ) : null}
+          {aidenOpen ? <AidenPanel onClose={toggleAiden} /> : null}
           <StudioRightRail
             active={activeWorkflow ? rightPanel : null}
             enabled={!!activeWorkflow}
-            onSelect={setRightPanel}
+            onSelect={openRightPanel}
             collapsed={!rightRailVisible}
             onToggleCollapsed={() => setRightRailVisible((v) => !v)}
           />
