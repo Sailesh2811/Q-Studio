@@ -153,7 +153,7 @@ export function WorkflowLiveRunView({
           : null;
 
   return (
-    <div className="qs-view custom-scroll h-full w-full overflow-y-auto bg-background">
+    <div className="qs-view custom-scroll h-full w-full overflow-y-auto bg-background motion-safe:animate-fade-in">
       <div className="qs-run-grid px-6 py-6">
         <div ref={options} data-area="run" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
@@ -174,7 +174,7 @@ export function WorkflowLiveRunView({
                 )
               }
               className={cn(
-                "flex h-8 items-center gap-2 rounded-lg px-3 text-[13px] font-medium transition-colors",
+                "qs-press flex h-8 items-center gap-2 rounded-lg px-3 text-[13px] font-medium transition-colors",
                 "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
                 "bg-foreground text-background hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-50",
               )}

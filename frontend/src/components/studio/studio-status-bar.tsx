@@ -89,7 +89,8 @@ function SaveState({
   if (!savedAt) return null;
   return (
     <span
-      className="font-mono text-[11px] text-faint"
+      key={savedAt.getTime()}
+      className="font-mono text-[11px] text-faint motion-safe:animate-fade-in"
       title="Workflows autosave to your account."
     >
       Saved{" "}

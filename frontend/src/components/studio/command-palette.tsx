@@ -79,7 +79,7 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-center bg-black/40 pt-[12vh]"
+      className="fixed inset-0 z-50 flex justify-center bg-black/40 pt-[12vh] motion-safe:animate-fade-in"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -87,7 +87,7 @@ export function CommandPalette({
       <dialog
         open
         aria-label="Command palette"
-        className="static m-0 flex h-fit max-h-[60vh] w-[min(560px,92vw)] flex-col overflow-hidden rounded-xl bg-panel p-0 text-foreground shadow-overlay ring-1 ring-ink/[0.1]"
+        className="static m-0 flex h-fit max-h-[60vh] w-[min(560px,92vw)] flex-col overflow-hidden rounded-xl bg-panel p-0 text-foreground shadow-overlay ring-1 ring-ink/[0.1] motion-safe:animate-rise-in"
       >
         <div className="flex items-center gap-2 border-b border-ink/[0.06] px-3">
           <Search className="h-4 w-4 text-faint" aria-hidden="true" />

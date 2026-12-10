@@ -151,6 +151,8 @@ export function RecentRunsFooter({
                   className={cn(
                     "h-1.5 w-1.5 shrink-0 rounded-full",
                     TONE[r.status] ?? "bg-faint",
+                    (r.status === "running" || r.status === "queued") &&
+                      "motion-safe:animate-pulse",
                   )}
                 >
                   <span className="sr-only">{r.status}</span>

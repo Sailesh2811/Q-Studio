@@ -65,7 +65,7 @@ function NoticeItem({ notice, onDone }: { notice: Live; onDone: () => void }) {
     <li
       role={notice.tone === "error" ? "alert" : "status"}
       className={cn(
-        "pointer-events-auto flex max-w-lg items-center gap-3 rounded-lg bg-panel-raised px-3 py-2 text-body-sm text-foreground shadow-overlay ring-1 ring-divider",
+        "pointer-events-auto flex max-w-lg items-center gap-3 rounded-lg bg-panel-raised px-3 py-2 text-body-sm text-foreground shadow-overlay ring-1 ring-divider motion-safe:animate-rise-in",
       )}
     >
       {notice.tone === "error" ? (

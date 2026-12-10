@@ -79,7 +79,7 @@ export function AidenPanel({ onClose }: { onClose: () => void }) {
     <aside
       data-studio-area="aiden"
       aria-label={AIDEN_TITLE}
-      className="flex w-[22rem] shrink-0 flex-col overflow-hidden rounded-lg bg-panel motion-safe:animate-fade-in"
+      className="qs-panel-in flex w-[22rem] shrink-0 flex-col overflow-hidden rounded-lg bg-panel"
     >
       <div className="flex h-[34px] shrink-0 items-center gap-1 pl-3 pr-1.5">
         <h2 className="m-0 min-w-0 truncate text-mmd font-semibold text-foreground">

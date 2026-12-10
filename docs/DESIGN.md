@@ -46,6 +46,28 @@ and dialogs float with `--shadow-overlay`, nothing else has a shadow.
 7. **Keyboard.** Everything reachable by Tab; menus by arrow keys (Radix); new commands are in the
    command palette with their chord (registry key bindings, `lib/commands.tsx`).
 
+## Motion (2026-12-10)
+
+The workspace moves a little, never for its own sake, and never at the CPU's expense. Everything is in
+`frontend/src/styles/index.css` under "Motion layer" and in the Tailwind keyframes; the rules:
+
+1. **Transforms and opacity only.** Nothing animates layout, colour fills or shadows; the compositor draws every
+   move and the main thread stays idle. One exception: the dashes travelling along an edge of the running stage
+   (`.qs-edge-live`, an SVG stroke offset) run on at most the few edges of that stage, and only while it runs.
+2. **One-shot on arrival, looping only while something is really happening.** Panels slide in from their side
+   (`.qs-panel-in`, `.qs-panel-in-left`), tabs and views fade in, results and stage rows rise in, lists stagger
+   (`.qs-stagger`, the first twelve rows), canvas nodes draw themselves in (`qs-pop` on the card, never on the
+   node, which React Flow positions with its own transform). The loops: the band of light on a live run's status
+   card and on the Checks chip (`.qs-live`), the breathing ring on the executing node (`.qs-node-live`), the
+   travelling dashes, the shimmer of rows still loading (`.qs-skeleton`, `ui/skeleton-rows.tsx`), the pulse of a
+   running run's dot, and Aiden's mark (`.qs-aiden-mark`) while Aiden is a placeholder.
+3. **The rails' active square slides** between the views (one square for the group, `transition-transform`);
+   the buttons only recolour (`floating` on `RailButton`).
+4. **Pressed controls give a little** (`.qs-press`: scale 0.97 while active), the example tiles lift under the
+   pointer by 2 px, and a changed chip word or save time fades in (`key` on the text).
+5. **Reduced motion turns all of it off** (`prefers-reduced-motion`): the global rule in `index.css` plus the
+   per-class overrides; progress and state still show in words and icons.
+
 ## The emblem
 
 The company logo: the Q mark of the app icon (`desktop/build/icons/*`, copied to

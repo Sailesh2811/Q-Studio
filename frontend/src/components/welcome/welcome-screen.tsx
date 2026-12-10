@@ -222,7 +222,7 @@ export function WelcomeScreen({
         >
           Recent projects
         </h2>
-        <ul className="m-0 flex list-none flex-col p-0">
+        <ul className="qs-stagger m-0 flex list-none flex-col p-0">
           {recent.map((project) => (
             <li key={project.id}>
               <button

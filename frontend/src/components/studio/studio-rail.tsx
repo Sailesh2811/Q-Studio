@@ -22,6 +22,9 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+/** A rail button's height plus the gap below it (h-8 + gap-1), in px. */
+export const RAIL_PITCH = 36;
+
 const ENTRIES: {
   id: PanelId;
   label: string;
@@ -94,11 +97,20 @@ export function StudioRail({
         />
       </nav>
     );
+  const activeIndex = ENTRIES.findIndex((e) => e.id === activePanelId);
   return (
     <nav
       aria-label="Studio sections"
-      className="flex w-rail shrink-0 flex-col items-center gap-1 bg-background pb-2 pt-1"
+      className="relative flex w-rail shrink-0 flex-col items-center gap-1 bg-background pb-2 pt-1"
     >
+      {/* The active square, one for the whole group: it slides to the chosen view. */}
+      <span
+        aria-hidden="true"
+        className="absolute left-1/2 top-1 h-8 w-8 rounded-[9px] bg-rail-active transition-transform duration-200 ease-shell"
+        style={{
+          transform: `translate(-50%, ${Math.max(0, activeIndex) * RAIL_PITCH}px)`,
+        }}
+      />
       {ENTRIES.map((entry) => (
         <RailButton
           key={entry.id}
@@ -106,6 +118,7 @@ export function StudioRail({
           icon={entry.icon}
           active={entry.id === activePanelId}
           current
+          floating
           control={entry.control}
           onClick={() => onSelectPanel(entry.id)}
         />
@@ -164,6 +177,7 @@ function RailButton({
   active = false,
   current = false,
   pressed,
+  floating = false,
   control,
   onClick,
 }: {
@@ -174,6 +188,8 @@ function RailButton({
   current?: boolean;
   /** A toggle (Aiden's panel): drawn as the active square while on. */
   pressed?: boolean;
+  /** The rail draws the active square itself (it slides); the button only recolours. */
+  floating?: boolean;
   control?: string;
   onClick: () => void;
 }) {
@@ -189,10 +205,12 @@ function RailButton({
           data-control={control}
           onClick={onClick}
           className={cn(
-            "flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors",
+            "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors duration-200",
             "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
             on
-              ? "bg-rail-active text-rail-active-foreground"
+              ? floating
+                ? "text-rail-active-foreground"
+                : "bg-rail-active text-rail-active-foreground"
               : "text-faint hover:bg-panel-raised hover:text-foreground",
           )}
         >

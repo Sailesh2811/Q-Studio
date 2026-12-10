@@ -57,7 +57,7 @@ export function StudioTabBar({
                     key={tab.id}
                     data-tab-id={tab.id}
                     className={cn(
-                      "group flex h-[26px] shrink-0 items-center gap-1.5 rounded-lg pl-2.5 pr-1.5 transition-colors",
+                      "group flex h-[26px] shrink-0 items-center gap-1.5 rounded-lg pl-2.5 pr-1.5 transition-colors duration-200 motion-safe:animate-fade-in",
                       active
                         ? "bg-tab-active text-foreground"
                         : "text-muted-foreground hover:bg-panel hover:text-foreground",

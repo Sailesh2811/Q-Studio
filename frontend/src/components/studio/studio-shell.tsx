@@ -1382,7 +1382,7 @@ export function StudioShell({
             <aside
               data-studio-area="right"
               aria-label={RIGHT_PANEL_TITLES[rightPanel]}
-              className="flex w-[22rem] shrink-0 flex-col overflow-hidden rounded-lg bg-panel"
+              className="qs-panel-in flex w-[22rem] shrink-0 flex-col overflow-hidden rounded-lg bg-panel"
             >
               <div ref={setRightHost} className="flex min-h-0 flex-1 flex-col" />
             </aside>

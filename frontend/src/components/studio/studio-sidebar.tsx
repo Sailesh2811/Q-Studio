@@ -167,7 +167,7 @@ export function StudioSidebar({
   return (
     <div
       data-studio-area="sidebar"
-      className="relative flex shrink-0 flex-col overflow-hidden rounded-lg bg-panel"
+      className="qs-panel-in-left relative flex shrink-0 flex-col overflow-hidden rounded-lg bg-panel"
       style={{ width: codeMode && codeWide ? Math.max(width, 480) : width }}
     >
       {codeMode ? (

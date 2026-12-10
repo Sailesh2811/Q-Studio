@@ -8,6 +8,7 @@ import {
   StageStepper,
   middlewareStates,
 } from "@/components/workflow/stage-stepper";
+import { SkeletonRows } from "@/components/ui/skeleton-rows";
 import type { QStudioRun } from "@/hooks/use-qstudio-run";
 import {
   type CheckItem,
@@ -271,7 +272,7 @@ function EarlierRuns({
         </p>
       ) : null}
       {earlier === null && !error ? (
-        <p className="m-0 text-caption text-faint">Loading…</p>
+        <SkeletonRows label="Loading earlier runs" rows={3} />
       ) : null}
       {earlier?.length === 0 ? (
         <p className="m-0 text-caption text-faint">

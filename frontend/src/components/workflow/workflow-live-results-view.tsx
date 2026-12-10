@@ -29,7 +29,7 @@ export function WorkflowLiveResultsView({ record }: { record: RunRecord }) {
   const probabilities = result.stages.filter((s) => s.probabilities);
 
   return (
-    <div className="qs-view custom-scroll h-full w-full overflow-y-auto bg-background">
+    <div className="qs-view custom-scroll h-full w-full overflow-y-auto bg-background motion-safe:animate-fade-in">
       <div className="qs-view-grid px-6 py-6">
         {record.cached_from ? (
           <p className="qs-span -mb-2 text-caption text-muted-foreground motion-safe:animate-fade-in">
