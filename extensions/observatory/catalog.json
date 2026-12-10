@@ -1,0 +1,54 @@
+{
+  "keywords": ["compiler", "transpiler", "pipeline", "passes", "routing", "SWAP", "qubit mapping", "layout", "dependency analysis", "optimisation", "provenance", "performance"],
+  "languages": ["OpenQASM", "Python"],
+  "functionality": [
+    "Nine-stage compiler pipeline view with input against output per stage",
+    "Per-pass records with time, counts and gate changes",
+    "Instruction transformation history and gate counts after each change",
+    "Logical to physical qubit mapping",
+    "SWAP insertion analysis",
+    "Source-to-target instruction mapping (reconstructed)",
+    "Dependency analysis of source and compiled circuits",
+    "Compile time and memory measurement",
+    "Optimisation levels, layout and routing strategy comparison",
+    "Custom pass development and registration",
+    "Recommendations that cite measured evidence"
+  ],
+  "features": [
+    {"title": "Interactive pipeline", "body": "The open workflow is compiled for a target and shown as nine stages: source program, Qaulium IR, high-level optimisation, qubit mapping, routing, instruction translation, low-level optimisation, instruction scheduling and target executable. Each box shows measured operation, two-qubit and depth counts and time; selecting one shows the circuit going in, the circuit coming out, the diff and the passes in it."},
+    {"title": "Pass inspection and history", "body": "Every pass the compiler ran is listed in order with its time, kind, counts and what it added and removed. A second table lists only the passes that changed instructions, and a third shows each gate's count after every change."},
+    {"title": "Mapping, SWAPs and provenance", "body": "The compile's logical-to-physical placement and routing permutation, the SWAPs the router inserted per pass and per physical pair, and a table that follows each source instruction to the compiled instructions it became. The instruction table is reconstructed by dependency-ordered alignment and reports how many compiled instructions it could not attribute."},
+    {"title": "Dependency analysis", "body": "DAG layers, parallelism per layer, one critical path, the pairs of qubits that interact and the groups of qubits that never interact, for the source and the compiled circuit."},
+    {"title": "Time and memory", "body": "Wall-clock compile time over repeated fresh compiles, Studio's own timer, peak Python allocations (tracemalloc) and process size (RSS), with the optimisation levels compared side by side. All measured on the machine the extension runs on."},
+    {"title": "Laboratory and routing comparison", "body": "Targets, levels, compilers, routing methods and layout methods are compiled now and each result is checked to compute the same operation. Every routing and layout method of the installed Qiskit is compared, and pytket when it is installed."},
+    {"title": "Your own passes", "body": "Write a Python function run(circuit) that takes and returns a Qiskit circuit. It is run in the extension's process on test circuits, checked for the same operation, saved in the extension's data folder, then listed in the laboratory and available in the pass harness, where its result is verified against the source."},
+    {"title": "Evidence-based recommendations", "body": "Rules for excessive SWAPs, poor mapping, depth growth, decomposition overhead, compile-time hotspots, idle qubits and your own passes. Where an action is suggested, the alternative is compiled now and its measured result is part of the evidence."}
+  ],
+  "specs": [
+    ["Version", "2.0.0"],
+    ["Compilers observed", "Qiskit (every pass through its callback), pytket (pass by pass)"],
+    ["Pipeline stages", "9"],
+    ["Circuit text snapshots", "after passes that changed gate counts, up to 2,000 operations"],
+    ["Exact equivalence check", "up to 10 qubits for a compiled circuit, 12 for a custom pass on the source"],
+    ["Registered passes", "up to 50, 20,000 characters each, 30 s per run"],
+    ["Permissions", "workflow.read, compiler.compile"]
+  ],
+  "previews": [
+    {"title": "Pipeline view", "description": "A row of nine stage boxes, each with operation, two-qubit, depth and SWAP counts and the stage's compile time as a bar. Selecting a box shows the circuit going in beside the circuit coming out, a coloured diff and the table of passes in that stage."},
+    {"title": "Mapping and SWAPs", "description": "Tables of logical-to-physical qubits, SWAPs by pass and by physical pair, a completeness summary of the instruction mapping and one row per source instruction with the compiled instructions it became."},
+    {"title": "Dependencies", "description": "A comparison table of layers, critical path and parallelism for source and compiled circuits, bar charts of operations per layer, the critical path and the qubit interaction pairs."},
+    {"title": "Time and memory", "description": "Compile time as min, median and max over repeats, peak Python allocations and process size, bar charts of the slowest passes and time per stage, and a table of the four optimisation levels."},
+    {"title": "Routing strategies", "description": "One row per routing (or layout) method of the installed Qiskit, and pytket when installed, with gates, two-qubit gates, depth, SWAPs, compile time and whether each result is the same operation."},
+    {"title": "Register a pass", "description": "A code editor holding a pass template, a name and description; registering shows the result on each test circuit and the registered algorithms with their checks."}
+  ],
+  "interop": ["Qaulium SDK (compiler, workload, verify, circuit, qtd, ir)", "Qiskit transpiler pass records", "pytket (optional)", "OpenQASM 3 circuit text"],
+  "limitations": [
+    "Qiskit does not report which stage of its pass manager ran a pass, so stages after the Build Factory are assigned from pass order and name.",
+    "Qiskit's passes keep no instruction identity: the source-to-target instruction mapping is reconstructed by alignment and can leave instructions unattributed (the count is shown). It is least reliable at optimisation levels 2 and 3, where passes merge and reorder instructions.",
+    "The compiler records circuit text only after passes that change gate counts and for circuits up to 2,000 operations; a stage that only relabels qubits shows no text change.",
+    "Scheduling is shown from the SDK's as-soon-as-possible schedule when the target has durations; the compiler's own scheduling passes appear only if they ran.",
+    "A registered pass runs in the extension's own process with full Python and no time limit beyond 30 s; it is for your own code.",
+    "Memory figures are Python allocations and process size on the machine that runs the extension, not a benchmark.",
+    "The workflow is compiled, never run."
+  ]
+}

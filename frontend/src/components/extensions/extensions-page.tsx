@@ -14,6 +14,7 @@ import {
 } from "@/lib/api/extensions";
 import { VsxMarketplace } from "@/components/extensions/vsx/marketplace";
 import { BundledTab } from "@/components/extensions/bundled-extensions";
+import { CatalogTab } from "@/components/extensions/catalog/catalog-tab";
 import { cn } from "@/lib/cn";
 import { invalidateExtensions } from "@/lib/extension-host";
 import { formatBytes } from "@/lib/datasets/upload";
@@ -49,13 +50,13 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
  * set the Registry tab says so. Nothing here goes over the network.
  */
 
-type Tab = "installed" | "included" | "updates" | "registry" | "marketplace";
+export type Tab = "extensions" | "installed" | "included" | "updates" | "registry" | "marketplace";
 /** The browsing views the left panel can open in the middle. */
 export type ExtensionsTab = Tab;
 
 export function ExtensionsPage({
   projectId,
-  initialTab = "installed",
+  initialTab,
   selected: preselected = null,
 }: {
   projectId: string | null;
@@ -67,8 +68,8 @@ export function ExtensionsPage({
   const [listing, setListing] = useState<Listing | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(preselected);
-  const [tab, setTab] = useState<Tab>(initialTab);
   const detailsOnly = preselected !== null;
+  const [tab, setTab] = useState<Tab>(initialTab ?? (detailsOnly ? "installed" : "extensions"));
   const vscodeInstalled = useInstalled();
   const vscodeList = vscodeInstalled.data ?? [];
   const [received, setReceived] = useState<Received | null>(null);
@@ -146,7 +147,7 @@ export function ExtensionsPage({
         <h1 className="text-[16px] font-semibold text-foreground">Extensions</h1>
         {detailsOnly ? null : (
         <div role="tablist" className="flex items-center gap-1">
-          {(["installed", "included", "updates", "registry", "marketplace"] as const).map((t) => (
+          {(["extensions", "installed", "included", "updates", "registry", "marketplace"] as const).map((t) => (
             <button
               key={t}
               type="button"
@@ -158,7 +159,9 @@ export function ExtensionsPage({
                 tab === t ? "bg-tab-active text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
-              {t === "installed"
+              {t === "extensions"
+                ? "Extensions"
+                : t === "installed"
                 ? `Installed${items.length + vscodeList.length ? ` (${items.length + vscodeList.length})` : ""}`
                 : t === "included"
                   ? "Included"
@@ -220,7 +223,9 @@ export function ExtensionsPage({
         </p>
       ) : null}
 
-      {tab === "marketplace" ? (
+      {tab === "extensions" ? (
+        <CatalogTab onChanged={() => void reload()} />
+      ) : tab === "marketplace" ? (
         <VsxMarketplace />
       ) : tab === "included" ? (
         <BundledTab />

@@ -243,6 +243,24 @@ def set_values(changes: Mapping[str, Any], path: Path | None = None) -> dict[str
     return values(path)[0]
 
 
+def purge_sections(parent: str, names: list[str], path: Path | None = None) -> list[str]:
+    """Remove the sections ``<parent>.<name>`` from the settings file (extension clean-up); returns the names removed."""
+    path = path or settings_path()
+    with _lock:
+        doc = _read(path)
+        node = doc.get(parent)
+        if not isinstance(node, dict):
+            return []
+        gone = [n for n in names if n in node]
+        for n in gone:
+            del node[n]
+        if gone:
+            if not node:
+                del doc[parent]
+            _write(path, doc)
+        return gone
+
+
 def _write(path: Path, doc: Mapping[str, Any]) -> None:
     text = HEADER + dumps(doc)
     path.parent.mkdir(parents=True, exist_ok=True)

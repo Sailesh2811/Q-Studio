@@ -1,3 +1,5 @@
+> **Note (2.0.0):** this matrix describes the first-party extensions of 1.x. The ecosystem was rebuilt: five extensions (`qaulium.architect`, `observatory`, `profiler`, `debugger`, `reliability`); each one's README and `catalog.json` state what it really does. Rows naming retired extensions are historical.
+
 # Capability matrix of the first-party extensions
 
 Status: **Beta** (extensions 1.0.0 with Qaulium Studio 0.9.0-beta.1).
@@ -24,7 +26,7 @@ Shared limits, stated once:
 - **Instruction provenance**: Qiskit's passes do not keep instruction identity, so a compiled instruction
   cannot be traced back to its source instruction. The per-pass diffs show where each change happened.
 
-## 7.1 Quantum Architect (`qaulium.quantum-architect`)
+## 7.1 Quantum Architect (`qaulium.architect`)
 
 | Capability | Status | Notes |
 |---|---|---|
@@ -32,7 +34,7 @@ Shared limits, stated once:
 | Designer: conditional operations, mid-circuit measurement | Partial | Written and validated; MENOS refuses to run them (static circuits only) |
 | Designer: drag and drop on the IR, annotations, grouping, fold and unfold, reusable blocks | Blocked | Needs custom editors and `workflow.write` in Studio. Studio's own Composer has drag and drop. |
 | Designer: validation | Implemented | |
-| Designer: import and export | Implemented | Through `qaulium.openqasm` |
+| Designer: import and export | Implemented | Through the Architect's own OpenQASM import and export |
 | Instruction set explorer: name, arity, parameters, definition, exact matrix, qubits it may act on, duration, error | Implemented | From the QTD; "not available" where the target gives nothing |
 | Instruction set explorer: decomposition, dependencies, classical interaction | Partial | Shown only where the QTD carries them; no current source fills `decomposition` |
 | Instruction set explorer: comparing targets | Implemented | |
@@ -113,11 +115,11 @@ Shared limits, stated once:
 
 | Extension | Capability | Status | Notes |
 |---|---|---|---|
-| `qaulium.openqasm` | Export as OpenQASM 2 and 3 with a loss report, checked by reading it back | Implemented | |
-| `qaulium.openqasm` | Check text with Qiskit's reader and MENOS's own | Implemented | |
-| `qaulium.openqasm` | Import onto the canvas | Blocked | Needs `workflow.write`; use the Composer's Import |
-| `qaulium.tket` | pytket passes, TKET JSON, TKET vs Qiskit compiles, each checked | Implemented | pytket ships with Studio |
-| `qaulium.cirq`, `qaulium.qir` | Conversions | Blocked | Neither library ships with Studio, and installing an extension's dependencies on demand does not exist yet |
+| (retired 2.0: Architect covers it) | Export as OpenQASM 2 and 3 with a loss report, checked by reading it back | Implemented | |
+| (retired 2.0: Architect covers it) | Check text with Qiskit's reader and MENOS's own | Implemented | |
+| (retired 2.0: Architect covers it) | Import onto the canvas | Blocked | Needs `workflow.write`; use the Composer's Import |
+| (retired 2.0: Architect, Observatory) | pytket passes, TKET JSON, TKET vs Qiskit compiles, each checked | Implemented | pytket ships with Studio |
+| the Cirq and QIR adapters | Conversions | Blocked | Neither library ships with Studio, and installing an extension's dependencies on demand does not exist yet |
 
 ## §8: one flow through all five
 

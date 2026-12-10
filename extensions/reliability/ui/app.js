@@ -1,0 +1,41 @@
+const TARGET = { name: "target", label: "Target", type: "target", default: "sdk:fake_manila" };
+const LEVEL = { name: "level", label: "Optimisation level", type: "select", options: ["0", "1", "2", "3"], default: "1" };
+const CHANNELS = ["calibration", "depolarizing", "depolarizing2", "bit_flip", "phase_flip", "amplitude_damping", "phase_damping", "thermal_relaxation", "generalized_amplitude_damping", "pauli", "coherent_rotation", "correlated_pauli2", "crosstalk", "leakage_proxy"];
+const N = (name, label, def = "") => ({ name, label, type: "number", default: def });
+kit.mount({
+  title: "Reliability Analyzer",
+  subtitle: "noise, error budgets, resources, verification, run-to-run reliability",
+  tabs: [
+    { id: "noise", label: "Noise", command: "qaulium.reliability.noise", action: "Simulate",
+      inputs: [TARGET, LEVEL, { name: "model", label: "Model", type: "select", options: CHANNELS, default: "calibration" },
+               N("p", "p (depolarizing, flips, correlated, leakage, crosstalk)"), N("gamma", "gamma (amplitude damping)"), N("lambda", "lambda (phase damping)"), N("p_excited", "excited population (generalised damping)"),
+               N("px", "pX (Pauli)"), N("py", "pY (Pauli)"), N("pz", "pZ (Pauli)"), N("angle", "angle (rad, over-rotation)"), { name: "axis", label: "Axis (over-rotation)", type: "select", options: ["Z", "X", "Y"], default: "Z" },
+               { name: "pauli", label: "Pauli (correlated, crosstalk)", type: "select", options: ["Z", "X", "Y"], default: "Z" }, { name: "coupling", label: "Neighbours (crosstalk, e.g. 0-1, 1-2)", type: "text", default: "" },
+               N("t1", "T1 (s)"), N("t2", "T2 (s)"), N("time", "Gate time (s)"), { name: "gates", label: "Only after gates (comma list)", type: "text", default: "" },
+               { name: "qubits", label: "Only on qubits (comma list)", type: "text", default: "" }, N("readout", "Readout flip probability"), N("shots", "Shots", "8000"),
+               { name: "model_json", label: "Or a model document (JSON from the designer)", type: "textarea", default: "" }],
+      help: "“calibration” builds the model from the target's recorded errors, durations, T1/T2 and readout. MENOS simulates the channels exactly: results are simulated, not measured. Leakage to a third level cannot be simulated (the proxy is a stand-in). For gate-by-gate, qubit-by-qubit models use the Noise designer tab." },
+    { id: "budget", label: "Error budget", command: "qaulium.reliability.budget", action: "Estimate",
+      inputs: [TARGET, LEVEL, { name: "level2", label: "Compare with level (optional)", type: "select", options: ["", "0", "1", "2", "3"], default: "" }, N("crosstalk_error", "Crosstalk error per simultaneous gate pair (yours, optional)")],
+      help: "An estimate from the target's recorded calibration, under the assumptions listed in the report. Errors are not always additive. Nothing here is measured." },
+    { id: "resources", label: "Resources", command: "qaulium.reliability.resources", action: "Estimate",
+      inputs: [TARGET, LEVEL, { name: "preset", label: "Constants preset", type: "select", options: [["", "none: all constants mine"], ["fowler2012", "Fowler et al. 2012 (A = 0.1, p_th = 1%)"]], default: "" },
+               N("p", "Physical error rate p"), N("p_th", "Threshold p_th"), N("A", "Prefactor A"), N("eps_L", "Target logical error per operation"), N("cycle_s", "Code cycle time (s)"),
+               N("distance", "Code distance (blank = smallest that meets the target)"), N("logical_qubits", "Logical qubits (default: the circuit's)"), N("logical_ops", "Logical operations (default: the circuit's gates)"),
+               N("cycles_per_op", "Cycles per operation (default d)"), N("routing_overhead", "Routing overhead (fraction of data qubits)"), N("t_count", "T-count override"), N("synth_eps", "Synthesis precision per rotation"),
+               N("p_t_raw", "Raw T-state error (default p)"), N("factory_tiles", "Factory size (logical qubits)"), N("factory_cycles", "Cycles per distillation round"), N("n_factories", "Factories", "1"),
+               N("factory_qubits", "Or factory physical qubits"), N("factory_time_s", "Or factory time per T state (s)"), N("shots", "Shots (execution time)"), N("rep_delay_s", "Repetition delay (s)")],
+      help: "Near-term counts are exact for the compiled circuit. Fault-tolerant figures are model outputs: surface code p_L ≈ A (p/p_th)^((d+1)/2) (Fowler et al. 2012), 15-to-1 distillation (Bravyi and Kitaev 2005), rotation synthesis (Ross and Selinger 2016). Constants are yours unless you pick the preset." },
+    { id: "verify", label: "Verify", command: "qaulium.reliability.verify", action: "Verify",
+      inputs: [TARGET, LEVEL, { name: "all_levels", label: "Validate the compile at every level", type: "select", options: [["", "no"], ["1", "yes"]], default: "" },
+               { name: "qasm_a", label: "Circuit A (OpenQASM, optional)", type: "textarea", default: "" }, { name: "qasm_b", label: "Circuit B (OpenQASM, optional)", type: "textarea", default: "" },
+               { name: "counts_a", label: "Counts A (JSON, optional)", type: "textarea", default: "" }, { name: "counts_b", label: "Counts B (JSON, optional)", type: "textarea", default: "" }, N("trials", "Random trials", "24")],
+      help: "Equivalence (exact unitary, state, operator-level, randomised), measured-distribution comparison with a bootstrap interval and a test, and compiler validation." },
+    { id: "regression", label: "Regression", command: "qaulium.reliability.regression", action: "Run",
+      inputs: [TARGET, LEVEL, { name: "action", label: "Action", type: "select", options: ["compare", "save", "list", "delete"], default: "compare" }, { name: "name", label: "Baseline name", type: "text", default: "" }, { name: "note", label: "Note (when saving)", type: "text", default: "" }],
+      help: "Save the open workflow's circuit and its compile as a named baseline in this extension's data folder, then compare later versions with it: text, equivalence, metrics and the exact output distribution." },
+    { id: "recommend", label: "Recommendations", command: "qaulium.reliability.recommend", action: "Recommend", inputs: [TARGET, LEVEL] },
+    { id: "report", label: "Report", command: "qaulium.reliability.report", action: "Save the report", inputs: [TARGET, LEVEL],
+      help: "Budget, resources and verification in one report, saved as HTML and JSON in the extension's folder." },
+  ],
+}).then(() => window.reliabilityExtras());

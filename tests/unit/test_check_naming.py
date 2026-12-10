@@ -63,7 +63,7 @@ def test_each_forbidden_form_fails(tmp_path: Path, line: str) -> None:
         "ghcr.io/qauliumai/qstudio-api and https://github.com/Qaulium-AI-Open-Source/MENOS",
         "Quantum_AI_Studio_Complete_Documentation.pdf (the legacy file name)",
         "an aqualium is not a word we check",
-        "qaulium.quantum-architect, qaulium.openqasm.export and qaulium.reliability-analyzer-1.0.0.qext (extension ids)",
+        "qaulium.architect, qaulium.profiler.measure and qaulium.reliability-2.0.0.qext (extension ids)",
     ],
 )
 def test_the_right_forms_and_file_names_pass(tmp_path: Path, line: str) -> None:

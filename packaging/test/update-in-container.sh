@@ -30,8 +30,8 @@ run=$(curl -sf -X POST "http://127.0.0.1:$port/api/runs" -H 'content-type: appli
 for i in $(seq 1 90); do st=$(curl -sf "http://127.0.0.1:$port/api/runs/$run" | j 'd["status"]'); [ "$st" = succeeded ] && break; sleep 1; done
 echo "run $run: $st"; [ "$st" = succeeded ]
 step "an extension from the registry (signed by the key this build trusts)"
-h=$(curl -sf -X POST -H 'content-type: application/json' -d '{"id":"examples.hello"}' "http://127.0.0.1:$port/api/v1/registry/fetch" | j 'd["handle"]')
-curl -sf -X POST -H 'content-type: application/json' -d '{"granted":["workflow.read","compiler.compile"]}' "http://127.0.0.1:$port/api/v1/extensions/packages/$h/install" | j '"installed", d["id"], d["state"]["version"], "signed" if d["state"]["signed_by"] else "UNSIGNED"'
+h=$(curl -sf -X POST -H 'content-type: application/json' -d '{"id":"qaulium.profiler"}' "http://127.0.0.1:$port/api/v1/registry/fetch" | j 'd["handle"]')
+curl -sf -X POST -H 'content-type: application/json' -d '{"granted":["workflow.read","compiler.compile","runs.read","engine.run"]}' "http://127.0.0.1:$port/api/v1/extensions/packages/$h/install" | j '"installed", d["id"], d["state"]["version"], "signed" if d["state"]["signed_by"] else "UNSIGNED"'
 step "the running app finds $N1"
 curl -sf -X POST "http://127.0.0.1:$port/api/v1/updates/check" | j '"studio", d["studio"]["version"], "newer" if d["studio"]["newer"] else "NOT NEWER", d["errors"]'
 step "download (verified against the signed manifest), then install through the app"

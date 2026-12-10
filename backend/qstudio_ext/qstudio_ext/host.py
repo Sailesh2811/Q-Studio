@@ -33,6 +33,16 @@ GATES: dict[str, str] = {
     "noise.run": "engine.run",
     "circuit.statevector": "engine.run",
     "interop.menos_run_qasm3": "engine.run",
+    "debugging.DebugSession": "engine.run",
+    "debugging.compare_engines": "engine.run",
+    "debugging.hardware_view": "engine.run",
+    "debugging.verify_position": "engine.run",
+    "debugging.reproduce": "engine.run",
+    "reliability.run_model": "engine.run",
+    "reliability.state_equivalence": "engine.run",
+    "reliability.randomised_equivalence": "engine.run",
+    "reliability.pauli_comparison": "engine.run",
+    "reliability.baseline_record": "engine.run",
 }
 
 

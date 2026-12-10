@@ -95,8 +95,8 @@ def copy_tree(src: Path, dest: Path) -> None:
 
 
 #: The extensions this installation includes (the first-run Extensions step lists them in this order): the
-#: five first-party extensions, then the interoperability ones.
-BUNDLED_EXTENSIONS = ("quantum-architect", "compiler-observatory", "quantum-profiler", "quantum-debugger", "reliability-analyzer", "openqasm", "tket", "qaulium-themes", "qaulium-editor-tools", "qaulium-git", "qaulium-cpp-tools", "qaulium-cpp-pack", "qaulium-sdk-manager")
+#: five flagship extensions, in the order of the workflow they serve: Design, Compile, Profile, Debug, Validate.
+BUNDLED_EXTENSIONS = ("architect", "observatory", "profiler", "debugger", "reliability")
 
 
 def bundle_extensions(dest: Path) -> None:

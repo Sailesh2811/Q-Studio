@@ -1,6 +1,6 @@
 """Build a .qext package from an extension folder.
 
-    uv run python scripts/build_qext.py examples/hello-extension                  # unsigned (developer mode only)
+    uv run python scripts/build_qext.py extensions/profiler                  # unsigned (developer mode only)
     uv run python scripts/build_qext.py <folder> --key /path/to/publisher.pem    # signed
     uv run python scripts/build_qext.py <folder> --out out/extensions/
 

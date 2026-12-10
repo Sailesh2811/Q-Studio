@@ -33,7 +33,7 @@ function server(firstRunDone: boolean) {
       calls.push({ url, body: init?.body ? JSON.parse(String(init.body)) : null });
       if (url.endsWith("/v1/extensions/bundled"))
         return Response.json({
-          extensions: [entry("qaulium.quantum-architect", "Quantum Architect", true), entry("qaulium.tket", "TKET", false)],
+          extensions: [entry("qaulium.architect", "Quantum Architect", true), entry("qaulium.profiler", "Quantum Profiler", false)],
           reason: null,
           first_run_done: firstRunDone,
         });
@@ -50,14 +50,14 @@ describe("the first-run Extensions step", () => {
     render(<FirstRunExtensions />);
     const arch = await screen.findByLabelText(/Quantum Architect/);
     expect((arch as HTMLInputElement).checked).toBe(true);
-    expect((screen.getByLabelText(/TKET/) as HTMLInputElement).checked).toBe(false);
+    expect((screen.getByLabelText(/Quantum Profiler/) as HTMLInputElement).checked).toBe(false);
     expect(screen.getByText(/KB · adds: Open Quantum Architect/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /^Install 1/ }));
     await screen.findByRole("button", { name: "Done" });
     const install = calls.find((c) => c.url.includes("/install"));
-    expect(install?.url).toContain("/v1/extensions/bundled/qaulium.quantum-architect/install");
+    expect(install?.url).toContain("/v1/extensions/bundled/qaulium.architect/install");
     expect(install?.body).toEqual({ granted: ["workflow.read"] });
-    expect(calls.some((c) => c.url.includes("/tket/"))).toBe(false);
+    expect(calls.some((c) => c.url.includes("/profiler/"))).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     await waitFor(() => expect(calls.some((c) => c.url.endsWith("/first-run-done"))).toBe(true));
   });
